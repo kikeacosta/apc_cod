@@ -1,5 +1,4 @@
-# Model fits and other R binaries: large and regenerable from code/
-*.rds
+# Backup copies of model fits
 *.bak_*
 *.bak_*/
 
