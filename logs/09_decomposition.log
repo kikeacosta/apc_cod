@@ -1,0 +1,11 @@
+   country    sex    dim       cor mean_abs_gap sd_all_cause sd_sum_causes
+    <char> <char> <char>     <num>        <num>        <num>         <num>
+1:  brazil      m cohort 0.5299179  0.048205713  0.063068583    0.05135230
+2:  brazil      f cohort 0.9081750  0.022358357  0.071826864    0.06651229
+3:  mexico      m cohort 0.8419656  0.024655891  0.039670249    0.05128034
+4:  mexico      f cohort 0.8945912  0.024675735  0.061211446    0.06645096
+5:  brazil      m period 0.7088719  0.024645812  0.008619337    0.03482905
+6:  brazil      f period 0.2418255  0.017047191  0.010172979    0.02021484
+7:  mexico      m period 0.9968360  0.005764512  0.070845148    0.06579076
+8:  mexico      f period 0.9991273  0.002459652  0.069465811    0.07055232
+20:20:21 decomposition written 

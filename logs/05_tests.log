@@ -1,0 +1,38 @@
+There were 50 or more warnings (use warnings() to see the first 50)
+20:16:34 PASS T1 deviance equals Epi::apc.fit ours 17257.86, Epi 17257.86 
+T1 info: drift ours -0.01760 (uniform over grid), Epi -0.01951 (row weights)
+20:16:35 PASS T2 predict reproduces fitted  
+20:16:35 PASS T2 curvature bases detrended  
+20:16:35 PASS T2 fit converged, sum fitted = sum observed  
+     what         true     mean_est bias_over_sd coverage
+   <char>        <num>        <num>        <num>    <num>
+1:  drift -0.018021122 -0.018004777  0.102341215    0.970
+2:  P1985  0.019336547  0.019439175  0.052321375    0.960
+3:  P1995 -0.004753323 -0.004640801  0.048351382    0.935
+4:  P2005  0.010757995  0.010764474  0.003268565    0.960
+5:  P2015 -0.010152491 -0.010099413  0.030908839    0.965
+6:  C1920  0.124689951  0.125078944  0.070360954    0.960
+7:  C1940  0.057972790  0.057651264 -0.056464712    0.925
+8:  C1960 -0.050664586 -0.050792656 -0.019328038    0.960
+9:  C1980 -0.124066117 -0.124077814 -0.001480216    0.970
+20:16:47 PASS T3 no bias (|bias| < 0.25 sd for all) drift 0.10; P1985 0.05; P1995 0.05; P2005 0.00; P2015 0.03; C1920 0.07; C1940 -0.06; C1960 -0.02; C1980 -0.00 
+20:16:47 PASS T3 coverage of 95% CI in [0.90, 0.99] drift 0.970; P1985 0.960; P1995 0.935; P2005 0.960; P2015 0.965; C1920 0.960; C1940 0.925; C1960 0.960; C1980 0.970 
+20:16:47 PASS T4 a linear trend in the data moves only the drift drift change 0.0100 (expected 0.0100) 
+                                                 test   pass
+                                               <char> <lgcl>
+1:                    T1 deviance equals Epi::apc.fit   TRUE
+2:                       T2 predict reproduces fitted   TRUE
+3:                       T2 curvature bases detrended   TRUE
+4:        T2 fit converged, sum fitted = sum observed   TRUE
+5:              T3 no bias (|bias| < 0.25 sd for all)   TRUE
+6:              T3 coverage of 95% CI in [0.90, 0.99]   TRUE
+7: T4 a linear trend in the data moves only the drift   TRUE
+                                                                                                                detail
+                                                                                                                <char>
+1:                                                                                         ours 17257.86, Epi 17257.86
+2:                                                                                                                    
+3:                                                                                                                    
+4:                                                                                                                    
+5:       drift 0.10; P1985 0.05; P1995 0.05; P2005 0.00; P2015 0.03; C1920 0.07; C1940 -0.06; C1960 -0.02; C1980 -0.00
+6: drift 0.970; P1985 0.960; P1995 0.935; P2005 0.960; P2015 0.965; C1920 0.960; C1940 0.925; C1960 0.960; C1980 0.970
+7:                                                                               drift change 0.0100 (expected 0.0100)

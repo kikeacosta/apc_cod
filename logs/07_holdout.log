@@ -1,0 +1,76 @@
+Warning messages:
+1: glm.fit: fitted rates numerically 0 occurred 
+2: glm.fit: fitted rates numerically 0 occurred 
+3: glm.fit: fitted rates numerically 0 occurred 
+4: glm.fit: fitted rates numerically 0 occurred 
+5: glm.fit: fitted rates numerically 0 occurred 
+6: glm.fit: fitted rates numerically 0 occurred 
+7: glm.fit: fitted rates numerically 0 occurred 
+8: glm.fit: fitted rates numerically 0 occurred 
+9: glm.fit: fitted rates numerically 0 occurred 
+10: glm.fit: fitted rates numerically 0 occurred 
+    model median_male median_abs_err_total  wins
+   <fctr>       <num>                <num> <int>
+1:  naive   0.1151491           0.08668731    26
+2:      A   0.2192965           0.17109120     4
+3:     Ad   0.2221392           0.15620177     4
+4:     AP   0.1681225           0.09190362     1
+5:     AC   0.1758922           0.13376613     5
+6:    APC   0.1446291           0.07361029    12
+Key: <country, sex, cause>
+    country    sex          cause naive     A    Ad    AP    AC   APC
+     <char> <char>         <char> <num> <num> <num> <num> <num> <num>
+ 1:  brazil      f            all 0.108 0.301 0.077 0.076 0.068 0.066
+ 2:  brazil      f    circulatory 0.218 0.457 0.078 0.086 0.084 0.096
+ 3:  brazil      f       diabetes 0.148 0.100 0.258 0.245 0.206 0.207
+ 4:  brazil      f      digestive 0.092 0.120 0.060 0.061 0.106 0.108
+ 5:  brazil      f       homicide 0.123 0.207 0.167 0.117 0.179 0.125
+ 6:  brazil      f    ill_defined 0.384 1.349 0.381 0.213 0.459 0.183
+ 7:  brazil      f     infectious 0.093 0.187 0.559 0.398 0.144 0.138
+ 8:  brazil      f      neoplasms 0.031 0.048 0.036 0.040 0.048 0.051
+ 9:  brazil      f          other 0.105 0.337 0.377 0.328 0.152 0.089
+10:  brazil      f other_external 0.101 0.275 0.425 0.366 0.293 0.227
+11:  brazil      f    respiratory 0.057 0.091 0.124 0.136 0.094 0.079
+12:  brazil      f        suicide 0.148 0.195 0.257 0.201 0.207 0.169
+13:  brazil      f      transport 0.156 0.216 0.173 0.170 0.157 0.143
+14:  brazil      m            all 0.104 0.265 0.075 0.076 0.104 0.097
+15:  brazil      m    circulatory 0.189 0.387 0.069 0.082 0.068 0.075
+16:  brazil      m       diabetes 0.074 0.210 0.248 0.235 0.178 0.179
+17:  brazil      m      digestive 0.103 0.143 0.092 0.091 0.051 0.054
+18:  brazil      m       homicide 0.127 0.283 0.240 0.171 0.259 0.184
+19:  brazil      m    ill_defined 0.311 1.161 0.322 0.309 0.413 0.245
+20:  brazil      m     infectious 0.094 0.239 0.410 0.300 0.208 0.202
+21:  brazil      m      neoplasms 0.069 0.059 0.092 0.095 0.041 0.049
+22:  brazil      m          other 0.089 0.289 0.326 0.304 0.094 0.075
+23:  brazil      m other_external 0.112 0.359 0.274 0.265 0.172 0.172
+24:  brazil      m    respiratory 0.062 0.160 0.106 0.126 0.099 0.076
+25:  brazil      m        suicide 0.106 0.223 0.082 0.084 0.051 0.047
+26:  brazil      m      transport 0.130 0.154 0.154 0.152 0.152 0.146
+27:  mexico      f            all 0.102 0.155 0.211 0.159 0.168 0.124
+28:  mexico      f    circulatory 0.171 0.223 0.303 0.244 0.330 0.238
+29:  mexico      f       diabetes 0.102 0.158 0.233 0.205 0.182 0.163
+30:  mexico      f      digestive 0.073 0.118 0.178 0.149 0.183 0.122
+31:  mexico      f       homicide 0.618 0.567 0.941 0.733 0.900 0.696
+32:  mexico      f    ill_defined 0.186 0.283 0.292 0.273 0.184 0.158
+33:  mexico      f     infectious 0.184 0.511 0.520 0.348 0.247 0.179
+34:  mexico      f      neoplasms 0.049 0.106 0.057 0.056 0.061 0.059
+35:  mexico      f          other 0.080 0.136 0.227 0.163 0.229 0.150
+36:  mexico      f other_external 0.170 0.274 0.217 0.198 0.234 0.184
+37:  mexico      f    respiratory 0.175 0.203 0.455 0.335 0.320 0.227
+38:  mexico      f        suicide 0.220 0.499 0.130 0.134 0.232 0.239
+39:  mexico      f      transport 0.201 0.256 0.177 0.195 0.163 0.184
+40:  mexico      m            all 0.068 0.086 0.238 0.167 0.200 0.133
+41:  mexico      m    circulatory 0.121 0.109 0.264 0.183 0.268 0.186
+42:  mexico      m       diabetes 0.086 0.281 0.175 0.153 0.147 0.129
+43:  mexico      m      digestive 0.042 0.122 0.138 0.132 0.135 0.118
+44:  mexico      m       homicide 0.557 0.506 1.105 0.658 1.069 0.667
+45:  mexico      m    ill_defined 0.206 0.239 0.239 0.214 0.174 0.165
+46:  mexico      m     infectious 0.144 0.349 0.414 0.354 0.361 0.345
+47:  mexico      m      neoplasms 0.035 0.070 0.055 0.054 0.043 0.046
+48:  mexico      m          other 0.056 0.163 0.233 0.161 0.250 0.162
+49:  mexico      m other_external 0.156 0.290 0.189 0.122 0.198 0.119
+50:  mexico      m    respiratory 0.119 0.150 0.393 0.276 0.251 0.164
+51:  mexico      m        suicide 0.165 0.282 0.100 0.101 0.095 0.090
+52:  mexico      m      transport 0.141 0.209 0.074 0.102 0.063 0.100
+    country    sex          cause naive     A    Ad    AP    AC   APC
+     <char> <char>         <char> <num> <num> <num> <num> <num> <num>

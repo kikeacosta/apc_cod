@@ -1,0 +1,94 @@
+00:40:53 usa m done 
+00:40:55 usa f done 
+00:40:57 france m done 
+00:40:58 france f done 
+00:41:00 uk m done 
+00:41:02 uk f done 
+00:41:03 italy m done 
+00:41:04 italy f done 
+00:41:06 spain m done 
+00:41:07 spain f done 
+00:41:09 canada m done 
+00:41:11 canada f done 
+00:41:12 colombia m done 
+00:41:14 colombia f done 
+00:41:15 netherlands m done 
+00:41:16 netherlands f done 
+00:41:17 belgium m done 
+00:41:19 belgium f done 
+00:41:19 additivity: max |sum of runs - joint| = 0.00086 years 
+Key: <country, sex>
+        country    sex  1985  1990  2000  2010  2019
+         <char> <char> <num> <num> <num> <num> <num>
+ 1:     belgium      f  0.08  0.10  0.14  0.21  0.27
+ 2:     belgium      m  0.07  0.09  0.12  0.14  0.18
+ 3:      canada      f  0.06  0.05  0.04  0.02  0.01
+ 4:      canada      m  0.19  0.18  0.12  0.04  0.03
+ 5:    colombia      f  0.41  0.27  0.33  0.27  0.10
+ 6:    colombia      m  0.32  0.22  0.37  0.29  0.13
+ 7:      france      f  0.09  0.09  0.14  0.20  0.25
+ 8:      france      m  0.16  0.19  0.23  0.31  0.37
+ 9:       italy      f  0.04  0.04  0.05  0.08  0.12
+10:       italy      m  0.15  0.17  0.17  0.10  0.09
+11: netherlands      f  0.06  0.07  0.14  0.20  0.27
+12: netherlands      m  0.08  0.08  0.08  0.04  0.04
+13:       spain      f  0.06  0.08  0.10  0.14  0.19
+14:       spain      m  0.24  0.36  0.36  0.46  0.60
+15:          uk      f  0.16  0.16  0.14  0.06  0.05
+16:          uk      m  0.49  0.46  0.29  0.10  0.11
+17:         usa      f  0.14  0.13  0.11  0.06  0.07
+18:         usa      m  0.26  0.24  0.14  0.06  0.07
+        country    sex peak_year peak_cost    lo    hi
+         <char> <char>     <int>     <num> <num> <num>
+ 1:         usa      m      1985      0.26  0.24  0.29
+ 2:         usa      f      1980      0.15  0.14  0.16
+ 3:      france      m      2019      0.37  0.35  0.39
+ 4:      france      f      2019      0.25  0.24  0.27
+ 5:          uk      m      1983      0.50  0.47  0.52
+ 6:          uk      f      1979      0.17  0.15  0.18
+ 7:       italy      m      1995      0.19  0.17  0.20
+ 8:       italy      f      2019      0.12  0.10  0.13
+ 9:       spain      m      2019      0.60  0.56  0.64
+10:       spain      f      2019      0.19  0.18  0.20
+11:      canada      m      1988      0.19  0.17  0.22
+12:      canada      f      1979      0.06  0.05  0.08
+13:    colombia      m      2002      0.40  0.34  0.45
+14:    colombia      f      1984      0.42  0.38  0.46
+15: netherlands      m      1996      0.09  0.07  0.11
+16: netherlands      f      2019      0.27  0.25  0.29
+17:     belgium      m      2019      0.18  0.15  0.20
+18:     belgium      f      2019      0.27  0.25  0.29
+                         id            type peak_year peak_cost
+                     <char>          <char>     <int>     <num>
+ 1:         usa_m_1915_1931        pre-boom      1985      0.21
+ 2:         usa_m_1955_1961 partly boom-era      2019      0.02
+ 3:         usa_m_1975_1995       post-boom      2019      0.05
+ 4:         usa_f_1915_1933        pre-boom      1993      0.11
+ 5:         usa_f_1961_1987 partly boom-era      2019      0.07
+ 6:      france_m_1946_1978        boom-era      2019      0.37
+ 7:      france_f_1946_1978        boom-era      2019      0.25
+ 8:          uk_m_1915_1932        pre-boom      1987      0.41
+ 9:          uk_m_1965_1991       post-boom      1979      0.13
+10:          uk_f_1915_1933        pre-boom      1993      0.15
+11:          uk_f_1962_1988 partly boom-era      1979      0.06
+12:       italy_m_1922_1935        pre-boom      1995      0.11
+13:       italy_m_1959_1985 partly boom-era      1979      0.10
+14:       italy_f_1949_1982        boom-era      2019      0.12
+15:       spain_m_1944_1977        boom-era      2019      0.60
+16:       spain_f_1950_1981        boom-era      2019      0.19
+17:      canada_m_1915_1933        pre-boom      1988      0.17
+18:      canada_m_1965_1993       post-boom      1979      0.03
+19:      canada_f_1915_1933        pre-boom      1993      0.05
+20:      canada_f_1966_1990       post-boom      1979      0.02
+21:    colombia_m_1927_1942        pre-boom      2003      0.21
+22:    colombia_m_1971_1986       post-boom      2002      0.19
+23:    colombia_f_1926_1942        pre-boom      2003      0.29
+24:    colombia_f_1975_1988       post-boom      1984      0.21
+25: netherlands_m_1917_1934        pre-boom      1993      0.07
+26: netherlands_m_1958_1985 partly boom-era      2019      0.04
+27: netherlands_f_1944_1977        boom-era      2019      0.27
+28:     belgium_m_1948_1983        boom-era      2019      0.18
+29:     belgium_f_1944_1979        boom-era      2019      0.27
+                         id            type peak_year peak_cost
+                     <char>          <char>     <int>     <num>
+00:41:22 life-expectancy cost written 

@@ -1,0 +1,52 @@
+Key: <country>
+        country accidental assault suicide undetermined
+         <char>      <num>   <num>   <num>        <num>
+ 1:     belgium       28.9     0.4    60.8          9.9
+ 2:      brazil       32.0     1.1    44.5         22.5
+ 3:      canada       63.4     0.1    23.2         13.3
+ 4:    colombia       30.6     1.7    34.9         32.7
+ 5:      france       45.3     0.0    52.8          1.9
+ 6:       italy       69.6     0.3    28.9          1.1
+ 7:      mexico       63.0     1.6    22.5         12.9
+ 8: netherlands       27.7     0.2    68.8          3.3
+ 9:       spain       72.8     0.1    25.4          1.7
+10:          uk       61.1     0.1    21.9         16.8
+11:         usa       80.4     0.2    11.6          7.8
+01:08:14 fits done: 306 per definition 
+        country    sex share_accidental drift_A drift_B cohort_cor pen_A pen_B
+         <char> <char>            <num>   <num>   <num>      <num> <num> <num>
+ 1:      canada      m             0.70     8.9     6.1       0.79  14.3  13.4
+ 2:      canada      f             0.52     7.7     4.2       0.94  -3.9   7.0
+ 3:    colombia      m             0.37     5.3    -1.7       0.83   0.2 -21.8
+ 4:    colombia      f             0.20     2.7    -2.1       0.64 -11.1 -16.2
+ 5:         usa      m             0.84     8.3     6.9       0.99  47.6  46.0
+ 6:         usa      f             0.74     8.3     6.5       0.99  29.3  27.9
+ 7:     belgium      m             0.32     5.1     1.5       0.91 -28.5   2.8
+ 8:     belgium      f             0.19     4.7     1.0       0.84  27.3  21.0
+ 9:      france      m             0.37     2.3    -1.4       0.71  -4.0  25.4
+10:      france      f             0.28     0.8    -3.0       0.83   7.9  27.4
+11:       italy      m             0.75    10.9     5.8       0.96   7.2 -13.6
+12:       italy      f             0.45     7.8     3.0       0.74  20.3  18.0
+13: netherlands      m             0.38     4.6     2.1       0.95  25.5  13.2
+14: netherlands      f             0.14     5.5     2.3       0.64  39.6  28.6
+15:       spain      m             0.78     2.9     2.2       1.00  35.5  19.1
+16:       spain      f             0.50     3.2     3.4       0.97  -5.8  15.6
+17:          uk      m             0.67    11.4     5.2       0.90 -31.0 -30.5
+18:          uk      f             0.52    10.0     3.4       0.94 -20.5 -18.4
+Key: <rule, country, sex, cause>
+         rule country    sex          cause     A     B
+       <char>  <char> <char>         <char> <num> <num>
+  1: crossing belgium      f       homicide   0.6   0.6
+  2: crossing belgium      f other_external   2.7   4.0
+  3: crossing belgium      f       overdose   1.0   5.7
+  4: crossing belgium      f        suicide  12.1   7.1
+  5: crossing belgium      f          total 100.0 100.0
+ ---                                                   
+126:  troughs     usa      m       homicide  -0.4  -0.4
+127:  troughs     usa      m other_external   7.1   5.1
+128:  troughs     usa      m       overdose  15.5  19.2
+129:  troughs     usa      m        suicide   3.0   1.6
+130:  troughs     usa      m          total 100.0 100.0
+Warning message:
+In scale_y_log10() : log-10 transformation introduced infinite values.
+01:08:22 overdose intent sensitivity written 

@@ -1,0 +1,15 @@
+Warning messages:
+1: In scale_y_log10(labels = scales::label_number(drop0trailing = TRUE)) :
+  log-10 transformation introduced infinite values.
+2: In scale_y_log10(labels = scales::label_number(drop0trailing = TRUE)) :
+  log-10 transformation introduced infinite values.
+3: In scale_y_log10(labels = scales::label_number(drop0trailing = TRUE)) :
+  log-10 transformation introduced infinite values.
+Warning messages:
+1: In scale_y_log10(labels = scales::label_number(drop0trailing = TRUE)) :
+  log-10 transformation introduced infinite values.
+2: In scale_y_log10(labels = scales::label_number(drop0trailing = TRUE)) :
+  log-10 transformation introduced infinite values.
+3: In scale_y_log10(labels = scales::label_number(drop0trailing = TRUE)) :
+  log-10 transformation introduced infinite values.
+01:07:26 figures written 

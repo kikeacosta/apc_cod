@@ -1,0 +1,8 @@
+test,pass,detail
+T1 deviance equals Epi::apc.fit,TRUE,"ours 17257.86, Epi 17257.86"
+T2 predict reproduces fitted,TRUE,""
+T2 curvature bases detrended,TRUE,""
+"T2 fit converged, sum fitted = sum observed",TRUE,""
+T3 no bias (|bias| < 0.25 sd for all),TRUE,drift 0.10; P1985 0.05; P1995 0.05; P2005 0.00; P2015 0.03; C1920 0.07; C1940 -0.06; C1960 -0.02; C1980 -0.00
+"T3 coverage of 95% CI in [0.90, 0.99]",TRUE,drift 0.970; P1985 0.960; P1995 0.935; P2005 0.960; P2015 0.965; C1920 0.960; C1940 0.925; C1960 0.960; C1980 0.970
+T4 a linear trend in the data moves only the drift,TRUE,drift change 0.0100 (expected 0.0100)

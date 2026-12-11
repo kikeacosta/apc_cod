@@ -1,0 +1,287 @@
+rule,country,sex,hump,group,share_pct
+troughs,colombia,f,"Colombia women, cohorts 1947-1963",Circulatory & diabetes,93
+troughs,colombia,f,"Colombia women, cohorts 1947-1963",Lung cancer,-6
+troughs,colombia,f,"Colombia women, cohorts 1947-1963",Other neoplasms,-49.5
+troughs,colombia,f,"Colombia women, cohorts 1947-1963",Liver (cirrhosis),7
+troughs,colombia,f,"Colombia women, cohorts 1947-1963",Drug overdose,0.2
+troughs,colombia,f,"Colombia women, cohorts 1947-1963",Suicide,2.5
+troughs,colombia,f,"Colombia women, cohorts 1947-1963",Homicide,23.1
+troughs,colombia,f,"Colombia women, cohorts 1947-1963",Transport & other external,-3.6
+troughs,colombia,f,"Colombia women, cohorts 1947-1963",HIV/AIDS,-7.4
+troughs,colombia,f,"Colombia women, cohorts 1947-1963",Other infectious & respiratory,-5.7
+troughs,colombia,f,"Colombia women, cohorts 1947-1963","Other (incl. other digestive, ill-defined)",46.5
+troughs,colombia,m,"Colombia men, cohorts 1965-1994",Circulatory & diabetes,3.2
+troughs,colombia,m,"Colombia men, cohorts 1965-1994",Lung cancer,-0.1
+troughs,colombia,m,"Colombia men, cohorts 1965-1994",Other neoplasms,-5.8
+troughs,colombia,m,"Colombia men, cohorts 1965-1994",Liver (cirrhosis),3.1
+troughs,colombia,m,"Colombia men, cohorts 1965-1994",Drug overdose,-0.2
+troughs,colombia,m,"Colombia men, cohorts 1965-1994",Suicide,-41.4
+troughs,colombia,m,"Colombia men, cohorts 1965-1994",Homicide,16.5
+troughs,colombia,m,"Colombia men, cohorts 1965-1994",Transport & other external,60.6
+troughs,colombia,m,"Colombia men, cohorts 1965-1994",HIV/AIDS,29.3
+troughs,colombia,m,"Colombia men, cohorts 1965-1994",Other infectious & respiratory,6.9
+troughs,colombia,m,"Colombia men, cohorts 1965-1994","Other (incl. other digestive, ill-defined)",27.9
+troughs,spain,f,"Spain women, cohorts 1943-1994",Circulatory & diabetes,13.9
+troughs,spain,f,"Spain women, cohorts 1943-1994",Lung cancer,12
+troughs,spain,f,"Spain women, cohorts 1943-1994",Other neoplasms,13.3
+troughs,spain,f,"Spain women, cohorts 1943-1994",Liver (cirrhosis),3.1
+troughs,spain,f,"Spain women, cohorts 1943-1994",Drug overdose,9.3
+troughs,spain,f,"Spain women, cohorts 1943-1994",Suicide,-0.5
+troughs,spain,f,"Spain women, cohorts 1943-1994",Homicide,0.8
+troughs,spain,f,"Spain women, cohorts 1943-1994",Transport & other external,9
+troughs,spain,f,"Spain women, cohorts 1943-1994",HIV/AIDS,9.8
+troughs,spain,f,"Spain women, cohorts 1943-1994",Other infectious & respiratory,11.2
+troughs,spain,f,"Spain women, cohorts 1943-1994","Other (incl. other digestive, ill-defined)",18.1
+troughs,spain,m,"Spain men, cohorts 1916-1994",Circulatory & diabetes,10.7
+troughs,spain,m,"Spain men, cohorts 1916-1994",Lung cancer,12.5
+troughs,spain,m,"Spain men, cohorts 1916-1994",Other neoplasms,9.1
+troughs,spain,m,"Spain men, cohorts 1916-1994",Liver (cirrhosis),6.2
+troughs,spain,m,"Spain men, cohorts 1916-1994",Drug overdose,12.4
+troughs,spain,m,"Spain men, cohorts 1916-1994",Suicide,4
+troughs,spain,m,"Spain men, cohorts 1916-1994",Homicide,0.6
+troughs,spain,m,"Spain men, cohorts 1916-1994",Transport & other external,22.8
+troughs,spain,m,"Spain men, cohorts 1916-1994",HIV/AIDS,6.2
+troughs,spain,m,"Spain men, cohorts 1916-1994",Other infectious & respiratory,6.2
+troughs,spain,m,"Spain men, cohorts 1916-1994","Other (incl. other digestive, ill-defined)",9.3
+troughs,italy,f,"Italy women, cohorts 1939-1994",Circulatory & diabetes,5.5
+troughs,italy,f,"Italy women, cohorts 1939-1994",Lung cancer,15.4
+troughs,italy,f,"Italy women, cohorts 1939-1994",Other neoplasms,15
+troughs,italy,f,"Italy women, cohorts 1939-1994",Liver (cirrhosis),-0.1
+troughs,italy,f,"Italy women, cohorts 1939-1994",Drug overdose,-0.4
+troughs,italy,f,"Italy women, cohorts 1939-1994",Suicide,-4.1
+troughs,italy,f,"Italy women, cohorts 1939-1994",Homicide,3.2
+troughs,italy,f,"Italy women, cohorts 1939-1994",Transport & other external,-11.6
+troughs,italy,f,"Italy women, cohorts 1939-1994",HIV/AIDS,14.9
+troughs,italy,f,"Italy women, cohorts 1939-1994",Other infectious & respiratory,10.9
+troughs,italy,f,"Italy women, cohorts 1939-1994","Other (incl. other digestive, ill-defined)",51.3
+troughs,italy,m,"Italy men, cohorts 1952-1994",Circulatory & diabetes,4
+troughs,italy,m,"Italy men, cohorts 1952-1994",Lung cancer,-10.1
+troughs,italy,m,"Italy men, cohorts 1952-1994",Other neoplasms,-10.2
+troughs,italy,m,"Italy men, cohorts 1952-1994",Liver (cirrhosis),3.8
+troughs,italy,m,"Italy men, cohorts 1952-1994",Drug overdose,2
+troughs,italy,m,"Italy men, cohorts 1952-1994",Suicide,1.4
+troughs,italy,m,"Italy men, cohorts 1952-1994",Homicide,2.8
+troughs,italy,m,"Italy men, cohorts 1952-1994",Transport & other external,46.1
+troughs,italy,m,"Italy men, cohorts 1952-1994",HIV/AIDS,10
+troughs,italy,m,"Italy men, cohorts 1952-1994",Other infectious & respiratory,4.4
+troughs,italy,m,"Italy men, cohorts 1952-1994","Other (incl. other digestive, ill-defined)",45.9
+troughs,belgium,f,"Belgium women, cohorts 1937-1994",Circulatory & diabetes,20.5
+troughs,belgium,f,"Belgium women, cohorts 1937-1994",Lung cancer,16.3
+troughs,belgium,f,"Belgium women, cohorts 1937-1994",Other neoplasms,-5.9
+troughs,belgium,f,"Belgium women, cohorts 1937-1994",Liver (cirrhosis),5.7
+troughs,belgium,f,"Belgium women, cohorts 1937-1994",Drug overdose,0.1
+troughs,belgium,f,"Belgium women, cohorts 1937-1994",Suicide,-9.9
+troughs,belgium,f,"Belgium women, cohorts 1937-1994",Homicide,4.3
+troughs,belgium,f,"Belgium women, cohorts 1937-1994",Transport & other external,26.4
+troughs,belgium,f,"Belgium women, cohorts 1937-1994",HIV/AIDS,2.4
+troughs,belgium,f,"Belgium women, cohorts 1937-1994",Other infectious & respiratory,20.5
+troughs,belgium,f,"Belgium women, cohorts 1937-1994","Other (incl. other digestive, ill-defined)",19.7
+troughs,belgium,m,"Belgium men, cohorts 1937-1994",Circulatory & diabetes,6.2
+troughs,belgium,m,"Belgium men, cohorts 1937-1994",Lung cancer,7.1
+troughs,belgium,m,"Belgium men, cohorts 1937-1994",Other neoplasms,4.9
+troughs,belgium,m,"Belgium men, cohorts 1937-1994",Liver (cirrhosis),5.6
+troughs,belgium,m,"Belgium men, cohorts 1937-1994",Drug overdose,7.3
+troughs,belgium,m,"Belgium men, cohorts 1937-1994",Suicide,-1.9
+troughs,belgium,m,"Belgium men, cohorts 1937-1994",Homicide,2.4
+troughs,belgium,m,"Belgium men, cohorts 1937-1994",Transport & other external,46.7
+troughs,belgium,m,"Belgium men, cohorts 1937-1994",HIV/AIDS,0.7
+troughs,belgium,m,"Belgium men, cohorts 1937-1994",Other infectious & respiratory,5
+troughs,belgium,m,"Belgium men, cohorts 1937-1994","Other (incl. other digestive, ill-defined)",16
+troughs,netherlands,f,"Netherlands women, cohorts 1921-1994",Circulatory & diabetes,0.8
+troughs,netherlands,f,"Netherlands women, cohorts 1921-1994",Lung cancer,27.3
+troughs,netherlands,f,"Netherlands women, cohorts 1921-1994",Other neoplasms,18.8
+troughs,netherlands,f,"Netherlands women, cohorts 1921-1994",Liver (cirrhosis),1.7
+troughs,netherlands,f,"Netherlands women, cohorts 1921-1994",Drug overdose,2.5
+troughs,netherlands,f,"Netherlands women, cohorts 1921-1994",Suicide,-25
+troughs,netherlands,f,"Netherlands women, cohorts 1921-1994",Homicide,2.7
+troughs,netherlands,f,"Netherlands women, cohorts 1921-1994",Transport & other external,15.6
+troughs,netherlands,f,"Netherlands women, cohorts 1921-1994",HIV/AIDS,-0.1
+troughs,netherlands,f,"Netherlands women, cohorts 1921-1994",Other infectious & respiratory,16.5
+troughs,netherlands,f,"Netherlands women, cohorts 1921-1994","Other (incl. other digestive, ill-defined)",39.2
+troughs,netherlands,m,"Netherlands men, cohorts 1947-1963",Circulatory & diabetes,-21.3
+troughs,netherlands,m,"Netherlands men, cohorts 1947-1963",Lung cancer,3.1
+troughs,netherlands,m,"Netherlands men, cohorts 1947-1963",Other neoplasms,17.8
+troughs,netherlands,m,"Netherlands men, cohorts 1947-1963",Liver (cirrhosis),29.5
+troughs,netherlands,m,"Netherlands men, cohorts 1947-1963",Drug overdose,-2.4
+troughs,netherlands,m,"Netherlands men, cohorts 1947-1963",Suicide,-21.8
+troughs,netherlands,m,"Netherlands men, cohorts 1947-1963",Homicide,3.5
+troughs,netherlands,m,"Netherlands men, cohorts 1947-1963",Transport & other external,-6.9
+troughs,netherlands,m,"Netherlands men, cohorts 1947-1963",HIV/AIDS,12.7
+troughs,netherlands,m,"Netherlands men, cohorts 1947-1963",Other infectious & respiratory,44
+troughs,netherlands,m,"Netherlands men, cohorts 1947-1963","Other (incl. other digestive, ill-defined)",41.6
+troughs,france,f,"France women, cohorts 1937-1994",Circulatory & diabetes,14.4
+troughs,france,f,"France women, cohorts 1937-1994",Lung cancer,16.9
+troughs,france,f,"France women, cohorts 1937-1994",Other neoplasms,-1.2
+troughs,france,f,"France women, cohorts 1937-1994",Liver (cirrhosis),3.6
+troughs,france,f,"France women, cohorts 1937-1994",Drug overdose,1.4
+troughs,france,f,"France women, cohorts 1937-1994",Suicide,-7.2
+troughs,france,f,"France women, cohorts 1937-1994",Homicide,2.1
+troughs,france,f,"France women, cohorts 1937-1994",Transport & other external,4.9
+troughs,france,f,"France women, cohorts 1937-1994",HIV/AIDS,2.8
+troughs,france,f,"France women, cohorts 1937-1994",Other infectious & respiratory,9.8
+troughs,france,f,"France women, cohorts 1937-1994","Other (incl. other digestive, ill-defined)",52.6
+troughs,france,m,"France men, cohorts 1916-1994",Circulatory & diabetes,-4
+troughs,france,m,"France men, cohorts 1916-1994",Lung cancer,11.2
+troughs,france,m,"France men, cohorts 1916-1994",Other neoplasms,8.2
+troughs,france,m,"France men, cohorts 1916-1994",Liver (cirrhosis),4.7
+troughs,france,m,"France men, cohorts 1916-1994",Drug overdose,3.4
+troughs,france,m,"France men, cohorts 1916-1994",Suicide,8.5
+troughs,france,m,"France men, cohorts 1916-1994",Homicide,-2.6
+troughs,france,m,"France men, cohorts 1916-1994",Transport & other external,28.1
+troughs,france,m,"France men, cohorts 1916-1994",HIV/AIDS,4.4
+troughs,france,m,"France men, cohorts 1916-1994",Other infectious & respiratory,5.2
+troughs,france,m,"France men, cohorts 1916-1994","Other (incl. other digestive, ill-defined)",32.8
+troughs,canada,f,"Canada women, cohorts 1951-1967",Circulatory & diabetes,-0.6
+troughs,canada,f,"Canada women, cohorts 1951-1967",Lung cancer,68.2
+troughs,canada,f,"Canada women, cohorts 1951-1967",Other neoplasms,-14.3
+troughs,canada,f,"Canada women, cohorts 1951-1967",Liver (cirrhosis),5.8
+troughs,canada,f,"Canada women, cohorts 1951-1967",Drug overdose,13
+troughs,canada,f,"Canada women, cohorts 1951-1967",Suicide,7
+troughs,canada,f,"Canada women, cohorts 1951-1967",Homicide,2.2
+troughs,canada,f,"Canada women, cohorts 1951-1967",Transport & other external,3
+troughs,canada,f,"Canada women, cohorts 1951-1967",HIV/AIDS,-0.3
+troughs,canada,f,"Canada women, cohorts 1951-1967",Other infectious & respiratory,10.7
+troughs,canada,f,"Canada women, cohorts 1951-1967","Other (incl. other digestive, ill-defined)",5.4
+troughs,canada,m,"Canada men, cohorts 1947-1966",Circulatory & diabetes,-7.3
+troughs,canada,m,"Canada men, cohorts 1947-1966",Lung cancer,6.2
+troughs,canada,m,"Canada men, cohorts 1947-1966",Other neoplasms,10.5
+troughs,canada,m,"Canada men, cohorts 1947-1966",Liver (cirrhosis),9.3
+troughs,canada,m,"Canada men, cohorts 1947-1966",Drug overdose,4.7
+troughs,canada,m,"Canada men, cohorts 1947-1966",Suicide,4.8
+troughs,canada,m,"Canada men, cohorts 1947-1966",Homicide,-0.7
+troughs,canada,m,"Canada men, cohorts 1947-1966",Transport & other external,24.9
+troughs,canada,m,"Canada men, cohorts 1947-1966",HIV/AIDS,23.4
+troughs,canada,m,"Canada men, cohorts 1947-1966",Other infectious & respiratory,17
+troughs,canada,m,"Canada men, cohorts 1947-1966","Other (incl. other digestive, ill-defined)",7.2
+troughs,usa,f,"USA women, cohorts 1951-1968",Circulatory & diabetes,7.5
+troughs,usa,f,"USA women, cohorts 1951-1968",Lung cancer,14.8
+troughs,usa,f,"USA women, cohorts 1951-1968",Other neoplasms,-1.6
+troughs,usa,f,"USA women, cohorts 1951-1968",Liver (cirrhosis),11.1
+troughs,usa,f,"USA women, cohorts 1951-1968",Drug overdose,14.3
+troughs,usa,f,"USA women, cohorts 1951-1968",Suicide,3.8
+troughs,usa,f,"USA women, cohorts 1951-1968",Homicide,2
+troughs,usa,f,"USA women, cohorts 1951-1968",Transport & other external,12.9
+troughs,usa,f,"USA women, cohorts 1951-1968",HIV/AIDS,7.9
+troughs,usa,f,"USA women, cohorts 1951-1968",Other infectious & respiratory,16.9
+troughs,usa,f,"USA women, cohorts 1951-1968","Other (incl. other digestive, ill-defined)",10.4
+troughs,usa,m,"USA men, cohorts 1946-1970",Circulatory & diabetes,1.4
+troughs,usa,m,"USA men, cohorts 1946-1970",Lung cancer,1.6
+troughs,usa,m,"USA men, cohorts 1946-1970",Other neoplasms,11.8
+troughs,usa,m,"USA men, cohorts 1946-1970",Liver (cirrhosis),9
+troughs,usa,m,"USA men, cohorts 1946-1970",Drug overdose,12.6
+troughs,usa,m,"USA men, cohorts 1946-1970",Suicide,2.1
+troughs,usa,m,"USA men, cohorts 1946-1970",Homicide,-7.8
+troughs,usa,m,"USA men, cohorts 1946-1970",Transport & other external,15.5
+troughs,usa,m,"USA men, cohorts 1946-1970",HIV/AIDS,26.1
+troughs,usa,m,"USA men, cohorts 1946-1970",Other infectious & respiratory,12.4
+troughs,usa,m,"USA men, cohorts 1946-1970","Other (incl. other digestive, ill-defined)",15.5
+crossing,colombia,m,"Colombia men, cohorts 1969-1984",Circulatory & diabetes,35.5
+crossing,colombia,m,"Colombia men, cohorts 1969-1984",Lung cancer,8
+crossing,colombia,m,"Colombia men, cohorts 1969-1984",Other neoplasms,-13.2
+crossing,colombia,m,"Colombia men, cohorts 1969-1984",Liver (cirrhosis),6.6
+crossing,colombia,m,"Colombia men, cohorts 1969-1984",Drug overdose,2.6
+crossing,colombia,m,"Colombia men, cohorts 1969-1984",Suicide,-21.1
+crossing,colombia,m,"Colombia men, cohorts 1969-1984",Homicide,53.6
+crossing,colombia,m,"Colombia men, cohorts 1969-1984",Transport & other external,30.9
+crossing,colombia,m,"Colombia men, cohorts 1969-1984",HIV/AIDS,-33.4
+crossing,colombia,m,"Colombia men, cohorts 1969-1984",Other infectious & respiratory,12.9
+crossing,colombia,m,"Colombia men, cohorts 1969-1984","Other (incl. other digestive, ill-defined)",17.5
+crossing,spain,f,"Spain women, cohorts 1949-1981",Circulatory & diabetes,6.8
+crossing,spain,f,"Spain women, cohorts 1949-1981",Lung cancer,16.2
+crossing,spain,f,"Spain women, cohorts 1949-1981",Other neoplasms,19.3
+crossing,spain,f,"Spain women, cohorts 1949-1981",Liver (cirrhosis),4.2
+crossing,spain,f,"Spain women, cohorts 1949-1981",Drug overdose,7.2
+crossing,spain,f,"Spain women, cohorts 1949-1981",Suicide,0.4
+crossing,spain,f,"Spain women, cohorts 1949-1981",Homicide,0.1
+crossing,spain,f,"Spain women, cohorts 1949-1981",Transport & other external,7.6
+crossing,spain,f,"Spain women, cohorts 1949-1981",HIV/AIDS,14.6
+crossing,spain,f,"Spain women, cohorts 1949-1981",Other infectious & respiratory,8.9
+crossing,spain,f,"Spain women, cohorts 1949-1981","Other (incl. other digestive, ill-defined)",14.7
+crossing,spain,m,"Spain men, cohorts 1943-1979",Circulatory & diabetes,13.5
+crossing,spain,m,"Spain men, cohorts 1943-1979",Lung cancer,14.1
+crossing,spain,m,"Spain men, cohorts 1943-1979",Other neoplasms,8.8
+crossing,spain,m,"Spain men, cohorts 1943-1979",Liver (cirrhosis),7.3
+crossing,spain,m,"Spain men, cohorts 1943-1979",Drug overdose,9.7
+crossing,spain,m,"Spain men, cohorts 1943-1979",Suicide,2.6
+crossing,spain,m,"Spain men, cohorts 1943-1979",Homicide,0.3
+crossing,spain,m,"Spain men, cohorts 1943-1979",Transport & other external,16.5
+crossing,spain,m,"Spain men, cohorts 1943-1979",HIV/AIDS,13.5
+crossing,spain,m,"Spain men, cohorts 1943-1979",Other infectious & respiratory,4.4
+crossing,spain,m,"Spain men, cohorts 1943-1979","Other (incl. other digestive, ill-defined)",9.2
+crossing,italy,f,"Italy women, cohorts 1949-1981",Circulatory & diabetes,-6.7
+crossing,italy,f,"Italy women, cohorts 1949-1981",Lung cancer,19.7
+crossing,italy,f,"Italy women, cohorts 1949-1981",Other neoplasms,22.9
+crossing,italy,f,"Italy women, cohorts 1949-1981",Liver (cirrhosis),2.4
+crossing,italy,f,"Italy women, cohorts 1949-1981",Drug overdose,-0.5
+crossing,italy,f,"Italy women, cohorts 1949-1981",Suicide,-4.8
+crossing,italy,f,"Italy women, cohorts 1949-1981",Homicide,0.9
+crossing,italy,f,"Italy women, cohorts 1949-1981",Transport & other external,-18.5
+crossing,italy,f,"Italy women, cohorts 1949-1981",HIV/AIDS,29.3
+crossing,italy,f,"Italy women, cohorts 1949-1981",Other infectious & respiratory,12.1
+crossing,italy,f,"Italy women, cohorts 1949-1981","Other (incl. other digestive, ill-defined)",43.1
+crossing,italy,m,"Italy men, cohorts 1959-1984",Circulatory & diabetes,1.3
+crossing,italy,m,"Italy men, cohorts 1959-1984",Lung cancer,-12.6
+crossing,italy,m,"Italy men, cohorts 1959-1984",Other neoplasms,-14.9
+crossing,italy,m,"Italy men, cohorts 1959-1984",Liver (cirrhosis),5.9
+crossing,italy,m,"Italy men, cohorts 1959-1984",Drug overdose,2.1
+crossing,italy,m,"Italy men, cohorts 1959-1984",Suicide,1.3
+crossing,italy,m,"Italy men, cohorts 1959-1984",Homicide,2.7
+crossing,italy,m,"Italy men, cohorts 1959-1984",Transport & other external,29.5
+crossing,italy,m,"Italy men, cohorts 1959-1984",HIV/AIDS,23.9
+crossing,italy,m,"Italy men, cohorts 1959-1984",Other infectious & respiratory,5.2
+crossing,italy,m,"Italy men, cohorts 1959-1984","Other (incl. other digestive, ill-defined)",55.4
+crossing,belgium,f,"Belgium women, cohorts 1944-1976",Circulatory & diabetes,3.7
+crossing,belgium,f,"Belgium women, cohorts 1944-1976",Lung cancer,23.9
+crossing,belgium,f,"Belgium women, cohorts 1944-1976",Other neoplasms,6.6
+crossing,belgium,f,"Belgium women, cohorts 1944-1976",Liver (cirrhosis),7.6
+crossing,belgium,f,"Belgium women, cohorts 1944-1976",Drug overdose,-0.9
+crossing,belgium,f,"Belgium women, cohorts 1944-1976",Suicide,1.8
+crossing,belgium,f,"Belgium women, cohorts 1944-1976",Homicide,0.8
+crossing,belgium,f,"Belgium women, cohorts 1944-1976",Transport & other external,15.1
+crossing,belgium,f,"Belgium women, cohorts 1944-1976",HIV/AIDS,2.9
+crossing,belgium,f,"Belgium women, cohorts 1944-1976",Other infectious & respiratory,20.9
+crossing,belgium,f,"Belgium women, cohorts 1944-1976","Other (incl. other digestive, ill-defined)",17.7
+crossing,belgium,m,"Belgium men, cohorts 1948-1981",Circulatory & diabetes,1.3
+crossing,belgium,m,"Belgium men, cohorts 1948-1981",Lung cancer,13.6
+crossing,belgium,m,"Belgium men, cohorts 1948-1981",Other neoplasms,5.1
+crossing,belgium,m,"Belgium men, cohorts 1948-1981",Liver (cirrhosis),10.4
+crossing,belgium,m,"Belgium men, cohorts 1948-1981",Drug overdose,1.2
+crossing,belgium,m,"Belgium men, cohorts 1948-1981",Suicide,1.3
+crossing,belgium,m,"Belgium men, cohorts 1948-1981",Homicide,1.8
+crossing,belgium,m,"Belgium men, cohorts 1948-1981",Transport & other external,35.4
+crossing,belgium,m,"Belgium men, cohorts 1948-1981",HIV/AIDS,2.3
+crossing,belgium,m,"Belgium men, cohorts 1948-1981",Other infectious & respiratory,6.1
+crossing,belgium,m,"Belgium men, cohorts 1948-1981","Other (incl. other digestive, ill-defined)",21.4
+crossing,netherlands,f,"Netherlands women, cohorts 1944-1972",Circulatory & diabetes,2.5
+crossing,netherlands,f,"Netherlands women, cohorts 1944-1972",Lung cancer,34.7
+crossing,netherlands,f,"Netherlands women, cohorts 1944-1972",Other neoplasms,19.7
+crossing,netherlands,f,"Netherlands women, cohorts 1944-1972",Liver (cirrhosis),3.1
+crossing,netherlands,f,"Netherlands women, cohorts 1944-1972",Drug overdose,1
+crossing,netherlands,f,"Netherlands women, cohorts 1944-1972",Suicide,-3.1
+crossing,netherlands,f,"Netherlands women, cohorts 1944-1972",Homicide,1
+crossing,netherlands,f,"Netherlands women, cohorts 1944-1972",Transport & other external,5
+crossing,netherlands,f,"Netherlands women, cohorts 1944-1972",HIV/AIDS,1
+crossing,netherlands,f,"Netherlands women, cohorts 1944-1972",Other infectious & respiratory,13.6
+crossing,netherlands,f,"Netherlands women, cohorts 1944-1972","Other (incl. other digestive, ill-defined)",21.5
+crossing,france,f,"France women, cohorts 1946-1979",Circulatory & diabetes,6.1
+crossing,france,f,"France women, cohorts 1946-1979",Lung cancer,20.7
+crossing,france,f,"France women, cohorts 1946-1979",Other neoplasms,2.1
+crossing,france,f,"France women, cohorts 1946-1979",Liver (cirrhosis),6.5
+crossing,france,f,"France women, cohorts 1946-1979",Drug overdose,0.5
+crossing,france,f,"France women, cohorts 1946-1979",Suicide,3.6
+crossing,france,f,"France women, cohorts 1946-1979",Homicide,1
+crossing,france,f,"France women, cohorts 1946-1979",Transport & other external,7
+crossing,france,f,"France women, cohorts 1946-1979",HIV/AIDS,5
+crossing,france,f,"France women, cohorts 1946-1979",Other infectious & respiratory,8.7
+crossing,france,f,"France women, cohorts 1946-1979","Other (incl. other digestive, ill-defined)",38.7
+crossing,france,m,"France men, cohorts 1947-1977",Circulatory & diabetes,5
+crossing,france,m,"France men, cohorts 1947-1977",Lung cancer,12.7
+crossing,france,m,"France men, cohorts 1947-1977",Other neoplasms,-6.5
+crossing,france,m,"France men, cohorts 1947-1977",Liver (cirrhosis),7.4
+crossing,france,m,"France men, cohorts 1947-1977",Drug overdose,0.7
+crossing,france,m,"France men, cohorts 1947-1977",Suicide,14.5
+crossing,france,m,"France men, cohorts 1947-1977",Homicide,-2.2
+crossing,france,m,"France men, cohorts 1947-1977",Transport & other external,12
+crossing,france,m,"France men, cohorts 1947-1977",HIV/AIDS,11.3
+crossing,france,m,"France men, cohorts 1947-1977",Other infectious & respiratory,5.1
+crossing,france,m,"France men, cohorts 1947-1977","Other (incl. other digestive, ill-defined)",40

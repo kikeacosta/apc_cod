@@ -1,0 +1,393 @@
+21:39:22 window end 2024 | last year: belgium 2022, canada 2024, colombia 2023, france 2023, italy 2023, netherlands 2024, spain 2024, uk 2024, usa 2023 
+21:39:23 usa|m|all | deaths 45652169 | phi 191.32 | drift %/yr -1.15 | p cohort|AP 1.2e-95 | p period|AC 1.8e-90 
+21:39:23 usa|m|infectious | deaths 820188 | phi 12.59 | drift %/yr -0.38 | p cohort|AP 3.8e-172 | p period|AC 1.4e-89 
+21:39:23 usa|m|hiv | deaths 442356 | phi 24.1 | drift %/yr 31.18 | p cohort|AP 6.8e-220 | p period|AC 0 
+21:39:24 usa|m|lung_cancer | deaths 3532379 | phi 4.18 | drift %/yr -3.92 | p cohort|AP 0 | p period|AC 2.9e-181 
+21:39:24 usa|m|other_neoplasms | deaths 7874498 | phi 3.98 | drift %/yr -1.37 | p cohort|AP 2.8e-171 | p period|AC 1.2e-112 
+21:39:24 usa|m|diabetes | deaths 1222845 | phi 5.87 | drift %/yr 1.76 | p cohort|AP 8.5e-55 | p period|AC 6.2e-182 
+21:39:25 usa|m|circulatory | deaths 15406431 | phi 19.44 | drift %/yr -1.92 | p cohort|AP 2e-271 | p period|AC 1.1e-194 
+21:39:25 usa|m|respiratory | deaths 4134754 | phi 328.64 | drift %/yr 0.15 | p cohort|AP 2.3e-21 | p period|AC 9.7e-40 
+21:39:26 usa|m|liver | deaths 903932 | phi 8.42 | drift %/yr -0.03 | p cohort|AP 6.5e-112 | p period|AC 5.7e-204 
+21:39:26 usa|m|other_digestive | deaths 935847 | phi 4.97 | drift %/yr -0.85 | p cohort|AP 1.3e-135 | p period|AC 6.7e-29 
+21:39:27 usa|m|ill_defined | deaths 602052 | phi 23.48 | drift %/yr -1.49 | p cohort|AP 5.9e-42 | p period|AC 4e-88 
+21:39:27 usa|m|transport | deaths 1435791 | phi 11.29 | drift %/yr -1.78 | p cohort|AP 1.2e-185 | p period|AC 2.4e-159 
+21:39:27 usa|m|overdose | deaths 793391 | phi 13.77 | drift %/yr 5.94 | p cohort|AP 5.7e-209 | p period|AC 4.5e-122 
+21:39:28 usa|m|suicide | deaths 1214594 | phi 7.85 | drift %/yr 0.07 | p cohort|AP 2.5e-108 | p period|AC 8.9e-74 
+21:39:28 usa|m|homicide | deaths 731038 | phi 13.62 | drift %/yr -1.57 | p cohort|AP 4.1e-83 | p period|AC 6.6e-139 
+21:39:28 usa|m|other_external | deaths 1269694 | phi 14.23 | drift %/yr -0.91 | p cohort|AP 2.7e-200 | p period|AC 5.1e-159 
+21:39:29 usa|m|other | deaths 4332382 | phi 18.94 | drift %/yr 0.32 | p cohort|AP 0 | p period|AC 8.4e-94 
+21:39:29 usa|f|all | deaths 34871029 | phi 85.43 | drift %/yr -0.71 | p cohort|AP 1.9e-107 | p period|AC 5.4e-69 
+21:39:29 usa|f|infectious | deaths 725883 | phi 5.81 | drift %/yr 0.47 | p cohort|AP 1.5e-134 | p period|AC 3.8e-157 
+21:39:30 usa|f|hiv | deaths 106306 | phi 5.41 | drift %/yr 27.78 | p cohort|AP 6.4e-243 | p period|AC 0 
+21:39:30 usa|f|lung_cancer | deaths 2326464 | phi 4.36 | drift %/yr -2.98 | p cohort|AP 0 | p period|AC 3.2e-245 
+21:39:30 usa|f|other_neoplasms | deaths 7486664 | phi 1.92 | drift %/yr -1.31 | p cohort|AP 0 | p period|AC 4e-94 
+21:39:30 usa|f|diabetes | deaths 1112705 | phi 4.55 | drift %/yr 0.66 | p cohort|AP 2.1e-104 | p period|AC 9.7e-226 
+21:39:31 usa|f|circulatory | deaths 11482483 | phi 10.3 | drift %/yr -1.72 | p cohort|AP 0 | p period|AC 1.5e-195 
+21:39:31 usa|f|respiratory | deaths 3437051 | phi 182.11 | drift %/yr 0.87 | p cohort|AP 3.7e-16 | p period|AC 2.2e-29 
+21:39:31 usa|f|liver | deaths 487884 | phi 5.83 | drift %/yr 0.1 | p cohort|AP 8e-125 | p period|AC 4e-209 
+21:39:31 usa|f|other_digestive | deaths 907062 | phi 4.35 | drift %/yr -0.45 | p cohort|AP 2.8e-113 | p period|AC 2.7e-38 
+21:39:32 usa|f|ill_defined | deaths 430024 | phi 12.92 | drift %/yr -0.79 | p cohort|AP 7.3e-76 | p period|AC 8.5e-83 
+21:39:32 usa|f|transport | deaths 581586 | phi 5.55 | drift %/yr -1.65 | p cohort|AP 5.4e-109 | p period|AC 2.2e-94 
+21:39:32 usa|f|overdose | deaths 359898 | phi 6.82 | drift %/yr 6.32 | p cohort|AP 1.4e-188 | p period|AC 2.8e-77 
+21:39:33 usa|f|suicide | deaths 329260 | phi 2.73 | drift %/yr 0.67 | p cohort|AP 3.4e-115 | p period|AC 1.7e-166 
+21:39:33 usa|f|homicide | deaths 197452 | phi 2.99 | drift %/yr -1.53 | p cohort|AP 6.2e-45 | p period|AC 1.2e-116 
+21:39:33 usa|f|other_external | deaths 641899 | phi 7.46 | drift %/yr 0 | p cohort|AP 1.1e-129 | p period|AC 8.8e-117 
+21:39:34 usa|f|other | deaths 4258409 | phi 7.91 | drift %/yr 0.84 | p cohort|AP 0 | p period|AC 1.2e-159 
+21:39:34 france|m|all | deaths 9761094 | phi 16.16 | drift %/yr -2.45 | p cohort|AP 5.5e-140 | p period|AC 1.2e-57 
+21:39:34 france|m|infectious | deaths 136313 | phi 1.82 | drift %/yr -2.39 | p cohort|AP 9.1e-77 | p period|AC 6.3e-75 
+21:39:34 france|m|hiv | deaths 39045 | phi 3.37 | drift %/yr 23.26 | p cohort|AP 1.1e-185 | p period|AC 0 
+21:39:34 france|m|lung_cancer | deaths 841304 | phi 1.64 | drift %/yr -1.43 | p cohort|AP 8.7e-251 | p period|AC 3.2e-210 
+21:39:34 france|m|other_neoplasms | deaths 2607483 | phi 3.54 | drift %/yr -2.09 | p cohort|AP 8.6e-209 | p period|AC 2.6e-60 
+21:39:34 france|m|diabetes | deaths 142379 | phi 1.34 | drift %/yr -0.27 | p cohort|AP 1.8e-21 | p period|AC 1.9e-232 
+21:39:34 france|m|circulatory | deaths 2391329 | phi 2.83 | drift %/yr -3.16 | p cohort|AP 3.1e-215 | p period|AC 5.4e-109 
+21:39:34 france|m|respiratory | deaths 611154 | phi 23.71 | drift %/yr -2.49 | p cohort|AP 1.1e-14 | p period|AC 3.4e-121 
+21:39:34 france|m|liver | deaths 284548 | phi 1.71 | drift %/yr -3.65 | p cohort|AP 7.4e-98 | p period|AC 2.2e-129 
+21:39:35 france|m|other_digestive | deaths 252664 | phi 1.67 | drift %/yr -2.52 | p cohort|AP 6.1e-69 | p period|AC 1.1e-128 
+21:39:35 france|m|ill_defined | deaths 594159 | phi 7.68 | drift %/yr -1.22 | p cohort|AP 3e-238 | p period|AC 2.4e-114 
+21:39:35 france|m|transport | deaths 221121 | phi 2.32 | drift %/yr -4.9 | p cohort|AP 3.4e-82 | p period|AC 2.7e-136 
+21:39:35 france|m|overdose | deaths 12004 | phi 1.91 | drift %/yr 2.82 | p cohort|AP 7.5e-34 | p period|AC 4.4e-68 
+21:39:35 france|m|suicide | deaths 327071 | phi 1.74 | drift %/yr -1.76 | p cohort|AP 1.7e-209 | p period|AC 6.4e-93 
+21:39:35 france|m|homicide | deaths 13947 | phi 1.27 | drift %/yr -1.92 | p cohort|AP 3.1e-26 | p period|AC 2.6e-36 
+21:39:35 france|m|other_external | deaths 419848 | phi 3.68 | drift %/yr -2.86 | p cohort|AP 1e-156 | p period|AC 1.2e-157 
+21:39:35 france|m|other | deaths 866726 | phi 4.45 | drift %/yr -1.03 | p cohort|AP 8.6e-106 | p period|AC 9.3e-94 
+21:39:35 france|f|all | deaths 6377377 | phi 7.55 | drift %/yr -2.12 | p cohort|AP 4.8e-252 | p period|AC 6.1e-80 
+21:39:35 france|f|infectious | deaths 103324 | phi 1.64 | drift %/yr -2.16 | p cohort|AP 4.4e-58 | p period|AC 2.7e-53 
+21:39:35 france|f|hiv | deaths 9121 | phi 1.83 | drift %/yr 22.47 | p cohort|AP 6.4e-119 | p period|AC 3e-287 
+21:39:35 france|f|lung_cancer | deaths 212570 | phi 1.41 | drift %/yr 0.75 | p cohort|AP 1.4e-267 | p period|AC 4.8e-119 
+21:39:35 france|f|other_neoplasms | deaths 1900147 | phi 1.76 | drift %/yr -1.56 | p cohort|AP 3e-112 | p period|AC 1.4e-15 
+21:39:36 france|f|diabetes | deaths 127229 | phi 1.25 | drift %/yr -1.72 | p cohort|AP 1.4e-28 | p period|AC 1.1e-185 
+21:39:36 france|f|circulatory | deaths 1744347 | phi 2.67 | drift %/yr -3.2 | p cohort|AP 4.1e-236 | p period|AC 1.1e-57 
+21:39:36 france|f|respiratory | deaths 346628 | phi 12.8 | drift %/yr -1.77 | p cohort|AP 5.7e-37 | p period|AC 4.5e-117 
+21:39:36 france|f|liver | deaths 117450 | phi 1.35 | drift %/yr -4.57 | p cohort|AP 2.3e-198 | p period|AC 1.6e-91 
+21:39:36 france|f|other_digestive | deaths 205403 | phi 1.45 | drift %/yr -2.62 | p cohort|AP 1.4e-70 | p period|AC 7.4e-97 
+21:39:36 france|f|ill_defined | deaths 382077 | phi 5.25 | drift %/yr -1.26 | p cohort|AP 5.3e-223 | p period|AC 1.4e-87 
+21:39:36 france|f|transport | deaths 76779 | phi 1.47 | drift %/yr -5.44 | p cohort|AP 5.8e-11 | p period|AC 1.5e-139 
+21:39:36 france|f|overdose | deaths 9773 | phi 1.38 | drift %/yr 2.06 | p cohort|AP 4.8e-25 | p period|AC 4e-89 
+21:39:36 france|f|suicide | deaths 120335 | phi 1.36 | drift %/yr -1.25 | p cohort|AP 6.9e-118 | p period|AC 6.3e-85 
+21:39:36 france|f|homicide | deaths 7899 | phi 1.12 | drift %/yr -2.55 | p cohort|AP 0.004 | p period|AC 5e-11 
+21:39:36 france|f|other_external | deaths 248611 | phi 2.75 | drift %/yr -3.24 | p cohort|AP 1.6e-99 | p period|AC 5.6e-68 
+21:39:37 france|f|other | deaths 765685 | phi 2.76 | drift %/yr -0.88 | p cohort|AP 8.2e-135 | p period|AC 6.5e-117 
+21:39:37 uk|m|all | deaths 11163552 | phi 23.64 | drift %/yr -1.94 | p cohort|AP 1.3e-199 | p period|AC 2e-122 
+21:39:37 uk|m|infectious | deaths 79311 | phi 3.09 | drift %/yr -1.03 | p cohort|AP 3e-101 | p period|AC 4.3e-33 
+21:39:37 uk|m|hiv | deaths 7375 | phi 1.24 | drift %/yr 8375.52 | p cohort|AP 8.7e-140 | p period|AC 1.099988e-319 
+21:39:37 uk|m|lung_cancer | deaths 949751 | phi 1.37 | drift %/yr -2.72 | p cohort|AP 4.5e-272 | p period|AC 4.2e-156 
+21:39:37 uk|m|other_neoplasms | deaths 2421518 | phi 1.95 | drift %/yr -1.49 | p cohort|AP 3e-226 | p period|AC 1.7e-84 
+21:39:37 uk|m|diabetes | deaths 120765 | phi 1.69 | drift %/yr -0.22 | p cohort|AP 1.5e-121 | p period|AC 2.1e-169 
+21:39:37 uk|m|circulatory | deaths 4272942 | phi 4.14 | drift %/yr -2.76 | p cohort|AP 0 | p period|AC 7.3e-269 
+21:39:37 uk|m|respiratory | deaths 1343835 | phi 32.38 | drift %/yr -2.29 | p cohort|AP 2.4e-46 | p period|AC 1.2e-101 
+21:39:37 uk|m|liver | deaths 163268 | phi 1.97 | drift %/yr 1.55 | p cohort|AP 3.6e-94 | p period|AC 6.5e-206 
+21:39:37 uk|m|other_digestive | deaths 295015 | phi 1.82 | drift %/yr -0.77 | p cohort|AP 3.1e-132 | p period|AC 2.8e-74 
+21:39:37 uk|m|ill_defined | deaths 59818 | phi 9.31 | drift %/yr 1.15 | p cohort|AP 1.5e-158 | p period|AC 1.9e-10 
+21:39:38 uk|m|transport | deaths 123447 | phi 2.36 | drift %/yr -4.65 | p cohort|AP 2.3e-142 | p period|AC 1.9e-67 
+21:39:38 uk|m|overdose | deaths 53934 | phi 1.5 | drift %/yr 3.77 | p cohort|AP 1.9e-291 | p period|AC 2.2e-195 
+21:39:38 uk|m|suicide | deaths 158323 | phi 1.94 | drift %/yr 0.03 | p cohort|AP 7.3e-168 | p period|AC 2.8e-68 
+21:39:38 uk|m|homicide | deaths 11350 | phi 1.52 | drift %/yr -3.3 | p cohort|AP 1.1e-11 | p period|AC 1.8e-69 
+21:39:38 uk|m|other_external | deaths 233867 | phi 4.07 | drift %/yr -1.32 | p cohort|AP 5.3e-158 | p period|AC 1e-25 
+21:39:38 uk|m|other | deaths 869033 | phi 15.63 | drift %/yr -0.48 | p cohort|AP 2.1e-153 | p period|AC 8.7e-55 
+21:39:38 uk|f|all | deaths 9069657 | phi 10.09 | drift %/yr -1.72 | p cohort|AP 1.4e-182 | p period|AC 2.5e-140 
+21:39:38 uk|f|infectious | deaths 73099 | phi 2.48 | drift %/yr -0.31 | p cohort|AP 8.9e-165 | p period|AC 1.8e-59 
+21:39:39 uk|f|hiv | deaths 1942 | phi 1 | drift %/yr 8511.71 | p cohort|AP 1.9e-67 | p period|AC 8.3e-104 
+21:39:39 uk|f|lung_cancer | deaths 553240 | phi 1.58 | drift %/yr -1.4 | p cohort|AP 0 | p period|AC 1.3e-84 
+21:39:39 uk|f|other_neoplasms | deaths 2319846 | phi 1.66 | drift %/yr -1.65 | p cohort|AP 0 | p period|AC 2.2e-137 
+21:39:39 uk|f|diabetes | deaths 111571 | phi 1.69 | drift %/yr -0.91 | p cohort|AP 1.4e-115 | p period|AC 5.8e-132 
+21:39:39 uk|f|circulatory | deaths 3267598 | phi 3.32 | drift %/yr -2.52 | p cohort|AP 0 | p period|AC 4.2e-199 
+21:39:39 uk|f|respiratory | deaths 1077751 | phi 21.96 | drift %/yr -1.65 | p cohort|AP 2.2e-46 | p period|AC 2.4e-108 
+21:39:39 uk|f|liver | deaths 100333 | phi 1.6 | drift %/yr 0.54 | p cohort|AP 6.7e-80 | p period|AC 2.9e-103 
+21:39:39 uk|f|other_digestive | deaths 317819 | phi 1.49 | drift %/yr -0.65 | p cohort|AP 7.8e-75 | p period|AC 3.1e-89 
+21:39:39 uk|f|ill_defined | deaths 54035 | phi 4.89 | drift %/yr 1.05 | p cohort|AP 2.9e-196 | p period|AC 1.5e-32 
+21:39:39 uk|f|transport | deaths 43717 | phi 1.45 | drift %/yr -5.07 | p cohort|AP 3.1e-43 | p period|AC 2.6e-37 
+21:39:39 uk|f|overdose | deaths 22773 | phi 1.15 | drift %/yr 2.54 | p cohort|AP 2.1e-156 | p period|AC 6.1e-163 
+21:39:39 uk|f|suicide | deaths 54059 | phi 1.3 | drift %/yr -0.37 | p cohort|AP 1.1e-183 | p period|AC 3e-118 
+21:39:40 uk|f|homicide | deaths 5341 | phi 1.32 | drift %/yr -3.92 | p cohort|AP 0.0061 | p period|AC 2.7e-31 
+21:39:40 uk|f|other_external | deaths 151377 | phi 2.29 | drift %/yr -1.44 | p cohort|AP 1.1e-72 | p period|AC 4e-94 
+21:39:40 uk|f|other | deaths 915155 | phi 9.88 | drift %/yr -0.46 | p cohort|AP 2.2e-214 | p period|AC 1.4e-139 
+21:39:40 italy|m|all | deaths 10139008 | phi 31.8 | drift %/yr -2.76 | p cohort|AP 1.1e-115 | p period|AC 4.1e-103 
+21:39:40 italy|m|infectious | deaths 109033 | phi 3.01 | drift %/yr -0.45 | p cohort|AP 8e-149 | p period|AC 2e-193 
+21:39:40 italy|m|hiv | deaths 39560 | phi 3.17 | drift %/yr 17.95 | p cohort|AP 0 | p period|AC 0 
+21:39:40 italy|m|lung_cancer | deaths 1011727 | phi 1.44 | drift %/yr -2.7 | p cohort|AP 0 | p period|AC 2.5e-77 
+21:39:40 italy|m|other_neoplasms | deaths 2564749 | phi 2.11 | drift %/yr -1.69 | p cohort|AP 0 | p period|AC 8.4e-15 
+21:39:40 italy|m|diabetes | deaths 274955 | phi 2.69 | drift %/yr -2.19 | p cohort|AP 1.4e-57 | p period|AC 1.5e-52 
+21:39:40 italy|m|circulatory | deaths 3380267 | phi 5.41 | drift %/yr -2.97 | p cohort|AP 4.7e-178 | p period|AC 1.7e-102 
+21:39:41 italy|m|respiratory | deaths 756107 | phi 48.51 | drift %/yr -2.67 | p cohort|AP 1.7e-41 | p period|AC 1.4e-132 
+21:39:41 italy|m|liver | deaths 309448 | phi 2.83 | drift %/yr -8.07 | p cohort|AP 7.9e-103 | p period|AC 5.7e-30 
+21:39:41 italy|m|other_digestive | deaths 235180 | phi 1.71 | drift %/yr -2.32 | p cohort|AP 1.6e-90 | p period|AC 5.5e-167 
+21:39:41 italy|m|ill_defined | deaths 135545 | phi 4.9 | drift %/yr -0.1 | p cohort|AP 1.4e-261 | p period|AC 1.2e-185 
+21:39:41 italy|m|transport | deaths 236764 | phi 3.35 | drift %/yr -3.9 | p cohort|AP 3.8e-170 | p period|AC 3.5e-68 
+21:39:41 italy|m|overdose | deaths 5182 | phi 1.69 | drift %/yr 0.91 | p cohort|AP 8.5e-45 | p period|AC 1.8e-47 
+21:39:41 italy|m|suicide | deaths 133601 | phi 1.36 | drift %/yr -0.61 | p cohort|AP 1.3e-164 | p period|AC 1.1e-63 
+21:39:41 italy|m|homicide | deaths 24935 | phi 1.8 | drift %/yr -4.02 | p cohort|AP 2.1e-07 | p period|AC 1.7e-100 
+21:39:42 italy|m|other_external | deaths 225661 | phi 2.42 | drift %/yr -2.89 | p cohort|AP 3.8e-134 | p period|AC 2.7e-67 
+21:39:42 italy|m|other | deaths 696293 | phi 7.11 | drift %/yr -1.24 | p cohort|AP 2e-299 | p period|AC 3.1e-62 
+21:39:42 italy|f|all | deaths 7482938 | phi 13.83 | drift %/yr -2.5 | p cohort|AP 3.1e-81 | p period|AC 3.2e-131 
+21:39:42 italy|f|infectious | deaths 89753 | phi 2.03 | drift %/yr -0.02 | p cohort|AP 2.8e-227 | p period|AC 2e-159 
+21:39:42 italy|f|hiv | deaths 10890 | phi 1.85 | drift %/yr 18.54 | p cohort|AP 6.8e-238 | p period|AC 1.5e-275 
+21:39:42 italy|f|lung_cancer | deaths 252743 | phi 1.11 | drift %/yr -0.3 | p cohort|AP 1.3e-188 | p period|AC 4.9e-14 
+21:39:42 italy|f|other_neoplasms | deaths 2192732 | phi 1.78 | drift %/yr -1.58 | p cohort|AP 2.9e-246 | p period|AC 1.2e-21 
+21:39:43 italy|f|diabetes | deaths 331408 | phi 2.78 | drift %/yr -3.43 | p cohort|AP 8.4e-108 | p period|AC 1.7e-108 
+21:39:43 italy|f|circulatory | deaths 2800027 | phi 6.93 | drift %/yr -3.3 | p cohort|AP 5.7e-120 | p period|AC 6.6e-118 
+21:39:43 italy|f|respiratory | deaths 394688 | phi 19.63 | drift %/yr -2.44 | p cohort|AP 7.9e-41 | p period|AC 5.1e-148 
+21:39:43 italy|f|liver | deaths 165778 | phi 1.55 | drift %/yr -6.8 | p cohort|AP 4.9e-216 | p period|AC 1.3e-45 
+21:39:43 italy|f|other_digestive | deaths 195557 | phi 1.36 | drift %/yr -2.14 | p cohort|AP 1.4e-61 | p period|AC 5.4e-132 
+21:39:43 italy|f|ill_defined | deaths 101752 | phi 2.85 | drift %/yr -0.48 | p cohort|AP 5.3e-246 | p period|AC 2.2e-215 
+21:39:43 italy|f|transport | deaths 67139 | phi 1.95 | drift %/yr -4.17 | p cohort|AP 1e-36 | p period|AC 5.5e-43 
+21:39:43 italy|f|overdose | deaths 2524 | phi 1.22 | drift %/yr -2.03 | p cohort|AP 6.7e-08 | p period|AC 2.5e-25 
+21:39:43 italy|f|suicide | deaths 45085 | phi 1.02 | drift %/yr -0.95 | p cohort|AP 1e-78 | p period|AC 7.5e-13 
+21:39:44 italy|f|homicide | deaths 6449 | phi 1.02 | drift %/yr -1.98 | p cohort|AP 0.57 | p period|AC 0.052 
+21:39:44 italy|f|other_external | deaths 154487 | phi 2.75 | drift %/yr -3.02 | p cohort|AP 2.7e-22 | p period|AC 7e-40 
+21:39:44 italy|f|other | deaths 671927 | phi 3.04 | drift %/yr -0.95 | p cohort|AP 0 | p period|AC 8.6e-116 
+21:39:44 spain|m|all | deaths 6616399 | phi 25.8 | drift %/yr -2.8 | p cohort|AP 1.3e-137 | p period|AC 4.6e-49 
+21:39:44 spain|m|infectious | deaths 89192 | phi 2.16 | drift %/yr -4.06 | p cohort|AP 5.4e-183 | p period|AC 5.5e-28 
+21:39:44 spain|m|hiv | deaths 49102 | phi 2.86 | drift %/yr 4.64 | p cohort|AP 0 | p period|AC 0 
+21:39:44 spain|m|lung_cancer | deaths 618536 | phi 1.89 | drift %/yr -3.58 | p cohort|AP 2.2e-308 | p period|AC 4.2e-194 
+21:39:44 spain|m|other_neoplasms | deaths 1624345 | phi 2.2 | drift %/yr -1.76 | p cohort|AP 1e-258 | p period|AC 4.7e-148 
+21:39:44 spain|m|diabetes | deaths 122307 | phi 1.31 | drift %/yr -4.05 | p cohort|AP 6.2e-81 | p period|AC 1.6e-27 
+21:39:44 spain|m|circulatory | deaths 1895622 | phi 5.61 | drift %/yr -4.22 | p cohort|AP 1.9e-113 | p period|AC 1.4e-38 
+21:39:44 spain|m|respiratory | deaths 710480 | phi 26.36 | drift %/yr -2.93 | p cohort|AP 6.3e-34 | p period|AC 4.4e-59 
+21:39:44 spain|m|liver | deaths 181417 | phi 2.48 | drift %/yr -8.51 | p cohort|AP 7.8e-142 | p period|AC 1.3e-52 
+21:39:44 spain|m|other_digestive | deaths 214249 | phi 1.72 | drift %/yr -2.9 | p cohort|AP 1e-101 | p period|AC 3.8e-60 
+21:39:45 spain|m|ill_defined | deaths 122571 | phi 4.29 | drift %/yr -1.15 | p cohort|AP 1.8e-183 | p period|AC 9.1e-158 
+21:39:45 spain|m|transport | deaths 159774 | phi 2.98 | drift %/yr -4.86 | p cohort|AP 1.6e-42 | p period|AC 1.3e-243 
+21:39:45 spain|m|overdose | deaths 19815 | phi 2.85 | drift %/yr 4.65 | p cohort|AP 3.2e-210 | p period|AC 1.3e-156 
+21:39:45 spain|m|suicide | deaths 102670 | phi 1.48 | drift %/yr -0.12 | p cohort|AP 3.7e-135 | p period|AC 4.3e-83 
+21:39:45 spain|m|homicide | deaths 11331 | phi 1.17 | drift %/yr -1.55 | p cohort|AP 2.3e-07 | p period|AC 3.4e-21 
+21:39:45 spain|m|other_external | deaths 169507 | phi 2.52 | drift %/yr -3.03 | p cohort|AP 1.4e-263 | p period|AC 1.7e-129 
+21:39:45 spain|m|other | deaths 525482 | phi 2.5 | drift %/yr -1.18 | p cohort|AP 0 | p period|AC 3.6e-41 
+21:39:45 spain|f|all | deaths 4416891 | phi 8.44 | drift %/yr -2.49 | p cohort|AP 7e-187 | p period|AC 9.6e-49 
+21:39:45 spain|f|infectious | deaths 66855 | phi 1.68 | drift %/yr -3.45 | p cohort|AP 1.8e-183 | p period|AC 4.2e-41 
+21:39:45 spain|f|hiv | deaths 11512 | phi 1.83 | drift %/yr 4.54 | p cohort|AP 4.2e-246 | p period|AC 1.9e-272 
+21:39:45 spain|f|lung_cancer | deaths 109583 | phi 1 | drift %/yr -0.25 | p cohort|AP 0 | p period|AC 6.4e-34 
+21:39:45 spain|f|other_neoplasms | deaths 1194606 | phi 1.39 | drift %/yr -1.53 | p cohort|AP 1.3e-187 | p period|AC 1.9e-53 
+21:39:46 spain|f|diabetes | deaths 150184 | phi 1.32 | drift %/yr -4.35 | p cohort|AP 1.4e-209 | p period|AC 6.7e-66 
+21:39:46 spain|f|circulatory | deaths 1522176 | phi 2.92 | drift %/yr -4.39 | p cohort|AP 3.9e-169 | p period|AC 9e-50 
+21:39:46 spain|f|respiratory | deaths 346609 | phi 13.84 | drift %/yr -2.22 | p cohort|AP 9.5e-54 | p period|AC 6.3e-85 
+21:39:46 spain|f|liver | deaths 69479 | phi 1.77 | drift %/yr -7.32 | p cohort|AP 2.2e-74 | p period|AC 9.9e-33 
+21:39:46 spain|f|other_digestive | deaths 162822 | phi 1.33 | drift %/yr -2.36 | p cohort|AP 3.3e-89 | p period|AC 1e-66 
+21:39:46 spain|f|ill_defined | deaths 82633 | phi 2.59 | drift %/yr -1.13 | p cohort|AP 2e-164 | p period|AC 8.3e-124 
+21:39:46 spain|f|transport | deaths 46888 | phi 1.51 | drift %/yr -5.14 | p cohort|AP 1.7e-10 | p period|AC 2.6e-183 
+21:39:46 spain|f|overdose | deaths 4600 | phi 1.63 | drift %/yr 2.44 | p cohort|AP 4.9e-95 | p period|AC 2.9e-31 
+21:39:46 spain|f|suicide | deaths 34357 | phi 1.14 | drift %/yr 0.87 | p cohort|AP 1.9e-85 | p period|AC 6.1e-48 
+21:39:46 spain|f|homicide | deaths 4463 | phi 1.13 | drift %/yr -0.05 | p cohort|AP 4.9e-07 | p period|AC 1.2e-07 
+21:39:46 spain|f|other_external | deaths 74143 | phi 2.06 | drift %/yr -2.91 | p cohort|AP 5e-152 | p period|AC 5.8e-78 
+21:39:47 spain|f|other | deaths 535981 | phi 2.2 | drift %/yr -1.02 | p cohort|AP 0 | p period|AC 9.5e-24 
+21:39:47 canada|m|all | deaths 4353999 | phi 15.43 | drift %/yr -1.65 | p cohort|AP 3.4e-108 | p period|AC 1.1e-103 
+21:39:47 canada|m|infectious | deaths 48239 | phi 1.48 | drift %/yr -0.2 | p cohort|AP 4.1e-75 | p period|AC 9.7e-125 
+21:39:47 canada|m|hiv | deaths 18297 | phi 1.23 | drift %/yr 31.51 | p cohort|AP 5.8e-201 | p period|AC 0 
+21:39:47 canada|m|lung_cancer | deaths 406924 | phi 1.46 | drift %/yr -4.01 | p cohort|AP 2.1e-307 | p period|AC 5.2e-32 
+21:39:47 canada|m|other_neoplasms | deaths 963123 | phi 1.3 | drift %/yr -1.48 | p cohort|AP 3.8e-131 | p period|AC 9.5e-52 
+21:39:47 canada|m|diabetes | deaths 111588 | phi 1.44 | drift %/yr 1.16 | p cohort|AP 7.8e-50 | p period|AC 5.5e-191 
+21:39:48 canada|m|circulatory | deaths 1345204 | phi 2.14 | drift %/yr -2.67 | p cohort|AP 5.5e-242 | p period|AC 2.5e-199 
+21:39:48 canada|m|respiratory | deaths 345518 | phi 5.96 | drift %/yr -1.72 | p cohort|AP 3.6e-59 | p period|AC 1.7e-85 
+21:39:48 canada|m|liver | deaths 79845 | phi 2.08 | drift %/yr 0.28 | p cohort|AP 5.2e-47 | p period|AC 2.8e-116 
+21:39:48 canada|m|other_digestive | deaths 98368 | phi 1.32 | drift %/yr -1.17 | p cohort|AP 9.7e-29 | p period|AC 8.7e-45 
+21:39:48 canada|m|ill_defined | deaths 81621 | phi 9.07 | drift %/yr 0.01 | p cohort|AP 7.7e-70 | p period|AC 2e-213 
+21:39:49 canada|m|transport | deaths 109409 | phi 1.35 | drift %/yr -3.62 | p cohort|AP 5.7e-124 | p period|AC 3e-87 
+21:39:49 canada|m|overdose | deaths 56245 | phi 2.52 | drift %/yr 4.86 | p cohort|AP 7.4e-80 | p period|AC 1.2e-187 
+21:39:49 canada|m|suicide | deaths 132383 | phi 1.33 | drift %/yr -1.31 | p cohort|AP 3.6e-94 | p period|AC 4.3e-45 
+21:39:49 canada|m|homicide | deaths 17023 | phi 1.29 | drift %/yr -1.64 | p cohort|AP 3.6e-34 | p period|AC 2e-16 
+21:39:49 canada|m|other_external | deaths 132992 | phi 1.9 | drift %/yr -1.95 | p cohort|AP 1.3e-190 | p period|AC 1.7e-164 
+21:39:49 canada|m|other | deaths 407222 | phi 1.78 | drift %/yr -0.28 | p cohort|AP 4.2e-270 | p period|AC 1.9e-48 
+21:39:50 canada|f|all | deaths 3123996 | phi 7.51 | drift %/yr -1.2 | p cohort|AP 2.6e-46 | p period|AC 4.5e-61 
+21:39:50 canada|f|infectious | deaths 41005 | phi 1.36 | drift %/yr 0.21 | p cohort|AP 2.8e-73 | p period|AC 5.4e-97 
+21:39:50 canada|f|hiv | deaths 2429 | phi 1 | drift %/yr 44.75 | p cohort|AP 5.4e-39 | p period|AC 1.1e-119 
+21:39:50 canada|f|lung_cancer | deaths 266691 | phi 1.52 | drift %/yr -2.69 | p cohort|AP 0 | p period|AC 1.2e-96 
+21:39:50 canada|f|other_neoplasms | deaths 868216 | phi 1.24 | drift %/yr -1.46 | p cohort|AP 1.4e-221 | p period|AC 5.4e-18 
+21:39:50 canada|f|diabetes | deaths 87636 | phi 1.48 | drift %/yr 0.18 | p cohort|AP 6.6e-56 | p period|AC 2.1e-113 
+21:39:50 canada|f|circulatory | deaths 880953 | phi 1.46 | drift %/yr -2.47 | p cohort|AP 1.2e-214 | p period|AC 2.1e-157 
+21:39:51 canada|f|respiratory | deaths 244514 | phi 3.67 | drift %/yr -0.98 | p cohort|AP 8.2e-37 | p period|AC 2.7e-55 
+21:39:51 canada|f|liver | deaths 40704 | phi 1.54 | drift %/yr 0.03 | p cohort|AP 5.7e-39 | p period|AC 5.3e-108 
+21:39:51 canada|f|other_digestive | deaths 91202 | phi 1.29 | drift %/yr -1.2 | p cohort|AP 1.4e-15 | p period|AC 2.3e-29 
+21:39:51 canada|f|ill_defined | deaths 46321 | phi 5.15 | drift %/yr 0.2 | p cohort|AP 3.1e-62 | p period|AC 4.1e-174 
+21:39:51 canada|f|transport | deaths 41801 | phi 1.31 | drift %/yr -3.73 | p cohort|AP 2e-19 | p period|AC 7.2e-13 
+21:39:51 canada|f|overdose | deaths 22438 | phi 1.67 | drift %/yr 4.7 | p cohort|AP 2e-63 | p period|AC 3.1e-70 
+21:39:51 canada|f|suicide | deaths 40440 | phi 1.16 | drift %/yr -0.06 | p cohort|AP 1.2e-74 | p period|AC 2.5e-29 
+21:39:51 canada|f|homicide | deaths 6946 | phi 1.08 | drift %/yr -2.58 | p cohort|AP 0.6 | p period|AC 0.0037 
+21:39:52 canada|f|other_external | deaths 69596 | phi 1.68 | drift %/yr -1.36 | p cohort|AP 1.8e-94 | p period|AC 2.7e-105 
+21:39:52 canada|f|other | deaths 373106 | phi 1.78 | drift %/yr -0.01 | p cohort|AP 7.8e-290 | p period|AC 9.3e-44 
+21:39:52 colombia|m|all | deaths 4042666 | phi 82.33 | drift %/yr -1.97 | p cohort|AP 3.8e-29 | p period|AC 2.7e-42 
+21:39:52 colombia|m|infectious | deaths 110766 | phi 4.46 | drift %/yr -4.08 | p cohort|AP 3.8e-84 | p period|AC 5.5e-43 
+21:39:53 colombia|m|hiv | deaths 47704 | phi 1.81 | drift %/yr 5619213 | p cohort|AP 4.7e-56 | p period|AC 0 
+21:39:53 colombia|m|lung_cancer | deaths 73468 | phi 1.39 | drift %/yr -1.54 | p cohort|AP 8.3e-90 | p period|AC 2.4e-28 
+21:39:53 colombia|m|other_neoplasms | deaths 489290 | phi 1.21 | drift %/yr -0.53 | p cohort|AP 1.2e-180 | p period|AC 4.1e-30 
+21:39:53 colombia|m|diabetes | deaths 91195 | phi 1.99 | drift %/yr -1.34 | p cohort|AP 2.9e-66 | p period|AC 1.4e-138 
+21:39:54 colombia|m|circulatory | deaths 960115 | phi 3.85 | drift %/yr -2.6 | p cohort|AP 3e-166 | p period|AC 3.8e-112 
+21:39:54 colombia|m|respiratory | deaths 392637 | phi 154.15 | drift %/yr 0.26 | p cohort|AP 4.4e-25 | p period|AC 3.1e-26 
+21:39:55 colombia|m|liver | deaths 44130 | phi 1.1 | drift %/yr -1.66 | p cohort|AP 1.5e-57 | p period|AC 8.4e-19 
+21:39:55 colombia|m|other_digestive | deaths 115289 | phi 1.38 | drift %/yr -1.81 | p cohort|AP 1.2e-120 | p period|AC 3.1e-74 
+21:39:56 colombia|m|ill_defined | deaths 99847 | phi 7.63 | drift %/yr -4.53 | p cohort|AP 1.2e-73 | p period|AC 1.5e-126 
+21:39:56 colombia|m|transport | deaths 204025 | phi 4.96 | drift %/yr -1.38 | p cohort|AP 1.3e-48 | p period|AC 2.2e-84 
+21:39:56 colombia|m|overdose | deaths 1489 | phi 1 | drift %/yr 3419471 | p cohort|AP 1.7e-13 | p period|AC 3.4e-34 
+21:39:57 colombia|m|suicide | deaths 61132 | phi 1.51 | drift %/yr 1.73 | p cohort|AP 2.9e-16 | p period|AC 5.9e-103 
+21:39:57 colombia|m|homicide | deaths 719484 | phi 12.7 | drift %/yr -3.43 | p cohort|AP 3.8e-47 | p period|AC 1.7e-268 
+21:39:57 colombia|m|other_external | deaths 231071 | phi 7.88 | drift %/yr -3.51 | p cohort|AP 2.8e-26 | p period|AC 1.7e-23 
+21:39:58 colombia|m|other | deaths 401025 | phi 10.82 | drift %/yr -1.15 | p cohort|AP 3.5e-69 | p period|AC 4.8e-45 
+21:39:58 colombia|f|all | deaths 2642686 | phi 36.24 | drift %/yr -1.89 | p cohort|AP 6.2e-75 | p period|AC 4.4e-45 
+21:39:58 colombia|f|infectious | deaths 80603 | phi 3.67 | drift %/yr -4.37 | p cohort|AP 6e-98 | p period|AC 7.4e-40 
+21:39:59 colombia|f|hiv | deaths 13318 | phi 1 | drift %/yr 5055374 | p cohort|AP 2.6e-70 | p period|AC 3.3e-271 
+21:39:59 colombia|f|lung_cancer | deaths 47384 | phi 1.06 | drift %/yr -1.1 | p cohort|AP 6.2e-109 | p period|AC 1.8e-14 
+21:39:59 colombia|f|other_neoplasms | deaths 544792 | phi 1.48 | drift %/yr -0.71 | p cohort|AP 3.3e-199 | p period|AC 7.4e-46 
+21:39:59 colombia|f|diabetes | deaths 113447 | phi 2 | drift %/yr -1.58 | p cohort|AP 6.6e-97 | p period|AC 1.2e-143 
+21:40:00 colombia|f|circulatory | deaths 799361 | phi 3.18 | drift %/yr -3.35 | p cohort|AP 8e-267 | p period|AC 1.3e-111 
+21:40:00 colombia|f|respiratory | deaths 293616 | phi 93.14 | drift %/yr -0.48 | p cohort|AP 1.3e-28 | p period|AC 2.1e-24 
+21:40:00 colombia|f|liver | deaths 24187 | phi 1.08 | drift %/yr -1.26 | p cohort|AP 1.6e-80 | p period|AC 6.9e-10 
+21:40:00 colombia|f|other_digestive | deaths 101256 | phi 1.31 | drift %/yr -1.66 | p cohort|AP 7.1e-137 | p period|AC 2.3e-78 
+21:40:01 colombia|f|ill_defined | deaths 73732 | phi 5.82 | drift %/yr -5.73 | p cohort|AP 2.9e-57 | p period|AC 2.9e-138 
+21:40:01 colombia|f|transport | deaths 50977 | phi 2.07 | drift %/yr -1.9 | p cohort|AP 6.9e-51 | p period|AC 2e-55 
+21:40:01 colombia|f|overdose | deaths 339 | phi 1 | drift %/yr 3433049 | p cohort|AP 6.2e-05 | p period|AC 1.2e-13 
+21:40:01 colombia|f|suicide | deaths 16170 | phi 1.32 | drift %/yr 1.91 | p cohort|AP 8e-10 | p period|AC 2.3e-69 
+21:40:02 colombia|f|homicide | deaths 60460 | phi 2.12 | drift %/yr -2.71 | p cohort|AP 6.4e-19 | p period|AC 3.4e-191 
+21:40:02 colombia|f|other_external | deaths 62176 | phi 3.14 | drift %/yr -3.66 | p cohort|AP 9.5e-44 | p period|AC 6.1e-37 
+21:40:02 colombia|f|other | deaths 360868 | phi 6.26 | drift %/yr -0.81 | p cohort|AP 4e-87 | p period|AC 1.6e-67 
+21:40:02 netherlands|m|all | deaths 2521231 | phi 4.28 | drift %/yr -2.18 | p cohort|AP 9.1e-154 | p period|AC 1.2e-111 
+21:40:03 netherlands|m|infectious | deaths 28045 | phi 1.43 | drift %/yr -0.14 | p cohort|AP 5.5e-64 | p period|AC 4.5e-29 
+21:40:03 netherlands|m|hiv | deaths 4355 | phi 1 | drift %/yr 3.25 | p cohort|AP 4e-77 | p period|AC 2.3e-277 
+21:40:03 netherlands|m|lung_cancer | deaths 279456 | phi 1.01 | drift %/yr -1.9 | p cohort|AP 7.2e-159 | p period|AC 6.4e-37 
+21:40:03 netherlands|m|other_neoplasms | deaths 606027 | phi 1.12 | drift %/yr -1.55 | p cohort|AP 8.1e-107 | p period|AC 1.7e-70 
+21:40:03 netherlands|m|diabetes | deaths 45689 | phi 1.42 | drift %/yr -0.66 | p cohort|AP 1.5e-05 | p period|AC 1.1e-174 
+21:40:03 netherlands|m|circulatory | deaths 804023 | phi 2.4 | drift %/yr -3.58 | p cohort|AP 2e-196 | p period|AC 1.6e-121 
+21:40:03 netherlands|m|respiratory | deaths 220459 | phi 8.23 | drift %/yr -1.51 | p cohort|AP 5.3e-46 | p period|AC 1.6e-73 
+21:40:03 netherlands|m|liver | deaths 22497 | phi 1.01 | drift %/yr -2.19 | p cohort|AP 4.4e-40 | p period|AC 1.5e-09 
+21:40:03 netherlands|m|other_digestive | deaths 56936 | phi 1.18 | drift %/yr -2.17 | p cohort|AP 5.6e-24 | p period|AC 5.8e-72 
+21:40:04 netherlands|m|ill_defined | deaths 108490 | phi 2.82 | drift %/yr -2.14 | p cohort|AP 3.4e-71 | p period|AC 2.7e-204 
+21:40:04 netherlands|m|transport | deaths 35124 | phi 1.26 | drift %/yr -3.93 | p cohort|AP 9.5e-35 | p period|AC 4e-29 
+21:40:04 netherlands|m|overdose | deaths 3603 | phi 1.2 | drift %/yr 2.87 | p cohort|AP 4.6e-53 | p period|AC 1.3e-40 
+21:40:04 netherlands|m|suicide | deaths 48327 | phi 1.03 | drift %/yr -0.1 | p cohort|AP 5.9e-91 | p period|AC 5.2e-22 
+21:40:04 netherlands|m|homicide | deaths 4583 | phi 1.04 | drift %/yr -0.96 | p cohort|AP 0.28 | p period|AC 1.1e-26 
+21:40:04 netherlands|m|other_external | deaths 44029 | phi 1.18 | drift %/yr -1.63 | p cohort|AP 2.9e-171 | p period|AC 1.6e-83 
+21:40:04 netherlands|m|other | deaths 209588 | phi 1.65 | drift %/yr -0.16 | p cohort|AP 4.8e-227 | p period|AC 1.6e-69 
+21:40:04 netherlands|f|all | deaths 1910297 | phi 2.54 | drift %/yr -1.67 | p cohort|AP 4.1e-122 | p period|AC 7.5e-119 
+21:40:04 netherlands|f|infectious | deaths 24362 | phi 1.26 | drift %/yr 0.18 | p cohort|AP 2.4e-58 | p period|AC 8.9e-24 
+21:40:04 netherlands|f|hiv | deaths 582 | phi 1 | drift %/yr 7.6 | p cohort|AP 2.1e-13 | p period|AC 1.7e-60 
+21:40:04 netherlands|f|lung_cancer | deaths 110731 | phi 1.04 | drift %/yr -0.31 | p cohort|AP 9.1e-281 | p period|AC 4.1e-117 
+21:40:04 netherlands|f|other_neoplasms | deaths 561272 | phi 1.07 | drift %/yr -1.59 | p cohort|AP 2.8e-167 | p period|AC 7.4e-08 
+21:40:05 netherlands|f|diabetes | deaths 48482 | phi 1.33 | drift %/yr -2.33 | p cohort|AP 2.6e-34 | p period|AC 9.1e-177 
+21:40:05 netherlands|f|circulatory | deaths 585121 | phi 2.66 | drift %/yr -3.39 | p cohort|AP 2.6e-47 | p period|AC 1.4e-81 
+21:40:05 netherlands|f|respiratory | deaths 144151 | phi 4.48 | drift %/yr -0.19 | p cohort|AP 2.3e-60 | p period|AC 3.6e-83 
+21:40:05 netherlands|f|liver | deaths 12815 | phi 1.14 | drift %/yr -1.07 | p cohort|AP 3.1e-35 | p period|AC 5.3e-07 
+21:40:05 netherlands|f|other_digestive | deaths 57271 | phi 1.22 | drift %/yr -2.05 | p cohort|AP 1.1e-22 | p period|AC 1.8e-70 
+21:40:05 netherlands|f|ill_defined | deaths 69971 | phi 2.25 | drift %/yr -1.78 | p cohort|AP 9.2e-72 | p period|AC 2.6e-193 
+21:40:05 netherlands|f|transport | deaths 13366 | phi 1.2 | drift %/yr -4.05 | p cohort|AP 8.5e-20 | p period|AC 6.8e-12 
+21:40:05 netherlands|f|overdose | deaths 990 | phi 1 | drift %/yr 3.16 | p cohort|AP 8.8e-05 | p period|AC 3.6e-09 
+21:40:05 netherlands|f|suicide | deaths 24663 | phi 1 | drift %/yr -0.01 | p cohort|AP 7.2e-49 | p period|AC 6.5e-35 
+21:40:05 netherlands|f|homicide | deaths 2199 | phi 1.08 | drift %/yr -0.74 | p cohort|AP 0.039 | p period|AC 9e-06 
+21:40:05 netherlands|f|other_external | deaths 35286 | phi 1.44 | drift %/yr -1.7 | p cohort|AP 1.4e-86 | p period|AC 1.3e-78 
+21:40:06 netherlands|f|other | deaths 219035 | phi 1.61 | drift %/yr -0.15 | p cohort|AP 4.3e-229 | p period|AC 4.6e-46 
+21:40:06 belgium|m|all | deaths 1902104 | phi 3.94 | drift %/yr -2.46 | p cohort|AP 1.5e-111 | p period|AC 2.6e-23 
+21:40:06 belgium|m|infectious | deaths 25960 | phi 1.27 | drift %/yr -0.97 | p cohort|AP 1.1e-48 | p period|AC 2.6e-92 
+21:40:06 belgium|m|hiv | deaths 1805 | phi 1 | drift %/yr 15.57 | p cohort|AP 2.4e-20 | p period|AC 8.3e-154 
+21:40:06 belgium|m|lung_cancer | deaths 208463 | phi 1.2 | drift %/yr -4.44 | p cohort|AP 1.1e-100 | p period|AC 6.8e-65 
+21:40:06 belgium|m|other_neoplasms | deaths 394485 | phi 1.29 | drift %/yr -1.75 | p cohort|AP 3.9e-69 | p period|AC 3.9e-37 
+21:40:06 belgium|m|diabetes | deaths 23463 | phi 1.14 | drift %/yr -2.63 | p cohort|AP 2.7e-06 | p period|AC 2.4e-23 
+21:40:06 belgium|m|circulatory | deaths 578273 | phi 1.75 | drift %/yr -3.52 | p cohort|AP 1.4e-97 | p period|AC 1.1e-60 
+21:40:06 belgium|m|respiratory | deaths 202220 | phi 6.32 | drift %/yr -2.19 | p cohort|AP 2.1e-35 | p period|AC 1.1e-89 
+21:40:06 belgium|m|liver | deaths 33550 | phi 1.03 | drift %/yr -2.78 | p cohort|AP 1.3e-135 | p period|AC 1.4e-11 
+21:40:07 belgium|m|other_digestive | deaths 45372 | phi 1 | drift %/yr -1.87 | p cohort|AP 8e-40 | p period|AC 8.1e-19 
+21:40:07 belgium|m|ill_defined | deaths 76295 | phi 2.84 | drift %/yr -1.67 | p cohort|AP 1.6e-118 | p period|AC 1.2e-236 
+21:40:07 belgium|m|transport | deaths 45040 | phi 1.35 | drift %/yr -4.65 | p cohort|AP 4.6e-59 | p period|AC 1.5e-48 
+21:40:07 belgium|m|overdose | deaths 2386 | phi 1.31 | drift %/yr 1.33 | p cohort|AP 9.6e-39 | p period|AC 3.3e-28 
+21:40:07 belgium|m|suicide | deaths 60036 | phi 1.05 | drift %/yr -1.34 | p cohort|AP 8.2e-118 | p period|AC 1.3e-47 
+21:40:07 belgium|m|homicide | deaths 3842 | phi 1.15 | drift %/yr -1.82 | p cohort|AP 0.051 | p period|AC 8.5e-17 
+21:40:07 belgium|m|other_external | deaths 54849 | phi 1.57 | drift %/yr -1.28 | p cohort|AP 3.5e-99 | p period|AC 7.7e-56 
+21:40:07 belgium|m|other | deaths 146067 | phi 1.65 | drift %/yr -0.74 | p cohort|AP 5e-189 | p period|AC 2.3e-35 
+21:40:07 belgium|f|all | deaths 1426290 | phi 2.53 | drift %/yr -2.25 | p cohort|AP 6.2e-154 | p period|AC 1.6e-47 
+21:40:07 belgium|f|infectious | deaths 23139 | phi 1.32 | drift %/yr -0.79 | p cohort|AP 3.2e-42 | p period|AC 4.6e-91 
+21:40:08 belgium|f|hiv | deaths 657 | phi 1 | drift %/yr 10.08 | p cohort|AP 1.4e-15 | p period|AC 4.6e-50 
+21:40:08 belgium|f|lung_cancer | deaths 49392 | phi 1 | drift %/yr -0.71 | p cohort|AP 1.6e-113 | p period|AC 2e-24 
+21:40:08 belgium|f|other_neoplasms | deaths 368308 | phi 1.12 | drift %/yr -1.91 | p cohort|AP 1.6e-103 | p period|AC 1.3e-06 
+21:40:08 belgium|f|diabetes | deaths 32137 | phi 1.19 | drift %/yr -4.37 | p cohort|AP 1.2e-20 | p period|AC 4.7e-35 
+21:40:08 belgium|f|circulatory | deaths 483056 | phi 1.94 | drift %/yr -3.74 | p cohort|AP 2e-102 | p period|AC 1.5e-51 
+21:40:08 belgium|f|respiratory | deaths 106548 | phi 4.92 | drift %/yr -1.06 | p cohort|AP 1.3e-20 | p period|AC 1.9e-55 
+21:40:08 belgium|f|liver | deaths 19066 | phi 1.02 | drift %/yr -2.22 | p cohort|AP 3.6e-59 | p period|AC 2.4e-08 
+21:40:08 belgium|f|other_digestive | deaths 44182 | phi 1.13 | drift %/yr -1.83 | p cohort|AP 1e-27 | p period|AC 6.5e-14 
+21:40:08 belgium|f|ill_defined | deaths 61809 | phi 2.42 | drift %/yr -1.87 | p cohort|AP 1.2e-98 | p period|AC 2e-198 
+21:40:08 belgium|f|transport | deaths 15541 | phi 1.16 | drift %/yr -4.83 | p cohort|AP 7.9e-12 | p period|AC 9e-35 
+21:40:08 belgium|f|overdose | deaths 1526 | phi 1.14 | drift %/yr -0.24 | p cohort|AP 1.3e-14 | p period|AC 1.2e-24 
+21:40:09 belgium|f|suicide | deaths 25259 | phi 1 | drift %/yr -0.8 | p cohort|AP 1.6e-38 | p period|AC 5.6e-12 
+21:40:09 belgium|f|homicide | deaths 2685 | phi 1.1 | drift %/yr -2.02 | p cohort|AP 0.13 | p period|AC 1.2e-11 
+21:40:09 belgium|f|other_external | deaths 40451 | phi 1.47 | drift %/yr -1.65 | p cohort|AP 1.9e-56 | p period|AC 6.5e-55 
+21:40:09 belgium|f|other | deaths 152535 | phi 1.46 | drift %/yr -0.86 | p cohort|AP 4.6e-175 | p period|AC 2.7e-46 
+There were 27 warnings (use warnings() to see them)
+Key: <country, sex>
+        country    sex mae_sum_causes mae_all_cause
+         <char> <char>          <num>         <num>
+ 1:     belgium      f           6.25          6.99
+ 2:     belgium      m           5.47          7.01
+ 3:      canada      f           5.02          9.32
+ 4:      canada      m           4.01          9.88
+ 5:    colombia      f           5.05          7.51
+ 6:    colombia      m           5.32          8.73
+ 7:      france      f           3.99          5.29
+ 8:      france      m           4.05          5.77
+ 9:       italy      f           4.59          6.27
+10:       italy      m           4.47          7.45
+11: netherlands      f           5.77          7.45
+12: netherlands      m           4.38          6.56
+13:       spain      f           4.98          5.98
+14:       spain      m           4.73          7.36
+15:          uk      f           4.36          5.54
+16:          uk      m           4.01          6.51
+17:         usa      f           3.73          6.43
+18:         usa      m           3.59          7.66
+21:40:10 fits 306 | not converged 0 
+Key: <cause>
+              cause belgium_f belgium_m canada_f canada_m colombia_f colombia_m
+             <char>     <num>     <num>    <num>    <num>      <num>      <num>
+ 1:             all     -2.25     -2.46    -1.20    -1.65      -1.89      -1.97
+ 2:     circulatory     -3.74     -3.52    -2.47    -2.67      -3.35      -2.60
+ 3:        diabetes     -4.37     -2.63     0.18     1.16      -1.58      -1.34
+ 4:             hiv     10.08     15.57    44.75    31.51 5055373.55 5619213.49
+ 5:        homicide     -2.02     -1.82    -2.58    -1.64      -2.71      -3.43
+ 6:     ill_defined     -1.87     -1.67     0.20     0.01      -5.73      -4.53
+ 7:      infectious     -0.79     -0.97     0.21    -0.20      -4.37      -4.08
+ 8:           liver     -2.22     -2.78     0.03     0.28      -1.26      -1.66
+ 9:     lung_cancer     -0.71     -4.44    -2.69    -4.01      -1.10      -1.54
+10:           other     -0.86     -0.74    -0.01    -0.28      -0.81      -1.15
+11: other_digestive     -1.83     -1.87    -1.20    -1.17      -1.66      -1.81
+12:  other_external     -1.65     -1.28    -1.36    -1.95      -3.66      -3.51
+13: other_neoplasms     -1.91     -1.75    -1.46    -1.48      -0.71      -0.53
+14:        overdose     -0.24      1.33     4.70     4.86 3433048.53 3419471.13
+15:     respiratory     -1.06     -2.19    -0.98    -1.72      -0.48       0.26
+16:         suicide     -0.80     -1.34    -0.06    -1.31       1.91       1.73
+17:       transport     -4.83     -4.65    -3.73    -3.62      -1.90      -1.38
+    france_f france_m italy_f italy_m netherlands_f netherlands_m spain_f
+       <num>    <num>   <num>   <num>         <num>         <num>   <num>
+ 1:    -2.12    -2.45   -2.50   -2.76         -1.67         -2.18   -2.49
+ 2:    -3.20    -3.16   -3.30   -2.97         -3.39         -3.58   -4.39
+ 3:    -1.72    -0.27   -3.43   -2.19         -2.33         -0.66   -4.35
+ 4:    22.47    23.26   18.54   17.95          7.60          3.25    4.54
+ 5:    -2.55    -1.92   -1.98   -4.02         -0.74         -0.96   -0.05
+ 6:    -1.26    -1.22   -0.48   -0.10         -1.78         -2.14   -1.13
+ 7:    -2.16    -2.39   -0.02   -0.45          0.18         -0.14   -3.45
+ 8:    -4.57    -3.65   -6.80   -8.07         -1.07         -2.19   -7.32
+ 9:     0.75    -1.43   -0.30   -2.70         -0.31         -1.90   -0.25
+10:    -0.88    -1.03   -0.95   -1.24         -0.15         -0.16   -1.02
+11:    -2.62    -2.52   -2.14   -2.32         -2.05         -2.17   -2.36
+12:    -3.24    -2.86   -3.02   -2.89         -1.70         -1.63   -2.91
+13:    -1.56    -2.09   -1.58   -1.69         -1.59         -1.55   -1.53
+14:     2.06     2.82   -2.03    0.91          3.16          2.87    2.44
+15:    -1.77    -2.49   -2.44   -2.67         -0.19         -1.51   -2.22
+16:    -1.25    -1.76   -0.95   -0.61         -0.01         -0.10    0.87
+17:    -5.44    -4.90   -4.17   -3.90         -4.05         -3.93   -5.14
+    spain_m    uk_f    uk_m usa_f usa_m
+      <num>   <num>   <num> <num> <num>
+ 1:   -2.80   -1.72   -1.94 -0.71 -1.15
+ 2:   -4.22   -2.52   -2.76 -1.72 -1.92
+ 3:   -4.05   -0.91   -0.22  0.66  1.76
+ 4:    4.64 8511.71 8375.52 27.78 31.18
+ 5:   -1.55   -3.92   -3.30 -1.53 -1.57
+ 6:   -1.15    1.05    1.15 -0.79 -1.49
+ 7:   -4.06   -0.31   -1.03  0.47 -0.38
+ 8:   -8.51    0.54    1.55  0.10 -0.03
+ 9:   -3.58   -1.40   -2.72 -2.98 -3.92
+10:   -1.18   -0.46   -0.48  0.84  0.32
+11:   -2.90   -0.65   -0.77 -0.45 -0.85
+12:   -3.03   -1.44   -1.32  0.00 -0.91
+13:   -1.76   -1.65   -1.49 -1.31 -1.37
+14:    4.65    2.54    3.77  6.32  5.94
+15:   -2.93   -1.65   -2.29  0.87  0.15
+16:   -0.12   -0.37    0.03  0.67  0.07
+17:   -4.86   -5.07   -4.65 -1.65 -1.78
+Key: <test>
+              test                        .
+            <char>                   <char>
+1: cohort_given_AP 300 of 306 with p < 0.01
+2: period_given_AC 305 of 306 with p < 0.01

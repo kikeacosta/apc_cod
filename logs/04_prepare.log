@@ -1,0 +1,17 @@
+20:16:29 cells 217756 | deaths 61951514 
+Key: <cause>
+             cause   brazil  mexico
+            <char>    <num>   <num>
+ 1:    circulatory 11396005 4934492
+ 2:          covid        0  483705
+ 3:       diabetes  1480020 2545223
+ 4:      digestive  1875367 1846767
+ 5:       homicide  1676139  707488
+ 6:    ill_defined  5129534  337948
+ 7:     infectious  2320149  694744
+ 8:      neoplasms  5492277 2488053
+ 9:          other  4839257 2986133
+10: other_external  1591614  856496
+11:    respiratory  4060401 1799529
+12:        suicide   315898  174157
+13:      transport  1363881  556237

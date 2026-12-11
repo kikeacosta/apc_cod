@@ -1,0 +1,4 @@
+Warning message:
+In scale_y_log10(labels = scales::label_number(drop0trailing = TRUE)) :
+  log-10 transformation introduced infinite values.
+20:19:18 figures written 
