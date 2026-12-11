@@ -61,6 +61,17 @@ who_ages <- c(0L, 1L, seq(5L, 85L, 5L))
 who_age_lim <- if (Sys.getenv("WHO_AGES") == "0-84") c(0L, 85L) else c(20L, 80L)
 who_age_sfx <- if (identical(who_age_lim, c(20L, 80L))) "" else "_a0_84"
 who_sfx <- paste0(who_age_sfx, who_ctry_sfx)   # outputs of 15-21
+# Curve on which 18-21 detect the disadvantaged cohorts (2026-12-11):
+#   "causes" (main)  G, the all-cause cohort curvature implied by the cause
+#                    models (decompose_apc). The all-cause APC model has a
+#                    cohort curvature of its own even when no cause has one:
+#                    the log of a sum of causes with different drifts is
+#                    convex in the cohort (22_additivity_checks.R). G is free
+#                    of that composition term and its cause split is exact
+#   "allcause"       the all-cause model's own curvature (the earlier
+#                    version); env WHO_TARGET=allcause, outputs "_allc"
+who_target <- if (Sys.getenv("WHO_TARGET") == "allcause") "allcause" else "causes"
+who_tgt_sfx <- if (who_target == "allcause") "_allc" else ""
 who_age_lab <- sprintf("ages %d-%d", who_age_lim[1], who_age_lim[2] - 1L)
 who_e_lab <- sprintf("e(%d-%d)", who_age_lim[1], who_age_lim[2])
 who_e_rng <- sprintf("%d-%d", who_age_lim[1], who_age_lim[2])

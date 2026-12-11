@@ -1,99 +1,103 @@
         country    sex   cohorts   open  peak   pct    lo    hi        p
          <char> <char>    <char> <lgcl> <int> <num> <num> <num>    <num>
- 1:         usa      m 1915-1932   TRUE  1915   7.4   6.7   8.1 6.2e-100
- 2:         usa      m 1977-1995   TRUE  1988   6.2   5.4   7.1  7.6e-46
- 3:         usa      f 1915-1933   TRUE  1915   5.5   4.9   6.1  1.6e-74
- 4:         usa      f 1971-1993  FALSE  1982   4.2   3.7   4.7  4.7e-65
- 5:      france      m 1946-1978  FALSE  1957   7.5   6.9   8.1 2.8e-137
- 6:      france      f 1947-1977  FALSE  1960  10.6  10.0  11.1 2.8e-290
- 7:          uk      m 1915-1932   TRUE  1916   9.5   8.9  10.1 5.8e-217
- 8:          uk      m 1967-1993  FALSE  1979   6.3   5.9   6.6 6.5e-249
- 9:          uk      f 1915-1933   TRUE  1922   5.5   5.0   6.0 5.6e-122
-10:          uk      f 1966-1991  FALSE  1978   4.4   4.1   4.7 2.0e-179
-11:       italy      m 1922-1934  FALSE  1926   3.5   2.8   4.2  3.3e-23
-12:       italy      m 1960-1985  FALSE  1972   4.7   4.0   5.4  4.6e-42
-13:       italy      f 1948-1982  FALSE  1966   5.6   4.9   6.2  8.7e-66
-14:       spain      m 1943-1977  FALSE  1962  13.9  13.0  14.8 5.0e-195
-15:       spain      f 1951-1980  FALSE  1961  11.0  10.3  11.7 1.8e-213
-16:      canada      m 1915-1934   TRUE  1915   7.2   6.6   7.8 9.0e-121
-17:      canada      m 1974-1995   TRUE  1989   6.0   5.3   6.7  5.9e-66
-18:      canada      f 1915-1935   TRUE  1916   4.3   3.7   4.8  2.1e-53
-19:      canada      f 1975-1995   TRUE  1989   5.1   4.3   5.8  1.3e-44
-20:    colombia      m 1927-1942  FALSE  1938   6.1   4.4   7.7  1.1e-13
-21:    colombia      m 1950-1960  FALSE  1953   1.7  -0.7   4.1  8.0e-02
-22:    colombia      m 1969-1986  FALSE  1980   5.7   4.0   7.4  1.4e-11
-23:    colombia      f 1925-1941  FALSE  1931   9.1   8.0  10.3  1.7e-53
-24:    colombia      f 1975-1987  FALSE  1981   8.7   6.6  10.9  1.3e-15
-25: netherlands      m 1916-1934  FALSE  1930   2.4   1.9   2.9  9.2e-22
-26: netherlands      m 1968-1990  FALSE  1979   2.0   1.6   2.4  3.1e-23
-27: netherlands      f 1943-1977  FALSE  1954   7.1   6.5   7.7 7.0e-131
-28:     belgium      m 1948-1984  FALSE  1953   4.0   3.5   4.5  8.7e-51
-29:     belgium      f 1945-1979  FALSE  1957   8.6   7.9   9.2 1.7e-157
+ 1:         usa      m 1915-1931   TRUE  1915   4.5   3.9   5.2  2.1e-42
+ 2:         usa      m 1953-1964  FALSE  1957   1.9   0.9   2.8  4.6e-05
+ 3:         usa      m 1979-1994  FALSE  1991   3.9   3.1   4.6  5.1e-25
+ 4:         usa      f 1915-1936   TRUE  1926   3.0   2.6   3.5  2.6e-38
+ 5:         usa      f 1957-1966  FALSE  1963   1.2   0.3   2.1  6.1e-03
+ 6:         usa      f 1984-1995   TRUE  1991   4.6   3.6   5.6  2.8e-20
+ 7:      france      m 1948-1973  FALSE  1956   6.2   5.7   6.7 1.2e-123
+ 8:      france      f 1948-1975  FALSE  1961   8.3   7.8   8.9 3.1e-172
+ 9:          uk      m 1915-1930   TRUE  1922   6.2   5.6   6.8  1.8e-99
+10:          uk      m 1963-1987  FALSE  1973   8.0   7.5   8.5 4.8e-228
+11:          uk      f 1915-1933   TRUE  1923   4.3   3.8   4.8  1.2e-64
+12:          uk      f 1969-1992  FALSE  1980   3.3   2.9   3.6  3.5e-79
+13:       italy      m 1922-1935  FALSE  1927   3.7   3.2   4.1  7.1e-56
+14:       italy      m 1958-1985  FALSE  1977   4.5   4.0   5.1  1.4e-55
+15:       italy      f 1947-1979  FALSE  1964   4.4   3.7   5.1  4.4e-35
+16:       spain      m 1943-1976  FALSE  1963  14.6  13.8  15.3  0.0e+00
+17:       spain      f 1950-1977  FALSE  1963  11.3  10.6  12.1 1.8e-212
+18:      canada      m 1915-1934   TRUE  1925   4.3   3.8   4.7  2.3e-71
+19:      canada      m 1981-1995   TRUE  1992   6.0   5.1   6.8  2.3e-41
+20:      canada      f 1915-1944   TRUE  1927   1.8   1.6   2.1  7.9e-44
+21:      canada      f 1985-1995   TRUE  1995  10.8   9.7  12.0  8.2e-74
+22:    colombia      m 1919-1941  FALSE  1930   6.0   5.2   6.8  2.1e-46
+23:    colombia      m 1978-1995   TRUE  1995   5.9   4.7   7.1  1.6e-22
+24:    colombia      f 1926-1942  FALSE  1931  10.1   9.2  11.1  1.2e-92
+25:    colombia      f 1976-1995   TRUE  1986   3.5   2.5   4.6  1.8e-11
+26: netherlands      m 1917-1933  FALSE  1925   1.0   0.3   1.7  1.5e-03
+27: netherlands      m 1951-1985  FALSE  1970   1.8   1.2   2.5  1.1e-08
+28: netherlands      f 1942-1971  FALSE  1956   8.8   8.0   9.7  2.3e-91
+29:     belgium      m 1946-1986  FALSE  1953   3.6   3.1   4.2  8.2e-35
+30:     belgium      f 1943-1973  FALSE  1955   7.0   6.0   8.0  5.1e-42
         country    sex   cohorts   open  peak   pct    lo    hi        p
          <char> <char>    <char> <lgcl> <int> <num> <num> <num>    <num>
     disadvantaged            type
            <lgcl>          <char>
  1:          TRUE        pre-boom
- 2:          TRUE       post-boom
- 3:          TRUE        pre-boom
- 4:          TRUE       post-boom
- 5:          TRUE        boom-era
- 6:          TRUE        boom-era
- 7:          TRUE        pre-boom
- 8:          TRUE       post-boom
+ 2:          TRUE        boom-era
+ 3:          TRUE       post-boom
+ 4:          TRUE        pre-boom
+ 5:          TRUE partly boom-era
+ 6:          TRUE       post-boom
+ 7:          TRUE        boom-era
+ 8:          TRUE        boom-era
  9:          TRUE        pre-boom
-10:          TRUE       post-boom
+10:          TRUE partly boom-era
 11:          TRUE        pre-boom
-12:          TRUE partly boom-era
-13:          TRUE        boom-era
-14:          TRUE        boom-era
+12:          TRUE       post-boom
+13:          TRUE        pre-boom
+14:          TRUE partly boom-era
 15:          TRUE        boom-era
-16:          TRUE        pre-boom
-17:          TRUE       post-boom
+16:          TRUE        boom-era
+17:          TRUE        boom-era
 18:          TRUE        pre-boom
 19:          TRUE       post-boom
 20:          TRUE        pre-boom
-21:         FALSE        boom-era
-22:          TRUE       post-boom
-23:          TRUE        pre-boom
-24:          TRUE       post-boom
-25:          TRUE        pre-boom
-26:          TRUE       post-boom
+21:          TRUE       post-boom
+22:          TRUE        pre-boom
+23:          TRUE       post-boom
+24:          TRUE        pre-boom
+25:          TRUE       post-boom
+26:          TRUE        pre-boom
 27:          TRUE        boom-era
 28:          TRUE        boom-era
 29:          TRUE        boom-era
+30:          TRUE        boom-era
     disadvantaged            type
            <lgcl>          <char>
                          id cause_sum ratio consistent
                      <char>     <num> <num>     <lgcl>
- 1:         usa_m_1915_1932       4.4  0.60       TRUE
- 2:         usa_m_1977_1995       3.1  0.49      FALSE
- 3:         usa_f_1915_1933       2.5  0.45      FALSE
- 4:         usa_f_1971_1993       1.4  0.34      FALSE
- 5:      france_m_1946_1978       3.7  0.49      FALSE
- 6:      france_f_1947_1977       8.0  0.76       TRUE
- 7:          uk_m_1915_1932       6.7  0.71       TRUE
- 8:          uk_m_1967_1993       6.6  1.05       TRUE
- 9:          uk_f_1915_1933       4.4  0.80       TRUE
-10:          uk_f_1966_1991       4.0  0.92       TRUE
-11:       italy_m_1922_1934       4.8  1.36       TRUE
-12:       italy_m_1960_1985       5.0  1.07       TRUE
-13:       italy_f_1948_1982       2.4  0.43      FALSE
-14:       spain_m_1943_1977      15.0  1.08       TRUE
-15:       spain_f_1951_1980      10.4  0.94       TRUE
-16:      canada_m_1915_1934       4.9  0.68       TRUE
-17:      canada_m_1974_1995       4.2  0.70       TRUE
-18:      canada_f_1915_1935       0.7  0.16      FALSE
-19:      canada_f_1975_1995       1.4  0.27      FALSE
-20:    colombia_m_1927_1942       7.5  1.23       TRUE
-21:    colombia_m_1969_1986       1.2  0.22      FALSE
-22:    colombia_f_1925_1941      10.3  1.13       TRUE
-23:    colombia_f_1975_1987       5.0  0.58       TRUE
-24: netherlands_m_1916_1934       2.7  1.12       TRUE
-25: netherlands_m_1968_1990       3.0  1.50       TRUE
-26: netherlands_f_1943_1977       7.3  1.02       TRUE
-27:     belgium_m_1948_1984       3.7  0.91       TRUE
-28:     belgium_f_1945_1979       6.1  0.71       TRUE
+ 1:         usa_m_1915_1931       4.5  0.49      FALSE
+ 2:         usa_m_1953_1964       1.9 -0.36      FALSE
+ 3:         usa_m_1979_1994       3.9  0.47      FALSE
+ 4:         usa_f_1915_1936       3.0  0.45      FALSE
+ 5:         usa_f_1957_1966       1.2 -0.23      FALSE
+ 6:         usa_f_1984_1995       4.6  0.41      FALSE
+ 7:      france_m_1948_1973       6.2  0.74       TRUE
+ 8:      france_f_1948_1975       8.3  0.77       TRUE
+ 9:          uk_m_1915_1930       6.2  0.53       TRUE
+10:          uk_m_1963_1987       8.0  1.32       TRUE
+11:          uk_f_1915_1933       4.3  0.57       TRUE
+12:          uk_f_1969_1992       3.3  0.86       TRUE
+13:       italy_m_1922_1935       3.7  1.14       TRUE
+14:       italy_m_1958_1985       4.5  1.11       TRUE
+15:       italy_f_1947_1979       4.4  0.94       TRUE
+16:       spain_m_1943_1976      14.6  1.05       TRUE
+17:       spain_f_1950_1977      11.3  0.95       TRUE
+18:      canada_m_1915_1934       4.3  0.48      FALSE
+19:      canada_m_1981_1995       6.0  0.53       TRUE
+20:      canada_f_1915_1944       1.8  0.42      FALSE
+21:      canada_f_1985_1995      10.8  0.58       TRUE
+22:    colombia_m_1919_1941       6.0  4.15      FALSE
+23:    colombia_m_1978_1995       5.9 -2.02      FALSE
+24:    colombia_f_1926_1942      10.1  1.18       TRUE
+25:    colombia_f_1976_1995       3.5  0.85       TRUE
+26: netherlands_m_1917_1933       1.0  0.26      FALSE
+27: netherlands_m_1951_1985       1.8 -1.03      FALSE
+28: netherlands_f_1942_1971       8.8  1.63       TRUE
+29:     belgium_m_1946_1986       3.6  1.49       TRUE
+30:     belgium_f_1943_1973       7.0  1.01       TRUE
                          id cause_sum ratio consistent
                      <char>     <num> <num>     <lgcl>
-21:41:30 disadvantaged cohorts written 
+02:03:50 disadvantaged cohorts written 

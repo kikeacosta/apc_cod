@@ -33,7 +33,7 @@ rm(list = ls()); source("code/00_setup.R")
 set.seed(1946)
 args <- commandArgs(TRUE); end <- if (length(args) && args[1] != "2019") as.integer(args[1]) else 2019L
 fit_sfx <- paste0(if (end == 2019L) "" else paste0("_to", end), who_age_sfx)
-sfx <- paste0(if (end == 2019L) "" else paste0("_to", end), who_sfx)
+sfx <- paste0(if (end == 2019L) "" else paste0("_to", end), who_sfx, who_tgt_sfx)
 fits <- readRDS(paste0("data_inter/fits_who", fit_sfx, ".rds"))
 runs <- fread(paste0("output/tables/disadv_cohorts", sfx, ".csv"))[disadvantaged == TRUE]
 cost_all <- fread(paste0("output/tables/disadv_le_cost", sfx, ".csv"))
@@ -179,7 +179,7 @@ pa <- ggplot(gg, aes(year, cost)) +
   labs(x = "Year", y = gsub("0-85", who_e_rng, "Years of life expectancy 0-85 lost (negative: cause offsets the excess)", fixed = TRUE),
        title = "Life-expectancy cost of the disadvantaged cohorts, by cause",
        subtitle = gsub("0-85", who_e_rng, "Each cause's rate in the disadvantaged runs moved to its own cohort trend; e(0-85) gain split by age (Arriaga) and by cause within age", fixed = TRUE),
-       caption = paste(src, "* at least one run of this country and sex fails the consistency check of 18 (cause models do not reproduce the all-cause excess).")) +
+       caption = paste(src, if (who_target == "causes") "* at least one run of this country and sex is not shown by the all-cause APC model fitted on its own (check of 18)." else "* at least one run of this country and sex fails the consistency check of 18 (cause models do not reproduce the all-cause excess).")) +
   th + guides(fill = guide_legend(nrow = 3), linetype = guide_legend(nrow = 2))
 ggsave(sprintf("figures/disadv_le_cost_cause%s.png", sfx), pa, width = 17, height = 7.5, dpi = 200, bg = "white")
 
