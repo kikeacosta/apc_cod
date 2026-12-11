@@ -51,6 +51,7 @@ fits <- readRDS(paste0("data_inter/fits_who", fit_sfx, ".rds"))
 cs <- setdiff(who_causes, "covid")
 ctrys <- who_ctrys
 core <- c(1915, 1995); xs_core <- core[1]:core[2]; peak_range <- c(1940, 1975)
+ctrys <- who_core_ctrys(fits, ctrys, xs_core)
 rules <- c("troughs", "crossing")
 
 # ---- 1. detection --------------------------------------------------------------
@@ -237,11 +238,11 @@ for (r in rules) {
     geom_point(aes(colour = sign, shape = cause == "Total (sum of causes)"), size = 2) +
     scale_colour_manual(values = c("Adds to the hump" = "#ec4647", "Offsets the hump" = "#257de0", "Interval includes 0" = "#999999")) +
     scale_shape_manual(values = c(`TRUE` = 18, `FALSE` = 16), guide = "none") +
-    facet_wrap(~hlab2, nrow = 1) +
+    facet_wrap(~hlab2, nrow = ceiling(nrow(sel) / 20)) +   # one row up to 20 panels (the report), wrapped beyond
     labs(x = "Contribution to the hump (log points x 100, ~ %)", y = NULL, colour = NULL, title = "Cohort mortality hump by cause",
          subtitle = paste0(rule_txt[r], ". Contributions add up to the total"),
          caption = paste(src, "Bars: 95% simulation intervals.")) + th
-  ggsave(sprintf("figures/boomer_penalty_by_cause_%s%s.png", r, sfx), p1, width = max(7, 2.1 * nrow(sel) + 2), height = 6, dpi = 200, bg = "white")
+  ggsave(sprintf("figures/boomer_penalty_by_cause_%s%s.png", r, sfx), p1, width = max(7, 2.1 * ceiling(nrow(sel) / ceiling(nrow(sel) / 20)) + 2), height = 6 * ceiling(nrow(sel) / 20), dpi = 200, bg = "white")
 
   # (c) proportional bars: shares of the cause groups, net = 100 %
   sg <- sp[cause != "total", .(share = sum(share)), by = .(country, sex, v1, v2, group = factor(grp[cause], grp_order))]

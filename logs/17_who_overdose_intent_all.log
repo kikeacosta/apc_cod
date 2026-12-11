@@ -1,0 +1,64 @@
+Key: <country>
+        country accidental assault suicide undetermined
+         <char>      <num>   <num>   <num>        <num>
+ 1:   argentina       23.9     1.7    37.0         37.4
+ 2:     belgium       28.9     0.4    60.8          9.9
+ 3:      brazil       32.0     1.1    44.5         22.5
+ 4:      canada       63.4     0.1    23.2         13.3
+ 5:    colombia       30.6     1.7    34.9         32.7
+ 6:      france       45.3     0.0    52.8          1.9
+ 7:       italy       69.6     0.3    28.9          1.1
+ 8:       japan       30.3     0.1    53.2         16.3
+ 9:      mexico       63.0     1.6    22.5         12.9
+10: netherlands       27.7     0.2    68.8          3.3
+11:       spain       72.8     0.1    25.4          1.7
+12:          uk       61.1     0.1    21.9         16.8
+13:         usa       80.4     0.2    11.6          7.8
+01:20:25 fits done: 442 per definition 
+        country    sex share_accidental drift_A drift_B cohort_cor pen_A pen_B
+         <char> <char>            <num>   <num>   <num>      <num> <num> <num>
+ 1:   argentina      m             0.25     1.4     0.7       0.77 -78.3 -20.7
+ 2:   argentina      f             0.16    -3.1    -1.7       0.65 -43.8 -20.2
+ 3:      brazil      m             0.37     8.9     4.1       0.97 -50.8 -23.5
+ 4:      brazil      f             0.19     6.7     4.4       0.45 -16.5  -3.9
+ 5:      canada      m             0.70     8.9     6.1       0.79  14.3  13.4
+ 6:      canada      f             0.52     7.7     4.2       0.94  -3.9   7.0
+ 7:    colombia      m             0.37     5.3    -1.7       0.83   0.2 -21.8
+ 8:    colombia      f             0.20     2.7    -2.1       0.64 -11.1 -16.2
+ 9:      mexico      m             0.72    -1.8    -2.0       0.98  -0.5  -5.4
+10:      mexico      f             0.44    -3.8    -2.5       0.79   2.4 -10.7
+11:         usa      m             0.84     8.3     6.9       0.99  47.6  46.0
+12:         usa      f             0.74     8.3     6.5       0.99  29.3  27.9
+13:       japan      m             0.31    -0.8    -0.8       0.98  -7.6 -10.3
+14:       japan      f             0.29     2.0     1.2       0.97 -14.9 -17.2
+15:     belgium      m             0.32     5.1     1.5       0.91 -28.5   2.8
+16:     belgium      f             0.19     4.7     1.0       0.84  27.3  21.0
+17:      france      m             0.37     2.3    -1.4       0.71  -4.0  25.4
+18:      france      f             0.28     0.8    -3.0       0.83   7.9  27.4
+19:       italy      m             0.75    10.9     5.8       0.96   7.2 -13.6
+20:       italy      f             0.45     7.8     3.0       0.74  20.3  18.0
+21: netherlands      m             0.38     4.6     2.1       0.95  25.5  13.2
+22: netherlands      f             0.14     5.5     2.3       0.64  39.6  28.6
+23:       spain      m             0.78     2.9     2.2       1.00  35.5  19.1
+24:       spain      f             0.50     3.2     3.4       0.97  -5.8  15.6
+25:          uk      m             0.67    11.4     5.2       0.90 -31.0 -30.5
+26:          uk      f             0.52    10.0     3.4       0.94 -20.5 -18.4
+        country    sex share_accidental drift_A drift_B cohort_cor pen_A pen_B
+         <char> <char>            <num>   <num>   <num>      <num> <num> <num>
+Key: <rule, country, sex, cause>
+         rule   country    sex          cause     A     B
+       <char>    <char> <char>         <char> <num> <num>
+  1: crossing argentina      f       homicide   0.7   0.6
+  2: crossing argentina      f other_external   4.9   5.3
+  3: crossing argentina      f       overdose  -0.1  -0.6
+  4: crossing argentina      f        suicide -21.7 -21.6
+  5: crossing argentina      f          total 100.0 100.0
+ ---                                                     
+186:  troughs       usa      m       homicide  -0.4  -0.4
+187:  troughs       usa      m other_external   7.1   5.1
+188:  troughs       usa      m       overdose  15.5  19.2
+189:  troughs       usa      m        suicide   3.0   1.6
+190:  troughs       usa      m          total 100.0 100.0
+Warning message:
+In scale_y_log10() : log-10 transformation introduced infinite values.
+01:20:35 overdose intent sensitivity written 

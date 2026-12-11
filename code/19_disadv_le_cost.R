@@ -38,6 +38,7 @@ sfx <- paste0(if (end == 2019L) "" else paste0("_to", end), who_sfx)
 fits <- readRDS(paste0("data_inter/fits_who", fit_sfx, ".rds"))
 runs <- fread(paste0("output/tables/disadv_cohorts", sfx, ".csv"))[disadvantaged == TRUE]
 ctrys <- who_ctrys; xs_core <- 1915:1995; ndraw <- 1000
+ctrys <- who_core_ctrys(fits, ctrys, xs_core)
 Lc <- cbind(1, xs_core - mean(xs_core)); M <- diag(length(xs_core)) - Lc %*% solve(crossprod(Lc), t(Lc))
 
 # temporary life expectancy over the age window (00_setup: who_age_lim),

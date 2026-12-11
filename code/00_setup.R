@@ -37,6 +37,18 @@ who_iso3 <- c(usa = "USA", france = "FRA", uk = "GBR", italy = "ITA", spain = "E
 who_report_ctrys <- c("usa", "france", "uk", "italy", "spain", "canada", "colombia", "netherlands", "belgium")
 who_ctrys <- if (Sys.getenv("WHO_CTRYS") == "all") names(who_iso3) else who_report_ctrys
 who_ctry_sfx <- if (identical(who_ctrys, who_report_ctrys)) "" else "_all"
+# countries whose all-cause fits (both sexes) observe every cohort of xs: the
+# cohort-window analyses (16, 18-21, xs = 1915-1995) need them all. leaves
+# out Ukraine (no 2013 and 2016 in the WHO file: cohort 1994 is never
+# observed with ages 20-79); the 9 report countries all pass
+who_core_ctrys <- function(fits, ctrys, xs = 1915:1995) {
+  ok <- vapply(ctrys, function(ct) all(vapply(c("m", "f"), function(sx) {
+    f <- fits[[paste(ct, sx, "all", sep = "|")]]
+    !is.null(f) && all(xs %in% (f$data$year - f$data$age))
+  }, logical(1))), logical(1))
+  if (any(!ok)) say("left out (not every cohort", min(xs), "-", max(xs), "observed):", paste(ctrys[!ok], collapse = ", "))
+  ctrys[ok]
+}
 
 # Harmonised WHO age groups: 0, 1-4, 5-9, ..., 80-84, 85+ (lower bound). The
 # ICD-9 years are coded to 85+ only (WHO age formats 01/02)

@@ -37,6 +37,7 @@ sfx <- paste0(fsfx, if (def == "ci") "_ci" else "")
 fits <- readRDS(paste0("data_inter/fits_who", fit_sfx, ".rds"))
 cs <- setdiff(who_causes, "covid"); ctrys <- who_ctrys
 xs_core <- 1915:1995; boom <- c(1946, 1964); min_len <- if (def == "ci") 3 else 5
+ctrys <- who_core_ctrys(fits, ctrys, xs_core)
 def_txt <- if (def == "above") sprintf("runs of at least %d cohorts above the 1915-1995 log-linear cohort trend", min_len) else
   sprintf("ROBUSTNESS: runs of at least %d cohorts whose pointwise 95%% confidence band lies wholly above the cohort trend", min_len)
 

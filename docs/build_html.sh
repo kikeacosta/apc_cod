@@ -13,12 +13,12 @@ MAP="
 5224b93b-4fe3 decomp_cohort.png
 2613b155-1ce1 sens_age5_distortion.png
 e08d68f2-8121 sens_age5_cohort.png
-1400fe88-cd11 disadv_curves.png
-715bfa01-1f5f disadv_map.png
-2cf6807a-4328 disadv_shares.png
-41f7e9a7-c5e9 disadv_le_cost.png
-c92f66bf-886f disadv_le_cost_runs.png
-fe47c765-927c who_decomp_cohort.png
+5ac0cdca-f816 disadv_curves.png
+cf2d1dd6-25c6 disadv_map.png
+62f35e69-1931 disadv_shares.png
+4e6479b6-b286 disadv_le_cost.png
+bf8be792-c90b disadv_le_cost_runs.png
+a7b50e42-e1f2 who_decomp_cohort.png
 "
 
 SED_ARGS=()
@@ -38,7 +38,7 @@ cat > "$OUT" <<'EOF'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cause-specific APC models of mortality: Brazil and Mexico</title>
+<title>Cause-specific APC models of mortality</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <style>

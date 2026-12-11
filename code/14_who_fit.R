@@ -103,7 +103,7 @@ print(coherence[, .(mae_sum_causes = round(100 * mean(abs(err_sum_causes)), 2),
 
 s <- rbindlist(summ)
 say("fits", nrow(s), "| not converged", sum(!s$converged))
-print(dcast(s, cause ~ country + sex, value.var = "drift", fun.aggregate = function(v) round(100 * v, 2)))
+print(dcast(s, cause ~ country + sex, value.var = "drift", fun.aggregate = function(v) round(100 * v, 2), fill = NA))
 t <- rbindlist(tests)
 print(dcast(t[test %in% c("cohort_given_AP", "period_given_AC")], test ~ ., value.var = "p_value",
             fun.aggregate = function(p) sprintf("%d of %d with p < 0.01", sum(p < 0.01), length(p))))

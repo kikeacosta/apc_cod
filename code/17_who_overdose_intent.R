@@ -95,7 +95,7 @@ rule_weights <- function(rule, v1, v2) {
   inside <- as.numeric(xs_core > v1 & xs_core < v2) / sum(xs_core > v1 & xs_core < v2)
   if (rule == "troughs") inside - 0.5 * (xs_core == v1) - 0.5 * (xs_core == v2) else as.vector(M %*% inside)
 }
-sel <- fread("output/tables/boomer_humps.csv")[hump == TRUE]
+sel <- fread(paste0("output/tables/boomer_humps", who_sfx, ".csv"))[hump == TRUE][country %in% unique(base$country)]  # ICD-10 detailed-list countries only
 bm <- rbindlist(lapply(c("A", "B"), function(v) rbindlist(lapply(seq_len(nrow(sel)), function(i) {
   h <- sel[i]
   dd <- decompose_apc(fits[[v]], h$country, h$sex, cs, "cohort")$by_cause[x %in% xs_core]

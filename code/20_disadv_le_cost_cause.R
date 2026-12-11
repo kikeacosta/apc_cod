@@ -38,6 +38,7 @@ fits <- readRDS(paste0("data_inter/fits_who", fit_sfx, ".rds"))
 runs <- fread(paste0("output/tables/disadv_cohorts", sfx, ".csv"))[disadvantaged == TRUE]
 cost_all <- fread(paste0("output/tables/disadv_le_cost", sfx, ".csv"))
 cs <- setdiff(who_causes, "covid"); ctrys <- who_ctrys; xs_core <- 1915:1995; ndraw <- 200
+ctrys <- who_core_ctrys(fits, ctrys, xs_core)
 Lc <- cbind(1, xs_core - mean(xs_core)); M <- diag(length(xs_core)) - Lc %*% solve(crossprod(Lc), t(Lc))
 n_x <- who_nx; ng <- who_ng; ng1 <- ng + 1L
 

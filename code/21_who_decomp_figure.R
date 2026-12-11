@@ -25,7 +25,7 @@ core <- c(1915, 1995)
 lab_ctry <- c(usa = "USA", canada = "Canada", uk = "UK", france = "France", netherlands = "Netherlands", belgium = "Belgium",
               italy = "Italy", spain = "Spain", colombia = "Colombia", brazil = "Brazil", mexico = "Mexico",
               japan = "Japan", russia = "Russia", argentina = "Argentina", ukraine = "Ukraine")
-lab_ctry <- lab_ctry[names(lab_ctry) %in% who_ctrys]
+lab_ctry <- lab_ctry[names(lab_ctry) %in% who_core_ctrys(fits, who_ctrys, core[1]:core[2])]
 
 res <- list()
 for (ctry in names(lab_ctry)) for (sx in c("m", "f"))

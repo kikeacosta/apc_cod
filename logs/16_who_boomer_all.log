@@ -1,0 +1,308 @@
+01:19:27 left out (not every cohort 1915 - 1995 observed): ukraine 
+        rule     country    sex  peak   cohorts   pct    lo    hi        p
+      <char>      <char> <char> <num>    <char> <num> <num> <num>    <num>
+ 1:  troughs         usa      m  1957 1946-1970   5.1   4.2   6.0  2.1e-30
+ 2:  troughs         usa      f  1960 1951-1968   3.0   2.4   3.5  9.7e-30
+ 3:  troughs      france      m  1957 1916-1994  11.6   9.4  13.7  2.1e-26
+ 4:  troughs      france      f  1959 1937-1994  18.7  16.9  20.6  4.3e-90
+ 5:  troughs          uk      m    NA     NA-NA    NA    NA    NA       NA
+ 6:  troughs          uk      f    NA     NA-NA    NA    NA    NA       NA
+ 7:  troughs       italy      m  1970 1952-1994  10.4   7.5  13.3  9.3e-13
+ 8:  troughs       italy      f  1965 1939-1994  10.1   7.6  12.5  2.9e-16
+ 9:  troughs       spain      m  1961 1916-1994  34.5  29.9  39.2  4.6e-49
+10:  troughs       spain      f  1964 1943-1994  26.5  24.0  29.0  3.5e-96
+11:  troughs      canada      m  1959 1947-1966   1.7   0.8   2.6  5.1e-05
+12:  troughs      canada      f  1956 1951-1967   1.7   1.1   2.4  2.4e-07
+13:  troughs    colombia      m  1975 1965-1994   7.3   4.1  10.5  4.8e-06
+14:  troughs    colombia      f  1950 1947-1963   0.8  -0.1   1.7  3.4e-02
+15:  troughs netherlands      m  1956 1947-1963   1.1   0.5   1.8  1.9e-04
+16:  troughs netherlands      f  1955 1921-1994   6.7   4.6   8.8  1.9e-10
+17:  troughs     belgium      m  1959 1937-1994   6.9   5.0   8.9  2.8e-12
+18:  troughs     belgium      f  1954 1937-1994  11.0   8.8  13.3  5.2e-22
+19:  troughs      brazil      m  1946 1944-1960   1.5   0.5   2.5  2.2e-03
+20:  troughs      brazil      f  1945 1925-1974   3.9   3.1   4.8  7.2e-20
+21:  troughs      mexico      m  1956 1950-1966   2.0   0.8   3.2  4.1e-04
+22:  troughs      mexico      f  1955 1916-1975  10.1   8.8  11.5  8.7e-52
+23:  troughs       japan      m  1950 1941-1966   4.1   3.2   5.0  3.6e-20
+24:  troughs       japan      f  1954 1941-1966   2.9   2.2   3.6  1.8e-15
+25:  troughs      russia      m  1953 1925-1964   5.1   2.5   7.6  4.4e-05
+26:  troughs      russia      f  1951 1948-1957   2.5   0.5   4.6  8.0e-03
+27:  troughs   argentina      m    NA     NA-NA    NA    NA    NA       NA
+28:  troughs   argentina      f  1953 1920-1978   5.2   4.2   6.3  2.6e-23
+29: crossing         usa      m    NA     NA-NA    NA    NA    NA       NA
+30: crossing         usa      f    NA     NA-NA    NA    NA    NA       NA
+31: crossing      france      m  1957 1947-1977   8.0   7.0   9.0  7.1e-60
+32: crossing      france      f  1959 1946-1979  10.7   9.8  11.6 1.1e-118
+33: crossing          uk      m    NA     NA-NA    NA    NA    NA       NA
+34: crossing          uk      f    NA     NA-NA    NA    NA    NA       NA
+35: crossing       italy      m  1970 1959-1984   5.1   3.5   6.8  6.1e-10
+36: crossing       italy      f  1965 1949-1981   4.9   3.6   6.3  1.5e-13
+37: crossing       spain      m  1961 1943-1979  17.1  15.3  18.9  3.4e-74
+38: crossing       spain      f  1964 1949-1981  13.9  12.6  15.2  1.6e-98
+39: crossing      canada      m    NA     NA-NA    NA    NA    NA       NA
+40: crossing      canada      f    NA     NA-NA    NA    NA    NA       NA
+41: crossing    colombia      m  1975 1969-1984   3.8   2.3   5.3  6.4e-07
+42: crossing    colombia      f    NA     NA-NA    NA    NA    NA       NA
+43: crossing netherlands      m    NA     NA-NA    NA    NA    NA       NA
+44: crossing netherlands      f  1955 1944-1972   6.9   5.9   7.9  8.7e-44
+45: crossing     belgium      m  1953 1948-1981   2.7   1.7   3.6  1.8e-08
+46: crossing     belgium      f  1954 1944-1976   6.5   5.4   7.7  8.2e-29
+47: crossing      brazil      m    NA     NA-NA    NA    NA    NA       NA
+48: crossing      brazil      f  1945 1936-1958   2.2   1.7   2.6  5.7e-20
+49: crossing      mexico      m  1944 1924-1960   2.1   1.7   2.5  1.5e-25
+50: crossing      mexico      f  1943 1929-1964   5.1   4.5   5.6  2.4e-67
+51: crossing       japan      m  1950 1949-1953   1.1   0.0   2.2  2.9e-02
+52: crossing       japan      f    NA     NA-NA    NA    NA    NA       NA
+53: crossing      russia      m  1953 1945-1961   2.0  -0.1   4.1  3.4e-02
+54: crossing      russia      f    NA     NA-NA    NA    NA    NA       NA
+55: crossing   argentina      m    NA     NA-NA    NA    NA    NA       NA
+56: crossing   argentina      f  1953 1943-1965   4.1   3.3   4.9  6.3e-22
+        rule     country    sex  peak   cohorts   pct    lo    hi        p
+      <char>      <char> <char> <num>    <char> <num> <num> <num>    <num>
+    peak_alt_detrend   hump
+               <int> <lgcl>
+ 1:             1957   TRUE
+ 2:             1960   TRUE
+ 3:             1957   TRUE
+ 4:             1958   TRUE
+ 5:             1975  FALSE
+ 6:             1975  FALSE
+ 7:             1969   TRUE
+ 8:             1962   TRUE
+ 9:             1960   TRUE
+10:             1962   TRUE
+11:             1975   TRUE
+12:             1940   TRUE
+13:             1940   TRUE
+14:             1940   TRUE
+15:             1975   TRUE
+16:             1955   TRUE
+17:             1952   TRUE
+18:             1954   TRUE
+19:             1947   TRUE
+20:             1945   TRUE
+21:             1958   TRUE
+22:             1956   TRUE
+23:             1951   TRUE
+24:             1954   TRUE
+25:             1975   TRUE
+26:             1975   TRUE
+27:             1942  FALSE
+28:             1953   TRUE
+29:             1957  FALSE
+30:             1960  FALSE
+31:             1957   TRUE
+32:             1958   TRUE
+33:             1975  FALSE
+34:             1975  FALSE
+35:             1969   TRUE
+36:             1962   TRUE
+37:             1960   TRUE
+38:             1962   TRUE
+39:             1975  FALSE
+40:             1940  FALSE
+41:             1940   TRUE
+42:             1940  FALSE
+43:             1975  FALSE
+44:             1955   TRUE
+45:             1952   TRUE
+46:             1954   TRUE
+47:             1947  FALSE
+48:             1945   TRUE
+49:             1958   TRUE
+50:             1956   TRUE
+51:             1951   TRUE
+52:             1954  FALSE
+53:             1975   TRUE
+54:             1975  FALSE
+55:             1942  FALSE
+56:             1953   TRUE
+    peak_alt_detrend   hump
+               <int> <lgcl>
+
+== rule: troughs | shares of the hump (%)
+Key: <cause>
+              cause argentina_f belgium_f belgium_m brazil_f brazil_m canada_f
+             <char>       <num>     <num>     <num>    <num>    <num>    <num>
+ 1:     circulatory          32        19         5       32       32        0
+ 2:        diabetes          -1         1         1        3        6       -1
+ 3:             hiv           7         2         1       -1       -5        0
+ 4:        homicide           1         4         2       -2       13        2
+ 5:     ill_defined          12        -1         0        5       -2        2
+ 6:      infectious          13         5         1       10        7        5
+ 7:           liver           2         6         6        3        9        6
+ 8:     lung_cancer           5        16         7        5        5       68
+ 9:           other          17        15        14       23        6        2
+10: other_digestive           4         5         3        4        6        2
+11:  other_external           0        21        21        6        3        2
+12: other_neoplasms           0        -6         5       -2       18      -14
+13:        overdose           0         0         7        0        0       13
+14:     respiratory          15        15         4       16        1        5
+15:         suicide          -4       -10        -2        0       -1        7
+16:           total         100       100       100      100      100      100
+17:       transport          -2         6        26       -1        4        1
+    canada_m colombia_f colombia_m france_f france_m italy_f italy_m japan_f
+       <num>      <num>      <num>    <num>    <num>   <num>   <num>   <num>
+ 1:       -5         81          2       13       -5       5       4       4
+ 2:       -2         12          1        1        1       0       0       0
+ 3:       23         -7         29        3        4      15      10       0
+ 4:       -1         23         16        2       -3       3       3       0
+ 5:       -3         -7        -27       31       21       3      10       5
+ 6:       10         18          4        3        2       5       3      -1
+ 7:        9          7          3        4        5       0       4     -10
+ 8:        6         -6          0       17       11      15     -10      23
+ 9:        6         50         51       19       11      45      35       4
+10:        4          4          4        3        0       3       1       1
+11:       14          6       -117       10       16      -2      14       1
+12:       11        -50         -6       -1        8      15     -10     105
+13:        5          0          0        1        3       0       2      -1
+14:        7        -24          3        7        3       6       1       1
+15:        5          3        -41       -7        8      -4       1     -29
+16:      100        100        100      100      100     100     100     100
+17:       11        -10        177       -5       12     -10      32      -4
+    japan_m mexico_f mexico_m netherlands_f netherlands_m russia_f russia_m
+      <num>    <num>    <num>         <num>         <num>    <num>    <num>
+ 1:      17       45        3             3           -22     1259       -2
+ 2:       1       -3      -29            -2             1      122        4
+ 3:       0       -2      -13             0            13        8       -3
+ 4:       0       -2     -115             3             4      -89       -4
+ 5:       4        3        0             3            -7      -73        7
+ 6:       4       10        8             6             9       56      -13
+ 7:       0       16       67             2            30      400      -21
+ 8:      23        1       -1            27             3      -41       28
+ 9:       4       12       31            37            37      134       17
+10:       3        9       30            -1            12     -106        1
+11:       6        2       80             7            13     -499       50
+12:      41        3        6            19            18     -798       46
+13:      -1        0       -1             2            -2        0        0
+14:      10        5       16            11            35     -165      -24
+15:       0       -1      -11           -25           -22      -44       17
+16:     100      100      100           100           100      100      100
+17:     -13       -1       28             8           -20      -64       -2
+    spain_f spain_m usa_f usa_m
+      <num>   <num> <num> <num>
+ 1:      14      10     9     1
+ 2:       0       1    -2     1
+ 3:      10       6     8    26
+ 4:       1       1     2    -8
+ 5:       3       0     3     2
+ 6:       3       2     8     9
+ 7:       3       6    11     9
+ 8:      12      13    15     2
+ 9:      12       7     5    10
+10:       3       3     3     3
+11:      11      14     8     9
+12:      13       9    -2    12
+13:       9      12    14    13
+14:       8       4     9     4
+15:       0       4     4     2
+16:     100     100   100   100
+17:      -2       9     5     6
+        country    sex sum_causes all_cause_model
+         <char> <char>      <num>           <num>
+ 1:         usa      m        7.7             5.1
+ 2:         usa      f        4.1             3.0
+ 3:      france      m       11.4            11.6
+ 4:      france      f       10.5            18.7
+ 5:       italy      m       12.2            10.4
+ 6:       italy      f        7.5            10.1
+ 7:       spain      m       31.1            34.5
+ 8:       spain      f       17.5            26.5
+ 9:      canada      m        2.9             1.7
+10:      canada      f        2.1             1.7
+11:    colombia      m       -0.8             7.3
+12:    colombia      f        0.6             0.8
+13: netherlands      m        1.2             1.1
+14: netherlands      f       11.6             6.7
+15:     belgium      m       13.6             6.9
+16:     belgium      f        9.3            11.0
+17:      brazil      m        2.0             1.5
+18:      brazil      f        7.3             3.9
+19:      mexico      m        0.4             2.0
+20:      mexico      f        7.5            10.1
+21:       japan      m        5.0             4.1
+22:       japan      f        3.2             2.9
+23:      russia      m        2.7             5.1
+24:      russia      f       -0.1             2.5
+25:   argentina      f       10.5             5.2
+        country    sex sum_causes all_cause_model
+         <char> <char>      <num>           <num>
+
+== rule: crossing | shares of the hump (%)
+Key: <cause>
+              cause argentina_f belgium_f belgium_m brazil_f colombia_m
+             <char>       <num>     <num>     <num>    <num>      <num>
+ 1:     circulatory          26         3         0       29         27
+ 2:        diabetes          -2         1         2        4          8
+ 3:             hiv          10         3         2        7        -33
+ 4:        homicide           0         1         2       -2         54
+ 5:     ill_defined          13         1         0        1        -26
+ 6:      infectious          14         4         3       11          9
+ 7:           liver           3         8        10        3          7
+ 8:     lung_cancer          11        24        14        5          8
+ 9:           other          20        12        17       23         33
+10: other_digestive           5         5         4        4         10
+11:  other_external          -1        15        26        7        -56
+12: other_neoplasms          -3         7         5       -1        -13
+13:        overdose           0        -1         1        0          3
+14:     respiratory          19        17         3       16          4
+15:         suicide          -8         2         1       -1        -21
+16:           total         100       100       100      100        100
+17:       transport          -7         0         9       -4         87
+    france_f france_m italy_f italy_m japan_m mexico_f mexico_m netherlands_f
+       <num>    <num>   <num>   <num>   <num>    <num>    <num>         <num>
+ 1:        5        4      -6       1     -12       45     -252             4
+ 2:        1        1      -1       0       1       -9      313            -1
+ 3:        5       11      29      24       0        3       50             1
+ 4:        1       -2       1       3       1      -12     -776             1
+ 5:       22       26       0      10       0        3        3             3
+ 6:        2        3       7       5       5       14      -61             3
+ 7:        7        7       2       6       4       22      764             3
+ 8:       21       13      20     -13      29        0       23            35
+ 9:       14       13      40      43       9       23      346            18
+10:        2        1       3       2       4       11      115             0
+11:        9       16      -1      13      16        4      264             5
+12:        2       -7      23     -15      70        2     -221            20
+13:        1        1      -1       2      -1        0       -7             1
+14:        6        2       5       1       7        3     -273            10
+15:        4       15      -5       1     -28       -3     -122            -3
+16:      100      100     100     100     100      100      100           100
+17:       -2       -4     -17      17      -4       -5      -66             0
+    russia_m spain_f spain_m
+       <num>   <num>   <num>
+ 1:     -536       8      13
+ 2:       54      -1       1
+ 3:       18      15      13
+ 4:       96       0       0
+ 5:      217       1       1
+ 6:     -247       4       3
+ 7:     -283       4       7
+ 8:      142      16      14
+ 9:      296      11       5
+10:       12       3       3
+11:      670       9      12
+12:      245      19       9
+13:        0       7      10
+14:     -332       5       2
+15:     -159       0       3
+16:      100     100     100
+17:      -93      -1       5
+        country    sex sum_causes all_cause_model
+         <char> <char>      <num>           <num>
+ 1:      france      m        6.7             8.0
+ 2:      france      f        7.2            10.7
+ 3:       italy      m        6.0             5.1
+ 4:       italy      f        4.3             4.9
+ 5:       spain      m       16.7            17.1
+ 6:       spain      f       10.9            13.9
+ 7:    colombia      m       -1.0             3.8
+ 8: netherlands      f        9.4             6.9
+ 9:     belgium      m        5.4             2.7
+10:     belgium      f        6.6             6.5
+11:      brazil      f        6.2             2.2
+12:      mexico      m        0.1             2.1
+13:      mexico      f        3.0             5.1
+14:       japan      m        5.8             1.1
+15:      russia      m        0.3             2.0
+16:   argentina      f        7.5             4.1
+01:19:49 boomer decomposition written 

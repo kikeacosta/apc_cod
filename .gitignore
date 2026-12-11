@@ -8,3 +8,6 @@
 .Rproj.user/
 Thumbs.db
 .DS_Store
+
+# Claude Code local state and session worktrees
+.claude/
