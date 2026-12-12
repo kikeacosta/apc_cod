@@ -1,5 +1,5 @@
-02:04:22 left out (not every cohort 1915 - 1995 observed): ukraine 
-02:04:26 composition curvature of the all-cause model (log points) 
+14:08:38 left out (not every cohort 1915 - 1995 observed): ukraine 
+14:08:43 composition curvature of the all-cause model (log points) 
         country    sex sd_all sd_comp cor_all_comp cor_net_G cor_all_G
          <char> <char>  <num>   <num>        <num>     <num>     <num>
  1:         usa      m  0.075   0.069        0.858     0.802     0.409
@@ -64,7 +64,7 @@
 28:     0.087    -0.044     0.084
     comp_1915 comp_1955 comp_1995
         <num>     <num>     <num>
-02:04:31 age-window stability of the cohort curvature (20-49 vs 50-79) 
+14:08:51 age-window stability of the cohort curvature (20-49 vs 50-79) 
          country    sex           cause   cohorts   cor sd_20_49 sd_50_79
           <char> <char>          <char>    <char> <num>    <num>    <num>
   1:         usa      m             all 1934-1965  0.93      5.5      3.0
@@ -245,4 +245,63 @@
 4: other_neoplasms       0.80               5    28             1.5
 5:     respiratory       0.62               9    28             1.6
 6:         suicide       0.68              10    28             1.6
-02:04:33 additivity checks written 
+14:08:52 residual correlation across causes: R = Var(sum) / sum of Var (1 = independent) 
+Key: <country, sex>
+        country    sex  year cohort
+         <char> <char> <num>  <num>
+ 1:   argentina      f  1.70   2.14
+ 2:   argentina      m  1.67   2.82
+ 3:     belgium      f  1.77   1.72
+ 4:     belgium      m  1.25   1.73
+ 5:      brazil      f  2.00   2.06
+ 6:      brazil      m  1.48   2.22
+ 7:      canada      f  1.50   1.04
+ 8:      canada      m  1.34   1.19
+ 9:    colombia      f  1.75   1.53
+10:    colombia      m  0.73   1.49
+11:      france      f  2.38   3.01
+12:      france      m  1.95   2.99
+13:       italy      f  3.17   2.97
+14:       italy      m  2.72   2.72
+15:       japan      f  2.05   2.51
+16:       japan      m  1.90   2.64
+17:      mexico      f  1.94   3.49
+18:      mexico      m  1.31   3.06
+19: netherlands      f  1.47   1.24
+20: netherlands      m  1.58   1.28
+21:      russia      f  2.44   1.96
+22:      russia      m  3.96   3.41
+23:       spain      f  1.92   2.11
+24:       spain      m  1.94   1.96
+25:          uk      f  1.27   1.11
+26:          uk      m  1.52   1.62
+27:         usa      f  2.82   2.46
+28:         usa      m  2.54   2.04
+        country    sex  year cohort
+         <char> <char> <num>  <num>
+       by median_R min_R max_R
+   <char>    <num> <num> <num>
+1:   year     1.84  0.73  3.96
+2: cohort     2.08  1.04  3.49
+       by          cause1      cause2 median_r
+   <char>          <char>      <char>    <num>
+1: cohort     respiratory         hiv    -0.06
+2: cohort     respiratory    homicide    -0.04
+3: cohort        homicide         hiv    -0.03
+4: cohort        overdose       other    -0.03
+5:   year        overdose ill_defined    -0.16
+6:   year other_neoplasms ill_defined    -0.13
+7:   year  other_external    homicide    -0.13
+8:   year     lung_cancer ill_defined    -0.11
+       by          cause1      cause2 median_r
+   <char>          <char>      <char>    <num>
+1: cohort     respiratory circulatory     0.44
+2: cohort           other circulatory     0.31
+3: cohort other_digestive circulatory     0.30
+4: cohort other_neoplasms circulatory     0.28
+5:   year     respiratory circulatory     0.57
+6:   year           other circulatory     0.40
+7:   year other_digestive circulatory     0.35
+8:   year           other    diabetes     0.32
+14:08:52 runs with p < 0.05 (of 55): SE x1 53 | x sqrt(R) 53 | x sqrt(3) 51 
+14:08:54 additivity checks written 

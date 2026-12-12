@@ -1,4 +1,4 @@
-01:56:44 composition curvature of the all-cause model (log points) 
+14:08:41 composition curvature of the all-cause model (log points) 
         country    sex sd_all sd_comp cor_all_comp cor_net_G cor_all_G
          <char> <char>  <num>   <num>        <num>     <num>     <num>
  1:         usa      m  0.075   0.069        0.858     0.802     0.409
@@ -39,7 +39,7 @@
 16:     0.038    -0.011     0.038
 17:     0.062    -0.052     0.024
 18:     0.019     0.001    -0.021
-01:56:48 age-window stability of the cohort curvature (20-49 vs 50-79) 
+14:08:45 age-window stability of the cohort curvature (20-49 vs 50-79) 
          country    sex           cause   cohorts   cor sd_20_49 sd_50_79
           <char> <char>          <char>    <char> <num>    <num>    <num>
   1:         usa      m             all 1934-1965  0.93      5.5      3.0
@@ -160,4 +160,51 @@
 4: other_neoplasms       0.83               3    18             1.5
 5:     respiratory       0.68               5    18             1.7
 6:         suicide       0.77               4    18             1.6
-01:56:49 additivity checks written 
+14:08:46 residual correlation across causes: R = Var(sum) / sum of Var (1 = independent) 
+Key: <country, sex>
+        country    sex  year cohort
+         <char> <char> <num>  <num>
+ 1:     belgium      f  1.77   1.72
+ 2:     belgium      m  1.25   1.73
+ 3:      canada      f  1.50   1.04
+ 4:      canada      m  1.34   1.19
+ 5:    colombia      f  1.75   1.53
+ 6:    colombia      m  0.73   1.49
+ 7:      france      f  2.38   3.01
+ 8:      france      m  1.95   2.99
+ 9:       italy      f  3.17   2.97
+10:       italy      m  2.72   2.72
+11: netherlands      f  1.47   1.24
+12: netherlands      m  1.58   1.28
+13:       spain      f  1.92   2.11
+14:       spain      m  1.94   1.96
+15:          uk      f  1.27   1.11
+16:          uk      m  1.52   1.62
+17:         usa      f  2.82   2.46
+18:         usa      m  2.54   2.04
+       by median_R min_R max_R
+   <char>    <num> <num> <num>
+1:   year     1.76  0.73  3.17
+2: cohort     1.73  1.04  3.01
+       by          cause1          cause2 median_r
+   <char>          <char>          <char>    <num>
+1: cohort     respiratory             hiv    -0.08
+2: cohort        overdose other_digestive    -0.06
+3: cohort     respiratory        homicide    -0.06
+4: cohort         suicide     ill_defined    -0.06
+5:   year  other_external        homicide    -0.18
+6:   year        overdose     ill_defined    -0.17
+7:   year     lung_cancer      infectious    -0.16
+8:   year other_neoplasms     ill_defined    -0.14
+       by          cause1      cause2 median_r
+   <char>          <char>      <char>    <num>
+1: cohort     respiratory circulatory     0.39
+2: cohort           other circulatory     0.29
+3: cohort other_neoplasms circulatory     0.25
+4: cohort     respiratory       other     0.23
+5:   year     respiratory circulatory     0.56
+6:   year           other circulatory     0.37
+7:   year other_neoplasms       other     0.32
+8:   year other_neoplasms circulatory     0.32
+14:08:46 runs with p < 0.05 (of 33): SE x1 32 | x sqrt(R) 32 | x sqrt(3) 30 
+14:08:51 additivity checks written 

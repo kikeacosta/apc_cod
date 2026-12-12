@@ -1,5 +1,5 @@
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# 22. Two checks of the additive (log-linear) APC structure, WHO countries
+# 22. Three checks of the additive (log-linear) APC structure, WHO countries
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # (1) composition curvature. Every cause model keeps its age, drift and
 #     period curvature but loses its cohort curvature; their fitted deaths
@@ -18,10 +18,14 @@
 #     (about 1932-1967): correlation and the SD of each curve. Low
 #     correlation or very different amplitude = age-specific period (or
 #     cohort) change that the additive model expresses as cohort curvature
+# (3) cross-cause residual correlation. The G draws treat the cause models as
+#     independent; residuals summed by year and by cohort test that
+#     (R = Var of the summed errors / sum of their variances)
 # run     Rscript code/22_additivity_checks.R    (fits of 14, to 2019)
 # output  output/tables/additivity_composition<sfx>.csv (curves),
 #         additivity_composition_summary<sfx>.csv,
-#         additivity_agewindow<sfx>.csv; figures/additivity_composition<sfx>.png
+#         additivity_agewindow<sfx>.csv, additivity_crosscause{,_pairs}<sfx>.csv;
+#         figures/additivity_composition<sfx>.png
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 rm(list = ls()); source("code/00_setup.R"); source("code/apc_functions.R"); source("code/decomp_functions.R")
 stopifnot(identical(who_age_lim, c(20L, 80L)))
@@ -73,6 +77,45 @@ say("age-window stability of the cohort curvature (20-49 vs 50-79)")
 print(win[, .(country, sex, cause, cohorts, cor = round(cor, 2), sd_20_49 = round(100 * sd_20_49, 1), sd_50_79 = round(100 * sd_50_79, 1))], nrows = 200)
 print(win[, .(median_cor = round(median(cor), 2), n_cor_below_0.5 = sum(cor < 0.5), n = .N,
               median_sd_ratio = round(median(pmax(sd_20_49, sd_50_79) / pmin(sd_20_49, sd_50_79)), 1)), by = cause])
+
+# ---- (3) residual correlation across causes ----------------------------------------------
+# e_k = observed - fitted deaths of cause k, summed over a year or a cohort.
+# R = Var(sum_k e_k) / sum_k Var(e_k): 1 if the cause models' errors are
+# independent (as the G draws of decomp_functions assume), < 1 if deaths move
+# between causes (coding transfers), > 1 if shocks are shared. sqrt(R) by
+# cohort approximates how much the SEs of G are understated
+res <- rbindlist(lapply(ctrys, function(ctry) rbindlist(lapply(c("m", "f"), function(sx) rbindlist(lapply(cs, function(k) {
+  f <- fits[[paste(ctry, sx, k, sep = "|")]]
+  if (is.null(f) || isTRUE(f$zero)) return(NULL)
+  f$data[, .(country = ctry, sex = sx, cause = k, year, cohort = year - age, e = deaths - fitted, fitted)]
+}))))))
+xc <- rbindlist(lapply(c("year", "cohort"), function(by) {
+  agg <- res[, .(e = sum(e), fit = sum(fitted)), by = c("country", "sex", "cause", by)]
+  agg[, .(by = by, R = var(tapply(e, get(by), sum)) / sum(tapply(e, cause, var))), by = .(country, sex)]
+}))
+xp <- rbindlist(lapply(c("year", "cohort"), function(by) {
+  agg <- res[, .(z = sum(e) / sqrt(sum(fitted))), by = c("country", "sex", "cause", by)]
+  agg[, {w <- dcast(.SD, as.formula(paste(by, "~ cause")), value.var = "z"); m <- as.matrix(w[, -1])
+         m <- m[, colSums(!is.na(m)) > 5, drop = FALSE]; cc <- cor(m, use = "pairwise.complete.obs")
+         cc[upper.tri(cc, TRUE)] <- NA; d <- as.data.table(as.table(cc))[!is.na(N)]
+         setnames(d, c("cause1", "cause2", "r")); d[, by := by]}, by = .(country, sex)]
+}))
+fwrite(xc, paste0("output/tables/additivity_crosscause", sfx, ".csv"))
+fwrite(xp, paste0("output/tables/additivity_crosscause_pairs", sfx, ".csv"))
+say("residual correlation across causes: R = Var(sum) / sum of Var (1 = independent)")
+print(dcast(xc, country + sex ~ by, value.var = "R")[, .(country, sex, year = round(year, 2), cohort = round(cohort, 2))], nrows = 200)
+print(xc[, .(median_R = round(median(R), 2), min_R = round(min(R), 2), max_R = round(max(R), 2)), by = by])
+pp <- xp[, .(median_r = median(r)), by = .(by, cause1, cause2)]
+print(pp[order(by, median_r), head(.SD, 4), by = by][, median_r := round(median_r, 2)])
+print(pp[order(by, -median_r), head(.SD, 4), by = by][, median_r := round(median_r, 2)])
+# effect on the disadvantaged runs (18): SEs scaled by sqrt(R by cohort), and by sqrt(3)
+rf <- paste0("output/tables/disadv_cohorts", sfx, ".csv")
+if (file.exists(rf)) {
+  ru <- merge(fread(rf), xc[by == "cohort", .(country, sex, R)], by = c("country", "sex"))
+  say(sprintf("runs with p < 0.05 (of %d): SE x1 %d | x sqrt(R) %d | x sqrt(3) %d", nrow(ru),
+              sum(pnorm(-ru$excess / ru$se) < 0.05), sum(pnorm(-ru$excess / (ru$se * sqrt(ru$R))) < 0.05),
+              sum(pnorm(-ru$excess / (ru$se * sqrt(3))) < 0.05)))
+}
 
 # ---- figure -----------------------------------------------------------------------------
 lab_ctry <- c(usa = "USA", canada = "Canada", uk = "UK", france = "France", netherlands = "Netherlands", belgium = "Belgium",
