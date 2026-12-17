@@ -4,7 +4,8 @@
 #     populations, with the cause shares of their boom-era disadvantaged run
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # top row    the detrended cohort curvature G (line) and the cause
-#            contributions that add up to it (bars), cohorts 1915-1995
+#            contributions that add up to it (bars; negative ones, causes
+#            that offset it, at half opacity), cohorts 1915-1995
 #            (output/tables/who_decomp_cohort_*.csv, written by 21)
 # bottom row the shares of the causes that add to the excess of the
 #            boom-era disadvantaged run (shaded above), from 18
@@ -37,7 +38,9 @@ th <- theme_minimal(base_size = 7) +
 # (a) curvature split into causes
 pa <- ggplot() +
   geom_rect(data = runs, aes(xmin = first - 0.5, xmax = last + 0.5, ymin = -Inf, ymax = Inf), fill = "#ececec") +
-  geom_col(data = g, aes(x, 100 * kappa_dt, fill = group), width = 1, colour = NA) +
+  # negative contributions (causes that offset the curvature) drawn lighter
+  geom_col(data = g, aes(x, 100 * kappa_dt, fill = group, alpha = kappa_dt < 0), width = 1, colour = NA) +
+  scale_alpha_manual(values = c(`FALSE` = 1, `TRUE` = 0.5), guide = "none") +
   geom_hline(yintercept = 0, linewidth = 0.25, colour = ink2) +
   geom_line(data = tt, aes(x, 100 * G_dt), linewidth = 0.45, colour = ink) +
   geom_text(data = runs, aes(x = (first + last) / 2, y = Inf, label = rr_lab), vjust = 1.15, size = 2.1,
