@@ -36,7 +36,10 @@
 # check  all_cause_model = the same excess on the all-cause model's own
 #        curvature; consistent = sum of causes > 0 (95 %) and within x2 of
 #        all_cause_model (with "causes": whether the all-cause model agrees)
-# run   Rscript code/18_who_disadvantaged.R [2024]  (2024: fits to 2022-24)
+# run    Rscript code/18_who_disadvantaged.R [2019|2024] [above|ci] [ols|ivar]
+#        2024: fits to 2022-24. ci: runs whose pointwise 95 % band is above
+#        the trend. ivar: SENSITIVITY, the reference trend is fitted by WLS,
+#        weight 1/SE^2 per cohort (suffix _ivar). figure 21 stays OLS-detrended
 # output output/tables/disadv_cohorts<sfx>.csv, disadv_by_cause<sfx>.csv,
 #        disadv_shares<sfx>.csv; figures/disadv_curves<sfx>.png,
 #        disadv_map<sfx>.png, disadv_shares<sfx>.png
@@ -45,9 +48,10 @@ rm(list = ls()); source("code/00_setup.R"); source("code/apc_functions.R"); sour
 set.seed(1946)
 args <- commandArgs(TRUE); end <- if (length(args) && args[1] != "2019") as.integer(args[1]) else 2019L
 def <- if (length(args) >= 2) args[2] else "above"; stopifnot(def %in% c("above", "ci"))
+wt <- if (length(args) >= 3) args[3] else "ols"; stopifnot(wt %in% c("ols", "ivar"))
 fit_sfx <- paste0(if (end == 2019L) "" else paste0("_to", end), who_age_sfx)
 fsfx <- paste0(if (end == 2019L) "" else paste0("_to", end), who_sfx)
-sfx <- paste0(fsfx, if (def == "ci") "_ci" else "", who_tgt_sfx)
+sfx <- paste0(fsfx, if (def == "ci") "_ci" else "", who_tgt_sfx, if (wt == "ivar") "_ivar" else "")
 tgt_causes <- who_target == "causes"
 fits <- readRDS(paste0("data_inter/fits_who", fit_sfx, ".rds"))
 cs <- setdiff(who_causes, "covid"); ctrys <- who_ctrys
@@ -55,11 +59,24 @@ xs_core <- 1915:1995; boom <- c(1946, 1964); min_len <- if (def == "ci") 3 else 
 ctrys <- who_core_ctrys(fits, ctrys, xs_core)
 def_txt <- if (def == "above") sprintf("runs of at least %d cohorts above the 1915-1995 log-linear cohort trend", min_len) else
   sprintf("ROBUSTNESS: runs of at least %d cohorts whose pointwise 95%% confidence band lies wholly above the cohort trend", min_len)
+if (wt == "ivar") def_txt <- paste0(def_txt, " (trend weighted by 1/SE^2 of each cohort)")
 
 Lc <- cbind(1, xs_core - mean(xs_core)); M <- diag(length(xs_core)) - Lc %*% solve(crossprod(Lc), t(Lc))
-run_weights <- function(v1, v2) {
+# ivar: the reference trend is fitted by weighted least squares, weight
+# 1 / SE^2 of each cohort's (OLS-detrended) all-cause curvature, so the badly
+# measured edge cohorts (seen at few ages) barely tilt it. one projection per
+# country x sex, shared by the all-cause and the sum-of-causes curves.
+# M_w = I - L (L'WL)^-1 L'W is not symmetric: run means use t(M_w)
+Ms <- list()
+for (ctry in ctrys) for (sx in c("m", "f")) Ms[[paste(ctry, sx)]] <- if (wt == "ols") M else {
+  f <- fits[[paste(ctry, sx, "all", sep = "|")]]; ic <- which(f$block == "C")
+  A0 <- M %*% f$bases$C[match(xs_core, f$spec$cohort_grid), , drop = FALSE]
+  w <- 1 / rowSums((A0 %*% f$vcov[ic, ic]) * A0)
+  diag(length(xs_core)) - Lc %*% solve(crossprod(Lc, w * Lc), t(w * Lc))
+}
+run_weights <- function(v1, v2, Mx = M) {
   inside <- as.numeric(xs_core > v1 & xs_core < v2) / sum(xs_core > v1 & xs_core < v2)
-  as.vector(M %*% inside)
+  as.vector(crossprod(Mx, inside))
 }
 curv_core <- function(f) {
   C <- as.vector(f$bases$C %*% f$coef[f$block == "C"]); C[match(xs_core, f$spec$cohort_grid)]
@@ -72,7 +89,7 @@ for (ctry in ctrys) for (sx in c("m", "f")) setups[[paste(ctry, sx)]] <- cohort_
 
 # ---- 1. runs above the reference -------------------------------------------------
 runs <- rbindlist(lapply(ctrys, function(ctry) rbindlist(lapply(c("m", "f"), function(sx) {
-  f <- fits[[paste(ctry, sx, "all", sep = "|")]]; su <- setups[[paste(ctry, sx)]]
+  f <- fits[[paste(ctry, sx, "all", sep = "|")]]; su <- setups[[paste(ctry, sx)]]; M <- Ms[[paste(ctry, sx)]]
   ic <- which(f$block == "C"); Bc <- f$bases$C[match(xs_core, f$spec$cohort_grid), , drop = FALSE]
   A <- M %*% Bc
   if (tgt_causes) {
@@ -87,7 +104,7 @@ runs <- rbindlist(lapply(ctrys, function(ctry) rbindlist(lapply(c("m", "f"), fun
   rbindlist(lapply(k, function(j) {
     lo <- max(s[j] - 1, 1); hi <- min(e[j] + 1, n)
     v1 <- xs_core[lo] - (s[j] == 1); v2 <- xs_core[hi] + (e[j] == n)   # open run: bound just outside the window
-    wv <- run_weights(v1, v2); a <- as.vector(wv %*% Bc)
+    wv <- run_weights(v1, v2, M); a <- as.vector(wv %*% Bc)
     est_all <- sum(a * f$coef[ic])
     if (tgt_causes) {
       est <- sum(wv * su$G_est); se <- sd(as.vector(wv %*% su$G_sims))
@@ -112,7 +129,7 @@ print(runs[, .(country, sex, cohorts = paste0(first, "-", last), open, peak, pct
 sel <- runs[disadvantaged == TRUE]
 split <- rbindlist(lapply(seq_len(nrow(sel)), function(i) {
   h <- sel[i]; su <- setups[[paste(h$country, h$sex)]]
-  wv <- run_weights(h$v1, h$v2)
+  wv <- run_weights(h$v1, h$v2, Ms[[paste(h$country, h$sex)]])
   pt <- as.vector(wv %*% su$k_est)
   sm <- sapply(su$k_sims, function(k) as.vector(wv %*% k)); sm <- rbind(sm, colSums(sm))
   data.table(id = h$id, country = h$country, sex = h$sex, first = h$first, last = h$last, type = h$type, all_cause_model = h$all_cause_model,
@@ -150,7 +167,7 @@ status <- function(d) d[, status := factor(fifelse(disadvantaged, "Disadvantaged
                                            c("Disadvantaged (p < 0.05)", "Above trend, not significant"))]
 
 cv <- rbindlist(lapply(ctrys, function(ctry) rbindlist(lapply(c("m", "f"), function(sx) {
-  f <- fits[[paste(ctry, sx, "all", sep = "|")]]; ic <- which(f$block == "C")
+  f <- fits[[paste(ctry, sx, "all", sep = "|")]]; ic <- which(f$block == "C"); M <- Ms[[paste(ctry, sx)]]
   A <- M %*% f$bases$C[match(xs_core, f$spec$cohort_grid), , drop = FALSE]
   all_dt <- as.vector(A %*% f$coef[ic]); su <- setups[[paste(ctry, sx)]]
   if (tgt_causes) data.table(country = ctry, sex = sx, x = xs_core, C_dt = as.vector(M %*% su$G_est),

@@ -1,0 +1,331 @@
+country,sex,first,last,type,consistent,group,share_pct
+colombia,m,1969,1983,post-boom,FALSE,Circulatory & diabetes,0
+colombia,m,1969,1983,post-boom,FALSE,Lung cancer,0
+colombia,m,1969,1983,post-boom,FALSE,Other neoplasms,2
+colombia,m,1969,1983,post-boom,FALSE,Liver (cirrhosis),0
+colombia,m,1969,1983,post-boom,FALSE,Drug overdose,0
+colombia,m,1969,1983,post-boom,FALSE,Suicide,11.4
+colombia,m,1969,1983,post-boom,FALSE,Homicide,0
+colombia,m,1969,1983,post-boom,FALSE,Transport & other external,38
+colombia,m,1969,1983,post-boom,FALSE,HIV/AIDS,37
+colombia,m,1969,1983,post-boom,FALSE,Other infectious & respiratory,0
+colombia,m,1969,1983,post-boom,FALSE,"Other (incl. other digestive, ill-defined)",11.7
+colombia,m,1927,1942,pre-boom,TRUE,Circulatory & diabetes,39.4
+colombia,m,1927,1942,pre-boom,TRUE,Lung cancer,4.8
+colombia,m,1927,1942,pre-boom,TRUE,Other neoplasms,9.7
+colombia,m,1927,1942,pre-boom,TRUE,Liver (cirrhosis),2.2
+colombia,m,1927,1942,pre-boom,TRUE,Drug overdose,0
+colombia,m,1927,1942,pre-boom,TRUE,Suicide,0.2
+colombia,m,1927,1942,pre-boom,TRUE,Homicide,13.6
+colombia,m,1927,1942,pre-boom,TRUE,Transport & other external,4.9
+colombia,m,1927,1942,pre-boom,TRUE,HIV/AIDS,0
+colombia,m,1927,1942,pre-boom,TRUE,Other infectious & respiratory,11.1
+colombia,m,1927,1942,pre-boom,TRUE,"Other (incl. other digestive, ill-defined)",14.1
+colombia,f,1976,1995,post-boom,FALSE,Circulatory & diabetes,6
+colombia,f,1976,1995,post-boom,FALSE,Lung cancer,0
+colombia,f,1976,1995,post-boom,FALSE,Other neoplasms,40.4
+colombia,f,1976,1995,post-boom,FALSE,Liver (cirrhosis),0
+colombia,f,1976,1995,post-boom,FALSE,Drug overdose,0.9
+colombia,f,1976,1995,post-boom,FALSE,Suicide,0
+colombia,f,1976,1995,post-boom,FALSE,Homicide,18.3
+colombia,f,1976,1995,post-boom,FALSE,Transport & other external,14.7
+colombia,f,1976,1995,post-boom,FALSE,HIV/AIDS,0
+colombia,f,1976,1995,post-boom,FALSE,Other infectious & respiratory,3.8
+colombia,f,1976,1995,post-boom,FALSE,"Other (incl. other digestive, ill-defined)",15.9
+colombia,f,1927,1941,pre-boom,TRUE,Circulatory & diabetes,46.6
+colombia,f,1927,1941,pre-boom,TRUE,Lung cancer,3.5
+colombia,f,1927,1941,pre-boom,TRUE,Other neoplasms,19.3
+colombia,f,1927,1941,pre-boom,TRUE,Liver (cirrhosis),1.4
+colombia,f,1927,1941,pre-boom,TRUE,Drug overdose,0.1
+colombia,f,1927,1941,pre-boom,TRUE,Suicide,0
+colombia,f,1927,1941,pre-boom,TRUE,Homicide,2.1
+colombia,f,1927,1941,pre-boom,TRUE,Transport & other external,2.7
+colombia,f,1927,1941,pre-boom,TRUE,HIV/AIDS,0
+colombia,f,1927,1941,pre-boom,TRUE,Other infectious & respiratory,14.7
+colombia,f,1927,1941,pre-boom,TRUE,"Other (incl. other digestive, ill-defined)",9.5
+spain,m,1942,1980,boom-era,TRUE,Circulatory & diabetes,14
+spain,m,1942,1980,boom-era,TRUE,Lung cancer,14.2
+spain,m,1942,1980,boom-era,TRUE,Other neoplasms,8.6
+spain,m,1942,1980,boom-era,TRUE,Liver (cirrhosis),8.1
+spain,m,1942,1980,boom-era,TRUE,Drug overdose,8.3
+spain,m,1942,1980,boom-era,TRUE,Suicide,2
+spain,m,1942,1980,boom-era,TRUE,Homicide,0.2
+spain,m,1942,1980,boom-era,TRUE,Transport & other external,13.7
+spain,m,1942,1980,boom-era,TRUE,HIV/AIDS,17.4
+spain,m,1942,1980,boom-era,TRUE,Other infectious & respiratory,4.6
+spain,m,1942,1980,boom-era,TRUE,"Other (incl. other digestive, ill-defined)",9.2
+spain,f,1949,1980,boom-era,TRUE,Circulatory & diabetes,7.3
+spain,f,1949,1980,boom-era,TRUE,Lung cancer,18.6
+spain,f,1949,1980,boom-era,TRUE,Other neoplasms,21.2
+spain,f,1949,1980,boom-era,TRUE,Liver (cirrhosis),4.9
+spain,f,1949,1980,boom-era,TRUE,Drug overdose,4.8
+spain,f,1949,1980,boom-era,TRUE,Suicide,1
+spain,f,1949,1980,boom-era,TRUE,Homicide,0
+spain,f,1949,1980,boom-era,TRUE,Transport & other external,5.7
+spain,f,1949,1980,boom-era,TRUE,HIV/AIDS,18.2
+spain,f,1949,1980,boom-era,TRUE,Other infectious & respiratory,7.4
+spain,f,1949,1980,boom-era,TRUE,"Other (incl. other digestive, ill-defined)",11
+italy,m,1959,1982,partly boom-era,TRUE,Circulatory & diabetes,0.7
+italy,m,1959,1982,partly boom-era,TRUE,Lung cancer,0
+italy,m,1959,1982,partly boom-era,TRUE,Other neoplasms,0
+italy,m,1959,1982,partly boom-era,TRUE,Liver (cirrhosis),9.1
+italy,m,1959,1982,partly boom-era,TRUE,Drug overdose,0
+italy,m,1959,1982,partly boom-era,TRUE,Suicide,0.2
+italy,m,1959,1982,partly boom-era,TRUE,Homicide,1.3
+italy,m,1959,1982,partly boom-era,TRUE,Transport & other external,5.9
+italy,m,1959,1982,partly boom-era,TRUE,HIV/AIDS,36.7
+italy,m,1959,1982,partly boom-era,TRUE,Other infectious & respiratory,4.9
+italy,m,1959,1982,partly boom-era,TRUE,"Other (incl. other digestive, ill-defined)",41.3
+italy,m,1921,1934,pre-boom,TRUE,Circulatory & diabetes,42.7
+italy,m,1921,1934,pre-boom,TRUE,Lung cancer,4.7
+italy,m,1921,1934,pre-boom,TRUE,Other neoplasms,10
+italy,m,1921,1934,pre-boom,TRUE,Liver (cirrhosis),0
+italy,m,1921,1934,pre-boom,TRUE,Drug overdose,1.1
+italy,m,1921,1934,pre-boom,TRUE,Suicide,4.9
+italy,m,1921,1934,pre-boom,TRUE,Homicide,0
+italy,m,1921,1934,pre-boom,TRUE,Transport & other external,21.2
+italy,m,1921,1934,pre-boom,TRUE,HIV/AIDS,0
+italy,m,1921,1934,pre-boom,TRUE,Other infectious & respiratory,10.8
+italy,m,1921,1934,pre-boom,TRUE,"Other (incl. other digestive, ill-defined)",4.6
+italy,f,1948,1980,boom-era,TRUE,Circulatory & diabetes,0
+italy,f,1948,1980,boom-era,TRUE,Lung cancer,18.6
+italy,f,1948,1980,boom-era,TRUE,Other neoplasms,21.2
+italy,f,1948,1980,boom-era,TRUE,Liver (cirrhosis),2.5
+italy,f,1948,1980,boom-era,TRUE,Drug overdose,0
+italy,f,1948,1980,boom-era,TRUE,Suicide,0
+italy,f,1948,1980,boom-era,TRUE,Homicide,0
+italy,f,1948,1980,boom-era,TRUE,Transport & other external,0
+italy,f,1948,1980,boom-era,TRUE,HIV/AIDS,27.2
+italy,f,1948,1980,boom-era,TRUE,Other infectious & respiratory,7.2
+italy,f,1948,1980,boom-era,TRUE,"Other (incl. other digestive, ill-defined)",23.3
+italy,f,1921,1928,pre-boom,FALSE,Circulatory & diabetes,72.8
+italy,f,1921,1928,pre-boom,FALSE,Lung cancer,0
+italy,f,1921,1928,pre-boom,FALSE,Other neoplasms,0
+italy,f,1921,1928,pre-boom,FALSE,Liver (cirrhosis),0
+italy,f,1921,1928,pre-boom,FALSE,Drug overdose,0.1
+italy,f,1921,1928,pre-boom,FALSE,Suicide,5.4
+italy,f,1921,1928,pre-boom,FALSE,Homicide,0.6
+italy,f,1921,1928,pre-boom,FALSE,Transport & other external,15.6
+italy,f,1921,1928,pre-boom,FALSE,HIV/AIDS,0
+italy,f,1921,1928,pre-boom,FALSE,Other infectious & respiratory,0
+italy,f,1921,1928,pre-boom,FALSE,"Other (incl. other digestive, ill-defined)",5.6
+belgium,m,1947,1981,boom-era,TRUE,Circulatory & diabetes,1.8
+belgium,m,1947,1981,boom-era,TRUE,Lung cancer,17.4
+belgium,m,1947,1981,boom-era,TRUE,Other neoplasms,7.9
+belgium,m,1947,1981,boom-era,TRUE,Liver (cirrhosis),13.1
+belgium,m,1947,1981,boom-era,TRUE,Drug overdose,0
+belgium,m,1947,1981,boom-era,TRUE,Suicide,3.9
+belgium,m,1947,1981,boom-era,TRUE,Homicide,0.6
+belgium,m,1947,1981,boom-era,TRUE,Transport & other external,23.4
+belgium,m,1947,1981,boom-era,TRUE,HIV/AIDS,3.1
+belgium,m,1947,1981,boom-era,TRUE,Other infectious & respiratory,6.8
+belgium,m,1947,1981,boom-era,TRUE,"Other (incl. other digestive, ill-defined)",22
+belgium,m,1915,1928,pre-boom,FALSE,Circulatory & diabetes,41.4
+belgium,m,1915,1928,pre-boom,FALSE,Lung cancer,0
+belgium,m,1915,1928,pre-boom,FALSE,Other neoplasms,0
+belgium,m,1915,1928,pre-boom,FALSE,Liver (cirrhosis),0
+belgium,m,1915,1928,pre-boom,FALSE,Drug overdose,9.6
+belgium,m,1915,1928,pre-boom,FALSE,Suicide,15.5
+belgium,m,1915,1928,pre-boom,FALSE,Homicide,1
+belgium,m,1915,1928,pre-boom,FALSE,Transport & other external,21.1
+belgium,m,1915,1928,pre-boom,FALSE,HIV/AIDS,0
+belgium,m,1915,1928,pre-boom,FALSE,Other infectious & respiratory,1.8
+belgium,m,1915,1928,pre-boom,FALSE,"Other (incl. other digestive, ill-defined)",9.6
+belgium,f,1943,1978,boom-era,TRUE,Circulatory & diabetes,5.1
+belgium,f,1943,1978,boom-era,TRUE,Lung cancer,23.8
+belgium,f,1943,1978,boom-era,TRUE,Other neoplasms,6.3
+belgium,f,1943,1978,boom-era,TRUE,Liver (cirrhosis),7.8
+belgium,f,1943,1978,boom-era,TRUE,Drug overdose,0
+belgium,f,1943,1978,boom-era,TRUE,Suicide,6.7
+belgium,f,1943,1978,boom-era,TRUE,Homicide,0
+belgium,f,1943,1978,boom-era,TRUE,Transport & other external,12.6
+belgium,f,1943,1978,boom-era,TRUE,HIV/AIDS,2.7
+belgium,f,1943,1978,boom-era,TRUE,Other infectious & respiratory,18.3
+belgium,f,1943,1978,boom-era,TRUE,"Other (incl. other digestive, ill-defined)",16.8
+netherlands,m,1979,1995,post-boom,FALSE,Circulatory & diabetes,69
+netherlands,m,1979,1995,post-boom,FALSE,Lung cancer,7.1
+netherlands,m,1979,1995,post-boom,FALSE,Other neoplasms,0
+netherlands,m,1979,1995,post-boom,FALSE,Liver (cirrhosis),0
+netherlands,m,1979,1995,post-boom,FALSE,Drug overdose,0
+netherlands,m,1979,1995,post-boom,FALSE,Suicide,22.6
+netherlands,m,1979,1995,post-boom,FALSE,Homicide,1.3
+netherlands,m,1979,1995,post-boom,FALSE,Transport & other external,0
+netherlands,m,1979,1995,post-boom,FALSE,HIV/AIDS,0
+netherlands,m,1979,1995,post-boom,FALSE,Other infectious & respiratory,0
+netherlands,m,1979,1995,post-boom,FALSE,"Other (incl. other digestive, ill-defined)",0
+netherlands,m,1915,1934,pre-boom,FALSE,Circulatory & diabetes,66.5
+netherlands,m,1915,1934,pre-boom,FALSE,Lung cancer,2.2
+netherlands,m,1915,1934,pre-boom,FALSE,Other neoplasms,0
+netherlands,m,1915,1934,pre-boom,FALSE,Liver (cirrhosis),0
+netherlands,m,1915,1934,pre-boom,FALSE,Drug overdose,0
+netherlands,m,1915,1934,pre-boom,FALSE,Suicide,4.2
+netherlands,m,1915,1934,pre-boom,FALSE,Homicide,0.4
+netherlands,m,1915,1934,pre-boom,FALSE,Transport & other external,9.3
+netherlands,m,1915,1934,pre-boom,FALSE,HIV/AIDS,0
+netherlands,m,1915,1934,pre-boom,FALSE,Other infectious & respiratory,16.3
+netherlands,m,1915,1934,pre-boom,FALSE,"Other (incl. other digestive, ill-defined)",1
+netherlands,f,1943,1975,boom-era,TRUE,Circulatory & diabetes,5.2
+netherlands,f,1943,1975,boom-era,TRUE,Lung cancer,33.3
+netherlands,f,1943,1975,boom-era,TRUE,Other neoplasms,18.3
+netherlands,f,1943,1975,boom-era,TRUE,Liver (cirrhosis),3
+netherlands,f,1943,1975,boom-era,TRUE,Drug overdose,0.3
+netherlands,f,1943,1975,boom-era,TRUE,Suicide,1.6
+netherlands,f,1943,1975,boom-era,TRUE,Homicide,1.2
+netherlands,f,1943,1975,boom-era,TRUE,Transport & other external,4.2
+netherlands,f,1943,1975,boom-era,TRUE,HIV/AIDS,1.3
+netherlands,f,1943,1975,boom-era,TRUE,Other infectious & respiratory,12.8
+netherlands,f,1943,1975,boom-era,TRUE,"Other (incl. other digestive, ill-defined)",18.8
+france,m,1946,1979,boom-era,TRUE,Circulatory & diabetes,4.1
+france,m,1946,1979,boom-era,TRUE,Lung cancer,11.5
+france,m,1946,1979,boom-era,TRUE,Other neoplasms,0
+france,m,1946,1979,boom-era,TRUE,Liver (cirrhosis),7
+france,m,1946,1979,boom-era,TRUE,Drug overdose,0
+france,m,1946,1979,boom-era,TRUE,Suicide,13.5
+france,m,1946,1979,boom-era,TRUE,Homicide,0
+france,m,1946,1979,boom-era,TRUE,Transport & other external,13.7
+france,m,1946,1979,boom-era,TRUE,HIV/AIDS,11.4
+france,m,1946,1979,boom-era,TRUE,Other infectious & respiratory,4.5
+france,m,1946,1979,boom-era,TRUE,"Other (incl. other digestive, ill-defined)",34.3
+france,f,1944,1980,boom-era,TRUE,Circulatory & diabetes,4.7
+france,f,1944,1980,boom-era,TRUE,Lung cancer,21.9
+france,f,1944,1980,boom-era,TRUE,Other neoplasms,3.6
+france,f,1944,1980,boom-era,TRUE,Liver (cirrhosis),7.2
+france,f,1944,1980,boom-era,TRUE,Drug overdose,0.2
+france,f,1944,1980,boom-era,TRUE,Suicide,8.9
+france,f,1944,1980,boom-era,TRUE,Homicide,0.5
+france,f,1944,1980,boom-era,TRUE,Transport & other external,8.3
+france,f,1944,1980,boom-era,TRUE,HIV/AIDS,6.3
+france,f,1944,1980,boom-era,TRUE,Other infectious & respiratory,7.4
+france,f,1944,1980,boom-era,TRUE,"Other (incl. other digestive, ill-defined)",31.2
+uk,m,1967,1990,post-boom,TRUE,Circulatory & diabetes,28.3
+uk,m,1967,1990,post-boom,TRUE,Lung cancer,0
+uk,m,1967,1990,post-boom,TRUE,Other neoplasms,0
+uk,m,1967,1990,post-boom,TRUE,Liver (cirrhosis),4.6
+uk,m,1967,1990,post-boom,TRUE,Drug overdose,0.5
+uk,m,1967,1990,post-boom,TRUE,Suicide,21.1
+uk,m,1967,1990,post-boom,TRUE,Homicide,0.3
+uk,m,1967,1990,post-boom,TRUE,Transport & other external,16.6
+uk,m,1967,1990,post-boom,TRUE,HIV/AIDS,2.5
+uk,m,1967,1990,post-boom,TRUE,Other infectious & respiratory,5.2
+uk,m,1967,1990,post-boom,TRUE,"Other (incl. other digestive, ill-defined)",20.9
+uk,m,1915,1932,pre-boom,TRUE,Circulatory & diabetes,77.6
+uk,m,1915,1932,pre-boom,TRUE,Lung cancer,0
+uk,m,1915,1932,pre-boom,TRUE,Other neoplasms,0
+uk,m,1915,1932,pre-boom,TRUE,Liver (cirrhosis),0
+uk,m,1915,1932,pre-boom,TRUE,Drug overdose,8.2
+uk,m,1915,1932,pre-boom,TRUE,Suicide,2.6
+uk,m,1915,1932,pre-boom,TRUE,Homicide,0.3
+uk,m,1915,1932,pre-boom,TRUE,Transport & other external,2.2
+uk,m,1915,1932,pre-boom,TRUE,HIV/AIDS,0
+uk,m,1915,1932,pre-boom,TRUE,Other infectious & respiratory,5.2
+uk,m,1915,1932,pre-boom,TRUE,"Other (incl. other digestive, ill-defined)",3.9
+uk,f,1978,1995,post-boom,FALSE,Circulatory & diabetes,52.3
+uk,f,1978,1995,post-boom,FALSE,Lung cancer,0.7
+uk,f,1978,1995,post-boom,FALSE,Other neoplasms,8.5
+uk,f,1978,1995,post-boom,FALSE,Liver (cirrhosis),0
+uk,f,1978,1995,post-boom,FALSE,Drug overdose,0
+uk,f,1978,1995,post-boom,FALSE,Suicide,38.5
+uk,f,1978,1995,post-boom,FALSE,Homicide,0
+uk,f,1978,1995,post-boom,FALSE,Transport & other external,0
+uk,f,1978,1995,post-boom,FALSE,HIV/AIDS,0
+uk,f,1978,1995,post-boom,FALSE,Other infectious & respiratory,0
+uk,f,1978,1995,post-boom,FALSE,"Other (incl. other digestive, ill-defined)",0
+uk,f,1915,1933,pre-boom,TRUE,Circulatory & diabetes,76.5
+uk,f,1915,1933,pre-boom,TRUE,Lung cancer,0
+uk,f,1915,1933,pre-boom,TRUE,Other neoplasms,0
+uk,f,1915,1933,pre-boom,TRUE,Liver (cirrhosis),3.5
+uk,f,1915,1933,pre-boom,TRUE,Drug overdose,6.7
+uk,f,1915,1933,pre-boom,TRUE,Suicide,4.6
+uk,f,1915,1933,pre-boom,TRUE,Homicide,0.1
+uk,f,1915,1933,pre-boom,TRUE,Transport & other external,2.5
+uk,f,1915,1933,pre-boom,TRUE,HIV/AIDS,0
+uk,f,1915,1933,pre-boom,TRUE,Other infectious & respiratory,1.3
+uk,f,1915,1933,pre-boom,TRUE,"Other (incl. other digestive, ill-defined)",4.8
+canada,m,1981,1995,post-boom,FALSE,Circulatory & diabetes,31.2
+canada,m,1981,1995,post-boom,FALSE,Lung cancer,0
+canada,m,1981,1995,post-boom,FALSE,Other neoplasms,3.3
+canada,m,1981,1995,post-boom,FALSE,Liver (cirrhosis),3.9
+canada,m,1981,1995,post-boom,FALSE,Drug overdose,36.4
+canada,m,1981,1995,post-boom,FALSE,Suicide,0
+canada,m,1981,1995,post-boom,FALSE,Homicide,9
+canada,m,1981,1995,post-boom,FALSE,Transport & other external,0
+canada,m,1981,1995,post-boom,FALSE,HIV/AIDS,0
+canada,m,1981,1995,post-boom,FALSE,Other infectious & respiratory,0
+canada,m,1981,1995,post-boom,FALSE,"Other (incl. other digestive, ill-defined)",16.1
+canada,m,1915,1934,pre-boom,FALSE,Circulatory & diabetes,65.2
+canada,m,1915,1934,pre-boom,FALSE,Lung cancer,0
+canada,m,1915,1934,pre-boom,FALSE,Other neoplasms,0
+canada,m,1915,1934,pre-boom,FALSE,Liver (cirrhosis),2
+canada,m,1915,1934,pre-boom,FALSE,Drug overdose,12.5
+canada,m,1915,1934,pre-boom,FALSE,Suicide,0
+canada,m,1915,1934,pre-boom,FALSE,Homicide,5.3
+canada,m,1915,1934,pre-boom,FALSE,Transport & other external,0
+canada,m,1915,1934,pre-boom,FALSE,HIV/AIDS,0
+canada,m,1915,1934,pre-boom,FALSE,Other infectious & respiratory,5.3
+canada,m,1915,1934,pre-boom,FALSE,"Other (incl. other digestive, ill-defined)",9.7
+canada,f,1982,1995,post-boom,TRUE,Circulatory & diabetes,14
+canada,f,1982,1995,post-boom,TRUE,Lung cancer,0
+canada,f,1982,1995,post-boom,TRUE,Other neoplasms,7.8
+canada,f,1982,1995,post-boom,TRUE,Liver (cirrhosis),3.7
+canada,f,1982,1995,post-boom,TRUE,Drug overdose,34.8
+canada,f,1982,1995,post-boom,TRUE,Suicide,30
+canada,f,1982,1995,post-boom,TRUE,Homicide,0.1
+canada,f,1982,1995,post-boom,TRUE,Transport & other external,1.2
+canada,f,1982,1995,post-boom,TRUE,HIV/AIDS,0
+canada,f,1982,1995,post-boom,TRUE,Other infectious & respiratory,0
+canada,f,1982,1995,post-boom,TRUE,"Other (incl. other digestive, ill-defined)",8.4
+canada,f,1915,1935,pre-boom,FALSE,Circulatory & diabetes,68.8
+canada,f,1915,1935,pre-boom,FALSE,Lung cancer,0
+canada,f,1915,1935,pre-boom,FALSE,Other neoplasms,0
+canada,f,1915,1935,pre-boom,FALSE,Liver (cirrhosis),3.6
+canada,f,1915,1935,pre-boom,FALSE,Drug overdose,11.2
+canada,f,1915,1935,pre-boom,FALSE,Suicide,3.5
+canada,f,1915,1935,pre-boom,FALSE,Homicide,0.7
+canada,f,1915,1935,pre-boom,FALSE,Transport & other external,4.3
+canada,f,1915,1935,pre-boom,FALSE,HIV/AIDS,0
+canada,f,1915,1935,pre-boom,FALSE,Other infectious & respiratory,0
+canada,f,1915,1935,pre-boom,FALSE,"Other (incl. other digestive, ill-defined)",7.9
+usa,m,1983,1995,post-boom,FALSE,Circulatory & diabetes,51.4
+usa,m,1983,1995,post-boom,FALSE,Lung cancer,0
+usa,m,1983,1995,post-boom,FALSE,Other neoplasms,0
+usa,m,1983,1995,post-boom,FALSE,Liver (cirrhosis),5.4
+usa,m,1983,1995,post-boom,FALSE,Drug overdose,14.2
+usa,m,1983,1995,post-boom,FALSE,Suicide,9.3
+usa,m,1983,1995,post-boom,FALSE,Homicide,16.4
+usa,m,1983,1995,post-boom,FALSE,Transport & other external,0
+usa,m,1983,1995,post-boom,FALSE,HIV/AIDS,0
+usa,m,1983,1995,post-boom,FALSE,Other infectious & respiratory,0.9
+usa,m,1983,1995,post-boom,FALSE,"Other (incl. other digestive, ill-defined)",2.4
+usa,m,1915,1931,pre-boom,FALSE,Circulatory & diabetes,73.5
+usa,m,1915,1931,pre-boom,FALSE,Lung cancer,0
+usa,m,1915,1931,pre-boom,FALSE,Other neoplasms,0
+usa,m,1915,1931,pre-boom,FALSE,Liver (cirrhosis),0
+usa,m,1915,1931,pre-boom,FALSE,Drug overdose,10.8
+usa,m,1915,1931,pre-boom,FALSE,Suicide,1.1
+usa,m,1915,1931,pre-boom,FALSE,Homicide,8.8
+usa,m,1915,1931,pre-boom,FALSE,Transport & other external,0
+usa,m,1915,1931,pre-boom,FALSE,HIV/AIDS,0
+usa,m,1915,1931,pre-boom,FALSE,Other infectious & respiratory,3.7
+usa,m,1915,1931,pre-boom,FALSE,"Other (incl. other digestive, ill-defined)",2.1
+usa,f,1980,1995,post-boom,FALSE,Circulatory & diabetes,25.3
+usa,f,1980,1995,post-boom,FALSE,Lung cancer,0
+usa,f,1980,1995,post-boom,FALSE,Other neoplasms,2.3
+usa,f,1980,1995,post-boom,FALSE,Liver (cirrhosis),5.1
+usa,f,1980,1995,post-boom,FALSE,Drug overdose,54.5
+usa,f,1980,1995,post-boom,FALSE,Suicide,12.8
+usa,f,1980,1995,post-boom,FALSE,Homicide,0
+usa,f,1980,1995,post-boom,FALSE,Transport & other external,0
+usa,f,1980,1995,post-boom,FALSE,HIV/AIDS,0
+usa,f,1980,1995,post-boom,FALSE,Other infectious & respiratory,0
+usa,f,1980,1995,post-boom,FALSE,"Other (incl. other digestive, ill-defined)",0
+usa,f,1915,1935,pre-boom,FALSE,Circulatory & diabetes,78.1
+usa,f,1915,1935,pre-boom,FALSE,Lung cancer,0
+usa,f,1915,1935,pre-boom,FALSE,Other neoplasms,0
+usa,f,1915,1935,pre-boom,FALSE,Liver (cirrhosis),1.2
+usa,f,1915,1935,pre-boom,FALSE,Drug overdose,17.1
+usa,f,1915,1935,pre-boom,FALSE,Suicide,0.4
+usa,f,1915,1935,pre-boom,FALSE,Homicide,0
+usa,f,1915,1935,pre-boom,FALSE,Transport & other external,1.1
+usa,f,1915,1935,pre-boom,FALSE,HIV/AIDS,0
+usa,f,1915,1935,pre-boom,FALSE,Other infectious & respiratory,0
+usa,f,1915,1935,pre-boom,FALSE,"Other (incl. other digestive, ill-defined)",2.1
