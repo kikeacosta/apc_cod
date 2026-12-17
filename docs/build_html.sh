@@ -19,12 +19,16 @@ cf2d1dd6-25c6 disadv_map.png
 4e6479b6-b286 disadv_le_cost.png
 bf8be792-c90b disadv_le_cost_runs.png
 a7b50e42-e1f2 who_decomp_cohort.png
+# from the boomers-exclusion worktree until its branch is merged; then use who_decomp_cohort_causes.png
+d987c8ca-7308 .claude/worktrees/boomers-exclusion-us-db75a1/figures/who_decomp_cohort_causes.png
 "
 
 SED_ARGS=()
 while read -r blob fig; do
   [ -z "${blob:-}" ] && continue
-  cp "figures/$fig" docs/figures/
+  case "$blob" in \#*) continue;; esac
+  src="figures/$fig"; case "$fig" in */*) src="$fig"; fig=$(basename "$fig");; esac
+  cp "$src" docs/figures/
   SED_ARGS+=(-e "s#src=\"blob/$blob\"#src=\"figures/$fig\"#")
 done <<< "$MAP"
 # Byline: drop the opaque user-mention, keep the date.
