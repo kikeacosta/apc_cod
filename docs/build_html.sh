@@ -13,22 +13,19 @@ MAP="
 5224b93b-4fe3 decomp_cohort.png
 2613b155-1ce1 sens_age5_distortion.png
 e08d68f2-8121 sens_age5_cohort.png
-5ac0cdca-f816 disadv_curves.png
-cf2d1dd6-25c6 disadv_map.png
-62f35e69-1931 disadv_shares.png
-4e6479b6-b286 disadv_le_cost.png
-bf8be792-c90b disadv_le_cost_runs.png
-a7b50e42-e1f2 who_decomp_cohort.png
-# from the boomers-exclusion worktree until its branch is merged; then use who_decomp_cohort_causes.png
-d987c8ca-7308 .claude/worktrees/boomers-exclusion-us-db75a1/figures/who_decomp_cohort_causes.png
+ce208a26-e34c disadv_curves.png
+651636f3-7458 disadv_map.png
+e753c1ea-c38b disadv_shares.png
+c8e2192e-a087 disadv_le_cost.png
+b5ef0280-84bc disadv_le_cost_runs.png
+038f9b7b-fddc who_decomp_cohort.png
+bf8754e7-c724 additivity_composition.png
 "
 
 SED_ARGS=()
 while read -r blob fig; do
   [ -z "${blob:-}" ] && continue
-  case "$blob" in \#*) continue;; esac
-  src="figures/$fig"; case "$fig" in */*) src="$fig"; fig=$(basename "$fig");; esac
-  cp "$src" docs/figures/
+  cp "figures/$fig" docs/figures/
   SED_ARGS+=(-e "s#src=\"blob/$blob\"#src=\"figures/$fig\"#")
 done <<< "$MAP"
 # Byline: drop the opaque user-mention, keep the date.

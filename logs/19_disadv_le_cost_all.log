@@ -1,109 +1,109 @@
-01:21:37 left out (not every cohort 1915 - 1995 observed): ukraine 
-01:21:38 usa m done 
-01:21:39 usa f done 
-01:21:40 france m done 
-01:21:41 france f done 
-01:21:42 uk m done 
-01:21:43 uk f done 
-01:21:44 italy m done 
-01:21:45 italy f done 
-01:21:45 spain m done 
-01:21:46 spain f done 
-01:21:47 canada m done 
-01:21:48 canada f done 
-01:21:49 colombia m done 
-01:21:51 colombia f done 
-01:21:52 netherlands m done 
-01:21:52 netherlands f done 
-01:21:54 belgium m done 
-01:21:54 belgium f done 
-01:21:56 brazil m done 
-01:21:58 brazil f done 
-01:22:01 mexico m done 
-01:22:03 mexico f done 
-01:22:06 japan m done 
-01:22:07 japan f done 
-01:22:09 russia m done 
-01:22:10 russia f done 
-01:22:11 argentina m done 
-01:22:12 argentina f done 
-01:22:12 additivity: max |sum of runs - joint| = 0.0012 years 
+02:01:06 left out (not every cohort 1915 - 1995 observed): ukraine 
+02:01:08 usa m done 
+02:01:09 usa f done 
+02:01:10 france m done 
+02:01:11 france f done 
+02:01:12 uk m done 
+02:01:14 uk f done 
+02:01:15 italy m done 
+02:01:16 italy f done 
+02:01:17 spain m done 
+02:01:18 spain f done 
+02:01:19 canada m done 
+02:01:21 canada f done 
+02:01:22 colombia m done 
+02:01:23 colombia f done 
+02:01:24 netherlands m done 
+02:01:25 netherlands f done 
+02:01:26 belgium m done 
+02:01:27 belgium f done 
+02:01:28 brazil m done 
+02:01:29 brazil f done 
+02:01:30 mexico m done 
+02:01:31 mexico f done 
+02:01:33 japan m done 
+02:01:35 japan f done 
+02:01:36 russia m done 
+02:01:37 russia f done 
+02:01:38 argentina m done 
+02:01:39 argentina f done 
+02:01:39 additivity: max |sum of runs - joint| = 0.00018 years 
 Key: <country, sex>
         country    sex  1985  1990  2000  2010  2019
          <char> <char> <num> <num> <num> <num> <num>
- 1:   argentina      f  0.06  0.06  0.08  0.10  0.11
- 2:   argentina      m  0.22  0.23  0.18  0.09  0.08
- 3:     belgium      f  0.05  0.07  0.10  0.14  0.16
- 4:     belgium      m  0.10  0.10  0.07  0.08  0.09
- 5:      brazil      f  0.08  0.08  0.06  0.07  0.04
- 6:      brazil      m  0.22  0.19  0.08  0.08  0.15
- 7:      canada      f  0.12  0.11  0.05  0.01  0.03
- 8:      canada      m  0.23  0.20  0.08  0.02  0.05
- 9:    colombia      f  0.19  0.20  0.22  0.12  0.03
-10:    colombia      m  0.15  0.16  0.26  0.15  0.05
-11:      france      f  0.07  0.08  0.13  0.18  0.22
-12:      france      m  0.12  0.16  0.20  0.26  0.29
-13:       italy      f  0.02  0.02  0.04  0.06  0.08
-14:       italy      m  0.10  0.13  0.12  0.06  0.07
-15:       japan      f  0.11  0.09  0.01  0.01  0.01
-16:       japan      m  0.11  0.11  0.06  0.03  0.02
-17:      mexico      f  0.15  0.15  0.19  0.20  0.16
-18:      mexico      m  0.14  0.13  0.13  0.08  0.07
-19: netherlands      f  0.04  0.05  0.10  0.14  0.16
-20: netherlands      m  0.12  0.12  0.05  0.01  0.01
-21:      russia      f  0.22  0.19  0.07  0.07  0.09
-22:      russia      m  0.09  0.09  0.37  0.48  0.44
-23:       spain      f  0.05  0.09  0.11  0.15  0.21
-24:       spain      m  0.21  0.37  0.41  0.48  0.58
-25:          uk      f  0.20  0.19  0.08  0.01  0.02
-26:          uk      m  0.41  0.36  0.13  0.06  0.09
-27:         usa      f  0.17  0.16  0.07  0.02  0.03
-28:         usa      m  0.25  0.21  0.07  0.03  0.08
+ 1:   argentina      f  0.10  0.12  0.16  0.20  0.21
+ 2:   argentina      m  0.21  0.24  0.25  0.18  0.14
+ 3:     belgium      f  0.05  0.08  0.11  0.16  0.17
+ 4:     belgium      m  0.08  0.10  0.16  0.20  0.21
+ 5:      brazil      f  0.12  0.14  0.19  0.22  0.18
+ 6:      brazil      m  0.10  0.11  0.11  0.08  0.11
+ 7:      canada      f  0.04  0.04  0.04  0.03  0.03
+ 8:      canada      m  0.09  0.08  0.04  0.02  0.03
+ 9:    colombia      f  0.22  0.23  0.25  0.14  0.03
+10:    colombia      m  0.21  0.22  0.24  0.15  0.09
+11:      france      f  0.05  0.06  0.10  0.13  0.16
+12:      france      m  0.11  0.15  0.18  0.23  0.25
+13:       italy      f  0.02  0.03  0.04  0.06  0.08
+14:       italy      m  0.10  0.12  0.12  0.07  0.09
+15:       japan      f  0.06  0.05  0.01  0.02  0.02
+16:       japan      m  0.07  0.08  0.10  0.07  0.06
+17:      mexico      f  0.11  0.12  0.14  0.12  0.07
+18:      mexico      m  0.13  0.12  0.09  0.04  0.06
+19: netherlands      f  0.05  0.07  0.14  0.19  0.21
+20: netherlands      m  0.02  0.03  0.04  0.06  0.08
+21:      russia      f  0.10  0.09  0.11  0.22  0.25
+22:      russia      m  0.05  0.03  0.23  0.34  0.32
+23:       spain      f  0.05  0.08  0.10  0.14  0.18
+24:       spain      m  0.22  0.39  0.42  0.50  0.59
+25:          uk      f  0.10  0.10  0.06  0.02  0.03
+26:          uk      m  0.18  0.18  0.12  0.10  0.15
+27:         usa      f  0.05  0.05  0.05  0.04  0.05
+28:         usa      m  0.12  0.12  0.09  0.11  0.13
         country    sex  1985  1990  2000  2010  2019
          <char> <char> <num> <num> <num> <num> <num>
         country    sex peak_year peak_cost    lo    hi
          <char> <char>     <int>     <num> <num> <num>
- 1:         usa      m      1983      0.26  0.24  0.28
- 2:         usa      f      1988      0.17  0.16  0.18
- 3:      france      m      2018      0.29  0.26  0.32
- 4:      france      f      2019      0.22  0.20  0.23
- 5:          uk      m      1983      0.41  0.39  0.44
- 6:          uk      f      1985      0.20  0.19  0.22
- 7:       italy      m      1995      0.14  0.13  0.16
- 8:       italy      f      2019      0.08  0.06  0.10
- 9:       spain      m      2019      0.58  0.52  0.63
-10:       spain      f      2019      0.21  0.19  0.22
-11:      canada      m      1984      0.23  0.21  0.25
-12:      canada      f      1985      0.12  0.11  0.13
-13:    colombia      m      2002      0.26  0.21  0.31
-14:    colombia      f      1999      0.23  0.22  0.24
-15: netherlands      m      1986      0.13  0.10  0.15
-16: netherlands      f      2018      0.16  0.14  0.18
-17:     belgium      m      1984      0.11  0.09  0.12
-18:     belgium      f      2018      0.17  0.14  0.19
-19:      brazil      m      1984      0.22  0.21  0.24
-20:      brazil      f      1988      0.08  0.07  0.09
-21:      mexico      m      1980      0.15  0.13  0.18
-22:      mexico      f      2005      0.21  0.18  0.23
-23:       japan      m      1984      0.12  0.10  0.13
-24:       japan      f      1981      0.11  0.10  0.12
-25:      russia      m      2006      0.50  0.34  0.66
-26:      russia      f      1985      0.22  0.17  0.26
-27:   argentina      m      1990      0.23  0.21  0.26
-28:   argentina      f      2016      0.11  0.09  0.14
+ 1:         usa      m      2019      0.13  0.12  0.14
+ 2:         usa      f      1995      0.06  0.05  0.06
+ 3:      france      m      2018      0.25  0.23  0.26
+ 4:      france      f      2019      0.16  0.15  0.17
+ 5:          uk      m      1989      0.19  0.17  0.20
+ 6:          uk      f      1989      0.10  0.09  0.12
+ 7:       italy      m      1995      0.14  0.13  0.14
+ 8:       italy      f      2019      0.08  0.07  0.09
+ 9:       spain      m      2019      0.59  0.57  0.61
+10:       spain      f      2019      0.18  0.17  0.19
+11:      canada      m      1988      0.09  0.07  0.10
+12:      canada      f      1996      0.04  0.04  0.05
+13:    colombia      m      2001      0.24  0.22  0.26
+14:    colombia      f      1999      0.26  0.25  0.27
+15: netherlands      m      2019      0.08  0.06  0.10
+16: netherlands      f      2016      0.22  0.19  0.24
+17:     belgium      m      2015      0.22  0.19  0.24
+18:     belgium      f      2018      0.18  0.15  0.20
+19:      brazil      m      2016      0.13  0.12  0.15
+20:      brazil      f      2011      0.22  0.20  0.24
+21:      mexico      m      1980      0.14  0.13  0.15
+22:      mexico      f      1999      0.14  0.13  0.15
+23:       japan      m      1999      0.10  0.09  0.10
+24:       japan      f      1983      0.06  0.05  0.06
+25:      russia      m      2014      0.36  0.31  0.41
+26:      russia      f      2015      0.25  0.21  0.29
+27:   argentina      m      1997      0.26  0.25  0.27
+28:   argentina      f      2016      0.22  0.20  0.24
         country    sex peak_year peak_cost    lo    hi
          <char> <char>     <int>     <num> <num> <num>
                        id      type peak_year peak_cost
                    <char>    <char>     <int>     <num>
- 1:       usa_m_1915_1931  pre-boom      1983      0.26
- 2:       usa_m_1983_1995 post-boom      2017      0.09
- 3:       usa_f_1915_1935  pre-boom      1988      0.17
- 4:       usa_f_1980_1995 post-boom      2019      0.03
- 5:    france_m_1947_1977  boom-era      2018      0.29
+ 1:       usa_m_1915_1929  pre-boom      1984      0.07
+ 2:       usa_m_1951_1966  boom-era      2019      0.11
+ 3:       usa_m_1980_1992 post-boom      2017      0.02
+ 4:       usa_f_1920_1935  pre-boom      1993      0.04
+ 5:       usa_f_1955_1970  boom-era      2019      0.05
 ---                                                    
-48:    russia_f_1970_1995 post-boom      2015      0.09
-49: argentina_m_1920_1945  pre-boom      1990      0.23
-50: argentina_m_1981_1995 post-boom      2015      0.08
-51: argentina_f_1929_1933  pre-boom      1998      0.01
-52: argentina_f_1943_1965  boom-era      2016      0.11
-01:22:16 life-expectancy cost written 
+49:    russia_f_1915_1923  pre-boom      1985      0.10
+50:    russia_f_1967_1988 post-boom      2015      0.25
+51: argentina_m_1923_1955  boom-era      1997      0.26
+52: argentina_m_1987_1995 post-boom      2017      0.05
+53: argentina_f_1929_1973  boom-era      2016      0.22
+02:01:42 life-expectancy cost written 

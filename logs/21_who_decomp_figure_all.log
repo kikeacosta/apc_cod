@@ -1,4 +1,4 @@
-01:24:12 left out (not every cohort 1915 - 1995 observed): ukraine 
+02:02:14 left out (not every cohort 1915 - 1995 observed): ukraine 
         country    sex        cor mean_abs_gap sd_all_cause sd_sum_causes
          <char> <char>      <num>        <num>        <num>         <num>
  1:         usa      m  0.4093440   0.05435924   0.07523453    0.03833211
@@ -31,4 +31,4 @@
 28:   argentina      f  0.9063978   0.03204141   0.03208173    0.06260433
         country    sex        cor mean_abs_gap sd_all_cause sd_sum_causes
          <char> <char>      <num>        <num>        <num>         <num>
-01:24:20 WHO decomposition figure written 
+02:02:21 WHO decomposition figure written 

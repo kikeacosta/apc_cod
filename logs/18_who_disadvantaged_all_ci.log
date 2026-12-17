@@ -1,0 +1,191 @@
+02:04:53 left out (not every cohort 1915 - 1995 observed): ukraine 
+        country    sex   cohorts   open  peak   pct    lo    hi        p
+         <char> <char>    <char> <lgcl> <int> <num> <num> <num>    <num>
+ 1:         usa      m 1915-1928   TRUE  1915   2.3   1.9   2.7  8.9e-30
+ 2:         usa      m 1951-1965  FALSE  1958   5.1   4.6   5.6  4.7e-96
+ 3:         usa      m 1981-1991  FALSE  1987   2.1   1.6   2.7  2.3e-14
+ 4:         usa      f 1921-1934  FALSE  1927   2.0   1.7   2.2  2.1e-68
+ 5:         usa      f 1956-1969  FALSE  1963   3.5   3.1   4.0  5.7e-58
+ 6:         usa      f 1987-1993  FALSE  1992   1.9   1.3   2.6  3.3e-09
+ 7:      france      m 1947-1974  FALSE  1955   7.5   7.0   8.0 1.8e-181
+ 8:      france      f 1948-1975  FALSE  1959   8.9   8.2   9.5 6.4e-154
+ 9:          uk      m 1915-1928   TRUE  1922   5.8   5.2   6.3  5.8e-82
+10:          uk      m 1963-1986  FALSE  1973   9.2   8.5   9.9 2.1e-157
+11:          uk      f 1915-1917   TRUE  1916   1.9   0.9   2.9  1.1e-04
+12:          uk      f 1919-1932  FALSE  1926   4.6   4.1   5.1  1.4e-75
+13:          uk      f 1971-1988  FALSE  1979   4.4   3.8   5.0  5.2e-44
+14:       italy      m 1923-1934  FALSE  1926   3.6   3.2   4.0  3.3e-81
+15:       italy      m 1958-1984  FALSE  1963   5.8   5.2   6.5  8.9e-64
+16:       italy      f 1946-1975  FALSE  1964   4.9   4.1   5.7  1.1e-35
+17:       spain      m 1943-1976  FALSE  1963  18.4  17.7  19.1  0.0e+00
+18:       spain      f 1949-1977  FALSE  1963  12.7  11.8  13.5 7.7e-188
+19:      canada      m 1916-1932  FALSE  1926   2.4   1.8   2.9  8.8e-19
+20:      canada      m 1957-1959  FALSE  1958   1.9   0.9   2.9  1.1e-04
+21:      canada      m 1963-1965  FALSE  1963   2.3   1.2   3.3  2.3e-05
+22:      canada      m 1982-1987  FALSE  1987   2.7   1.4   4.0  3.2e-05
+23:      canada      m 1989-1992  FALSE  1992   3.8   2.2   5.3  9.7e-07
+24:      canada      f 1923-1941  FALSE  1927   1.8   1.5   2.1  1.4e-30
+25:      canada      f 1953-1957  FALSE  1956   1.5   0.6   2.4  3.6e-04
+26:      canada      f 1986-1995   TRUE  1995   8.1   6.6   9.5  1.7e-27
+27:    colombia      m 1926-1942  FALSE  1930   7.6   7.1   8.1 3.0e-214
+28:    colombia      m 1979-1981  FALSE  1980   5.1   2.8   7.4  5.1e-06
+29:    colombia      m 1987-1995   TRUE  1995   7.6   5.5   9.6  3.6e-13
+30:    colombia      f 1927-1942  FALSE  1932  11.3  10.9  11.7  0.0e+00
+31:    colombia      f 1979-1991  FALSE  1988   2.9   2.1   3.8  1.2e-11
+32: netherlands      m 1951-1979  FALSE  1970   3.4   2.5   4.3  5.9e-14
+33: netherlands      f 1942-1971  FALSE  1956   9.2   8.1  10.3  1.3e-63
+34:     belgium      m 1944-1976  FALSE  1952   5.7   4.8   6.5  1.0e-39
+35:     belgium      f 1943-1971  FALSE  1955   7.5   6.4   8.6  4.4e-42
+36:      brazil      m 1926-1940  FALSE  1932   2.5   2.2   2.8  2.9e-58
+37:      brazil      m 1945-1957  FALSE  1947   1.8   1.3   2.3  1.7e-12
+38:      brazil      m 1989-1995   TRUE  1995  10.2   8.9  11.4  9.1e-57
+39:      brazil      f 1936-1974  FALSE  1945   5.2   4.7   5.7 2.8e-105
+40:      mexico      m 1921-1939  FALSE  1932   3.5   3.2   3.8 8.4e-115
+41:      mexico      m 1988-1995   TRUE  1995   6.7   5.4   7.9  2.7e-26
+42:      mexico      f 1928-1959  FALSE  1932   3.5   3.2   3.8 6.1e-141
+43:      mexico      f 1988-1995   TRUE  1995   3.8   2.6   4.9  2.2e-10
+44:       japan      m 1915-1918   TRUE  1915   2.7   1.9   3.6  8.2e-11
+45:       japan      m 1927-1937  FALSE  1932   4.0   3.6   4.3 4.1e-129
+46:       japan      m 1948-1957  FALSE  1951   3.9   3.3   4.6  4.2e-34
+47:       japan      m 1986-1995   TRUE  1995   7.0   5.5   8.6  5.0e-19
+48:       japan      f 1915-1922   TRUE  1915   6.0   5.2   6.7  2.1e-54
+49:       japan      f 1950-1957  FALSE  1952   2.8   2.1   3.5  2.9e-14
+50:       japan      f 1986-1995   TRUE  1995   3.4   1.7   5.2  7.0e-05
+51:      russia      m 1915-1918   TRUE  1915   6.2   4.0   8.4  2.1e-08
+52:      russia      m 1951-1953  FALSE  1952   2.7   0.9   4.5  1.5e-03
+53:      russia      m 1971-1986  FALSE  1979  11.8  10.1  13.4  6.1e-45
+54:      russia      f 1915-1922   TRUE  1916   7.3   4.6  10.0  4.1e-08
+55:      russia      f 1969-1988  FALSE  1980  16.7  14.5  19.0  1.9e-49
+56:   argentina      m 1924-1955  FALSE  1931   4.5   4.2   4.7 8.7e-219
+57:   argentina      m 1988-1995   TRUE  1995  10.0   8.6  11.5  5.8e-42
+58:   argentina      f 1930-1933  FALSE  1931   2.2   1.5   2.9  1.7e-09
+59:   argentina      f 1938-1971  FALSE  1952   5.8   5.2   6.4  5.9e-69
+        country    sex   cohorts   open  peak   pct    lo    hi        p
+         <char> <char>    <char> <lgcl> <int> <num> <num> <num>    <num>
+    disadvantaged            type
+           <lgcl>          <char>
+ 1:          TRUE        pre-boom
+ 2:          TRUE        boom-era
+ 3:          TRUE       post-boom
+ 4:          TRUE        pre-boom
+ 5:          TRUE partly boom-era
+ 6:          TRUE       post-boom
+ 7:          TRUE        boom-era
+ 8:          TRUE        boom-era
+ 9:          TRUE        pre-boom
+10:          TRUE partly boom-era
+11:          TRUE        pre-boom
+12:          TRUE        pre-boom
+13:          TRUE       post-boom
+14:          TRUE        pre-boom
+15:          TRUE partly boom-era
+16:          TRUE        boom-era
+17:          TRUE        boom-era
+18:          TRUE        boom-era
+19:          TRUE        pre-boom
+20:          TRUE partly boom-era
+21:          TRUE partly boom-era
+22:          TRUE       post-boom
+23:          TRUE       post-boom
+24:          TRUE        pre-boom
+25:          TRUE partly boom-era
+26:          TRUE       post-boom
+27:          TRUE        pre-boom
+28:          TRUE       post-boom
+29:          TRUE       post-boom
+30:          TRUE        pre-boom
+31:          TRUE       post-boom
+32:          TRUE        boom-era
+33:          TRUE        boom-era
+34:          TRUE        boom-era
+35:          TRUE        boom-era
+36:          TRUE        pre-boom
+37:          TRUE        boom-era
+38:          TRUE       post-boom
+39:          TRUE        boom-era
+40:          TRUE        pre-boom
+41:          TRUE       post-boom
+42:          TRUE        boom-era
+43:          TRUE       post-boom
+44:          TRUE        pre-boom
+45:          TRUE        pre-boom
+46:          TRUE        boom-era
+47:          TRUE       post-boom
+48:          TRUE        pre-boom
+49:          TRUE partly boom-era
+50:          TRUE       post-boom
+51:          TRUE        pre-boom
+52:          TRUE partly boom-era
+53:          TRUE       post-boom
+54:          TRUE        pre-boom
+55:          TRUE       post-boom
+56:          TRUE        boom-era
+57:          TRUE       post-boom
+58:          TRUE        pre-boom
+59:          TRUE        boom-era
+    disadvantaged            type
+           <lgcl>          <char>
+                         id cause_sum ratio consistent
+                     <char>     <num> <num>     <lgcl>
+ 1:         usa_m_1915_1928       2.3  0.26      FALSE
+ 2:         usa_m_1951_1965       5.1 -2.22      FALSE
+ 3:         usa_m_1981_1991       2.1  0.41      FALSE
+ 4:         usa_f_1921_1934       2.0  0.35      FALSE
+ 5:         usa_f_1956_1969       3.5 -1.09      FALSE
+ 6:         usa_f_1987_1993       1.9  0.22      FALSE
+ 7:      france_m_1947_1974       7.5  0.86       TRUE
+ 8:      france_f_1948_1975       8.9  0.71       TRUE
+ 9:          uk_m_1915_1928       5.8  0.43      FALSE
+10:          uk_m_1963_1986       9.2  1.74       TRUE
+11:          uk_f_1915_1917       1.9  0.22      FALSE
+12:          uk_f_1919_1932       4.6  0.59       TRUE
+13:          uk_f_1971_1988       4.4  1.74       TRUE
+14:       italy_m_1923_1934       3.6  0.91       TRUE
+15:       italy_m_1958_1984       5.8  1.18       TRUE
+16:       italy_f_1946_1975       4.9  1.00       TRUE
+17:       spain_m_1943_1976      18.4  1.01       TRUE
+18:       spain_f_1949_1977      12.7  0.83       TRUE
+19:      canada_m_1916_1932       2.4  0.36      FALSE
+20:      canada_m_1957_1959       1.9 -0.52      FALSE
+21:      canada_m_1963_1965       2.3 -0.46      FALSE
+22:      canada_m_1982_1987       2.7  0.71       TRUE
+23:      canada_m_1989_1992       3.8  0.39      FALSE
+24:      canada_f_1923_1941       1.8  0.77       TRUE
+25:      canada_f_1953_1957       1.5 -0.37      FALSE
+26:      canada_f_1986_1995       8.1  0.62       TRUE
+27:    colombia_m_1926_1942       7.6  1.40       TRUE
+28:    colombia_m_1979_1981       5.1  1.40       TRUE
+29:    colombia_m_1987_1995       7.6 -1.30      FALSE
+30:    colombia_f_1927_1942      11.3  1.19       TRUE
+31:    colombia_f_1979_1991       2.9  0.63       TRUE
+32: netherlands_m_1951_1979       3.4 -2.36      FALSE
+33: netherlands_f_1942_1971       9.2  1.39       TRUE
+34:     belgium_m_1944_1976       5.7  2.39      FALSE
+35:     belgium_f_1943_1971       7.5  1.05       TRUE
+36:      brazil_m_1926_1940       2.5  0.98       TRUE
+37:      brazil_m_1945_1957       1.8 -0.36      FALSE
+38:      brazil_m_1989_1995      10.2  0.55       TRUE
+39:      brazil_f_1936_1974       5.2  6.83      FALSE
+40:      mexico_m_1921_1939       3.5  1.32       TRUE
+41:      mexico_m_1988_1995       6.7  1.66       TRUE
+42:      mexico_f_1928_1959       3.5  0.66       TRUE
+43:      mexico_f_1988_1995       3.8  3.62      FALSE
+44:       japan_m_1915_1918       2.7  0.35      FALSE
+45:       japan_m_1927_1937       4.0  1.14       TRUE
+46:       japan_m_1948_1957       3.9 39.98      FALSE
+47:       japan_m_1986_1995       7.0  1.06       TRUE
+48:       japan_f_1915_1922       6.0  0.47      FALSE
+49:       japan_f_1950_1957       2.8 -2.29      FALSE
+50:       japan_f_1986_1995       3.4  0.44      FALSE
+51:      russia_m_1915_1918       6.2  0.99       TRUE
+52:      russia_m_1951_1953       2.7  0.74       TRUE
+53:      russia_m_1971_1986      11.8  0.93       TRUE
+54:      russia_f_1915_1922       7.3  0.56       TRUE
+55:      russia_f_1969_1988      16.7  3.14      FALSE
+56:   argentina_m_1924_1955       4.5  1.85       TRUE
+57:   argentina_m_1988_1995      10.0  0.75       TRUE
+58:   argentina_f_1930_1933       2.2  1.06       TRUE
+59:   argentina_f_1938_1971       5.8  2.29      FALSE
+                         id cause_sum ratio consistent
+                     <char>     <num> <num>     <lgcl>
+02:05:05 disadvantaged cohorts written 

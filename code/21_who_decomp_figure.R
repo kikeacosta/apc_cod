@@ -40,7 +40,7 @@ fwrite(tt, paste0("output/tables/who_decomp_cohort_total", sfx, ".csv"))
 fwrite(agree, paste0("output/tables/who_decomp_agreement", sfx, ".csv"))
 print(agree)
 
-runs <- fread(paste0("output/tables/disadv_cohorts", sfx, ".csv"))[disadvantaged == TRUE]
+runs <- fread(paste0("output/tables/disadv_cohorts", sfx, who_tgt_sfx, ".csv"))[disadvantaged == TRUE]
 
 lv <- as.vector(t(outer(lab_ctry, c("men", "women"), paste)))
 pan <- function(d) d[, panel := factor(paste(lab_ctry[country], fifelse(sex == "m", "men", "women")), lv)]

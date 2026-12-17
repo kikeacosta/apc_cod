@@ -2,9 +2,12 @@
 # 19. Life-expectancy cost of the disadvantaged cohorts of 18, year by year
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # counterfactual  for every disadvantaged run of 18 (p < 0.05, "above"
-#                 definition) the all-cause cohort curvature above the
-#                 1915-1995 log-linear cohort trend is removed:
-#                   m*(a, t) = m(a, t) * exp(-C_dt(t - a))   for t - a in run
+#                 definition) the cohort curvature above the 1915-1995
+#                 log-linear cohort trend is removed, on the curve 18 used
+#                 (who_target of 00_setup): G_dt, implied by the cause
+#                 models (main), or C_dt, the all-cause model's own
+#                 (WHO_TARGET=allcause, outputs "_allc"):
+#                   m*(a, t) = m(a, t) * exp(-G_dt(t - a))   for t - a in run
 #                 m = observed all-cause rate (deaths / pop), so the
 #                 observed life table is kept and only the run cohorts move.
 #                 cohort index t - a with a the coded age of 14 (0, 2, 7,
@@ -17,8 +20,9 @@
 #                 of life within 0-85 lost in period t because the run
 #                 cohorts carry mortality above the cohort trend
 # by run          each run also removed on its own (costs nearly add up)
-# uncertainty     95 % intervals from 1000 draws of the all-cause cohort
-#                 coefficients (run bounds held fixed, as in 18)
+# uncertainty     95 % intervals from 1000 draws of the cohort coefficients
+#                 of the cause models ("causes") or of the all-cause model
+#                 ("allcause"); run bounds held fixed, as in 18
 # life table      abridged, 0, 1-4, 5-9, ..., 80-84; a0 and 4a1 from
 #                 Coale-Demeny West, 2.5 elsewhere
 # caveats         runs touching 1915 are cut at 1915: earlier cohorts are
@@ -30,11 +34,12 @@
 #                 disadv_le_cost_by_run<sfx>.csv;
 #                 figures/disadv_le_cost<sfx>.png, disadv_le_cost_runs<sfx>.png
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-rm(list = ls()); source("code/00_setup.R")
+rm(list = ls()); source("code/00_setup.R"); source("code/apc_functions.R"); source("code/decomp_functions.R")
 set.seed(1946)
 args <- commandArgs(TRUE); end <- if (length(args) && args[1] != "2019") as.integer(args[1]) else 2019L
 fit_sfx <- paste0(if (end == 2019L) "" else paste0("_to", end), who_age_sfx)
-sfx <- paste0(if (end == 2019L) "" else paste0("_to", end), who_sfx)
+sfx <- paste0(if (end == 2019L) "" else paste0("_to", end), who_sfx, who_tgt_sfx)
+cs <- setdiff(who_causes, "covid")
 fits <- readRDS(paste0("data_inter/fits_who", fit_sfx, ".rds"))
 runs <- fread(paste0("output/tables/disadv_cohorts", sfx, ".csv"))[disadvantaged == TRUE]
 ctrys <- who_ctrys; xs_core <- 1915:1995; ndraw <- 1000
@@ -61,8 +66,13 @@ for (ctry in ctrys) for (sx in c("m", "f")) {
   A <- M %*% Bc
   V <- f$vcov[ic, ic]; e <- eigen((V + t(V)) / 2, symmetric = TRUE)
   R <- e$vectors %*% diag(sqrt(pmax(e$values, 0)), length(ic))
-  C_est <- as.vector(A %*% f$coef[ic])
-  C_sim <- A %*% (f$coef[ic] + R %*% matrix(rnorm(length(ic) * ndraw), length(ic)))   # cohorts x draws
+  if (who_target == "causes") {
+    su <- cohort_G_draws(fits, ctry, sx, cs, xs_core, ndraw)
+    C_est <- as.vector(M %*% su$G_est); C_sim <- M %*% su$G_sims                         # cohorts x draws
+  } else {
+    C_est <- as.vector(A %*% f$coef[ic])
+    C_sim <- A %*% (f$coef[ic] + R %*% matrix(rnorm(length(ic) * ndraw), length(ic)))   # cohorts x draws
+  }
   d <- f$data[order(year, age)]; d[, x := year - age]
   stopifnot(d[, .N, by = year][, all(N == ng)])
   yrs <- sort(unique(d$year))

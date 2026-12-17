@@ -5,14 +5,24 @@
 # 16 looks for one hump peaking in cohorts 1940-1975. here no cohort range is
 # privileged: some disadvantaged cohorts happen to be the baby boomers
 #
-# curve  C_dt: all-cause cohort curvature (14), detrended over cohorts
-#        1915-1995 (the reference = the log-linear cohort trend)
-# runs   maximal runs of consecutive cohorts with C_dt > 0, at least
+# curve  who_target of 00_setup.R, detrended over cohorts 1915-1995 (the
+#        reference = the log-linear cohort trend):
+#          "causes" (main): G_dt, the all-cause cohort curvature implied by
+#          the cause models (decompose_apc). The all-cause model's own
+#          curvature also carries a composition term (the log of a sum of
+#          causes with different drifts is convex in the cohort; see 22),
+#          which made U-shaped "open" runs at 1915 and 1995 in the USA,
+#          Canada, the UK and the Netherlands. SEs from 1000 draws of the
+#          cause models
+#          "allcause" (WHO_TARGET=allcause, outputs "_allc"): C_dt, the
+#          all-cause model's own curvature (14), the earlier version
+# runs   maximal runs of consecutive cohorts with curve > 0, at least
 #        min_len cohorts long. bounds v1, v2 = the cohorts at or below the
 #        reference on each side (or 1915 / 1995: "open" run, its extent
 #        is cut by the window and its cohorts are seen at few ages)
-# size   excess = mean C_dt over the run (the "crossing" rule of 16); SE from
-#        the covariance of the cohort coefficients, bounds held fixed;
+# size   excess = mean curve over the run (the "crossing" rule of 16); SE from
+#        the draws ("causes") or the covariance of the all-cause cohort
+#        coefficients ("allcause"), bounds held fixed;
 #        disadvantaged: one-sided p < 0.05 (bounds chosen on the same data,
 #        so p is optimistic)
 # boom   overlap (cohorts) with 1946-1964, the conventional baby-boom years;
@@ -21,8 +31,12 @@
 #        shares = positive contributions only: max(contribution, 0) / sum of
 #        the positive contributions, add up to 100 %; causes that offset the
 #        excess are left out (their contributions stay in disadv_by_cause)
-#        95 % intervals from 1000 draws per cause model
-# run    Rscript code/18_who_disadvantaged.R [2024]  (2024: fits to 2022-24)
+#        95 % intervals from 1000 draws per cause model. With the target
+#        "causes" the contributions add up to the excess exactly
+# check  all_cause_model = the same excess on the all-cause model's own
+#        curvature; consistent = sum of causes > 0 (95 %) and within x2 of
+#        all_cause_model (with "causes": whether the all-cause model agrees)
+# run   Rscript code/18_who_disadvantaged.R [2024]  (2024: fits to 2022-24)
 # output output/tables/disadv_cohorts<sfx>.csv, disadv_by_cause<sfx>.csv,
 #        disadv_shares<sfx>.csv; figures/disadv_curves<sfx>.png,
 #        disadv_map<sfx>.png, disadv_shares<sfx>.png
@@ -33,7 +47,8 @@ args <- commandArgs(TRUE); end <- if (length(args) && args[1] != "2019") as.inte
 def <- if (length(args) >= 2) args[2] else "above"; stopifnot(def %in% c("above", "ci"))
 fit_sfx <- paste0(if (end == 2019L) "" else paste0("_to", end), who_age_sfx)
 fsfx <- paste0(if (end == 2019L) "" else paste0("_to", end), who_sfx)
-sfx <- paste0(fsfx, if (def == "ci") "_ci" else "")
+sfx <- paste0(fsfx, if (def == "ci") "_ci" else "", who_tgt_sfx)
+tgt_causes <- who_target == "causes"
 fits <- readRDS(paste0("data_inter/fits_who", fit_sfx, ".rds"))
 cs <- setdiff(who_causes, "covid"); ctrys <- who_ctrys
 xs_core <- 1915:1995; boom <- c(1946, 1964); min_len <- if (def == "ci") 3 else 5
@@ -50,23 +65,38 @@ curv_core <- function(f) {
   C <- as.vector(f$bases$C %*% f$coef[f$block == "C"]); C[match(xs_core, f$spec$cohort_grid)]
 }
 
+# ---- 0. cause-model draws: G and kappa_k over the core cohorts ---------------------
+ndraw <- 1000
+setups <- list()
+for (ctry in ctrys) for (sx in c("m", "f")) setups[[paste(ctry, sx)]] <- cohort_G_draws(fits, ctry, sx, cs, xs_core, ndraw)
+
 # ---- 1. runs above the reference -------------------------------------------------
 runs <- rbindlist(lapply(ctrys, function(ctry) rbindlist(lapply(c("m", "f"), function(sx) {
-  f <- fits[[paste(ctry, sx, "all", sep = "|")]]
+  f <- fits[[paste(ctry, sx, "all", sep = "|")]]; su <- setups[[paste(ctry, sx)]]
   ic <- which(f$block == "C"); Bc <- f$bases$C[match(xs_core, f$spec$cohort_grid), , drop = FALSE]
-  A <- M %*% Bc; y <- as.vector(A %*% f$coef[ic]); n <- length(y)
-  se_y <- sqrt(rowSums((A %*% f$vcov[ic, ic]) * A))
+  A <- M %*% Bc
+  if (tgt_causes) {
+    y <- as.vector(M %*% su$G_est); se_y <- apply(M %*% su$G_sims, 1, sd)
+  } else {
+    y <- as.vector(A %*% f$coef[ic]); se_y <- sqrt(rowSums((A %*% f$vcov[ic, ic]) * A))
+  }
+  n <- length(y)
   r <- rle(if (def == "ci") y - 1.96 * se_y > 0 else y > 0); e <- cumsum(r$lengths); s <- e - r$lengths + 1
   k <- which(r$values & r$lengths >= min_len)
   if (!length(k)) return(NULL)
   rbindlist(lapply(k, function(j) {
     lo <- max(s[j] - 1, 1); hi <- min(e[j] + 1, n)
     v1 <- xs_core[lo] - (s[j] == 1); v2 <- xs_core[hi] + (e[j] == n)   # open run: bound just outside the window
-    a <- as.vector(run_weights(v1, v2) %*% Bc)
-    est <- sum(a * f$coef[ic]); se <- sqrt(as.numeric(t(a) %*% f$vcov[ic, ic] %*% a))
+    wv <- run_weights(v1, v2); a <- as.vector(wv %*% Bc)
+    est_all <- sum(a * f$coef[ic])
+    if (tgt_causes) {
+      est <- sum(wv * su$G_est); se <- sd(as.vector(wv %*% su$G_sims))
+    } else {
+      est <- est_all; se <- sqrt(as.numeric(t(a) %*% f$vcov[ic, ic] %*% a))
+    }
     data.table(country = ctry, sex = sx, first = xs_core[s[j]], last = xs_core[e[j]], v1 = v1, v2 = v2,
                peak = xs_core[s[j]:e[j]][which.max(y[s[j]:e[j]])], peak_value = max(y[s[j]:e[j]]),
-               open = s[j] == 1 | e[j] == n, excess = est, se = se, p_one_sided = pnorm(est / se, lower.tail = FALSE))
+               open = s[j] == 1 | e[j] == n, excess = est, se = se, all_cause_model = est_all, p_one_sided = pnorm(est / se, lower.tail = FALSE))
   }))
 }))))
 runs[, disadvantaged := excess > 0 & p_one_sided < 0.05]
@@ -79,38 +109,13 @@ print(runs[, .(country, sex, cohorts = paste0(first, "-", last), open, peak, pct
                disadvantaged, type)], nrows = 200)
 
 # ---- 2. split into causes ----------------------------------------------------------
-ndraw <- 1000
-cause_setup <- function(ctry, sx) {
-  Dk <- sapply(cs, function(k) {
-    d <- fits[[paste(ctry, sx, k, sep = "|")]]$data[, .(Dk = sum(fitted)), by = .(x = year - age)]
-    d$Dk[match(xs_core, d$x)]
-  })
-  stopifnot(!anyNA(Dk))
-  est <- matrix(NA_real_, length(xs_core), length(cs)); sims <- array(NA_real_, c(length(xs_core), length(cs), ndraw))
-  for (j in seq_along(cs)) {
-    f <- fits[[paste(ctry, sx, cs[j], sep = "|")]]
-    ic <- which(f$block == "C"); V <- f$vcov[ic, ic]
-    e <- eigen((V + t(V)) / 2, symmetric = TRUE); R <- e$vectors %*% diag(sqrt(pmax(e$values, 0)), length(ic))
-    Bc <- f$bases$C[match(xs_core, f$spec$cohort_grid), , drop = FALSE]
-    est[, j] <- Bc %*% f$coef[ic]
-    sims[, j, ] <- Bc %*% (f$coef[ic] + R %*% matrix(rnorm(length(ic) * ndraw), length(ic)))
-  }
-  kappa_mat <- function(curv) {
-    D0k <- Dk * exp(-curv); D <- rowSums(Dk); D0 <- rowSums(D0k)
-    G <- log(D / D0); L <- ifelse(abs(G) > 1e-12, (D - D0) / G, D)
-    (Dk - D0k) / L
-  }
-  list(k_est = kappa_mat(est), k_sims = lapply(seq_len(ndraw), function(d) kappa_mat(sims[, , d])))
-}
 sel <- runs[disadvantaged == TRUE]
-setups <- list()
-for (key in unique(paste(sel$country, sel$sex))) { p <- strsplit(key, " ")[[1]]; setups[[key]] <- cause_setup(p[1], p[2]) }
 split <- rbindlist(lapply(seq_len(nrow(sel)), function(i) {
   h <- sel[i]; su <- setups[[paste(h$country, h$sex)]]
   wv <- run_weights(h$v1, h$v2)
   pt <- as.vector(wv %*% su$k_est)
   sm <- sapply(su$k_sims, function(k) as.vector(wv %*% k)); sm <- rbind(sm, colSums(sm))
-  data.table(id = h$id, country = h$country, sex = h$sex, first = h$first, last = h$last, type = h$type, all_cause_model = h$excess,
+  data.table(id = h$id, country = h$country, sex = h$sex, first = h$first, last = h$last, type = h$type, all_cause_model = h$all_cause_model,
              cause = c(cs, "total"), contrib = c(pt, sum(pt)), lo = apply(sm, 1, quantile, 0.025), hi = apply(sm, 1, quantile, 0.975))
 }))
 split[, share := contrib / contrib[cause == "total"], by = id]
@@ -147,23 +152,31 @@ status <- function(d) d[, status := factor(fifelse(disadvantaged, "Disadvantaged
 cv <- rbindlist(lapply(ctrys, function(ctry) rbindlist(lapply(c("m", "f"), function(sx) {
   f <- fits[[paste(ctry, sx, "all", sep = "|")]]; ic <- which(f$block == "C")
   A <- M %*% f$bases$C[match(xs_core, f$spec$cohort_grid), , drop = FALSE]
-  data.table(country = ctry, sex = sx, x = xs_core, C_dt = as.vector(A %*% f$coef[ic]), se = sqrt(rowSums((A %*% f$vcov[ic, ic]) * A)))
+  all_dt <- as.vector(A %*% f$coef[ic]); su <- setups[[paste(ctry, sx)]]
+  if (tgt_causes) data.table(country = ctry, sex = sx, x = xs_core, C_dt = as.vector(M %*% su$G_est),
+                             se = apply(M %*% su$G_sims, 1, sd), all_dt = all_dt) else
+    data.table(country = ctry, sex = sx, x = xs_core, C_dt = all_dt, se = sqrt(rowSums((A %*% f$vcov[ic, ic]) * A)), all_dt = NA_real_)
 }))))
 fac(cv); rr <- fac(status(copy(runs)))
+curve_lab <- if (tgt_causes) "Cohort curvature from the cause models, G (log points x 100)" else
+  "All-cause cohort curvature (log points x 100)"
 
-# (a) curves with every run shaded
+# (a) curves with every run shaded (target "causes": dashed = the all-cause
+# model's own curvature, which adds the composition term)
 pa <- ggplot(cv, aes(x, 100 * C_dt)) +
   annotate("rect", xmin = boom[1] - 0.5, xmax = boom[2] + 0.5, ymin = -Inf, ymax = Inf, fill = "#f4f4f4") +
   geom_rect(data = rr, aes(xmin = first - 0.5, xmax = last + 0.5, ymin = 0, ymax = Inf, fill = status), inherit.aes = FALSE) +
   geom_hline(yintercept = 0, colour = "#c2c2c2", linewidth = 0.3) +
   geom_ribbon(aes(ymin = 100 * (C_dt - 1.96 * se), ymax = 100 * (C_dt + 1.96 * se)), fill = ink, alpha = 0.15) +
   geom_line(linewidth = 0.5, colour = ink) +
+  (if (tgt_causes) geom_line(aes(y = 100 * all_dt), linewidth = 0.4, colour = ink2, linetype = "22")) +
   facet_grid(sexl ~ ctryl) +
   scale_fill_manual(values = c("Disadvantaged (p < 0.05)" = "#f9c6c6", "Above trend, not significant" = "#e4e4e4"), name = NULL) +
   scale_x_continuous(breaks = c(1920, 1950, 1980)) +
-  labs(x = "Birth cohort", y = "All-cause cohort curvature (log points x 100, detrended 1915-1995)",
+  labs(x = "Birth cohort", y = curve_lab,
        title = "Cohorts with mortality above the cohort trend, by country and sex",
-       subtitle = paste0("Shaded: ", def_txt, ". Ribbon: pointwise 95% confidence band. Light grey band: cohorts 1946-1964"),
+       subtitle = paste0("Shaded: ", def_txt, ". Ribbon: pointwise 95% confidence band. Light grey band: cohorts 1946-1964",
+                         if (tgt_causes) ". Dashed: the all-cause APC model's own curvature (includes the composition term)" else ""),
        caption = src) + th
 ggsave(sprintf("figures/disadv_curves%s.png", sfx), pa, width = 19, height = 6, dpi = 200, bg = "white")
 
@@ -196,7 +209,7 @@ sg[, `:=`(ctryf = factor(lab_ctry[country], lab_ctry), sexf = factor(sex_lab(sex
 ylv <- unique(sg[order(-first), paste0(first, "-", last, " (", type, fifelse(first == 1915 | last == 1995, ", open", ""), ")", fifelse(consistent, "", " *"))])
 sg[, ylab := factor(paste0(first, "-", last, " (", type, fifelse(first == 1915 | last == 1995, ", open", ""), ")", fifelse(consistent, "", " *")), ylv)]
 fwrite(sg[, .(country, sex, first, last, type, consistent, group, share_pct = round(100 * share, 1))], paste0("output/tables/disadv_shares", sfx, ".csv"))
-# relative risk of each run vs the cohort trend: exp(mean excess), all-cause model
+# relative risk of each run vs the cohort trend: exp(mean excess) on the target curve
 rrl <- unique(sg[, .(id, hlab, ylab, ctryf, sexf)])[runs[, .(id, RR = exp(excess))], on = "id", nomatch = NULL]
 pc <- ggplot(sg, aes(100 * share, ylab, fill = group)) +
   geom_col(width = 0.7, colour = "white", linewidth = 0.4, position = position_stack(reverse = TRUE)) +
@@ -212,7 +225,7 @@ pc <- ggplot(sg, aes(100 * share, ylab, fill = group)) +
   coord_cartesian(xlim = c(0, 111), expand = FALSE, clip = "off") +
   labs(x = "Share of the cohort excess (%)", y = NULL, fill = NULL, title = "Share of each cause in the excess mortality of disadvantaged cohorts",
        subtitle = paste0("Each bar: ", sub("^ROBUSTNESS: r", "ROBUSTNESS: r", def_txt), " (p < 0.05). Shares of the causes that add to the excess\n(positive contributions), summing to 100%; causes that offset it are left out. Labels: 10% or more. Circle: excess mortality of the run vs the cohort trend (RR - 1, %), area proportional to it"),
-       caption = paste(strwrap(paste0(src, " * The causes together do not reproduce the all-cause excess (sum not > 0 or not within x2 of it): read with caution",
+       caption = paste(strwrap(paste0(src, if (tgt_causes) " * The all-cause APC model fitted on its own does not show this excess (not > 0 or not within x2 of it)" else " * The causes together do not reproduce the all-cause excess (sum not > 0 or not within x2 of it): read with caution",
                         ". Open: run cut by the 1915 or 1995 edge."), 190), collapse = "\n")) +
   ggh4x::facet_nested(ctryf + sexf ~ ., scales = "free_y", space = "free_y", switch = "y",
                       strip = ggh4x::strip_nested()) +

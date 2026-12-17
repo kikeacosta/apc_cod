@@ -52,3 +52,33 @@ cause_group8 <- c(circulatory = "Circulatory", neoplasms = "Neoplasms", diabetes
                   transport = "Other external & suicide", suicide = "Other external & suicide",
                   other_external = "Other external & suicide", ill_defined = "Ill-defined",
                   digestive = "Other & digestive", other = "Other & digestive")
+
+# G(c) and the kappa_k(c) over cohorts xs, with draws (18, 19): the cohort
+# coefficients of each cause model are drawn from their (quasi-Poisson)
+# covariance, independently across causes; fitted deaths Dk held fixed.
+#   G_est, G_sims   raw (not detrended) G over xs; xs x ndraw for the draws
+#   k_est, k_sims   kappa_k (xs x causes) and a list of ndraw such matrices
+# sum_k kappa_k = G exactly, in the estimate and in every draw
+cohort_G_draws <- function(fits, ctry, sx, cs, xs, ndraw = 1000) {
+  Dk <- sapply(cs, function(k) {
+    d <- fits[[paste(ctry, sx, k, sep = "|")]]$data[, .(Dk = sum(fitted)), by = .(x = year - age)]
+    d$Dk[match(xs, d$x)]
+  })
+  stopifnot(!anyNA(Dk))
+  est <- matrix(NA_real_, length(xs), length(cs)); sims <- array(NA_real_, c(length(xs), length(cs), ndraw))
+  for (j in seq_along(cs)) {
+    f <- fits[[paste(ctry, sx, cs[j], sep = "|")]]
+    ic <- which(f$block == "C"); V <- f$vcov[ic, ic]
+    e <- eigen((V + t(V)) / 2, symmetric = TRUE); R <- e$vectors %*% diag(sqrt(pmax(e$values, 0)), length(ic))
+    Bc <- f$bases$C[match(xs, f$spec$cohort_grid), , drop = FALSE]
+    est[, j] <- Bc %*% f$coef[ic]
+    sims[, j, ] <- Bc %*% (f$coef[ic] + R %*% matrix(rnorm(length(ic) * ndraw), length(ic)))
+  }
+  kappa_mat <- function(curv) {
+    D0k <- Dk * exp(-curv); D <- rowSums(Dk); D0 <- rowSums(D0k)
+    G <- log(D / D0); L <- ifelse(abs(G) > 1e-12, (D - D0) / G, D)
+    (Dk - D0k) / L
+  }
+  k_est <- kappa_mat(est); k_sims <- lapply(seq_len(ndraw), function(d) kappa_mat(sims[, , d]))
+  list(k_est = k_est, k_sims = k_sims, G_est = rowSums(k_est), G_sims = sapply(k_sims, rowSums))
+}
