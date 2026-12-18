@@ -10,6 +10,9 @@
 # bottom row the shares of the causes that add to the excess of the
 #            boom-era disadvantaged run (shaded above), from 18
 #            (output/tables/disadv_cohorts.csv, disadv_shares.csv)
+# boom-era   a disadvantaged run whose peak cohort falls in 1946-1964 (the
+#            rule stated in the abstract; the "type" column of 18 uses an
+#            overlap of 10+ cohorts with 1946-1964 instead)
 # run    Rscript code/23_reves_abstract_figure.R   (after 18 and 21)
 # output figures/reves_abstract_fig.png
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -23,8 +26,9 @@ pal <- setNames(cause_grp_pal, short); txt <- setNames(cause_grp_txt, short)
 
 g <- fread("output/tables/who_decomp_cohort_groups.csv")[sel, on = .(country, sex)]
 tt <- fread("output/tables/who_decomp_cohort_total.csv")[sel, on = .(country, sex)]
-runs <- fread("output/tables/disadv_cohorts.csv")[disadvantaged == TRUE & type == "boom-era"][sel, on = .(country, sex)]
-sh <- fread("output/tables/disadv_shares.csv")[type == "boom-era"][sel, on = .(country, sex)]
+boom <- c(1946, 1964)
+runs <- fread("output/tables/disadv_cohorts.csv")[disadvantaged == TRUE & peak %between% boom][sel, on = .(country, sex)]
+sh <- fread("output/tables/disadv_shares.csv")[runs[, .(country, sex, first, last, lab)], on = .(country, sex, first, last)]
 stopifnot(nrow(runs) == 3, uniqueN(sh[, .(country, sex)]) == 3)
 for (d in list(g, sh)) d[, group := factor(short[group], short)]
 runs[, rr_lab := sprintf("%d-%d\n+%.0f%% mortality", first, last, 100 * (exp(excess) - 1))]
