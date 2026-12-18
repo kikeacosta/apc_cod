@@ -1,4 +1,4 @@
-Decomposing all-cause mortality cohort effects into cause-specific contributions, with an application to the boomer mortality penalty
+Decomposing cohort effects in all-cause mortality into cause-specific contributions, with an application to the mortality penalty of baby-boom cohorts
 
 Objectives: Age-period-cohort (APC) models are widely used to detect cohort effects in all-cause mortality, but these effects are rarely attributed to causes of death: cause-specific APC models are usually fit separately, and their cohort effects do not add up to the all-cause one. We develop a method that splits the all-cause cohort effect into additive cause-of-death contributions. As a first application, we study the mortality penalty of cohorts born around the post-World War II baby boom (1940s-1970s), a fertility surge most pronounced in Western high-income countries; its drivers (smoking, HIV/AIDS, drugs, alcohol, "deaths of despair") remain speculative.
 
