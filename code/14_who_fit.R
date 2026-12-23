@@ -24,6 +24,8 @@
 #         curvature absorbs it, smoothed by the spline. UK homicide in
 #         ICD-10 years is incomplete (deaths awaiting inquest coded
 #         undetermined) and should not be interpreted
+#         Rscript code/14_who_fit.R 2019 australia,hungary fits only those
+#         countries and keeps the other rows of the existing outputs
 # output  output/fits_who/components.csv, anova.csv, tests_cohort_period.csv,
 #         fit_summary.csv, coherence.csv; data_inter/fits_who.rds (+ sfx)
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -41,7 +43,8 @@ stopifnot(inp[, .N, by = .(country, sex, cause, year, age)][, all(N == 1)])
 say("window end", end, "| last year:", paste(inp[, .(y = max(year)), by = country][, paste(country, y)], collapse = ", "))
 inp[, age := fifelse(age == 0L, 0L, fifelse(age == 1L, 2L, age + 2L))]
 cs <- c("all", setdiff(who_causes, "covid"))
-grid <- CJ(country = names(who_iso3), sex = c("m", "f"), cause = cs, sorted = FALSE)
+only <- if (length(args) > 1) strsplit(args[2], ",")[[1]] else names(who_iso3); stopifnot(only %in% names(who_iso3))
+grid <- CJ(country = only, sex = c("m", "f"), cause = cs, sorted = FALSE)
 
 fits <- list(); comps <- list(); anovas <- list(); tests <- list(); summ <- list()
 for (i in seq_len(nrow(grid))) {
@@ -78,13 +81,16 @@ for (i in seq_len(nrow(grid))) {
       "| p cohort|AP", signif(av$tests[test == "cohort_given_AP", p_value], 2),
       "| p period|AC", signif(av$tests[test == "period_given_AC", p_value], 2))
 }
+all_new <- setequal(only, names(who_iso3))
+keep <- function(f, new) if (all_new) new else rbind(fread(paste0(out_dir, f))[!country %in% only], new)
 # ages back to the lower bound of the group in the age components
 comps <- rbindlist(comps)
 comps[component %in% c("age_cs", "age_long"), x := fifelse(x == 0, 0, fifelse(x == 2, 1, x - 2))]
-fwrite(comps, paste0(out_dir, "components.csv"))
-fwrite(rbindlist(anovas), paste0(out_dir, "anova.csv"))
-fwrite(rbindlist(tests), paste0(out_dir, "tests_cohort_period.csv"))
-fwrite(rbindlist(summ), paste0(out_dir, "fit_summary.csv"))
+comps <- keep("components.csv", comps); fwrite(comps, paste0(out_dir, "components.csv"))
+fwrite(keep("anova.csv", rbindlist(anovas)), paste0(out_dir, "anova.csv"))
+fwrite(keep("tests_cohort_period.csv", rbindlist(tests)), paste0(out_dir, "tests_cohort_period.csv"))
+fwrite(keep("fit_summary.csv", rbindlist(summ)), paste0(out_dir, "fit_summary.csv"))
+if (!all_new) { old <- readRDS(paste0("data_inter/fits_who", sfx, ".rds")); fits <- c(old[!sub("\\|.*", "", names(old)) %in% only], fits) }
 saveRDS(fits, paste0("data_inter/fits_who", sfx, ".rds"))
 
 # coherence: fitted deaths summed over the cause models vs observed and vs

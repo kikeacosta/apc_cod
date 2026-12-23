@@ -2,7 +2,7 @@
 # 11. WHO Mortality Database: deaths by country, year, sex, five-year age
 #     group and cause group for the USA, France, UK, Italy, Spain, Canada,
 #     Colombia, the Netherlands, Belgium, Brazil, Mexico, Japan, Russia,
-#     Argentina and Ukraine, 1979-2024 (Russia and Ukraine: condensed
+#     Argentina, Ukraine, Australia and Hungary, 1979-2024 (Russia and Ukraine: condensed
 #     lists 09N and 101, mapped below)
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # input   dir_who/morticd09.zip (ICD-9, Basic Tabulation List, lists 09A/09B)
