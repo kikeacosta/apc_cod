@@ -47,7 +47,7 @@ comp_setup <- function(fk) {
   op <- lapply(fk, function(f) {
     stopifnot(identical(f$data$year, d$year), identical(f$data$age, d$age))
     A <- f$vcov / f$phi; A[is.na(A)] <- 0
-    X <- sqrt(f$data$fitted) * unclass(apc_matrix(f$data$age, f$data$year, f$spec, "APC")); attributes(X) <- list(dim = dim(X))
+    X <- sqrt(f$data$fitted) * (if (is.null(f$X)) unclass(apc_matrix(f$data$age, f$data$year, f$spec, "APC")) else f$X)   # f$X: design with extra columns (index_functions.R); attributes(X) <- list(dim = dim(X))
     B <- A %*% t(X)                                         # Pearson errors -> coefficients; hat matrix = X B
     list(X = X, B = B, TB = lapply(Ts, function(Tc) Tc %*% t(B)), MX = lapply(Ms, function(m) as.matrix(m %*% X)), ic = which(f$block == "C"))
   })

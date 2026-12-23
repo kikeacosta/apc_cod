@@ -5,40 +5,55 @@
 
 <h2>Summary</h2>
 <ul>
-<li><b>The all-cause APC model is not a safe guide to cohort effects.</b> In simulated US men with no cohort effect at all, it reports an excess of {{Q("usa","null","all-cause model")}} for cohorts 1948-1964. When a penalty of {{Q("usa","shared","all-cause model","truth")}} is planted, it reports {{Q("usa","shared","all-cause model")}}. The cause: a changing mix of causes looks like a cohort effect.</li>
-<li><b>The proposed measure, G, recovers what was planted:</b> {{Q("usa","null","current G")}} and {{Q("usa","shared","current G")}} in the same two cases. It has two weaknesses. It overstates an effect confined to lung cancer ({{Q("usa","single","current G")}} against {{Q("usa","single","current G","truth")}}; {{Q("spain","single","current G")}} against {{Q("spain","single","current G","truth")}} in Spain). The penalised joint models do not show that bias. And it can mistake a time change limited to some ages for a cohort effect ({{Q("usa","ageper","current G")}} where the truth is zero); fitting age bands separately avoids this.</li>
-<li><b>The standard errors used so far are too small.</b> With no cohort effect, they produce a false "disadvantaged" run in {{dt("usa","null","indep","any")}} (US) and {{dt("spain","null","indep","any")}} (Spain) of simulations; the corrected ones in {{dt("usa","null","comp","any")}} and {{dt("spain","null","comp","any")}}.</li>
-<li><b>In the real data the main boom-era penalties hold under every version of G:</b> Spain, France, Belgium and the United States (both sexes), and Dutch and Italian women. The size for UK, Italian and Dutch men depends on how ages are weighted. Canada's boom-era penalty is not distinguishable from zero.</li>
-<li><b>Contribution:</b> worthwhile, but narrower than the abstract suggests. Additive splits of cohort components into causes already exist for improvement rates (Villegas et al. 2023). What appears new is an exact split on mortality rates using identifiable curvatures, and evidence that the all-cause model can get the sign wrong. The Villegas paper must be read in full before this is claimed.</li>
+<li><b>H is now the main measure.</b> It averages the cohort effects of the 16 causes with the same weights for every cohort, and splits exactly into causes. It needs no assumption about whether a cause's long-term trend belongs to period or to cohort. The earlier measure, G, does, and becomes a secondary result.</li>
+<li><b>Main result: cohorts 1946-1964 have higher mortality than their neighbours in {{nrow(rob_H)}} of 18 populations, in every version tested:</b> {{pops(rob_H)}}. The size is {{HM("spain","m")}} in Spanish men, {{HM("france","f")}} in French women and {{HM("usa","m")}} in US men.</li>
+<li><b>Weaker or absent elsewhere.</b> {{pops(weak_H)}} show an excess that disappears in some versions. US women, Canadian men and Italian men show no clear excess. Both Colombian populations are below their neighbours. So is the UK, but clearly only in some versions.</li>
+<li><b>Lung cancer is the largest contributor in most of these populations,</b> but not among US men, where HIV/AIDS leads ({{HC("usa","m","hiv")}} of {{HM("usa","m",ci=FALSE)}}).</li>
+<li><b>Two flaws in the earlier fits are fixed.</b> The change to ICD-10 is now modelled. And the spline knots, placed where deaths are concentrated, overstated a lung cancer effect by 22-28% even without noise; evenly spaced knots with a smoothness penalty remove this.</li>
+<li><b>H recovers planted effects in simulations.</b> Typical error is {{n1(min(hq$rmse))}}-{{n1(max(hq$rmse))}} across eight scenarios, and its 95% intervals cover the truth in {{sprintf("%.0f",100*hs2[,mean(cover)])}}% of data sets.</li>
+<li><b>What H is not:</b> the ratio of all-cause deaths. It is a weighted average of cause-specific effects, and its size depends on the weights.</li>
+<li><b>Contribution:</b> worthwhile, but narrower than the abstract suggests. Villegas et al. (2023) already split the cohort component of an all-cause model exactly into causes, for improvement rates. What appears new is a cohort effect built from the causes, split exactly, that does not depend on where cause trends are placed.</li>
 </ul>
-<p class="meta">Units throughout: log points x 100, close to a percentage difference from the cohort trend. "Excess" is the mean over a run of cohorts, after removing the linear cohort trend.</p>
+<p class="meta">Units throughout: log points x 100, close to a percentage difference. For H, the comparison is cohorts 1946-1964 against the average of 1925-1943 and 1967-1985. For the methods compared in Figure 5, "excess" is the mean over a run of cohorts after removing the linear cohort trend.</p>
 
 <h2>1. Brief literature review</h2>
 <h3>Cohort effects and their identification</h3>
-<p>Because cohort equals period minus age, linear age, period and cohort trends cannot be separated. The curvatures, meaning departures from a linear trend, can be (Holford 1983, 1991; Carstensen 2007). Work that stays with these quantities includes the APC curvature plots of Acosta and van Raalte (2019). A different tradition treats cohort effects as age-by-period interactions, so they may change over the life course: the APC-I model of Luo and Hodges.</p>
+<p>Because cohort equals period minus age, linear age, period and cohort trends cannot be separated. The curvatures, meaning departures from a linear trend, can be (Holford 1983, 1991; Carstensen 2007). Work that stays with these quantities includes the APC curvature plots of Acosta and van Raalte (2019). </p>
+<p>Luo and Hodges (2020) reject this framework. In their APC-I model a cohort effect <i>is</i> an age-by-period interaction: what is left along a cohort's diagonal after age and period main effects. The mean of those terms measures the cohort's deviation, and their slope with age shows whether it accumulates, stays constant or levels off. They warn that nonlinear cohort effects from additive models, which is what we use, may include nonlinear age and period effects, and that such models assume a constant effect over life. Our band fits address the second point. The first is a matter of definition: our curvatures are cohort effects only within an additive age-period-cohort model, and our simulations show one case where that fails (the trap in section 4).</p>
 <h3>From causes to all causes</h3>
 <p>Three kinds of study link causes to a cohort's all-cause mortality.</p>
 <ul>
 <li><b>Direct decomposition of cohort rates.</b> Acosta et al. (2020) summed death rates at ages 35-54 along each cohort and split the difference between advantaged and disadvantaged cohorts by cause. Six causes (alcohol, drugs, HIV/AIDS, hepatitis C, COPD, suicide) made up about 75-80% of the increases in Canada and the United States. The split is exact, but the authors note that it mixes cohort with period change and call for accounting for all three APC dimensions. They then fitted APC models cause by cause, without adding them up.</li>
-<li><b>Decomposition of an all-cause model.</b> Villegas, Bajekal and Haberman (2023) show that the age, period and cohort components of a model of mortality <i>improvement rates</i> split additively into causes, when estimated by weighted least squares and using a central-difference approximation. This is the closest published method. <b>We could read only search excerpts, not the paper.</b></li>
+<li><b>Decomposition of an all-cause model.</b> Villegas, Bajekal and Haberman (2023) show that the age, period and cohort components of a model of mortality <i>improvement rates</i> split additively into causes. Their Theorem 1 proves it: if every cause is fitted by weighted least squares with the same design and weights as the total, the cause coefficients sum exactly to the all-cause ones. They apply it to the United States (ages 20-89, 1959-2019, 26 causes, three models). For men, they link the poor improvement of cohorts 1950-1954 to AIDS and tuberculosis, circulatory and liver-related diseases. They report no uncertainty for the split, run no simulations, and do not discuss how a changing cause mix affects the all-cause cohort effect. This is the closest published method.</li>
 <li><b>Joint models of causes.</b> Cairns (2023) models 51 causes in the United States with a few common cohort effects, each cause having its own loading, and links them to smoking and alcohol. He asks whether the all-cause cohort effect is a combination of the cause-specific ones; in the parts we read there is no additive split. Riebler and Held (2010) set out multivariate APC models for parallel strata.</li>
 </ul>
 <h3>Coherence between causes and the total</h3>
-<p>The log of a sum is not the sum of logs, so cause models and an all-cause model disagree. Wilmoth (1995) described this for forecasts. Compositional methods model the shares of causes; Graziani and Nigri (2026) put an APC structure on them in a Dirichlet model. Camarda, Eilers and Gampe (2016) model a total as a sum of smooth components, and Remund, Camarda and Riffe (2018) used such components to split the young-adult mortality hump by cause.</p>
+<p>The log of a sum is not the sum of logs, so cause models and an all-cause model disagree. Wilmoth (1995) described this for forecasts. Compositional methods model the shares of causes. Graziani and Nigri (2026) give the log-odds of each cause, relative to a reference group of other causes, its own age, period and cohort effects in a Bayesian Dirichlet model (US men, 1990-2018, seven cause groups). They note that cohort effects have been largely neglected in joint cause-of-death models. Camarda, Eilers and Gampe (2016) model a total as a sum of smooth components on the original scale, estimated by penalised splines. Their components are unobserved, such as the accident hump, so they need shape constraints to tell them apart; ours are observed causes. Their models have no cohort term. Remund, Camarda and Riffe (2018) used such components to split the young-adult mortality hump by cause.</p>
 <h3>The gap</h3>
 <p>We found no method that defines the all-cause cohort <i>curvature</i> on mortality rates from the causes, splits it exactly, and separates it from the effect of a changing cause mix. This was a targeted search, not a systematic review.</p>
 
 <h2>2. Methods compared</h2>
-<h3>The proposed measure, G</h3>
+<h3>The main measure, H</h3>
 <p>Each cause k has its own APC model, with age effects A, drift d, and period and cohort curvatures P and C:</p>
 <p class="eq">log m<sub>k</sub>(a,p) = A<sub>k</sub>(a) + d<sub>k</sub> p + P<sub>k</sub>(p) + C<sub>k</sub>(c)</p>
+<p>H is the average of the cohort curvatures, with the same weights for every cohort:</p>
+<p class="eq">H(c) = &Sigma;<sub>k</sub> w<sub>k</sub> C<sub>k</sub>(c), &nbsp; &Sigma;<sub>k</sub> w<sub>k</sub> = 1</p>
+<ul>
+<li><b>No trend assumption.</b> A curvature is known only up to a straight line, because the linear trend could belong to period or to cohort. With fixed weights those lines add up to one straight line, which the comparison below ignores.</li>
+<li><b>Exact split.</b> The contribution of cause k is w<sub>k</sub>C<sub>k</sub>(c). H is zero when no cause has a cohort curvature.</li>
+<li><b>Weights.</b> The deaths by cause of cohorts 1946-1964 themselves. H then says how much higher their mortality is, averaged over the causes they died from.</li>
+<li><b>Comparison.</b> Cohorts 1946-1964 against 1925-1943 and 1967-1985, 19 cohorts each. It is fixed in advance and the same in every country, so there is no search over cohorts to correct for.</li>
+<li><b>Coding change.</b> Each cause may jump when its country starts using ICD-10 (1996 to 2003), by an amount that varies smoothly with age.</li>
+<li><b>Smoothing.</b> Evenly spaced knots with a penalty chosen by REML, one cause at a time.</li>
+</ul>
+<h3>The secondary measure, G</h3>
 <p>Let D<sub>k</sub>(c) be the fitted deaths of cohort c from cause k, and D<sub>k</sub><sup>0</sup>(c) the same without the cohort curvature. Then:</p>
 <p class="eq">G(c) = log [ &Sigma;<sub>k</sub> D<sub>k</sub>(c) / &Sigma;<sub>k</sub> D<sub>k</sub><sup>0</sup>(c) ] = &Sigma;<sub>k</sub> &kappa;<sub>k</sub>(c), &nbsp; &kappa;<sub>k</sub>(c) = [D<sub>k</sub>(c) &minus; D<sub>k</sub><sup>0</sup>(c)] / L(c)</p>
-<p>L is the logarithmic mean of the two totals. The split is exact, and G is zero when no cause has a cohort curvature, whatever the cause mix does.</p>
-<h3>Variants tested</h3>
+<p>L is the logarithmic mean of the two totals. G is a ratio of all-cause deaths, which H is not. But its cause weights change over cohorts, so the straight lines do not cancel. G sets them to zero, which puts every cause's trend in period.</p>
+<h3>Other variants tested</h3>
 <ul>
 <li><b>All-cause APC model:</b> the usual approach, fitted to total deaths. The benchmark.</li>
-<li><b>Current G:</b> separate cause models, as above.</li>
+<li><b>Current G:</b> G on the original separate cause models, with knots where the deaths are and no ICD-10 step.</li>
 <li><b>Fixed-age G:</b> every cohort gets the same cause weights, those of ages 30-59, so changes in G come only from the curvatures.</li>
 <li><b>Band fits:</b> separate models for ages 20-49 and 50-79.</li>
 <li><b>Joint additive:</b> all causes estimated together with penalised splines, plus a term that ties their sum to all-cause deaths.</li>
@@ -46,7 +61,7 @@
 <li><b>Age x cohort spline:</b> the cohort effect becomes C<sub>k</sub>(c) + s<sub>k</sub>(age, cohort), a flexible generalisation of an effect that fades or grows with age.</li>
 </ul>
 <h3>Uncertainty</h3>
-<p>The earlier standard errors assumed that errors are independent between causes. The new ones estimate a joint error structure with three parts: noise in a single cell, departures lasting several years within an age group, and shocks to a whole year. In the real data they are {{n1(median(ratio))}} times larger (range {{n1(min(ratio))}}-{{n1(max(ratio))}}). P-values also allow for having searched for the runs.</p>
+<p>The earlier standard errors assumed that errors are independent between causes. The new ones estimate a joint error structure with three parts: noise in a single cell, departures lasting several years within an age group, and shocks to a whole year. In the real data they are {{n1(median(ratio))}} times larger (range {{n1(min(ratio))}}-{{n1(max(ratio))}}). P-values for runs of cohorts also allow for having searched for them. H uses the same error structure, re-estimated on its own fits.</p>
 
 <h2>3. Attributes, strengths and limitations</h2>
 <h3>What each approach can do</h3>
@@ -54,40 +69,60 @@
 <tr><td>All-cause APC model</td><td>No split</td><td>No</td><td>Yes, for curvatures</td><td>No</td><td>Not applicable</td></tr>
 <tr><td>Separate cause APC models</td><td>No</td><td>Yes, cause by cause</td><td>Yes, for curvatures</td><td>No</td><td>No</td></tr>
 <tr><td>Cohort rate decomposition (Acosta et al. 2020)</td><td>Yes, for a difference between two cohorts</td><td>Partly: works on rates, but mixes in period change</td><td>No APC model in this step</td><td>Fixed range, 35-54</td><td>Not verified</td></tr>
-<tr><td>Improvement-rate decomposition (Villegas et al. 2023)</td><td>Yes, for improvement rates</td><td>Not verified</td><td>Not verified</td><td>Not verified</td><td>Not verified</td></tr>
+<tr><td>Improvement-rate decomposition (Villegas et al. 2023)</td><td>Yes, exact, for improvement rates</td><td>No: splits the all-cause model's effect (tested in section 4)</td><td>Yes, for curvatures of the improvement rate; its linear cohort trend is not identified</td><td>No</td><td>No uncertainty reported</td></tr>
 <tr><td>Common cohort effects (Cairns 2023)</td><td>None seen in the parts read</td><td>Not addressed in the parts read</td><td>Removes trends up to cubic from cohort effects</td><td>No</td><td>Shares cohort factors, not errors</td></tr>
-<tr><td>Dirichlet APC (Graziani and Nigri 2026)</td><td>No: models shares, not the total</td><td>Not its aim</td><td>Constraints or random effects</td><td>Not verified</td><td>Through the composition</td></tr>
-<tr><td>APC-I (Luo and Hodges)</td><td>No split</td><td>No</td><td>Defines cohort effects as interactions</td><td>Yes</td><td>Not applicable</td></tr>
-</tbody><tbody class="ours"><tr><td>Proposed: G</td><td>Yes, exact</td><td>Yes</td><td>Yes</td><td>No; checked with band fits</td><td>Yes, with the new errors</td></tr>
-<tr><td>Proposed: G with band fits</td><td>Yes, within each band</td><td>Yes</td><td>Yes, within each band</td><td>Yes, in two steps</td><td>Yes</td></tr>
-<tr><td>Proposed: G with age x cohort spline</td><td>Yes, exact</td><td>Yes</td><td>No: needs an assumption</td><td>Yes, smoothly</td><td>Yes</td></tr></tbody></table></div>
+<tr><td>Dirichlet APC (Graziani and Nigri 2026)</td><td>No: models log-odds between causes, not the total</td><td>Not applicable: has no all-cause effect</td><td>No: a random effect forces one linear trend to zero, and results depend on which</td><td>No</td><td>Only through the shares summing to one</td></tr>
+<tr><td>APC-I (Luo and Hodges 2020)</td><td>No split: one outcome</td><td>No, if applied to all causes (expected, not tested)</td><td>Yes: identified by redefining the cohort effect</td><td>Yes</td><td>Not applicable</td></tr>
+</tbody><tbody class="ours"><tr><td>Main measure: H</td><td>Yes, to a weighted average of cause effects, not to the all-cause ratio</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td></tr>
+<tr><td>Secondary: G</td><td>Yes, exact</td><td>Yes, if cause trends are period trends</td><td>No: assumes where each cause's trend goes</td><td>No; checked with band fits</td><td>Yes, with the new errors</td></tr>
+<tr><td>G with band fits</td><td>Yes, within each band</td><td>Same condition as G</td><td>No: as G, within each band</td><td>Yes, in two steps</td><td>Yes</td></tr>
+<tr><td>G with age x cohort spline</td><td>Yes, exact</td><td>Same condition as G</td><td>No: as G, plus one on age x cohort</td><td>Yes, smoothly</td><td>Yes</td></tr></tbody></table></div>
 <h3>Pros, cons and best use</h3>
 <div class="wide scroll"><table><thead><tr><th>Method</th><th>Pros</th><th>Limitations</th><th>Best use</th></tr></thead><tbody>
 <tr><td>All-cause APC model</td><td>Simple; needs no cause data; familiar</td><td>Reads a changing cause mix as a cohort effect; can get the sign wrong</td><td>Description only, or where cause trends are alike</td></tr>
 <tr><td>Separate cause APC models</td><td>Clear pattern for each cause</td><td>Results cannot be added or ranked against the total</td><td>Studying one cause</td></tr>
 <tr><td>Cohort rate decomposition</td><td>Transparent; exact; no model</td><td>Mixes cohort and period; depends on the two cohorts and ages chosen</td><td>First look, communication</td></tr>
-<tr><td>Improvement-rate decomposition</td><td>Additive; covers age, period and cohort parts; suits projections</td><td>Works on yearly change, not on the level of the penalty; uses an approximation; rest not verified</td><td>Actuarial improvement scales</td></tr>
+<tr><td>Improvement-rate decomposition</td><td>Exact; proven; simple; covers age, period and cohort parts; suits projections</td><td>Inherits the cause-mix distortion of the all-cause model; works on yearly change, so more of the cohort pattern is unidentified; no uncertainty reported</td><td>Actuarial improvement scales</td></tr>
 <tr><td>Common cohort effects</td><td>Links cohorts to risk factors; few parameters</td><td>Depends on which causes anchor the factors</td><td>Asking whether causes share an origin</td></tr>
-<tr><td>Dirichlet APC</td><td>Causes coherent by construction</td><td>Relative effects only: one share rises as others fall</td><td>Forecasting, cause mix</td></tr>
-<tr><td>APC-I</td><td>Allows change over the life course</td><td>Cohort effects are defined by the age-by-period interaction</td><td>Life-course questions</td></tr></tbody>
-<tbody class="ours"><tr><td>Current G</td><td>Exact split; unaffected by cause mix; quick; close to unbiased in most tests</td><td>Overstates effects confined to lung cancer; weights depend on the ages observed; assumes the same effect at all ages</td><td>Main estimate of the penalty at the ages lived</td></tr>
+<tr><td>Dirichlet APC</td><td>Causes coherent by construction</td><td>Relative effects only: a penalty shared equally by all causes leaves the shares unchanged and cannot be seen; effects depend on the reference group</td><td>Which causes are over-represented in a cohort</td></tr>
+<tr><td>APC-I</td><td>Tests whether a cohort's deviation accumulates or fades; no constraint to choose</td><td>Any age-by-period interaction counts as a cohort effect; with rates there is one value per cell, so interaction and error are confounded</td><td>Life-course questions</td></tr></tbody>
+<tbody class="ours"><tr><td>H (main)</td><td>No assumption about trends; exact split; small errors in every simulated scenario, including coding changes; same cohorts compared everywhere</td><td>Depends on the weights; an average of cause effects, not a mortality ratio; assumes the same effect at all ages</td><td>Main estimate and cause contributions</td></tr>
+<tr><td>Current G</td><td>Exact split of a mortality ratio; quick; close to unbiased if cause trends are period trends</td><td>Changes with where each cause's trend is placed, even in sign; overstates effects confined to lung cancer; weights depend on the ages observed; assumes the same effect at all ages</td><td>Secondary: penalty as a mortality ratio, always with its range over trend assumptions</td></tr>
 <tr><td>Fixed-age G</td><td>Cohorts compared on equal weights</td><td>Applies curvatures to ages a cohort may not have reached; overstates lung cancer more</td><td>Comparing cohorts far apart</td></tr>
 <tr><td>Band fits</td><td>Not fooled by time changes limited to some ages</td><td>Noisier; each band has its own reference trend, so sizes cannot be compared directly</td><td>Checking whether a penalty persists</td></tr>
-<tr><td>Joint additive</td><td>Smallest average error; removes the lung cancer bias</td><td>Smooths away part of a shared effect in Spain; heavier</td><td>Main robustness check; candidate main estimator</td></tr>
+<tr><td>Joint additive</td><td>Small average error; no lung cancer bias, thanks to its evenly spaced knots</td><td>Smooths away part of a shared effect in Spain; heavier</td><td>Robustness check</td></tr>
 <tr><td>Age x cohort spline</td><td>One flexible model; exact split by cause and age</td><td>No gain in accuracy here; can mistake age-specific time change for cohort</td><td>Exploration only</td></tr></tbody></table></div>
 
 <h2>4. Performance on simulated data</h2>
-<p>We simulated deaths by cause for US and Spanish men, starting from their fitted age patterns and time trends with all cohort effects removed. We then planted a bump centred on cohort 1956 and added noise with the error structure estimated from the real data. Each scenario has 30 simulated data sets per run; the current G was included in up to three separate runs, which are pooled. Each method is scored against the true value of the quantity it estimates.</p>
-<figure>{{img("figures/report_sim_bias.png","Dot plot of estimation error by method and scenario for US and Spanish men; the all-cause model is far from zero for US men, the other methods are near zero")}}<figcaption><b>Figure 1. Error in the excess of cohorts 1948-1964.</b> Zero is perfect recovery. The all-cause model fails for US men in every scenario shown. Not every method was run in every scenario.</figcaption></figure>
+<p>We simulated deaths by cause for US and Spanish men, starting from their fitted age patterns and time trends with all cohort effects removed. We then planted a bump centred on cohort 1956 and added noise with the error structure estimated from the real data. Each scenario has 30 simulated data sets per run; the current G was included in up to three separate runs, which are pooled. Each method is scored against the true value of the quantity it estimates. In this section the truth puts all cause trends in period, which is what G assumes. The deaths would be identical if the trends were cohort trends, but the truth for G would not be.</p>
+<figure>{{img("figures/report_sim_bias.png","Dot plot of estimation error by method and scenario for US and Spanish men; the all-cause model is far from zero for US men, the other methods are near zero")}}<figcaption><b>Figure 1. Error in the excess of cohorts 1948-1964.</b> Zero is perfect recovery, for each method's own target. The all-cause model fails for US men in every scenario shown. Not every method was run in every scenario.</figcaption></figure>
 <figure>{{img("figures/report_sim_rmse.png","Heat table of typical error by method and scenario")}}<figcaption><b>Figure 2. Typical error (root mean squared error) by method and scenario.</b> Lower is better; empty cells were not run. Rows for the two bands estimate smaller quantities, so their errors are not directly comparable with the others.</figcaption></figure>
-<h3>What the simulations show</h3>
+<h3>Tests of the main measure, H</h3>
+<p>H was tested on four populations (US and Spanish men and women), with 50 data sets in each of eight scenarios. Two scenarios add coding jumps of the size estimated in the real data. The table shows the error in the comparison of cohorts 1946-1964 with their neighbours.</p>
+{{t_Hsim}}
 <ul>
-<li><b>Cause mix is the main danger.</b> Averaged over the five scenarios that all these methods share, typical error is {{A("all-cause model")}} for the all-cause model, {{A("current G")}} for the current G, {{A("fixed-age")}} for the fixed-age G, {{A("joint add")}} for the joint additive model and {{A("joint lex")}} with age x period terms.</li>
-<li><b>Smoothing helps more than joint estimation.</b> In test fits, tying the causes to all-cause deaths hardly changed G. The gain seems to come from penalised splines, though we did not run penalised but untied models through the simulation.</li>
+<li><b>The ICD-10 step is worth having.</b> Without it, coding jumps alone create a false excess of about {{n1(hb[scen=="null_icd" & method=="H without step",bias])}}. When there are no jumps, including it adds little error.</li>
+<li><b>The new smoothing matters for lung cancer.</b> With the original knots the typical error for a lung-only effect is {{n1(hb[scen=="single" & method=="H, knots of 14",rmse])}}, against {{n1(hb[scen=="single" & method=="H",rmse])}} now.</li>
+<li><b>Remaining biases are small.</b> H understates an effect that changes with age by {{n1(-hb[scen=="agevar" & method=="H",bias])}}, and the trap moves it by {{n1(hb[scen=="ageper" & method=="H",bias])}}.</li>
+</ul>
+<h3>What the simulations show about the other methods</h3>
+<ul>
+<li><b>If cause trends are period trends, cause mix is the main danger.</b> Averaged over the five scenarios that all these methods share, typical error is {{A("all-cause model")}} for the all-cause model, {{A("current G")}} for the current G, {{A("fixed-age")}} for the fixed-age G, {{A("joint add")}} for the joint additive model and {{A("joint lex")}} with age x period terms.</li>
+<li><b>Smoothing helps more than joint estimation.</b> In test fits, tying the causes to all-cause deaths hardly changed G. The gain comes from evenly spaced, penalised splines: the original knots miss the shape of a boom-era lung cancer effect. H now uses such splines without tying the causes.</li>
 <li><b>Penalised smoothing has a cost.</b> In Spain it recovers {{Q("spain","shared","joint add")}} of a shared effect of {{Q("spain","shared","joint add","truth")}}.</li>
 <li><b>The age x cohort spline does not pay off.</b> When effects truly change with age it recovers {{Q("usa","agevar","age x cohort")}} of {{Q("usa","agevar","age x cohort","truth")}} (US) and {{Q("spain","agevar","age x cohort")}} of {{Q("spain","agevar","age x cohort","truth")}} (Spain), no better than the simpler methods.</li>
 <li><b>The trap catches most methods.</b> When overdose and other external causes rise around 2000 at ages 20-49 only, with no cohort effect, the current G shows {{Q("usa","ageper","current G")}} and the spline {{Q("usa","ageper","age x cohort")}} (US). The band fits show {{Q("usa","ageper","bands 20-49")}} and {{Q("usa","ageper","bands 50-79")}}.</li>
 </ul>
+<h3>The closest published method, tested</h3>
+<p>We ran the approach of Villegas et al. on simulated data of the same kind, using their age-period-cohort model for improvement rates (APCi). We turned its cohort component back into log mortality. A linear cohort trend in improvement is not identified, which is a quadratic trend in log mortality. So here every method, and the truth, is compared after removing a quadratic trend. That step alone cuts the planted shared excess from {{Q("usa","shared","current G","truth")}} to {{V("usa","shared","current G","truth")}} in US men: part of a real penalty is out of reach for this type of model.</p>
+{{t_vil}}
+<ul>
+<li><b>The theorem holds.</b> Cause contributions summed to the all-cause cohort effect in every fit.</li>
+<li><b>The distortion remains.</b> Without noise and with no cohort effect, the split still gives US men a false excess of about 5.6 around cohort 1939 and a deficit of about 6.2 around 1971. When we ran the same code with a single cause, the error was zero, so the pattern comes from the cause mix.</li>
+<li><b>The boom window alone hides this for US men.</b> Their false pattern crosses zero near these cohorts, so the 1948-1964 average looks fine. In Spain the split overstates that average by about 1 in every scenario.</li>
+<li><b>In the real data</b> its cohort curve correlates with G at {{sprintf("%.2f", vr[country=="spain"&sex=="m",r])}} for Spanish men and {{sprintf("%.2f", vr[country=="france"&sex=="f",r])}} for French women, but at only {{sprintf("%.2f", vr[country=="usa"&sex=="m",r])}} for US men and {{sprintf("%.2f", vr[country=="canada"&sex=="m",r])}} for Canadian men.</li>
+</ul>
+<p>This is not an error in their paper. They set out to explain the parameters of an all-cause model, and their method does that. The problem arises only if the result is read as the cohort effect of the causes themselves. Our version uses a smooth cohort function instead of one parameter per cohort, because single cohorts are not identified with five-year age groups. We did not test their other two models.</p>
 <h3>False alarms and coverage (current G)</h3>
 <div class="scroll"><table><thead><tr><th>Standard errors</th><th class="n">False runs, US</th><th class="n">False runs, Spain</th><th class="n">95% interval covers truth, no effect (US / Spain)</th><th class="n">Same, shared effect (US / Spain)</th></tr></thead><tbody>
 <tr><td>Causes independent (so far)</td><td class="n">{{dt("usa","null","indep","any")}}</td><td class="n">{{dt("spain","null","indep","any")}}</td><td class="n">{{dt("usa","null","indep","cov")}} / {{dt("spain","null","indep","cov")}}</td><td class="n">{{dt("usa","shared","indep","cov")}} / {{dt("spain","shared","indep","cov")}}</td></tr>
@@ -95,67 +130,103 @@
 <p>The corrected errors get an easy test here, because the noise follows the structure they assume. In a separate check with other error patterns they covered 90-98% in most cases, but only 78-86% when multi-year shocks hit all ages at once.</p>
 
 <h2>5. Performance on real data</h2>
-<figure>{{img("figures/report_real_methods.png","Excess of sixteen boom-era runs by country and sex under five methods, with intervals")}}<figcaption><b>Figure 3. The same boom-era runs measured by five methods.</b> Runs were detected on the current G, which favours it slightly. The all-cause model has no interval because its corrected errors were not computed.</figcaption></figure>
+<h3>Main results: H</h3>
+<figure>{{img("figures/report_H_main.png","Mortality of cohorts 1946-1964 relative to neighbouring cohorts in 18 populations, with 95 percent intervals and alternative versions")}}<figcaption><b>Figure 3. Mortality of cohorts 1946-1964 relative to their neighbours, measured by H.</b> Grey marks show five versions, each changing one choice.</figcaption></figure>
+{{t_H}}
+<p class="meta">95% intervals in brackets. P-values are adjusted for testing 18 populations (Holm). "Original knots" uses the spline setup of the earlier fits.</p>
+<ul>
+<li><b>Holds in every version:</b> {{pops(rob_H)}}.</li>
+<li><b>Depends on the version:</b> {{pops(weak_H)}}. Weights from all deaths, which are dominated by older cohorts and circulatory diseases, shrink these most.</li>
+<li><b>The weights change the size.</b> Spanish men and Dutch women come first in every version, but the order below them changes. For US men H goes from {{HM("usa","m",ci=FALSE)}} to {{HM("usa","m","w_all",ci=FALSE)}} with all-death weights; for Spanish men, from {{HM("spain","m",ci=FALSE)}} to {{HM("spain","m","w_all",ci=FALSE)}}.</li>
+<li><b>The ICD-10 step moves H by up to {{n1(100*max(abs(dcast(hm,country+sex~version,value.var="est")[,main-no_step])))}} points.</b> It raises the excess of Dutch women and removes most of the excess of Canadian men ({{HM("canada","m","no_step",ci=FALSE)}} to {{HM("canada","m",ci=FALSE)}}).</li>
+</ul>
+<h3>Which causes?</h3>
+<figure>{{img("figures/report_H_causes.png","Heat table of contributions to H by cause group and population")}}<figcaption><b>Figure 4. Contribution of each cause to H.</b> Log points x 100; columns add up to the total. Red raises the mortality of cohorts 1946-1964 relative to their neighbours, blue lowers it.</figcaption></figure>
+<ul>
+<li><b>Spanish men:</b> lung cancer {{HC("spain","m","lung_cancer")}}, other neoplasms {{HC("spain","m","other_neoplasms")}}, HIV/AIDS {{HC("spain","m","hiv")}} and liver cirrhosis {{HC("spain","m","liver")}}, of a total of {{HM("spain","m",ci=FALSE)}}.</li>
+<li><b>French women:</b> lung cancer {{HC("france","f","lung_cancer")}} of {{HM("france","f",ci=FALSE)}}; liver cirrhosis {{HC("france","f","liver")}} and ill-defined causes {{HC("france","f","ill_defined")}} follow.</li>
+<li><b>US men:</b> HIV/AIDS {{HC("usa","m","hiv")}}, overdose {{HC("usa","m","overdose")}}, the residual group of other causes {{HC("usa","m","other")}} and other infectious diseases {{HC("usa","m","infectious")}}. Lung cancer adds only {{HC("usa","m","lung_cancer")}}. Circulatory diseases offset {{sub("&minus;","",HC("usa","m","circulatory"),fixed=TRUE)}}.</li>
+<li><b>Transport accidents contribute little:</b> between {{n1(100*hc[cause=="transport",min(est)])}} and {{n1(100*hc[cause=="transport",max(est)])}} in the 18 populations. Under G they looked important only when their falling trend was placed in cohorts.</li>
+</ul>
+<h3>Why G is secondary</h3>
+<p>The table gives the same comparison on the same fits. For G, it shows what happens as each cause's trend moves from period to cohort. The deaths fit equally well in every G column.</p>
+{{t_drift}}
+<p class="meta">The range lets each cause give anything from none to all of its deviation from the all-cause trend to cohorts. HIV, and other causes that start from almost no deaths, are kept in period. The all-cause model uses the same design, with the ICD-10 step.</p>
+<ul>
+<li><b>US men show the problem.</b> G is {{GG("usa","m","period")}} with trends in period, {{GG("usa","m","half")}} with half in each, and {{GG("usa","m","cohort")}} with all in cohort. Moving only the overdose trend to cohorts gives {{GG("usa","m","overdose")}}.</li>
+<li><b>Using the all-cause trend helps, but does not settle it.</b> A trend shared by all causes moves G by a straight line and drops out, so only deviations from it matter. The all-cause trend is close to the death-weighted average of the cause trends, HIV aside: the gap is {{sprintf("%.2f",100*da[,mean(abs(average-all_cause))])}} points a year on average and {{sprintf("%.2f",100*da[,max(abs(average-all_cause))])}} at most. That average holds however each trend is divided between period and cohort.</li>
+<li><b>Cause contributions to G move too.</b> For Spanish men, transport goes from {{GC("spain","m","transport","period")}} to {{GC("spain","m","transport","half")}} and {{GC("spain","m","transport","cohort")}}.</li>
+</ul>
+<h3>How the other methods compare</h3>
+<p>This comparison uses the original fits and the runs of cohorts detected on G, so it is about how the methods differ, not about the size of the penalty.</p>
+<figure>{{img("figures/report_real_methods.png","Excess of sixteen boom-era runs by country and sex under five methods, with intervals")}}<figcaption><b>Figure 5. The same boom-era runs measured by five methods.</b> Runs were detected on the current G, which favours it slightly. The all-cause model has no interval because its corrected errors were not computed.</figcaption></figure>
 {{t_real}}
 <ul>
 <li><b>Agreement.</b> The joint additive curve correlates with the current G at {{sprintf("%.2f",min(cj$r))}}-{{sprintf("%.2f",max(cj$r))}} across the 18 populations. For Spanish men the excess is {{R("spain_m_1943_1976","Current G")}} with the current G and {{R("spain_m_1943_1976","Joint additive")}} with the joint model; for French women {{R("france_f_1947_1976","Current G")}} and {{R("france_f_1947_1976","Joint additive")}}; for US men {{R("usa_m_1951_1966","Current G")}} and {{R("usa_m_1951_1966","Joint additive")}}.</li>
 <li><b>Where the all-cause model disagrees.</b> It gives zero or a deficit in {{nrow(flip)}} of the {{nrow(boom)}} boom-era runs: {{paste(lab[flip$id], collapse="; ")}}. The two Canadian runs in this list are not significant on G either.</li>
 <li><b>Where weighting matters.</b> Fixing the ages takes UK men from {{R("uk_m_1962_1986","Current G")}} to {{R("uk_m_1962_1986","Fixed-age G (30-59)")}} and Dutch men from {{R("netherlands_m_1949_1983","Current G")}} to {{R("netherlands_m_1949_1983","Fixed-age G (30-59)")}}.</li>
 </ul>
-<h3>Which causes?</h3>
+<h3>Cause shares under G</h3>
 {{t_share}}
 <p>The joint model gives similar shares, except for lung cancer: its share disappears for US men and falls slightly for Spanish men and French women, the direction expected from the bias found in the simulations. Fixing the ages matters more: HIV/AIDS and external causes weigh less, because the deaths they cause are concentrated at young ages.</p>
 <h3>Does the penalty last?</h3>
-<p>The band fits compare each band with its own trend. "If constant" is what the band would show if the cohort effect were the same at all ages. It is the right yardstick, because at 50-79 these cohorts sit at the end of the data and part of their excess is absorbed by the trend.</p>
+<p>This check uses G and the original fits. The band fits compare each band with its own trend. "If constant" is what the band would show if the cohort effect were the same at all ages. It is the right yardstick, because at 50-79 these cohorts sit at the end of the data and part of their excess is absorbed by the trend.</p>
 {{t_band}}
 <p>Most runs are close to what a constant effect would give, with Italian men the clearest exception. Formal tests still reject identical curvatures in 12 of 18 populations for all causes, and in 11 of 18 for lung cancer. A penalty shared by every cohort in a band cannot be detected.</p>
 
+
 <h2>6. How much would the proposed method contribute?</h2>
 <div class="wide scroll"><table><thead><tr><th>Element</th><th>What already exists</th><th>What we add</th><th>Strength of the claim</th></tr></thead><tbody>
-<tr><td>Additive split of an all-cause cohort effect into causes</td><td>Villegas et al. for improvement rates; Acosta et al. for differences between cohorts</td><td>An exact split on mortality rates, for curvatures</td><td><b>Moderate.</b> Depends on reading Villegas et al.</td></tr>
-<tr><td>Showing that cause mix distorts all-cause cohort effects</td><td>Wilmoth (1995) for forecasts; Acosta et al. raise a related worry</td><td>A measure of the distortion and simulation evidence that the sign can flip</td><td><b>Strong.</b> The clearest result in the project</td></tr>
-<tr><td>Valid uncertainty for the split</td><td>Conditional intervals, or not verified</td><td>Errors shared across causes, and p-values adjusted for the search</td><td><b>Moderate to strong.</b> Changes conclusions</td></tr>
-<tr><td>Cohort effects that vary with age</td><td>APC-I; age-by-period interactions</td><td>The same split by cause and age band, with a benchmark for a constant effect</td><td><b>Modest.</b> The spline version adds little</td></tr>
-<tr><td>Joint smooth estimation</td><td>Camarda et al. (2016); Remund et al. (2018)</td><td>Their idea applied to cohort curvature</td><td><b>Modest.</b> Useful as a robustness check</td></tr>
-<tr><td>Substance: the boomer penalty</td><td>Acosta et al. (2020) for Canada and the US</td><td>Comparable cause shares for nine countries</td><td><b>Strong</b>, with caveats on Canada and age weighting</td></tr></tbody></table></div>
+<tr><td>Additive split of an all-cause cohort effect into causes</td><td>Villegas et al. for improvement rates; Acosta et al. for differences between cohorts</td><td>A different target: a cohort effect built from the causes, on mortality rates, that is zero when no cause has one and does not depend on where cause trends go (H)</td><td><b>Moderate to strong.</b> Exact additivity is not new; the target is</td></tr>
+<tr><td>Showing that cause mix distorts all-cause cohort effects</td><td>Wilmoth (1995) for forecasts; Acosta et al. raise a related worry; Villegas et al. do not discuss it</td><td>A measure of the distortion and simulation evidence that the sign can flip</td><td><b>Moderate.</b> Real, but how much is distortion depends on whether cause trends are period or cohort trends</td></tr>
+<tr><td>Valid uncertainty for the split</td><td>None in Villegas et al.; not verified for the others</td><td>Errors shared across causes, and p-values adjusted for the search</td><td><b>Moderate to strong.</b> Changes conclusions</td></tr>
+<tr><td>Cohort effects that vary with age</td><td>APC-I already tests accumulation, constancy and levelling, for one outcome</td><td>The same split by cause and age band, with a benchmark for a constant effect</td><td><b>Modest.</b> The spline version adds little</td></tr>
+<tr><td>Joint smooth estimation</td><td>Camarda et al. (2016); Remund et al. (2018)</td><td>Sums of smooth components with observed causes and a cohort term, which theirs lack</td><td><b>Modest.</b> Useful as a robustness check</td></tr>
+<tr><td>Substance: the boomer penalty</td><td>Acosta et al. (2020) for Canada and the US; Villegas et al. for US cohorts 1950-1954 and 1965-1969</td><td>Comparable cause contributions for nine countries, same cohorts</td><td><b>Strong</b> for the {{nrow(rob_H)}} populations where every version agrees</td></tr></tbody></table></div>
 <h3>Assessment</h3>
-<p>The method makes a practical difference where cause trends diverge and the cohort signal is modest, as for US men: there, the usual model points the wrong way. Where the signal is large, as in Spain and France, the all-cause model finds the penalty too, and the gain is the split by cause.</p>
-<p>This supports a methods paper built around one message: <i>all-cause cohort effects mix true cohort effects with a changing cause mix, and here is how to separate and attribute them</i>. "The first decomposition of cohort effects by cause" would not be a safe claim.</p>
+<p>The method matters most where cause trends diverge and the cohort signal is modest, as for US men. That is also where G depends most on its trend assumption, and where H is most useful. Where the signal is large, as in Spain and France, the all-cause model finds the penalty too, and the gain is the split by cause.</p>
+<p>This supports a methods paper built around one message: <i>an all-cause cohort effect cannot be split into causes without saying where cause trends belong; here is a measure that can</i>. "The first decomposition of cohort effects by cause" would be wrong: Villegas et al. did that for the all-cause model's cohort effect.</p>
 <h3>What would strengthen it most</h3>
 <ol>
-<li>Read Villegas et al. (2023) in full and, if possible, run their method on the same simulated data.</li>
-<li>Test penalised but untied cause models, to choose the main estimator.</li>
-<li>Simulate from a different kind of model, for example with cohort risks that build up over life, and for women and more countries.</li>
+<li>Justify the weights of H, and show the results with at least one alternative set.</li>
+<li>Check with outside comparability ratios that the ICD-10 step has the right size.</li>
+<li>Make the comparison with Villegas et al. a central part of the paper, and repeat it with single-year ages and their own cohort parameters.</li>
+<li>Simulate from a different kind of model, for example with cohort risks that build up over life.</li>
 </ol>
 
 <h2>7. Recommendations</h2>
 <ul>
-<li><b>Main estimate:</b> keep G as the measure, with the corrected errors and adjusted p-values. Report the joint additive fit beside it.</li>
+<li><b>Main estimate:</b> report H, with the ICD-10 step and the corrected errors. Give G beside it as a mortality ratio, always with its range over trend assumptions.</li>
+<li><b>Cohorts:</b> compare the same pre-specified cohorts in every country, not runs found on the same curve.</li>
+<li><b>Contributions:</b> report them in log points, with offsetting causes, not as shares of the positive ones.</li>
 <li><b>Age variation:</b> use the band fits with their benchmark, not the spline.</li>
-<li><b>Abstract, method:</b> avoid implying that no one has split cohort effects by cause, and cite Villegas et al.</li>
-<li><b>Abstract, results:</b> say that shares refer to the ages at which cohorts were observed. "Over half" for HIV/AIDS and external causes in US men holds only on that basis. Note that G tends to overstate lung cancer.</li>
-<li><b>Canada:</b> do not claim a boom-era penalty from these data.</li>
+<li><b>Abstract, method:</b> do not imply that no one has split cohort effects by cause. State the difference from Villegas et al.: their split explains the all-cause model, ours is built from the causes and does not depend on the changing cause mix.</li>
+<li><b>Abstract, results:</b> replace the G figures. Its examples become {{HM("spain","m")}} for Spanish men, {{HM("france","f")}} for French women and {{HM("usa","m")}} for US men, for cohorts 1946-1964 against their neighbours. Transport and other external causes no longer rank among the leading causes for Spanish men.</li>
+<li><b>Canada:</b> do not claim a boom-era penalty for men; for women it depends on the version.</li>
 </ul>
 
 <h2>8. Limitations of this comparison</h2>
 <ul>
 <li>The simulated data come from the same family of models as the methods. They show that the methods work when their assumptions roughly hold.</li>
-<li>Only two populations, both men, one shape of cohort bump, and 30 data sets per scenario and run. Small differences between methods are not meaningful, and false-alarm rates are rough.</li>
+<li>The method comparison covers only two populations, both men, with 30 data sets per scenario and run. All tests, including those of H, plant one shape of cohort bump. Small differences between methods are not meaningful, and false-alarm rates are rough.</li>
+<li>H gives one number for all ages. Whether the penalty lasts over life was checked with G only.</li>
+<li>The uncertainty of H treats the weights and the smoothing as known, and a step at one year cannot capture coding changes that came in gradually.</li>
+<li>We did not test how the APC-I definition of a cohort effect would change the results.</li>
 <li>Smoothing parameters were chosen once per scenario for the joint and spline models, not for every data set.</li>
-<li>The published alternatives in section 3 were compared on paper, not run. The compositional (Dirichlet) analysis is still to be done.</li>
+<li>Of the published alternatives in section 3, only the improvement-rate split was run, in one of its three versions and adapted to our data. The rest were compared on paper. The compositional (Dirichlet) analysis is still to be done; it can show which causes are over-represented in a cohort, but not the size of its penalty.</li>
 </ul>
 
 <h2>References</h2>
-<p class="meta">Read in part for this report: Acosta et al. 2020, Cairns 2023. Seen only as abstracts or search excerpts: Villegas et al., Graziani and Nigri, Luo and Hodges, Riebler and Held, Camarda et al., Remund et al. The rest are carried over from the REVES notes. Check details before citing.</p>
+<p class="meta">Main text read: Villegas et al. (preprint of 14 October 2022; a later journal version may differ), Graziani and Nigri, Camarda et al., Luo and Hodges. Read in part: Acosta et al. 2020, Cairns 2023. Seen only as abstracts or search excerpts: Riebler and Held, Remund et al. The rest are carried over from the REVES notes. Check details before citing.</p>
 <ul>
 <li>Acosta E, Gagnon A, Ouellette N, Bourbeau RR, Nepomuceno MR, van Raalte AA (2020). <a href="https://doi.org/10.4054/mpidr-wp-2020-003">The boomer penalty: excess mortality among baby boomers in Canada and the United States</a>. MPIDR WP-2020-003.</li>
 <li>Acosta E, van Raalte AA (2019). <a href="https://www.demographic-research.org/articles/volume/41/42">APC curvature plots</a>. Demographic Research 41(42):1205-1234.</li>
 <li>Cairns AJG (2023). <a href="https://www.macs.hw.ac.uk/~andrewc/ARCresources/Cairns_CCEmodel2023.pdf">The common cohort effect model for cause of death data</a>. Working paper.</li>
-<li>Camarda CG, Eilers PHC, Gampe J (2016). <a href="https://statmod.org/smij/Vol16/Iss4/Camarda/Abstract.html">Sums of smooth exponentials to decompose complex series of counts</a>. Statistical Modelling 16(4):279-296.</li>
+<li>Camarda CG, Eilers PHC, Gampe J (2016). <a href="https://doi.org/10.1177/1471082X16641796">Sums of smooth exponentials to decompose complex series of counts</a>. Statistical Modelling 16(4):279-296.</li>
 <li>Carstensen B (2007). Age-period-cohort models for the Lexis diagram. Statistics in Medicine 26:3018-3045.</li>
-<li>Graziani R, Nigri A (2026). <a href="https://ideas.repec.org/p/osf/socarx/856yw.html">An age-period-cohort model in a Dirichlet framework</a>. Insurance: Mathematics and Economics 126:103194.</li>
+<li>Graziani R, Nigri A (2026). <a href="https://doi.org/10.1016/j.insmatheco.2025.103194">An age-period-cohort model in a Dirichlet framework: a coherent causes of death estimation</a>. Insurance: Mathematics and Economics 126:103194.</li>
 <li>Holford TR (1983). The estimation of age, period and cohort effects for vital rates. Biometrics 39:311-324; (1991) Annual Review of Public Health 12:425-457.</li>
-<li>Luo L, Hodges JS. <a href="https://pure.psu.edu/en/publications/the-age-period-cohort-interaction-model-for-describing-and-invest/">The age-period-cohort-interaction model for describing and investigating inter-cohort deviations and intra-cohort life-course dynamics</a>.</li>
+<li>Luo L, Hodges JS (2020). <a href="https://doi.org/10.1177/0049124119882451">The age-period-cohort-interaction model for describing and investigating inter-cohort deviations and intra-cohort life-course dynamics</a>. Sociological Methods &amp; Research 51(3):1164-1210 (issue of 2022).</li>
 <li>Remund A, Camarda CG, Riffe T (2018). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5992252">A cause-of-death decomposition of young adult excess mortality</a>. Demography 55(3):957-978.</li>
 <li>Riebler A, Held L (2010). The analysis of heterogeneous time trends in multivariate age-period-cohort models. Biostatistics 11(1):57-69.</li>
 <li>Villegas AM, Bajekal M, Haberman S (2023). <a href="https://www.researchgate.net/publication/367238452_On_the_decomposition_of_mortality_models_into_causes_of_death">On the decomposition of mortality models into causes of death</a>. Living to 100 Symposium, Society of Actuaries.</li>

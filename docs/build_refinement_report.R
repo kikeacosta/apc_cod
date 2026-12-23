@@ -1,6 +1,6 @@
 # Builds docs/refinement_report.html (self-contained): methods compared on
 # real and simulated data. Numbers come from output/tables, written by
-# code/18 and 24-29. Text: docs/refinement_report_body.html, where {{expr}} is
+# code/18 and 24-33. Text: docs/refinement_report_body.html, where {{expr}} is
 # R code evaluated here.
 # run from the project root: Rscript docs/build_refinement_report.R
 source("code/00_setup.R"); source("code/refine_functions.R")
@@ -32,7 +32,8 @@ sl <- c(null = "No cohort effect", shared = "All causes equally", single = "Lung
 s1 <- rt("refine_recovery")[, .(pop, scen, method, est, truth)]; s2 <- rt("refine_recovery_bands")[, .(pop, scen, method, est, truth)]; s3 <- rt("refine_agecohort_recovery")
 sim <- rbind(s1, s2[, method := c(observed = "current G", fixed = "fixed-age", young = "bands 20-49", old = "bands 50-79")[method]],
   s3[band == "total" | method == "band fits", .(pop, scen, method = fcase(method == "band fits" & band == "young", "bands 20-49", method == "band fits", "bands 50-79", method == "current G", "current G", default = "age x cohort"), est, truth)])
-sm <- c("all-cause model" = "All-cause APC model", "current G" = "Current G", "fixed-age" = "Fixed-age G (30-59)", "joint add" = "Joint additive", "joint lex" = "Joint, age x period terms", "age x cohort" = "Age x cohort spline", "bands 20-49" = "Band fit, ages 20-49", "bands 50-79" = "Band fit, ages 50-79")
+s4 <- rt("refine_H_sim")[what == "excess" & method == "H" & pop %in% c("usa_m", "spain_m") & scen %in% names(sl), .(pop = sub("_m", "", pop), scen, method, est, truth)]; sim <- rbind(sim, s4)
+sm <- c("H" = "H (main measure)", "all-cause model" = "All-cause APC model", "current G" = "Current G", "fixed-age" = "Fixed-age G (30-59)", "joint add" = "Joint additive", "joint lex" = "Joint, age x period terms", "age x cohort" = "Age x cohort spline", "bands 20-49" = "Band fit, ages 20-49", "bands 50-79" = "Band fit, ages 50-79")
 S <- sim[, .(n = .N, truth = truth[1], mean = mean(est), bias = mean(est - truth), sd = sd(est), rmse = sqrt(mean((est - truth)^2))), by = .(pop, scen, method)]
 S[, `:=`(m = factor(sm[method], rev(sm)), s = factor(sl[scen], sl), popl = factor(pop, c("usa", "spain"), c("US men", "Spanish men")))]
 p2 <- ggplot(S, aes(100 * bias, m)) + geom_vline(xintercept = 0, colour = "#999999", linewidth = 0.4) +
@@ -42,11 +43,11 @@ ggsave("figures/report_sim_bias.png", p2, width = 13, height = 5.4, dpi = 160, b
 p3 <- ggplot(S, aes(s, m, fill = pmin(100 * rmse, 4))) + geom_tile(colour = "white", linewidth = 1) +
   geom_text(aes(label = sprintf("%.1f", 100 * rmse), colour = 100 * rmse > 2.2), size = 3, show.legend = FALSE) + facet_wrap(~popl) +
   scale_fill_gradient(low = "#e8f1fc", high = "#17529a", limits = c(0, 4), breaks = 0:4, labels = c(0:3, "4+"), name = "Typical error (RMSE)") + scale_colour_manual(values = c("#191919", "#ffffff")) +
-  scale_x_discrete(labels = function(v) vapply(gsub("\n", " ", v), function(z) paste(strwrap(z, 13), collapse = "\n"), "")) + labs(x = NULL, y = NULL) + ref_theme + theme(panel.grid = element_blank(), axis.text.x = element_text(colour = "#191919"), axis.text.y = element_text(colour = "#191919"), legend.position = "bottom")
+  scale_x_discrete(labels = function(v) vapply(gsub("\n", " ", v), function(z) paste(strwrap(z, 13), collapse = "\n"), "")) + labs(x = NULL, y = NULL) + ref_theme + theme(panel.grid = element_blank(), panel.grid.major = element_blank(), axis.text.x = element_text(colour = "#191919"), axis.text.y = element_text(colour = "#191919"), legend.position = "bottom")
 ggsave("figures/report_sim_rmse.png", p3, width = 12, height = 4.9, dpi = 160, bg = "white")
 
 # ---- helpers used in the text --------------------------------------------------------------
-n1 <- function(v) sub("^-", "&minus;", sprintf("%.1f", v)); pc <- function(v) sprintf("%.0f%%", 100 * v)
+n1 <- function(v) sub("^-", "&minus;", sub("^-0.0$", "0.0", sprintf("%.1f", v))); pc <- function(v) sprintf("%.0f%%", 100 * v)
 R <- function(i, m) { q <- real[id == i & method == m]; if (is.na(q$lo)) n1(100 * q$est) else sprintf("%s (%s to %s)", n1(100 * q$est), n1(100 * q$lo), n1(100 * q$hi)) }
 Q <- function(p, sc, meth, v = "mean") n1(100 * S[pop == p & scen == sc & method == meth][[v]])
 avg <- S[scen %in% c("null", "shared", "single", "mixed", "agevar") & method %in% c("all-cause model", "current G", "fixed-age", "joint add", "joint lex"), .(r = 100 * mean(rmse)), by = method]; A <- function(m) n1(avg[method == m, r])
@@ -62,6 +63,35 @@ t_share <- { w <- sh[id %in% c("spain_m_1943_1976", "usa_m_1951_1966", "france_f
 det <- rt("refine_recovery_detect")[, .(any = mean(any_run), cov = mean(covered)), by = .(pop, scen, se)]; dt <- function(p, sc, s, v) pc(det[pop == p & scen == sc & se == s][[v]])
 flip <- boom[all_cause_model <= 0]; w18 <- rt("refine_uncertainty"); ratio <- merge(w18[method == "comp", .(id, a = se)], w18[method == "indep", .(id, b = se)])[, a / b]
 cj <- rt("refine_joint_curves"); cj <- dcast(cj, country + sex + x ~ model, value.var = "G_dt")[, .(r = cor(add1, current)), by = .(country, sex)]
+vi <- rt("refine_improvement_sim")[cause == "all" & sim > 0, .(truth = truth[1], mean = mean(est), rmse = mean(rmse)), by = .(pop, scen, method)]; V <- function(p, sc, meth, v) n1(100 * vi[pop == p & scen == sc & method == meth][[v]])
+vr <- dcast(rt("refine_improvement_real")[, .(y = sum(y)), by = .(country, sex, method, cohort)], country + sex + cohort ~ method, value.var = "y")[, .(r = cor(`current G`, `improvement-rate split`)), by = .(country, sex)]
+t_vil <- { w <- vi[method != "all-cause model"]; w[, `:=`(pl = c(usa = "US men", spain = "Spanish men")[pop], sn = sl[scen])]; w <- dcast(w, factor(pop, c("usa", "spain")) + factor(scen, names(sl)) + pl + sn + truth ~ method, value.var = c("mean", "rmse"))
+  tab(w[, .(Population = pl, `Planted effect` = sn, Truth = n1(100 * truth), `G: excess` = n1(100 * `mean_current G`), `Improvement split: excess` = n1(100 * `mean_improvement-rate split`), `G: error, all cohorts` = n1(100 * `rmse_current G`), `Improvement split: error, all cohorts` = n1(100 * `rmse_improvement-rate split`))], 3:7) }
+# ---- H, the main measure (code/33) -------------------------------------------------------
+hm <- rt("refine_H_main"); hc <- rt("refine_H_causes"); hg <- rt("refine_H_G"); hgc <- rt("refine_H_G_causes"); hsim <- rt("refine_H_sim"); da <- rt("refine_drift_average")
+pn <- function(ct, sx) sprintf("%s %s", lab_ctry[ct], ifelse(sx == "m", "men", "women")); pops <- function(d) paste(pn(d$country, d$sex), collapse = ", ")
+ord <- CJ(country = names(lab_ctry)[1:9], sex = c("m", "f"), sorted = FALSE); hm <- hm[ord, on = .(country, sex)]
+vl <- c(no_step = "No ICD-10 step", w_all = "Weights: all deaths", w_30_59 = "Weights: ages 30-59", near = "Nearer neighbours", old_knots = "Original knots")
+rank_h <- hm[version == "main"][order(est), pn(country, sex)]; hm[, row := factor(pn(country, sex), rank_h)]; red <- "#e34948"
+p4 <- ggplot(hm[version != "main"], aes(100 * est, row)) + geom_vline(xintercept = 0, colour = "#999999", linewidth = 0.4) +
+  geom_point(aes(shape = vl[version]), size = 1.9, colour = "#8a8a8a", stroke = 0.6) + scale_shape_manual(values = c(0, 1, 2, 5, 4), name = NULL) +
+  geom_linerange(data = hm[version == "main"], aes(xmin = 100 * (est - 1.96 * se), xmax = 100 * (est + 1.96 * se)), colour = blue, linewidth = 0.8) + geom_point(data = hm[version == "main"], size = 2.8, colour = blue) +
+  labs(x = "Cohorts 1946-1964 against 1925-1943 and 1967-1985 (log points x 100). Blue: main version, 95% interval. Grey: one choice changed", y = NULL) + ref_theme + theme(axis.text.y = element_text(colour = "#191919"))
+ggsave("figures/report_H_main.png", p4, width = 10, height = 5.2, dpi = 160, bg = "white")
+hq2 <- hc[, .(est = sum(est)), by = .(country, sex, group = cause_grp[cause])]; hq2 <- rbind(hq2, hq2[, .(group = "Total (H)", est = sum(est)), by = .(country, sex)])
+hq2[, `:=`(col = factor(pn(country, sex), rev(rank_h)), g = factor(group, c("Total (H)", rev(cause_grp_order))))]
+p5 <- ggplot(hq2, aes(col, g, fill = pmax(pmin(100 * est, 8), -8))) + geom_tile(data = hq2[g != "Total (H)"], colour = "white", linewidth = 0.8) + geom_text(aes(label = sub("^-0.0$", "0.0", sprintf("%.1f", 100 * est)), fontface = ifelse(g == "Total (H)", "bold", "plain")), size = 2.9, colour = "#191919") +
+  scale_fill_gradient2(low = blue, mid = "#efefef", high = red, limits = c(-8, 8), breaks = c(-8, -4, 0, 4, 8), labels = c("-8", "-4", "0", "4", "8"), name = "Log points x 100") + scale_x_discrete(position = "top", labels = function(v) sub(" ", "\n", v)) +
+  labs(x = NULL, y = NULL) + ref_theme + theme(panel.grid = element_blank(), panel.grid.major = element_blank(), axis.text = element_text(colour = "#191919"), legend.position = "bottom")
+ggsave("figures/report_H_causes.png", p5, width = 13, height = 4.8, dpi = 160, bg = "white")
+HM <- function(ct, sx, v = "main", ci = TRUE) { q <- hm[country == ct & sex == sx & version == v]; if (ci) sprintf("%s (%s to %s)", n1(100 * q$est), n1(100 * (q$est - 1.96 * q$se)), n1(100 * (q$est + 1.96 * q$se))) else n1(100 * q$est) }
+HC <- function(ct, sx, k) n1(100 * hc[country == ct & sex == sx & cause == k, est]); GG <- function(ct, sx, k) n1(100 * hg[country == ct & sex == sx][[k]]); GC <- function(ct, sx, k, w) n1(100 * hgc[country == ct & sex == sx & cause == k][[w]])
+hz <- hm[, .(lo = min(est / se), main = est[version == "main"], ph = p_holm[version == "main"]), by = .(country, sex)]; rob_H <- hz[lo > 1.96]; weak_H <- hz[lo <= 1.96 & main > 0 & ph < .05]; none_H <- hz[ph >= .05]; neg_H <- hz[main < 0 & ph < .05]
+hx1 <- hsim[what == "contrast"]; hb <- hx1[, .(bias = 100 * mean(est - truth), rmse = 100 * sqrt(mean((est - truth)^2))), by = .(scen, method)]; hq <- hb[method == "H"]; hs2 <- hx1[method == "H", .(cover = mean(abs(est - truth) < 1.96 * se)), by = scen]
+sl2 <- c(sl[1:5], ageper = "Trap: time change at young ages only", null_icd = "No cohort effect, coding jumps", shared_icd = "All causes equally, coding jumps")
+t_Hsim <- { w <- dcast(hb, scen ~ method, value.var = c("bias", "rmse"))[match(names(sl2), scen)]; f <- function(v) ifelse(is.na(v), "", n1(v)); tab(w[, .(`Planted effect` = sl2[scen], `H: bias` = f(bias_H), `H: typical error` = f(rmse_H), `No ICD-10 step: bias` = f(`bias_H without step`), `No ICD-10 step: typical error` = f(`rmse_H without step`), `Original knots: bias` = f(`bias_H, knots of 14`), `Original knots: typical error` = f(`rmse_H, knots of 14`), `H: 95% interval covers truth` = pc(hs2$cover[match(scen, hs2$scen)]))]) }
+t_H <- { w <- dcast(hm, row ~ version, value.var = "est"); q <- hm[version == "main"]; q <- q[order(-est)]; w <- w[match(q$row, row)]; tab(data.table(Population = as.character(q$row), `H (main)` = mapply(HM, q$country, q$sex), `Adjusted p` = ifelse(q$p_holm < .001, "&lt;0.001", sprintf("%.3f", q$p_holm)), `No ICD-10 step` = n1(100 * w$no_step), `Weights: all deaths` = n1(100 * w$w_all), `Weights: ages 30-59` = n1(100 * w$w_30_59), `Nearer neighbours` = n1(100 * w$near), `Original knots` = n1(100 * w$old_knots))) }
+t_drift <- { w <- hg[ord, on = .(country, sex)]; tab(data.table(Population = pn(w$country, w$sex), `H (main)` = n1(100 * hm[version == "main", est]), `All-cause model` = n1(100 * w$allcause), `G: trends in period` = n1(100 * w$period), `G: half in each` = n1(100 * w$half), `G: trends in cohort` = n1(100 * w$cohort), `G: range, all-cause trend shared` = paste(n1(100 * w$dev_low), "to", n1(100 * w$dev_high)))) }
 body <- paste(readLines("docs/refinement_report_body.html", encoding = "UTF-8"), collapse = "\n")
 k <- gregexpr("\\{\\{.*?\\}\\}", body, perl = TRUE); ex <- regmatches(body, k)[[1]]
 regmatches(body, k) <- list(vapply(ex, function(e) { v <- eval(parse(text = gsub("^\\{\\{|\\}\\}$", "", e))); stopifnot(length(v) == 1, !is.na(v), !grepl("NA", substr(v, 1, 40))); as.character(v) }, ""))

@@ -1,0 +1,96 @@
+18:50:08 excess over cohorts 1948-1964 around a QUADRATIC trend (log points x 100); exact = expected deaths, no noise; the causes add up to the all-cause fit (checked) 
+Key: <pop, scen, method>
+       pop   scen                 method truth exact rmse_exact  mean    sd rmse_curve
+    <char> <char>                 <char> <num> <num>      <num> <num> <num>      <num>
+ 1:  spain agevar        all-cause model   1.7   0.9        0.9   0.9   0.4        1.0
+ 2:  spain agevar              current G   1.7   1.8        0.3   1.7   0.5        1.0
+ 3:  spain agevar improvement-rate split   1.7   2.7        1.4   2.9   0.7        2.3
+ 4:  spain  mixed        all-cause model   0.2  -0.7        0.9  -0.6   0.5        1.1
+ 5:  spain  mixed              current G   0.2   0.4        0.3   0.6   0.6        1.0
+ 6:  spain  mixed improvement-rate split   0.2   1.1        1.6   1.4   0.7        2.3
+ 7:  spain   null        all-cause model   0.0  -0.8        0.9  -0.8   0.4        1.0
+ 8:  spain   null              current G   0.0   0.0        0.0   0.0   0.5        1.0
+ 9:  spain   null improvement-rate split   0.0   0.9        1.6   1.0   0.9        2.2
+10:  spain shared        all-cause model   3.5   2.7        0.9   2.8   0.5        1.1
+11:  spain shared              current G   3.5   3.3        0.5   3.4   0.6        1.2
+12:  spain shared improvement-rate split   3.5   4.6        1.7   4.8   0.8        2.5
+13:  spain single        all-cause model   1.5   0.8        0.9   0.6   0.4        1.2
+14:  spain single              current G   1.5   1.7        0.3   1.5   0.5        1.1
+15:  spain single improvement-rate split   1.5   2.5        1.9   2.2   0.8        2.5
+16:    usa agevar        all-cause model   1.5   0.5        1.4   0.5   0.4        1.5
+17:    usa agevar              current G   1.5   1.6        0.3   1.6   0.4        0.7
+18:    usa agevar improvement-rate split   1.5   1.8        5.2   1.8   0.4        5.2
+19:    usa  mixed        all-cause model   0.2  -0.8        1.3  -0.9   0.4        1.5
+20:    usa  mixed              current G   0.2   0.2        0.2   0.2   0.4        0.8
+21:    usa  mixed improvement-rate split   0.2   0.4        4.9   0.3   0.4        4.8
+22:    usa   null        all-cause model   0.0  -1.2        1.3  -1.2   0.3        1.4
+23:    usa   null              current G   0.0   0.0        0.0   0.0   0.3        0.6
+24:    usa   null improvement-rate split   0.0   0.2        4.9   0.1   0.4        4.9
+25:    usa shared        all-cause model   3.5   2.4        1.3   2.3   0.4        1.4
+26:    usa shared              current G   3.5   3.5        0.2   3.6   0.5        0.7
+27:    usa shared improvement-rate split   3.5   3.9        5.0   3.8   0.4        5.0
+28:    usa single        all-cause model   0.8  -0.4        1.3  -0.4   0.4        1.4
+29:    usa single              current G   0.8   0.9        0.2   0.9   0.4        0.8
+30:    usa single improvement-rate split   0.8   1.0        4.7   1.0   0.4        4.8
+       pop   scen                 method truth exact rmse_exact  mean    sd rmse_curve
+    <char> <char>                 <char> <num> <num>      <num> <num> <num>      <num>
+18:50:08 by cause, no noise: true and estimated contribution, size 0.4 or more in any column 
+Key: <pop, scen, cause, truth>
+       pop   scen           cause truth current G improvement-rate split
+    <char> <char>          <char> <num>     <num>                  <num>
+ 1:  spain agevar             hiv   0.2       0.2                    0.5
+ 2:  spain agevar     lung_cancer   0.7       0.7                    0.5
+ 3:  spain agevar  other_external   0.8       0.8                    1.1
+ 4:  spain agevar        overdose   0.1       0.1                    0.4
+ 5:  spain  mixed     circulatory  -0.7      -0.6                   -0.8
+ 6:  spain  mixed             hiv   0.3       0.3                    0.6
+ 7:  spain  mixed     lung_cancer   0.6       0.6                    0.5
+ 8:  spain  mixed        overdose   0.1       0.1                    0.4
+ 9:  spain shared     circulatory   0.8       0.6                    0.7
+10:  spain shared  other_external   0.2       0.2                    0.4
+11:  spain shared other_neoplasms   1.0       1.0                    1.0
+12:  spain shared       transport   0.3       0.3                    0.6
+13:  spain single     lung_cancer   1.5       1.7                    1.5
+14:    usa agevar     circulatory   0.0       0.0                   -0.4
+15:    usa agevar             hiv   0.3       0.3                    0.8
+16:    usa agevar     lung_cancer   0.4       0.4                    0.3
+17:    usa agevar  other_external   0.5       0.5                    0.6
+18:    usa agevar        overdose   0.3       0.4                    0.4
+19:    usa  mixed     circulatory  -1.1      -1.1                   -1.4
+20:    usa  mixed             hiv   0.4       0.4                    0.9
+21:    usa  mixed        overdose   0.6       0.6                    0.6
+22:    usa   null     circulatory   0.0       0.0                   -0.4
+23:    usa   null             hiv   0.0       0.0                    0.4
+24:    usa shared     circulatory   1.1       1.1                    0.8
+25:    usa shared             hiv   0.1       0.1                    0.5
+26:    usa shared        homicide   0.1       0.1                    0.4
+27:    usa shared other_neoplasms   0.6       0.6                    0.5
+28:    usa shared       transport   0.2       0.2                    0.4
+29:    usa single             hiv   0.0       0.0                    0.4
+30:    usa single     lung_cancer   0.8       0.9                    0.8
+       pop   scen           cause truth current G improvement-rate split
+    <char> <char>          <char> <num>     <num>                  <num>
+18:50:08 real data: correlation with the current G over cohorts, all curves around a quadratic trend, and mean over 1948-1964 
+Key: <country, sex>
+        country    sex r_improvement r_allcause r_impr_allcause     G improvement allcause
+         <char> <char>         <num>      <num>           <num> <num>       <num>    <num>
+ 1:     belgium      f          0.93       0.96            0.99   5.2         4.8      5.4
+ 2:     belgium      m          0.96       0.92            0.92   2.7         3.3      2.9
+ 3:      canada      f          0.94       0.94            0.98   2.1         1.3      1.0
+ 4:      canada      m          0.13       0.70            0.55   1.5         1.6      0.9
+ 5:    colombia      f          0.99       0.98            0.99  -4.8        -5.0     -4.9
+ 6:    colombia      m         -0.44       0.70            0.23  -2.8        -1.7     -3.2
+ 7:      france      f          0.98       0.95            0.97   4.9         4.0      4.4
+ 8:      france      m          0.92       0.97            0.96   3.9         6.1      4.3
+ 9:       italy      f          0.87       0.88            1.00   1.5         1.2      1.2
+10:       italy      m          0.86       0.97            0.86  -2.6        -0.6     -3.2
+11: netherlands      f          0.94       0.99            0.90   4.8         6.7      5.2
+12: netherlands      m         -0.14       0.68            0.50   0.7         1.6      0.7
+13:       spain      f          0.98       0.93            0.94   4.4         4.0      3.2
+14:       spain      m          0.97       0.93            0.93   5.0         6.2      3.6
+15:          uk      f          0.69       0.84            0.76  -2.5        -1.7     -1.5
+16:          uk      m          0.96       0.97            0.96  -4.2        -0.9     -3.9
+17:         usa      f          0.54       0.84            0.61   1.4         1.2      0.0
+18:         usa      m          0.47       0.73            0.79   4.4         4.8      3.9
+18:50:08 control, usa men, no cohort effect, no noise: rmse with one cause 0 | with 16 causes 4.86 | at cohorts 1939, 1971: 5.6, -6.2 
+18:50:08 control, spain men, no cohort effect, no noise: rmse with one cause 0 | with 16 causes 1.64 | at cohorts 1939, 1971: -1.6, 1.7 
