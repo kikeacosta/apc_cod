@@ -1,0 +1,985 @@
+id,type,band,group,contrib,se,conv,edf_S
+usa_m_1915_1929,pre-boom,total,total,0.0328875028126506,0.00907865187475561,TRUE,28.0751224086374
+usa_m_1915_1929,pre-boom,total,Circulatory & diabetes,0.0553903921239194,,TRUE,28.0751224086374
+usa_m_1915_1929,pre-boom,total,Drug overdose,0.00648059272212239,,TRUE,28.0751224086374
+usa_m_1915_1929,pre-boom,total,HIV/AIDS,-0.0088764936503444,,TRUE,28.0751224086374
+usa_m_1915_1929,pre-boom,total,Homicide,0.0051290626480855,,TRUE,28.0751224086374
+usa_m_1915_1929,pre-boom,total,Liver (cirrhosis),-0.00157172349694685,,TRUE,28.0751224086374
+usa_m_1915_1929,pre-boom,total,Lung cancer,-0.00311828383093397,,TRUE,28.0751224086374
+usa_m_1915_1929,pre-boom,total,"Other (incl. other digestive, ill-defined)",-0.00659218268840252,,TRUE,28.0751224086374
+usa_m_1915_1929,pre-boom,total,Other infectious & respiratory,-0.000740178380209746,,TRUE,28.0751224086374
+usa_m_1915_1929,pre-boom,total,Other neoplasms,-0.00246118467753655,,TRUE,28.0751224086374
+usa_m_1915_1929,pre-boom,total,Suicide,0.00152165234050101,,TRUE,28.0751224086374
+usa_m_1915_1929,pre-boom,total,Transport & other external,-0.0122741502976037,,TRUE,28.0751224086374
+usa_m_1915_1929,pre-boom,old,total,0.0287884848240917,0.00306177532969231,TRUE,28.0751224086374
+usa_m_1915_1929,pre-boom,old,Circulatory & diabetes,0.0234917435786217,,TRUE,28.0751224086374
+usa_m_1915_1929,pre-boom,old,Drug overdose,0.00232538736566957,,TRUE,28.0751224086374
+usa_m_1915_1929,pre-boom,old,HIV/AIDS,-0.000163847369335275,,TRUE,28.0751224086374
+usa_m_1915_1929,pre-boom,old,Homicide,0.000100168922848269,,TRUE,28.0751224086374
+usa_m_1915_1929,pre-boom,old,Liver (cirrhosis),0.00058829125313525,,TRUE,28.0751224086374
+usa_m_1915_1929,pre-boom,old,Lung cancer,-0.00400636137571144,,TRUE,28.0751224086374
+usa_m_1915_1929,pre-boom,old,"Other (incl. other digestive, ill-defined)",0.000405866738634048,,TRUE,28.0751224086374
+usa_m_1915_1929,pre-boom,old,Other infectious & respiratory,0.00299788313505807,,TRUE,28.0751224086374
+usa_m_1915_1929,pre-boom,old,Other neoplasms,0.000565500013726597,,TRUE,28.0751224086374
+usa_m_1915_1929,pre-boom,old,Suicide,0.00121641386517319,,TRUE,28.0751224086374
+usa_m_1915_1929,pre-boom,old,Transport & other external,0.00126743869627172,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,total,total,0.0416442907762539,0.0100680551924423,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,total,Circulatory & diabetes,-0.0309488982374519,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,total,Drug overdose,-0.00132084183574134,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,total,HIV/AIDS,0.0246636428549565,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,total,Homicide,-0.0102080584152986,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,total,Liver (cirrhosis),0.00597599813053221,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,total,Lung cancer,-0.00273764709638173,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,total,"Other (incl. other digestive, ill-defined)",0.0137685478387062,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,total,Other infectious & respiratory,0.00977873235903825,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,total,Other neoplasms,0.00701007262305374,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,total,Suicide,0.00241595022138106,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,total,Transport & other external,0.0232467923334595,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,young,total,0.0723695428266267,0.00821860349596132,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,young,Circulatory & diabetes,-0.00941009485086672,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,young,Drug overdose,0.00204520853502361,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,young,HIV/AIDS,0.0372591925431435,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,young,Homicide,-0.0114879989905745,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,young,Liver (cirrhosis),0.00512356195698707,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,young,Lung cancer,-0.00400522756122573,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,young,"Other (incl. other digestive, ill-defined)",0.0122659512625545,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,young,Other infectious & respiratory,0.00705811663692071,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,young,Other neoplasms,0.00268553272978371,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,young,Suicide,0.00576850766290317,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,young,Transport & other external,0.0250667929019773,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,old,total,0.0336572117635931,0.00233749931965035,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,old,Circulatory & diabetes,0.0182525401011964,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,old,Drug overdose,0.0020356162917267,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,old,HIV/AIDS,0.000379994058287201,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,old,Homicide,0.000121154375332125,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,old,Liver (cirrhosis),0.00212598331158385,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,old,Lung cancer,-0.00232470327272341,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,old,"Other (incl. other digestive, ill-defined)",0.00240361009350517,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,old,Other infectious & respiratory,0.00446268349513806,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,old,Other neoplasms,0.00299922289727525,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,old,Suicide,0.00144677299042594,,TRUE,28.0751224086374
+usa_m_1951_1966,boom-era,old,Transport & other external,0.00175433742184582,,TRUE,28.0751224086374
+usa_m_1980_1992,post-boom,total,total,0.0303805222554315,0.0101088912722922,TRUE,28.0751224086374
+usa_m_1980_1992,post-boom,total,Circulatory & diabetes,0.0323394550643488,,TRUE,28.0751224086374
+usa_m_1980_1992,post-boom,total,Drug overdose,0.0163214692316147,,TRUE,28.0751224086374
+usa_m_1980_1992,post-boom,total,HIV/AIDS,-0.0122802352428806,,TRUE,28.0751224086374
+usa_m_1980_1992,post-boom,total,Homicide,0.00708414795022899,,TRUE,28.0751224086374
+usa_m_1980_1992,post-boom,total,Liver (cirrhosis),0.000239375529059595,,TRUE,28.0751224086374
+usa_m_1980_1992,post-boom,total,Lung cancer,0.00211436397455747,,TRUE,28.0751224086374
+usa_m_1980_1992,post-boom,total,"Other (incl. other digestive, ill-defined)",-0.00326674699144377,,TRUE,28.0751224086374
+usa_m_1980_1992,post-boom,total,Other infectious & respiratory,-0.0021604517947115,,TRUE,28.0751224086374
+usa_m_1980_1992,post-boom,total,Other neoplasms,-0.00132075571552009,,TRUE,28.0751224086374
+usa_m_1980_1992,post-boom,total,Suicide,-0.00155920425586775,,TRUE,28.0751224086374
+usa_m_1980_1992,post-boom,total,Transport & other external,-0.0071308954939543,,TRUE,28.0751224086374
+usa_m_1980_1992,post-boom,young,total,0.0130299222426618,0.00762267737596235,TRUE,28.0751224086374
+usa_m_1980_1992,post-boom,young,Circulatory & diabetes,0.00895014016725767,,TRUE,28.0751224086374
+usa_m_1980_1992,post-boom,young,Drug overdose,0.0134125513386701,,TRUE,28.0751224086374
+usa_m_1980_1992,post-boom,young,HIV/AIDS,-0.0121060365157752,,TRUE,28.0751224086374
+usa_m_1980_1992,post-boom,young,Homicide,0.00566716345052258,,TRUE,28.0751224086374
+usa_m_1980_1992,post-boom,young,Liver (cirrhosis),0.000927374469410082,,TRUE,28.0751224086374
+usa_m_1980_1992,post-boom,young,Lung cancer,0.00365542704521804,,TRUE,28.0751224086374
+usa_m_1980_1992,post-boom,young,"Other (incl. other digestive, ill-defined)",-0.000874768188127455,,TRUE,28.0751224086374
+usa_m_1980_1992,post-boom,young,Other infectious & respiratory,-0.00105041527551629,,TRUE,28.0751224086374
+usa_m_1980_1992,post-boom,young,Other neoplasms,0.000626747498862177,,TRUE,28.0751224086374
+usa_m_1980_1992,post-boom,young,Suicide,-0.00315949866466405,,TRUE,28.0751224086374
+usa_m_1980_1992,post-boom,young,Transport & other external,-0.00301876308319587,,TRUE,28.0751224086374
+usa_f_1920_1935,pre-boom,total,total,0.0222770177516488,0.00411924900717475,TRUE,27.6597854933081
+usa_f_1920_1935,pre-boom,total,Circulatory & diabetes,0.0154758724714265,,TRUE,27.6597854933081
+usa_f_1920_1935,pre-boom,total,Drug overdose,0.00679352248587843,,TRUE,27.6597854933081
+usa_f_1920_1935,pre-boom,total,HIV/AIDS,-0.00292180199477191,,TRUE,27.6597854933081
+usa_f_1920_1935,pre-boom,total,Homicide,-0.000551737239767552,,TRUE,27.6597854933081
+usa_f_1920_1935,pre-boom,total,Liver (cirrhosis),0.000472989087044059,,TRUE,27.6597854933081
+usa_f_1920_1935,pre-boom,total,Lung cancer,0.00368717822183347,,TRUE,27.6597854933081
+usa_f_1920_1935,pre-boom,total,"Other (incl. other digestive, ill-defined)",-0.00331248847987918,,TRUE,27.6597854933081
+usa_f_1920_1935,pre-boom,total,Other infectious & respiratory,-4.95665039459948e-05,,TRUE,27.6597854933081
+usa_f_1920_1935,pre-boom,total,Other neoplasms,0.00336267924764299,,TRUE,27.6597854933081
+usa_f_1920_1935,pre-boom,total,Suicide,0.000883431083431911,,TRUE,27.6597854933081
+usa_f_1920_1935,pre-boom,total,Transport & other external,-0.00156306062724392,,TRUE,27.6597854933081
+usa_f_1920_1935,pre-boom,old,total,0.0187958383032132,0.00172960090268247,TRUE,27.6597854933081
+usa_f_1920_1935,pre-boom,old,Circulatory & diabetes,0.00240644803871637,,TRUE,27.6597854933081
+usa_f_1920_1935,pre-boom,old,Drug overdose,0.000535725737364917,,TRUE,27.6597854933081
+usa_f_1920_1935,pre-boom,old,HIV/AIDS,-0.000104689431305257,,TRUE,27.6597854933081
+usa_f_1920_1935,pre-boom,old,Homicide,1.13646098409726e-05,,TRUE,27.6597854933081
+usa_f_1920_1935,pre-boom,old,Liver (cirrhosis),0.00110438606310538,,TRUE,27.6597854933081
+usa_f_1920_1935,pre-boom,old,Lung cancer,0.00480612033122545,,TRUE,27.6597854933081
+usa_f_1920_1935,pre-boom,old,"Other (incl. other digestive, ill-defined)",0.00139886937672361,,TRUE,27.6597854933081
+usa_f_1920_1935,pre-boom,old,Other infectious & respiratory,0.00408576000784931,,TRUE,27.6597854933081
+usa_f_1920_1935,pre-boom,old,Other neoplasms,0.00419282846884987,,TRUE,27.6597854933081
+usa_f_1920_1935,pre-boom,old,Suicide,-4.34028567271127e-06,,TRUE,27.6597854933081
+usa_f_1920_1935,pre-boom,old,Transport & other external,0.000363365386515256,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,total,total,0.0260134683016066,0.00836191590028248,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,total,Circulatory & diabetes,-0.0088657892963419,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,total,Drug overdose,-0.00984763826115142,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,total,HIV/AIDS,0.010931588416797,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,total,Homicide,0.00263633348255402,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,total,Liver (cirrhosis),0.00336703699113449,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,total,Lung cancer,-0.000500026831995348,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,total,"Other (incl. other digestive, ill-defined)",0.0105024022285787,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,total,Other infectious & respiratory,0.0111517598586527,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,total,Other neoplasms,-0.00071741897673532,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,total,Suicide,-0.000119804543857285,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,total,Transport & other external,0.00747502523397083,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,young,total,0.0449706130035664,0.00761074572915145,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,young,Circulatory & diabetes,0.00321145569835676,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,young,Drug overdose,-0.00629816894214854,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,young,HIV/AIDS,0.0154154892090911,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,young,Homicide,0.00415176746775614,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,young,Liver (cirrhosis),0.00314476130982955,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,young,Lung cancer,-0.00222121166662045,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,young,"Other (incl. other digestive, ill-defined)",0.0109753983716479,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,young,Other infectious & respiratory,0.00871482556486832,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,young,Other neoplasms,-0.00324668587027249,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,young,Suicide,0.00170867436898272,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,young,Transport & other external,0.00941430749207545,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,old,total,0.0308092135848979,0.00235768036951871,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,old,Circulatory & diabetes,0.029051466273881,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,old,Drug overdose,0.00279867585156971,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,old,HIV/AIDS,0.00047747732024393,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,old,Homicide,0.000205304979127362,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,old,Liver (cirrhosis),0.00208575791096277,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,old,Lung cancer,-0.00466442382985689,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,old,"Other (incl. other digestive, ill-defined)",-0.000744014121497899,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,old,Other infectious & respiratory,0.00240944093749596,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,old,Other neoplasms,-0.00290306355815923,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,old,Suicide,0.000558672646541897,,TRUE,27.6597854933081
+usa_f_1955_1970,boom-era,old,Transport & other external,0.00153391917458932,,TRUE,27.6597854933081
+usa_f_1986_1995,post-boom,total,total,0.0167416303966289,0.013348020404041,TRUE,27.6597854933081
+usa_f_1986_1995,post-boom,total,Circulatory & diabetes,0.0182515270438376,,TRUE,27.6597854933081
+usa_f_1986_1995,post-boom,total,Drug overdose,0.0307971893100634,,TRUE,27.6597854933081
+usa_f_1986_1995,post-boom,total,HIV/AIDS,-0.00776262073111229,,TRUE,27.6597854933081
+usa_f_1986_1995,post-boom,total,Homicide,-0.00257875737729686,,TRUE,27.6597854933081
+usa_f_1986_1995,post-boom,total,Liver (cirrhosis),0.000753260475969176,,TRUE,27.6597854933081
+usa_f_1986_1995,post-boom,total,Lung cancer,0.00215676871307435,,TRUE,27.6597854933081
+usa_f_1986_1995,post-boom,total,"Other (incl. other digestive, ill-defined)",-0.016229886064248,,TRUE,27.6597854933081
+usa_f_1986_1995,post-boom,total,Other infectious & respiratory,-0.00843365834902457,,TRUE,27.6597854933081
+usa_f_1986_1995,post-boom,total,Other neoplasms,-0.00101068324710358,,TRUE,27.6597854933081
+usa_f_1986_1995,post-boom,total,Suicide,0.00594771845344555,,TRUE,27.6597854933081
+usa_f_1986_1995,post-boom,total,Transport & other external,-0.00514922783097592,,TRUE,27.6597854933081
+usa_f_1986_1995,post-boom,young,total,-0.00154024054106635,0.0110132022252145,TRUE,27.6597854933081
+usa_f_1986_1995,post-boom,young,Circulatory & diabetes,-0.00655796258995239,,TRUE,27.6597854933081
+usa_f_1986_1995,post-boom,young,Drug overdose,0.0242032470456991,,TRUE,27.6597854933081
+usa_f_1986_1995,post-boom,young,HIV/AIDS,-0.0075924751181339,,TRUE,27.6597854933081
+usa_f_1986_1995,post-boom,young,Homicide,-0.00279817451666669,,TRUE,27.6597854933081
+usa_f_1986_1995,post-boom,young,Liver (cirrhosis),0.00094543171865047,,TRUE,27.6597854933081
+usa_f_1986_1995,post-boom,young,Lung cancer,0.0064291758941628,,TRUE,27.6597854933081
+usa_f_1986_1995,post-boom,young,"Other (incl. other digestive, ill-defined)",-0.0128548690618249,,TRUE,27.6597854933081
+usa_f_1986_1995,post-boom,young,Other infectious & respiratory,-0.00530625342388083,,TRUE,27.6597854933081
+usa_f_1986_1995,post-boom,young,Other neoplasms,0.0026120867063154,,TRUE,27.6597854933081
+usa_f_1986_1995,post-boom,young,Suicide,0.00419412657182155,,TRUE,27.6597854933081
+usa_f_1986_1995,post-boom,young,Transport & other external,-0.00481457376725701,,TRUE,27.6597854933081
+france_m_1946_1975,boom-era,total,total,0.0579206229820353,0.00930342379564874,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,total,Circulatory & diabetes,-0.000610109217635373,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,total,Drug overdose,0.000331872199279039,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,total,HIV/AIDS,0.00797023922911733,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,total,Homicide,-0.00120628195532276,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,total,Liver (cirrhosis),0.00409351051585125,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,total,Lung cancer,0.00582419359661123,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,total,"Other (incl. other digestive, ill-defined)",0.0251753953309421,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,total,Other infectious & respiratory,0.00277886399130603,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,total,Other neoplasms,-0.00469660748284423,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,total,Suicide,0.00944093947451315,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,total,Transport & other external,0.00881860730021755,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,young,total,0.0533373453513044,0.00666553959295698,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,young,Circulatory & diabetes,0.00377871032325019,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,young,Drug overdose,0.000386878600731738,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,young,HIV/AIDS,0.0112249123338397,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,young,Homicide,-0.0010975447468085,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,young,Liver (cirrhosis),0.00357404651222991,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,young,Lung cancer,0.00145658791372332,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,young,"Other (incl. other digestive, ill-defined)",0.0199192580728397,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,young,Other infectious & respiratory,0.00193136711726409,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,young,Other neoplasms,-0.00840926247158931,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,young,Suicide,0.0128852977389273,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,young,Transport & other external,0.00768709395689625,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,old,total,0.0160129598838601,0.00107323777343304,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,old,Circulatory & diabetes,0.00599571465716862,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,old,Drug overdose,1.97768530787224e-05,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,old,HIV/AIDS,-5.60768133229831e-05,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,old,Homicide,-2.25059428731297e-06,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,old,Liver (cirrhosis),0.000873315307413492,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,old,Lung cancer,0.00294821646946853,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,old,"Other (incl. other digestive, ill-defined)",0.00405171532731603,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,old,Other infectious & respiratory,0.000976614830502289,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,old,Other neoplasms,0.000352930251498798,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,old,Suicide,0.000556891479498316,,TRUE,21.9864610252452
+france_m_1946_1975,boom-era,old,Transport & other external,0.000296112115525634,,TRUE,21.9864610252452
+france_f_1947_1976,boom-era,total,total,0.073855737904228,0.00827373450991206,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,total,Circulatory & diabetes,0.00320191387935085,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,total,Drug overdose,0.000464130743007281,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,total,HIV/AIDS,0.00439324936518294,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,total,Homicide,0.000796785863548665,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,total,Liver (cirrhosis),0.00306298339903461,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,total,Lung cancer,0.0150411591404501,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,total,"Other (incl. other digestive, ill-defined)",0.0286281703427033,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,total,Other infectious & respiratory,0.00590854860164336,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,total,Other neoplasms,0.00175747880421478,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,total,Suicide,0.00426185802328563,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,total,Transport & other external,0.0063394597418064,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,young,total,0.0605803605408258,0.00637028243921527,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,young,Circulatory & diabetes,0.00640626085731374,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,young,Drug overdose,0.000439588630934371,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,young,HIV/AIDS,0.00585142750632397,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,young,Homicide,0.000721618942934079,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,young,Liver (cirrhosis),-0.00117458093612732,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,young,Lung cancer,0.00801579351579814,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,young,"Other (incl. other digestive, ill-defined)",0.0230285063779524,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,young,Other infectious & respiratory,0.0039497310305892,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,young,Other neoplasms,0.000723623208783469,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,young,Suicide,0.00719489230840757,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,young,Transport & other external,0.00542349909791621,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,old,total,0.0214278297973827,0.00120805191494199,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,old,Circulatory & diabetes,0.00945323748044553,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,old,Drug overdose,0.000123071386538241,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,old,HIV/AIDS,8.45059410130874e-05,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,old,Homicide,4.53294033390763e-06,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,old,Liver (cirrhosis),0.000146892883395027,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,old,Lung cancer,0.00563967499003842,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,old,"Other (incl. other digestive, ill-defined)",0.00569880792437993,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,old,Other infectious & respiratory,0.00104577889452285,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,old,Other neoplasms,-0.00152731125219602,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,old,Suicide,0.000526148056536554,,TRUE,16.5957874101311
+france_f_1947_1976,boom-era,old,Transport & other external,0.000232490552375167,,TRUE,16.5957874101311
+uk_m_1915_1929,pre-boom,total,total,0.0586195521972111,0.00919242474918744,TRUE,23.088718683066
+uk_m_1915_1929,pre-boom,total,Circulatory & diabetes,0.0743673635704339,,TRUE,23.088718683066
+uk_m_1915_1929,pre-boom,total,Drug overdose,0.000332220149689493,,TRUE,23.088718683066
+uk_m_1915_1929,pre-boom,total,HIV/AIDS,-0.00161065347084644,,TRUE,23.088718683066
+uk_m_1915_1929,pre-boom,total,Homicide,0.000215206402333556,,TRUE,23.088718683066
+uk_m_1915_1929,pre-boom,total,Liver (cirrhosis),0.00035515984462979,,TRUE,23.088718683066
+uk_m_1915_1929,pre-boom,total,Lung cancer,0.00244310207069052,,TRUE,23.088718683066
+uk_m_1915_1929,pre-boom,total,"Other (incl. other digestive, ill-defined)",-0.00579057377953791,,TRUE,23.088718683066
+uk_m_1915_1929,pre-boom,total,Other infectious & respiratory,0.00297072248593643,,TRUE,23.088718683066
+uk_m_1915_1929,pre-boom,total,Other neoplasms,-0.0127176082143444,,TRUE,23.088718683066
+uk_m_1915_1929,pre-boom,total,Suicide,0.00326727827410231,,TRUE,23.088718683066
+uk_m_1915_1929,pre-boom,total,Transport & other external,-0.00521266513587622,,TRUE,23.088718683066
+uk_m_1915_1929,pre-boom,old,total,0.0389939610057084,0.00270578775558173,TRUE,23.088718683066
+uk_m_1915_1929,pre-boom,old,Circulatory & diabetes,0.0275921057068802,,TRUE,23.088718683066
+uk_m_1915_1929,pre-boom,old,Drug overdose,0.00133158690527665,,TRUE,23.088718683066
+uk_m_1915_1929,pre-boom,old,HIV/AIDS,0.000105313834599945,,TRUE,23.088718683066
+uk_m_1915_1929,pre-boom,old,Homicide,2.71908890457905e-05,,TRUE,23.088718683066
+uk_m_1915_1929,pre-boom,old,Liver (cirrhosis),0.00211084706542448,,TRUE,23.088718683066
+uk_m_1915_1929,pre-boom,old,Lung cancer,-0.00014635639354905,,TRUE,23.088718683066
+uk_m_1915_1929,pre-boom,old,"Other (incl. other digestive, ill-defined)",0.00365001707787527,,TRUE,23.088718683066
+uk_m_1915_1929,pre-boom,old,Other infectious & respiratory,0.00605477136108711,,TRUE,23.088718683066
+uk_m_1915_1929,pre-boom,old,Other neoplasms,-0.00415040624963848,,TRUE,23.088718683066
+uk_m_1915_1929,pre-boom,old,Suicide,0.00146812818390663,,TRUE,23.088718683066
+uk_m_1915_1929,pre-boom,old,Transport & other external,0.000950762624799911,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,total,total,0.0881959932191333,0.0120416342651065,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,total,Circulatory & diabetes,0.0124031585880665,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,total,Drug overdose,0.0200604349200844,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,total,HIV/AIDS,0.00109033730978061,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,total,Homicide,0.000239622485962493,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,total,Liver (cirrhosis),0.00314366738226865,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,total,Lung cancer,-0.000989522249632416,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,total,"Other (incl. other digestive, ill-defined)",0.0236383473442715,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,total,Other infectious & respiratory,0.00488531886311104,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,total,Other neoplasms,8.44038747054265e-05,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,total,Suicide,0.00429636922741845,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,total,Transport & other external,0.0193438554730965,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,young,total,0.0887224050516729,0.0125881239382188,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,young,Circulatory & diabetes,0.00733519364580136,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,young,Drug overdose,0.0202657401413924,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,young,HIV/AIDS,0.000792336423628052,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,young,Homicide,0.000354695246180681,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,young,Liver (cirrhosis),0.00290036300262042,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,young,Lung cancer,-0.000869461772262399,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,young,"Other (incl. other digestive, ill-defined)",0.024490626350586,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,young,Other infectious & respiratory,0.00384769303578957,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,young,Other neoplasms,0.00196189904486372,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,young,Suicide,0.006276510617945,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,young,Transport & other external,0.0213668093151282,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,old,total,0.0962607528730883,0.00920899372217571,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,old,Circulatory & diabetes,0.0652576472319249,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,old,Drug overdose,0.00653105502792057,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,old,HIV/AIDS,0.000191945879248682,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,old,Homicide,8.73055198938143e-05,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,old,Liver (cirrhosis),0.00480213547286216,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,old,Lung cancer,-0.000889192009707769,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,old,"Other (incl. other digestive, ill-defined)",0.00936497554303121,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,old,Other infectious & respiratory,0.00924891844839522,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,old,Other neoplasms,-0.00567462365082702,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,old,Suicide,0.00504264642559069,,TRUE,23.088718683066
+uk_m_1962_1986,partly boom-era,old,Transport & other external,0.00229793898475581,,TRUE,23.088718683066
+uk_f_1915_1933,pre-boom,total,total,0.0354006278127961,0.00867108396907913,TRUE,20.199999459077
+uk_f_1915_1933,pre-boom,total,Circulatory & diabetes,0.049566905896247,,TRUE,20.199999459077
+uk_f_1915_1933,pre-boom,total,Drug overdose,0.00206464392491653,,TRUE,20.199999459077
+uk_f_1915_1933,pre-boom,total,HIV/AIDS,-0.000723003847312686,,TRUE,20.199999459077
+uk_f_1915_1933,pre-boom,total,Homicide,-0.00014414762476556,,TRUE,20.199999459077
+uk_f_1915_1933,pre-boom,total,Liver (cirrhosis),0.00205920657330571,,TRUE,20.199999459077
+uk_f_1915_1933,pre-boom,total,Lung cancer,-0.00367930236558425,,TRUE,20.199999459077
+uk_f_1915_1933,pre-boom,total,"Other (incl. other digestive, ill-defined)",-0.00943969224181061,,TRUE,20.199999459077
+uk_f_1915_1933,pre-boom,total,Other infectious & respiratory,-0.00191374480693406,,TRUE,20.199999459077
+uk_f_1915_1933,pre-boom,total,Other neoplasms,-0.0095492908942944,,TRUE,20.199999459077
+uk_f_1915_1933,pre-boom,total,Suicide,0.00678050906745368,,TRUE,20.199999459077
+uk_f_1915_1933,pre-boom,total,Transport & other external,0.000378544131574785,,TRUE,20.199999459077
+uk_f_1915_1933,pre-boom,old,total,0.0137986351927579,0.0022664133877467,TRUE,20.199999459077
+uk_f_1915_1933,pre-boom,old,Circulatory & diabetes,0.0202620022661217,,TRUE,20.199999459077
+uk_f_1915_1933,pre-boom,old,Drug overdose,0.00021479317964453,,TRUE,20.199999459077
+uk_f_1915_1933,pre-boom,old,HIV/AIDS,6.11252779901307e-05,,TRUE,20.199999459077
+uk_f_1915_1933,pre-boom,old,Homicide,1.52429548020448e-05,,TRUE,20.199999459077
+uk_f_1915_1933,pre-boom,old,Liver (cirrhosis),0.000791533750235176,,TRUE,20.199999459077
+uk_f_1915_1933,pre-boom,old,Lung cancer,-0.00236988971148305,,TRUE,20.199999459077
+uk_f_1915_1933,pre-boom,old,"Other (incl. other digestive, ill-defined)",-0.000987995073137708,,TRUE,20.199999459077
+uk_f_1915_1933,pre-boom,old,Other infectious & respiratory,0.00213800198637533,,TRUE,20.199999459077
+uk_f_1915_1933,pre-boom,old,Other neoplasms,-0.00677286854608073,,TRUE,20.199999459077
+uk_f_1915_1933,pre-boom,old,Suicide,0.000171224312039425,,TRUE,20.199999459077
+uk_f_1915_1933,pre-boom,old,Transport & other external,0.000275464796251013,,TRUE,20.199999459077
+uk_f_1969_1990,post-boom,total,total,0.0372039252384532,0.0102542989801937,TRUE,20.199999459077
+uk_f_1969_1990,post-boom,total,Circulatory & diabetes,0.0228759095861234,,TRUE,20.199999459077
+uk_f_1969_1990,post-boom,total,Drug overdose,0.00931023364487003,,TRUE,20.199999459077
+uk_f_1969_1990,post-boom,total,HIV/AIDS,0.000432068333701928,,TRUE,20.199999459077
+uk_f_1969_1990,post-boom,total,Homicide,0.000332281554036012,,TRUE,20.199999459077
+uk_f_1969_1990,post-boom,total,Liver (cirrhosis),0.00262411392620356,,TRUE,20.199999459077
+uk_f_1969_1990,post-boom,total,Lung cancer,-0.00398877971790747,,TRUE,20.199999459077
+uk_f_1969_1990,post-boom,total,"Other (incl. other digestive, ill-defined)",0.00934587638711199,,TRUE,20.199999459077
+uk_f_1969_1990,post-boom,total,Other infectious & respiratory,0.00246773783747878,,TRUE,20.199999459077
+uk_f_1969_1990,post-boom,total,Other neoplasms,-0.00645272850044616,,TRUE,20.199999459077
+uk_f_1969_1990,post-boom,total,Suicide,-0.00370700595090648,,TRUE,20.199999459077
+uk_f_1969_1990,post-boom,total,Transport & other external,0.00396421813818755,,TRUE,20.199999459077
+uk_f_1969_1990,post-boom,young,total,0.0284793729939394,0.0108498297318606,TRUE,20.199999459077
+uk_f_1969_1990,post-boom,young,Circulatory & diabetes,0.00676003402290947,,TRUE,20.199999459077
+uk_f_1969_1990,post-boom,young,Drug overdose,0.00878309700224886,,TRUE,20.199999459077
+uk_f_1969_1990,post-boom,young,HIV/AIDS,0.000382888314217857,,TRUE,20.199999459077
+uk_f_1969_1990,post-boom,young,Homicide,0.000311559542616535,,TRUE,20.199999459077
+uk_f_1969_1990,post-boom,young,Liver (cirrhosis),0.00174252878098462,,TRUE,20.199999459077
+uk_f_1969_1990,post-boom,young,Lung cancer,-0.00175420187365326,,TRUE,20.199999459077
+uk_f_1969_1990,post-boom,young,"Other (incl. other digestive, ill-defined)",0.011282340221866,,TRUE,20.199999459077
+uk_f_1969_1990,post-boom,young,Other infectious & respiratory,0.00377744828603066,,TRUE,20.199999459077
+uk_f_1969_1990,post-boom,young,Other neoplasms,-0.00190972951009068,,TRUE,20.199999459077
+uk_f_1969_1990,post-boom,young,Suicide,-0.00469299391017713,,TRUE,20.199999459077
+uk_f_1969_1990,post-boom,young,Transport & other external,0.00379640211698643,,TRUE,20.199999459077
+italy_m_1922_1934,pre-boom,total,total,0.0345320591815467,0.00588714352174808,TRUE,18.9314546933318
+italy_m_1922_1934,pre-boom,total,Circulatory & diabetes,0.0198750215759045,,TRUE,18.9314546933318
+italy_m_1922_1934,pre-boom,total,Drug overdose,0.000148456330241637,,TRUE,18.9314546933318
+italy_m_1922_1934,pre-boom,total,HIV/AIDS,-0.00974126130724965,,TRUE,18.9314546933318
+italy_m_1922_1934,pre-boom,total,Homicide,-0.000670668345126704,,TRUE,18.9314546933318
+italy_m_1922_1934,pre-boom,total,Liver (cirrhosis),0.000338706710894925,,TRUE,18.9314546933318
+italy_m_1922_1934,pre-boom,total,Lung cancer,0.0124372150119778,,TRUE,18.9314546933318
+italy_m_1922_1934,pre-boom,total,"Other (incl. other digestive, ill-defined)",-0.00776458011668428,,TRUE,18.9314546933318
+italy_m_1922_1934,pre-boom,total,Other infectious & respiratory,0.00234539545846913,,TRUE,18.9314546933318
+italy_m_1922_1934,pre-boom,total,Other neoplasms,0.0124056525959534,,TRUE,18.9314546933318
+italy_m_1922_1934,pre-boom,total,Suicide,0.00210603107629831,,TRUE,18.9314546933318
+italy_m_1922_1934,pre-boom,total,Transport & other external,0.00305209019086778,,TRUE,18.9314546933318
+italy_m_1922_1934,pre-boom,old,total,0.0404768046204022,0.00234095854734473,TRUE,18.9314546933318
+italy_m_1922_1934,pre-boom,old,Circulatory & diabetes,0.0111796615609953,,TRUE,18.9314546933318
+italy_m_1922_1934,pre-boom,old,Drug overdose,5.28931958723424e-05,,TRUE,18.9314546933318
+italy_m_1922_1934,pre-boom,old,HIV/AIDS,-3.28016386697274e-05,,TRUE,18.9314546933318
+italy_m_1922_1934,pre-boom,old,Homicide,1.13513874272197e-05,,TRUE,18.9314546933318
+italy_m_1922_1934,pre-boom,old,Liver (cirrhosis),0.0028499869450472,,TRUE,18.9314546933318
+italy_m_1922_1934,pre-boom,old,Lung cancer,0.0115969902347045,,TRUE,18.9314546933318
+italy_m_1922_1934,pre-boom,old,"Other (incl. other digestive, ill-defined)",0.002014015342525,,TRUE,18.9314546933318
+italy_m_1922_1934,pre-boom,old,Other infectious & respiratory,0.00240626819348504,,TRUE,18.9314546933318
+italy_m_1922_1934,pre-boom,old,Other neoplasms,0.00932599947408032,,TRUE,18.9314546933318
+italy_m_1922_1934,pre-boom,old,Suicide,0.000341197324502172,,TRUE,18.9314546933318
+italy_m_1922_1934,pre-boom,old,Transport & other external,0.000731242600432895,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,total,total,0.0507043568219106,0.0119019830866519,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,total,Circulatory & diabetes,0.000264626086552113,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,total,Drug overdose,0.000985287433256338,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,total,HIV/AIDS,0.0146050272831146,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,total,Homicide,0.00132473915238602,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,total,Liver (cirrhosis),0.0027235953430563,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,total,Lung cancer,-0.0082147769009458,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,total,"Other (incl. other digestive, ill-defined)",0.0263667764621224,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,total,Other infectious & respiratory,0.00339360549015604,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,total,Other neoplasms,-0.00971401248034135,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,total,Suicide,0.000802216576348535,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,total,Transport & other external,0.0181672723762055,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,young,total,0.0652345904417047,0.0121789973822719,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,young,Circulatory & diabetes,0.000696194203431843,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,young,Drug overdose,0.00112340894257405,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,young,HIV/AIDS,0.0181508233202521,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,young,Homicide,0.00117704575566602,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,young,Liver (cirrhosis),0.00213162696583178,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,young,Lung cancer,-0.00503862225786804,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,young,"Other (incl. other digestive, ill-defined)",0.0285724116347887,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,young,Other infectious & respiratory,0.00334474338642004,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,young,Other neoplasms,-0.00799661844451503,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,young,Suicide,0.00192021540949316,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,young,Transport & other external,0.0211533615256301,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,old,total,0.00894987862108997,0.005701006740139,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,old,Circulatory & diabetes,0.0155054827657196,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,old,Drug overdose,0.000291694776966316,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,old,HIV/AIDS,0.00251604337131292,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,old,Homicide,7.04975782480241e-05,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,old,Liver (cirrhosis),0.00275304187374486,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,old,Lung cancer,-0.0185501376432788,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,old,"Other (incl. other digestive, ill-defined)",0.00775714694566624,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,old,Other infectious & respiratory,0.00636251714239766,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,old,Other neoplasms,-0.0119730192635928,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,old,Suicide,0.00218237485782055,,TRUE,18.9314546933318
+italy_m_1958_1985,partly boom-era,old,Transport & other external,0.00203423621608544,,TRUE,18.9314546933318
+italy_f_1945_1978,boom-era,total,total,0.0401348551332804,0.0123870589548659,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,total,Circulatory & diabetes,-0.00689462725997711,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,total,Drug overdose,-3.48598344252484e-06,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,total,HIV/AIDS,0.0132150127170583,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,total,Homicide,-1.9647139789337e-06,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,total,Liver (cirrhosis),0.001576963459605,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,total,Lung cancer,0.00881982853984519,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,total,"Other (incl. other digestive, ill-defined)",0.0169763360821648,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,total,Other infectious & respiratory,0.00488350685631136,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,total,Other neoplasms,0.01212633249053,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,total,Suicide,-0.00217351209944251,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,total,Transport & other external,-0.00838953495539311,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,young,total,0.0300652011458454,0.00896289360734894,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,young,Circulatory & diabetes,-1.40625378154726e-06,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,young,Drug overdose,6.92935662007306e-07,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,young,HIV/AIDS,0.0148176770399927,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,young,Homicide,-1.66019028491172e-06,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,young,Liver (cirrhosis),0.000548323330880718,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,young,Lung cancer,0.00368422616762732,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,young,"Other (incl. other digestive, ill-defined)",0.0136982601664593,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,young,Other infectious & respiratory,0.00330721051496648,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,young,Other neoplasms,0.00307224847515801,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,young,Suicide,-0.00126552798105885,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,young,Transport & other external,-0.0077948430597758,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,old,total,0.00430876714138481,0.00126580481264762,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,old,Circulatory & diabetes,0.00406374041899594,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,old,Drug overdose,-4.84795720712625e-08,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,old,HIV/AIDS,6.62259895544415e-07,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,old,Homicide,-8.62005675642755e-07,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,old,Liver (cirrhosis),-0.000897943455456234,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,old,Lung cancer,0.00273015447827445,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,old,"Other (incl. other digestive, ill-defined)",-3.91388036123988e-05,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,old,Other infectious & respiratory,-0.000312841001581947,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,old,Other neoplasms,-0.00122583701847695,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,old,Suicide,-5.93716306708386e-05,,TRUE,14.6942677781245
+italy_f_1945_1978,boom-era,old,Transport & other external,5.02523792649655e-05,,TRUE,14.6942677781245
+spain_m_1943_1976,boom-era,total,total,0.156969876186232,0.0127738667792628,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,total,Circulatory & diabetes,0.0197631737751054,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,total,Drug overdose,0.0129874836353752,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,total,HIV/AIDS,0.0265738221208904,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,total,Homicide,0.000615181823112875,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,total,Liver (cirrhosis),0.010705500491224,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,total,Lung cancer,0.0202656332755049,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,total,"Other (incl. other digestive, ill-defined)",0.0145413742108052,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,total,Other infectious & respiratory,0.00746683316783527,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,total,Other neoplasms,0.0130987774832501,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,total,Suicide,0.00387669677792822,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,total,Transport & other external,0.0270753994252009,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,young,total,0.109110214600157,0.00817296700072244,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,young,Circulatory & diabetes,0.0140414539991138,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,young,Drug overdose,0.0117165131081208,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,young,HIV/AIDS,0.0302746064588663,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,young,Homicide,0.000448224201053932,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,young,Liver (cirrhosis),0.00558331580033715,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,young,Lung cancer,0.00595629226204299,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,young,"Other (incl. other digestive, ill-defined)",0.0106757124327199,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,young,Other infectious & respiratory,0.00574411071657771,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,young,Other neoplasms,0.00114557984508855,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,young,Suicide,0.00391938745395851,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,young,Transport & other external,0.0196050183222772,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,old,total,0.00601503397073023,0.00144173064265032,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,old,Circulatory & diabetes,-1.51705681694563e-05,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,old,Drug overdose,-0.000183169399257859,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,old,HIV/AIDS,-0.000162138884837884,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,old,Homicide,1.13651224034917e-05,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,old,Liver (cirrhosis),2.76450610889479e-05,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,old,Lung cancer,0.00490993082878076,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,old,"Other (incl. other digestive, ill-defined)",0.000235405399675264,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,old,Other infectious & respiratory,-0.00105647327029981,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,old,Other neoplasms,0.00295509352717413,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,old,Suicide,-0.000399682474730467,,TRUE,21.5532985938079
+spain_m_1943_1976,boom-era,old,Transport & other external,-0.000307771371096889,,TRUE,21.5532985938079
+spain_f_1948_1978,boom-era,total,total,0.107607066805167,0.00964433074446377,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,total,Circulatory & diabetes,0.00404031673491465,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,total,Drug overdose,0.00673135607430488,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,total,HIV/AIDS,0.0188734116706188,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,total,Homicide,-0.000152589082771239,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,total,Liver (cirrhosis),0.00442651457569314,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,total,Lung cancer,0.0193002641343465,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,total,"Other (incl. other digestive, ill-defined)",0.0144797818846406,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,total,Other infectious & respiratory,0.00854930224089715,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,total,Other neoplasms,0.022461203754525,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,total,Suicide,0.000482567258560428,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,total,Transport & other external,0.00841493755943741,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,young,total,0.0911012776307127,0.00771608745069384,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,young,Circulatory & diabetes,0.00773804977717187,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,young,Drug overdose,0.00628443022385163,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,young,HIV/AIDS,0.0223383114669298,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,young,Homicide,-5.67019215682324e-06,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,young,Liver (cirrhosis),0.00360726869217847,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,young,Lung cancer,0.00992555192443111,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,young,"Other (incl. other digestive, ill-defined)",0.0134731705725792,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,young,Other infectious & respiratory,0.00707579729174653,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,young,Other neoplasms,0.0123438549542289,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,young,Suicide,0.0016127581146368,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,young,Transport & other external,0.00670775480511528,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,old,total,0.025546700815275,0.00157820780564054,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,old,Circulatory & diabetes,0.0093782462119674,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,old,Drug overdose,2.67416978624611e-05,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,old,HIV/AIDS,0.000262765169129729,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,old,Homicide,1.2578689782872e-05,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,old,Liver (cirrhosis),0.000282516963435871,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,old,Lung cancer,0.00855179565663375,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,old,"Other (incl. other digestive, ill-defined)",0.00205313331635861,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,old,Other infectious & respiratory,0.00197790091473545,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,old,Other neoplasms,0.00327578052711815,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,old,Suicide,0.000101161659573224,,TRUE,13.0384208542334
+spain_f_1948_1978,boom-era,old,Transport & other external,-0.000375919991322465,,TRUE,13.0384208542334
+canada_m_1915_1933,pre-boom,total,total,0.0311990944734151,0.00607718893061379,TRUE,18.2007556840085
+canada_m_1915_1933,pre-boom,total,Circulatory & diabetes,0.0380745361664417,,TRUE,18.2007556840085
+canada_m_1915_1933,pre-boom,total,Drug overdose,0.0084712402222932,,TRUE,18.2007556840085
+canada_m_1915_1933,pre-boom,total,HIV/AIDS,-0.00446257427732498,,TRUE,18.2007556840085
+canada_m_1915_1933,pre-boom,total,Homicide,0.00287329023653842,,TRUE,18.2007556840085
+canada_m_1915_1933,pre-boom,total,Liver (cirrhosis),0.00108060083961011,,TRUE,18.2007556840085
+canada_m_1915_1933,pre-boom,total,Lung cancer,-0.00359318803509339,,TRUE,18.2007556840085
+canada_m_1915_1933,pre-boom,total,"Other (incl. other digestive, ill-defined)",0.00305491447243975,,TRUE,18.2007556840085
+canada_m_1915_1933,pre-boom,total,Other infectious & respiratory,0.00164182010978318,,TRUE,18.2007556840085
+canada_m_1915_1933,pre-boom,total,Other neoplasms,-0.00270118074106036,,TRUE,18.2007556840085
+canada_m_1915_1933,pre-boom,total,Suicide,-0.00273675012011552,,TRUE,18.2007556840085
+canada_m_1915_1933,pre-boom,total,Transport & other external,-0.010503614400097,,TRUE,18.2007556840085
+canada_m_1915_1933,pre-boom,old,total,0.0121960317528876,0.00192441788433557,TRUE,18.2007556840085
+canada_m_1915_1933,pre-boom,old,Circulatory & diabetes,0.0124038130540147,,TRUE,18.2007556840085
+canada_m_1915_1933,pre-boom,old,Drug overdose,0.00103157472444321,,TRUE,18.2007556840085
+canada_m_1915_1933,pre-boom,old,HIV/AIDS,-0.000116585987888923,,TRUE,18.2007556840085
+canada_m_1915_1933,pre-boom,old,Homicide,1.13286052089652e-05,,TRUE,18.2007556840085
+canada_m_1915_1933,pre-boom,old,Liver (cirrhosis),-0.000429132388735005,,TRUE,18.2007556840085
+canada_m_1915_1933,pre-boom,old,Lung cancer,-0.00418791911671003,,TRUE,18.2007556840085
+canada_m_1915_1933,pre-boom,old,"Other (incl. other digestive, ill-defined)",0.00108175989175088,,TRUE,18.2007556840085
+canada_m_1915_1933,pre-boom,old,Other infectious & respiratory,0.00274813493154948,,TRUE,18.2007556840085
+canada_m_1915_1933,pre-boom,old,Other neoplasms,-0.00185731944929014,,TRUE,18.2007556840085
+canada_m_1915_1933,pre-boom,old,Suicide,0.00106869998889216,,TRUE,18.2007556840085
+canada_m_1915_1933,pre-boom,old,Transport & other external,0.000441677499652338,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,total,total,0.00196485595287189,0.0086517976320278,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,total,Circulatory & diabetes,-0.0314711835353322,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,total,Drug overdose,-0.00801835470024997,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,total,HIV/AIDS,0.0144660415697874,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,total,Homicide,-0.00498971588961284,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,total,Liver (cirrhosis),-0.00175183463972882,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,total,Lung cancer,-0.00467895028144858,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,total,"Other (incl. other digestive, ill-defined)",-0.00111990136793846,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,total,Other infectious & respiratory,0.00573520585109507,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,total,Other neoplasms,-0.000542959468296341,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,total,Suicide,0.0117446073686118,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,total,Transport & other external,0.0225919010459848,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,young,total,0.0413045882069909,0.00646842976700057,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,young,Circulatory & diabetes,-0.0132696745945459,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,young,Drug overdose,-0.00327126269325516,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,young,HIV/AIDS,0.0209577716876116,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,young,Homicide,-0.00482510598150164,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,young,Liver (cirrhosis),-0.0022896409863427,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,young,Lung cancer,-0.00350279056395573,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,young,"Other (incl. other digestive, ill-defined)",0.000577609002435,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,young,Other infectious & respiratory,0.00404997845773936,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,young,Other neoplasms,-0.00119172761766479,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,young,Suicide,0.0186718139378634,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,young,Transport & other external,0.0253976175586075,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,old,total,0.0166104056155935,0.00284063712210217,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,old,Circulatory & diabetes,0.0160291666661009,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,old,Drug overdose,0.000644682644266451,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,old,HIV/AIDS,0.000189743130961977,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,old,Homicide,-8.99246684903304e-05,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,old,Liver (cirrhosis),-9.75273671219541e-05,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,old,Lung cancer,-0.00696262520085296,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,old,"Other (incl. other digestive, ill-defined)",0.00177181776216649,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,old,Other infectious & respiratory,0.00491783517509825,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,old,Other neoplasms,-0.00326801967247249,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,old,Suicide,0.00198051473601208,,TRUE,18.2007556840085
+canada_m_1953_1966,boom-era,old,Transport & other external,0.00149474240992505,,TRUE,18.2007556840085
+canada_m_1981_1992,post-boom,total,total,0.0353826770860677,0.00800981333875135,TRUE,18.2007556840085
+canada_m_1981_1992,post-boom,total,Circulatory & diabetes,0.0313903714516857,,TRUE,18.2007556840085
+canada_m_1981_1992,post-boom,total,Drug overdose,0.0157137773672541,,TRUE,18.2007556840085
+canada_m_1981_1992,post-boom,total,HIV/AIDS,-0.00736075528569243,,TRUE,18.2007556840085
+canada_m_1981_1992,post-boom,total,Homicide,0.00539354003524518,,TRUE,18.2007556840085
+canada_m_1981_1992,post-boom,total,Liver (cirrhosis),0.00300376709126546,,TRUE,18.2007556840085
+canada_m_1981_1992,post-boom,total,Lung cancer,0.00225710586780801,,TRUE,18.2007556840085
+canada_m_1981_1992,post-boom,total,"Other (incl. other digestive, ill-defined)",0.00444751849669174,,TRUE,18.2007556840085
+canada_m_1981_1992,post-boom,total,Other infectious & respiratory,-0.00142752872549923,,TRUE,18.2007556840085
+canada_m_1981_1992,post-boom,total,Other neoplasms,-0.000217751824523769,,TRUE,18.2007556840085
+canada_m_1981_1992,post-boom,total,Suicide,-0.00865469566285611,,TRUE,18.2007556840085
+canada_m_1981_1992,post-boom,total,Transport & other external,-0.00916267172531093,,TRUE,18.2007556840085
+canada_m_1981_1992,post-boom,young,total,0.0132954875641482,0.00590267550252421,TRUE,18.2007556840085
+canada_m_1981_1992,post-boom,young,Circulatory & diabetes,0.0103863289983002,,TRUE,18.2007556840085
+canada_m_1981_1992,post-boom,young,Drug overdose,0.0110973513303793,,TRUE,18.2007556840085
+canada_m_1981_1992,post-boom,young,HIV/AIDS,-0.00751619578243558,,TRUE,18.2007556840085
+canada_m_1981_1992,post-boom,young,Homicide,0.0041367446445479,,TRUE,18.2007556840085
+canada_m_1981_1992,post-boom,young,Liver (cirrhosis),0.00340388083178532,,TRUE,18.2007556840085
+canada_m_1981_1992,post-boom,young,Lung cancer,0.00407664871408623,,TRUE,18.2007556840085
+canada_m_1981_1992,post-boom,young,"Other (incl. other digestive, ill-defined)",0.00268385745393549,,TRUE,18.2007556840085
+canada_m_1981_1992,post-boom,young,Other infectious & respiratory,-0.00180497812666033,,TRUE,18.2007556840085
+canada_m_1981_1992,post-boom,young,Other neoplasms,0.00161217404832629,,TRUE,18.2007556840085
+canada_m_1981_1992,post-boom,young,Suicide,-0.0098035288781187,,TRUE,18.2007556840085
+canada_m_1981_1992,post-boom,young,Transport & other external,-0.00497679566999786,,TRUE,18.2007556840085
+canada_f_1922_1946,partly boom-era,total,total,0.0161313501924382,0.00217948832856872,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,total,Circulatory & diabetes,-0.0121412276751926,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,total,Drug overdose,0.00349914069051932,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,total,HIV/AIDS,-0.000645690398832461,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,total,Homicide,4.008311279634e-09,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,total,Liver (cirrhosis),0.000877876694801866,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,total,Lung cancer,0.00997870941078434,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,total,"Other (incl. other digestive, ill-defined)",0.000590518647161009,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,total,Other infectious & respiratory,0.00130719741753108,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,total,Other neoplasms,0.0101406591095389,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,total,Suicide,0.00246558877941557,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,total,Transport & other external,5.85735083998655e-05,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,young,total,0.0337928843742054,0.00507956036494679,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,young,Circulatory & diabetes,0.00936535724456265,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,young,Drug overdose,0.0107583021418992,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,young,HIV/AIDS,-0.00175924991292813,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,young,Homicide,1.93945484666695e-08,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,young,Liver (cirrhosis),0.00248533175934933,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,young,Lung cancer,-0.00079500743930835,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,young,"Other (incl. other digestive, ill-defined)",0.000411442674172395,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,young,Other infectious & respiratory,-0.00251498205961085,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,young,Other neoplasms,0.00847700019300935,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,young,Suicide,0.00635801374855054,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,young,Transport & other external,0.00100665662996073,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,old,total,0.00545100525394604,0.00196227925620276,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,old,Circulatory & diabetes,-0.0153598065633807,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,old,Drug overdose,1.50723337340734e-05,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,old,HIV/AIDS,-8.81555259036615e-05,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,old,Homicide,-1.22677510838623e-10,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,old,Liver (cirrhosis),0.00036767162591791,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,old,Lung cancer,0.00944333445785082,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,old,"Other (incl. other digestive, ill-defined)",0.000495822211177965,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,old,Other infectious & respiratory,0.00181471951719191,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,old,Other neoplasms,0.00911509676967661,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,old,Suicide,-0.000312424645645719,,TRUE,12.714707156302
+canada_f_1922_1946,partly boom-era,old,Transport & other external,-4.0324803995699e-05,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,total,total,-0.00687591697518093,0.00902685301237609,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,total,Circulatory & diabetes,-0.0319245348610954,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,total,Drug overdose,-0.0085701720660667,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,total,HIV/AIDS,-7.32285185500345e-05,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,total,Homicide,-1.3359486672918e-08,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,total,Liver (cirrhosis),-0.00171779562110057,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,total,Lung cancer,0.0307060195759299,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,total,"Other (incl. other digestive, ill-defined)",-0.000840647801785884,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,total,Other infectious & respiratory,0.00505618182804666,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,total,Other neoplasms,0.00226429640436481,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,total,Suicide,-0.00230484071708381,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,total,Transport & other external,0.000528818161646789,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,young,total,-0.0096624858411623,0.00544800792767019,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,young,Circulatory & diabetes,-0.0127283771046378,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,young,Drug overdose,-0.00272345586751941,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,young,HIV/AIDS,0.000243556432063595,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,young,Homicide,-2.28141100101315e-08,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,young,Liver (cirrhosis),-0.00205019745069577,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,young,Lung cancer,0.0106598261833759,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,young,"Other (incl. other digestive, ill-defined)",-0.00201611337846327,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,young,Other infectious & respiratory,0.00130234041784826,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,young,Other neoplasms,-0.00399112561647926,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,young,Suicide,0.00308378691434913,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,young,Transport & other external,-0.00144270355689362,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,old,total,0.0152090147818986,0.00396156941743857,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,old,Circulatory & diabetes,-0.000281002118288836,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,old,Drug overdose,-0.000893285339773403,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,old,HIV/AIDS,-7.70884048940597e-05,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,old,Homicide,-1.09383187264234e-10,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,old,Liver (cirrhosis),0.000160597899822994,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,old,Lung cancer,0.0134110138062944,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,old,"Other (incl. other digestive, ill-defined)",0.000819055937138274,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,old,Other infectious & respiratory,0.000996085706421906,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,old,Other neoplasms,0.000136372109583382,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,old,Suicide,0.000772215993929098,,TRUE,12.714707156302
+canada_f_1951_1958,partly boom-era,old,Transport & other external,0.000165049301048083,,TRUE,12.714707156302
+canada_f_1985_1995,post-boom,total,total,0.0878504178079439,0.0120280800485653,TRUE,12.714707156302
+canada_f_1985_1995,post-boom,total,Circulatory & diabetes,0.0289590320807901,,TRUE,12.714707156302
+canada_f_1985_1995,post-boom,total,Drug overdose,0.0337979851925726,,TRUE,12.714707156302
+canada_f_1985_1995,post-boom,total,HIV/AIDS,-0.00274273897605087,,TRUE,12.714707156302
+canada_f_1985_1995,post-boom,total,Homicide,2.44997595856138e-08,,TRUE,12.714707156302
+canada_f_1985_1995,post-boom,total,Liver (cirrhosis),0.0043028815706249,,TRUE,12.714707156302
+canada_f_1985_1995,post-boom,total,Lung cancer,-0.0038401418824484,,TRUE,12.714707156302
+canada_f_1985_1995,post-boom,total,"Other (incl. other digestive, ill-defined)",-0.000660018865196879,,TRUE,12.714707156302
+canada_f_1985_1995,post-boom,total,Other infectious & respiratory,-0.00591060326027874,,TRUE,12.714707156302
+canada_f_1985_1995,post-boom,total,Other neoplasms,0.00778133091036414,,TRUE,12.714707156302
+canada_f_1985_1995,post-boom,total,Suicide,0.0258943542526962,,TRUE,12.714707156302
+canada_f_1985_1995,post-boom,total,Transport & other external,0.000268312285111207,,TRUE,12.714707156302
+canada_f_1985_1995,post-boom,young,total,0.0740265881134919,0.00875798571371649,TRUE,12.714707156302
+canada_f_1985_1995,post-boom,young,Circulatory & diabetes,0.00737732163808378,,TRUE,12.714707156302
+canada_f_1985_1995,post-boom,young,Drug overdose,0.0276058812715185,,TRUE,12.714707156302
+canada_f_1985_1995,post-boom,young,HIV/AIDS,-0.00287993356265214,,TRUE,12.714707156302
+canada_f_1985_1995,post-boom,young,Homicide,2.11964511584002e-08,,TRUE,12.714707156302
+canada_f_1985_1995,post-boom,young,Liver (cirrhosis),0.00380818410933285,,TRUE,12.714707156302
+canada_f_1985_1995,post-boom,young,Lung cancer,0.00752118880104741,,TRUE,12.714707156302
+canada_f_1985_1995,post-boom,young,"Other (incl. other digestive, ill-defined)",-0.00171220504751537,,TRUE,12.714707156302
+canada_f_1985_1995,post-boom,young,Other infectious & respiratory,-0.00392858883925093,,TRUE,12.714707156302
+canada_f_1985_1995,post-boom,young,Other neoplasms,0.0139665788446998,,TRUE,12.714707156302
+canada_f_1985_1995,post-boom,young,Suicide,0.021168310149893,,TRUE,12.714707156302
+canada_f_1985_1995,post-boom,young,Transport & other external,0.00109982955188379,,TRUE,12.714707156302
+colombia_m_1920_1942,pre-boom,total,total,0.0575341847590765,0.00554112187119214,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,total,Circulatory & diabetes,0.0218558564062447,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,total,Drug overdose,8.07052031059276e-05,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,total,HIV/AIDS,-0.00361786324435794,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,total,Homicide,0.0146971599862933,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,total,Liver (cirrhosis),0.000530193613542296,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,total,Lung cancer,0.0020730785361325,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,total,"Other (incl. other digestive, ill-defined)",0.00401700573393232,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,total,Other infectious & respiratory,0.00662469418020224,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,total,Other neoplasms,0.00875431852248902,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,total,Suicide,0.000303142149035071,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,total,Transport & other external,0.00221589367245706,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,young,total,0.100908118318844,0.0187513211807525,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,young,Circulatory & diabetes,0.0166721748267807,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,young,Drug overdose,0.00024240047795647,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,young,HIV/AIDS,-0.00950198991609396,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,young,Homicide,0.0581563161937084,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,young,Liver (cirrhosis),0.00107153218408741,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,young,Lung cancer,0.00142798141048897,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,young,"Other (incl. other digestive, ill-defined)",0.00842776151404632,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,young,Other infectious & respiratory,0.00343833563010847,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,young,Other neoplasms,0.00966467784129325,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,young,Suicide,0.000770253929746645,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,young,Transport & other external,0.0105386742267209,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,old,total,0.0416101483883951,0.0024513315641477,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,old,Circulatory & diabetes,0.021079820626348,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,old,Drug overdose,9.74552714805527e-07,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,old,HIV/AIDS,-0.0008807835481162,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,old,Homicide,0.00133264262968183,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,old,Liver (cirrhosis),0.000646382985967224,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,old,Lung cancer,0.00202091794253199,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,old,"Other (incl. other digestive, ill-defined)",0.00267705128951339,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,old,Other infectious & respiratory,0.0062270174595373,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,old,Other neoplasms,0.00666401271495629,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,old,Suicide,0.000179179728292309,,TRUE,9.69945527448088
+colombia_m_1920_1942,pre-boom,old,Transport & other external,0.00166293200696817,,TRUE,9.69945527448088
+colombia_m_1978_1983,post-boom,total,total,0.0209501318705797,0.0112837987443454,TRUE,9.69945527448088
+colombia_m_1978_1983,post-boom,total,Circulatory & diabetes,0.000880283364900064,,TRUE,9.69945527448088
+colombia_m_1978_1983,post-boom,total,Drug overdose,-0.000116325794305844,,TRUE,9.69945527448088
+colombia_m_1978_1983,post-boom,total,HIV/AIDS,-0.00314138084031089,,TRUE,9.69945527448088
+colombia_m_1978_1983,post-boom,total,Homicide,0.0157077389444414,,TRUE,9.69945527448088
+colombia_m_1978_1983,post-boom,total,Liver (cirrhosis),-0.00061911868445731,,TRUE,9.69945527448088
+colombia_m_1978_1983,post-boom,total,Lung cancer,-0.000247563906317486,,TRUE,9.69945527448088
+colombia_m_1978_1983,post-boom,total,"Other (incl. other digestive, ill-defined)",0.000283602054625555,,TRUE,9.69945527448088
+colombia_m_1978_1983,post-boom,total,Other infectious & respiratory,0.000746835960217674,,TRUE,9.69945527448088
+colombia_m_1978_1983,post-boom,total,Other neoplasms,0.00449549501663451,,TRUE,9.69945527448088
+colombia_m_1978_1983,post-boom,total,Suicide,0.00266286746080957,,TRUE,9.69945527448088
+colombia_m_1978_1983,post-boom,total,Transport & other external,0.000297698294342494,,TRUE,9.69945527448088
+colombia_m_1978_1983,post-boom,young,total,0.0186259345492998,0.0106747857610269,TRUE,9.69945527448088
+colombia_m_1978_1983,post-boom,young,Circulatory & diabetes,0.00259587815296879,,TRUE,9.69945527448088
+colombia_m_1978_1983,post-boom,young,Drug overdose,-0.000173612613183835,,TRUE,9.69945527448088
+colombia_m_1978_1983,post-boom,young,HIV/AIDS,-0.000864697753006432,,TRUE,9.69945527448088
+colombia_m_1978_1983,post-boom,young,Homicide,0.0121500994142866,,TRUE,9.69945527448088
+colombia_m_1978_1983,post-boom,young,Liver (cirrhosis),-2.34657310851195e-05,,TRUE,9.69945527448088
+colombia_m_1978_1983,post-boom,young,Lung cancer,0.000268720816341947,,TRUE,9.69945527448088
+colombia_m_1978_1983,post-boom,young,"Other (incl. other digestive, ill-defined)",-0.000262628954766882,,TRUE,9.69945527448088
+colombia_m_1978_1983,post-boom,young,Other infectious & respiratory,0.000672808228898641,,TRUE,9.69945527448088
+colombia_m_1978_1983,post-boom,young,Other neoplasms,0.00063962684756533,,TRUE,9.69945527448088
+colombia_m_1978_1983,post-boom,young,Suicide,0.0024807571511794,,TRUE,9.69945527448088
+colombia_m_1978_1983,post-boom,young,Transport & other external,0.00114244899010141,,TRUE,9.69945527448088
+colombia_m_1985_1995,post-boom,total,total,0.0599024895600154,0.0206838768455617,TRUE,9.69945527448088
+colombia_m_1985_1995,post-boom,total,Circulatory & diabetes,0.00512048966152921,,TRUE,9.69945527448088
+colombia_m_1985_1995,post-boom,total,Drug overdose,0.000494342799258234,,TRUE,9.69945527448088
+colombia_m_1985_1995,post-boom,total,HIV/AIDS,-0.0131176424359262,,TRUE,9.69945527448088
+colombia_m_1985_1995,post-boom,total,Homicide,0.0460571638436473,,TRUE,9.69945527448088
+colombia_m_1985_1995,post-boom,total,Liver (cirrhosis),-0.000464629491212141,,TRUE,9.69945527448088
+colombia_m_1985_1995,post-boom,total,Lung cancer,0.000151684396360173,,TRUE,9.69945527448088
+colombia_m_1985_1995,post-boom,total,"Other (incl. other digestive, ill-defined)",0.00495740964491248,,TRUE,9.69945527448088
+colombia_m_1985_1995,post-boom,total,Other infectious & respiratory,0.00242033074289863,,TRUE,9.69945527448088
+colombia_m_1985_1995,post-boom,total,Other neoplasms,0.0108552689272332,,TRUE,9.69945527448088
+colombia_m_1985_1995,post-boom,total,Suicide,-0.000703826402075186,,TRUE,9.69945527448088
+colombia_m_1985_1995,post-boom,total,Transport & other external,0.00413189787338984,,TRUE,9.69945527448088
+colombia_m_1985_1995,post-boom,young,total,0.0441179836315802,0.0118292532089773,TRUE,9.69945527448088
+colombia_m_1985_1995,post-boom,young,Circulatory & diabetes,0.00570539500741704,,TRUE,9.69945527448088
+colombia_m_1985_1995,post-boom,young,Drug overdose,0.00037171319657322,,TRUE,9.69945527448088
+colombia_m_1985_1995,post-boom,young,HIV/AIDS,-0.00855788086063064,,TRUE,9.69945527448088
+colombia_m_1985_1995,post-boom,young,Homicide,0.0313132711029224,,TRUE,9.69945527448088
+colombia_m_1985_1995,post-boom,young,Liver (cirrhosis),0.000549018597549452,,TRUE,9.69945527448088
+colombia_m_1985_1995,post-boom,young,Lung cancer,0.000601636219238618,,TRUE,9.69945527448088
+colombia_m_1985_1995,post-boom,young,"Other (incl. other digestive, ill-defined)",0.00223324510233641,,TRUE,9.69945527448088
+colombia_m_1985_1995,post-boom,young,Other infectious & respiratory,0.0016122636562231,,TRUE,9.69945527448088
+colombia_m_1985_1995,post-boom,young,Other neoplasms,0.00396301112559344,,TRUE,9.69945527448088
+colombia_m_1985_1995,post-boom,young,Suicide,-0.00116339587630319,,TRUE,9.69945527448088
+colombia_m_1985_1995,post-boom,young,Transport & other external,0.00748970636066037,,TRUE,9.69945527448088
+colombia_f_1927_1943,pre-boom,total,total,0.108484202341482,0.00397026103398613,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,total,Circulatory & diabetes,0.0541882261627701,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,total,Drug overdose,2.70465870605203e-05,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,total,HIV/AIDS,-0.00228342146874245,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,total,Homicide,0.00244623473297526,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,total,Liver (cirrhosis),0.00174688845914863,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,total,Lung cancer,0.00401249622247826,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,total,"Other (incl. other digestive, ill-defined)",0.0090437532904826,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,total,Other infectious & respiratory,0.0159245632382518,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,total,Other neoplasms,0.0203385742145617,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,total,Suicide,-0.000201702699264873,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,total,Transport & other external,0.00324154360176061,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,young,total,0.0873196186884886,0.0119048706155218,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,young,Circulatory & diabetes,0.0254190778677799,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,young,Drug overdose,0.000111452330958486,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,young,HIV/AIDS,-0.00883432079147237,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,young,Homicide,0.012490303474691,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,young,Liver (cirrhosis),0.000244783372844795,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,young,Lung cancer,0.00113515791042444,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,young,"Other (incl. other digestive, ill-defined)",0.00873178818819081,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,young,Other infectious & respiratory,0.00551685006026169,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,young,Other neoplasms,0.0335756579280085,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,young,Suicide,-0.00067896877345651,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,young,Transport & other external,0.0096078371202579,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,old,total,0.105318739191579,0.00385354231320952,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,old,Circulatory & diabetes,0.0536045206620854,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,old,Drug overdose,3.91822783446503e-06,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,old,HIV/AIDS,-0.000507445197408454,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,old,Homicide,0.000190167085906496,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,old,Liver (cirrhosis),0.00168675932674693,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,old,Lung cancer,0.00395792001026145,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,old,"Other (incl. other digestive, ill-defined)",0.00870988123512689,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,old,Other infectious & respiratory,0.0162815904071296,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,old,Other neoplasms,0.0195285959166249,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,old,Suicide,-1.79936660719422e-05,,TRUE,6.7924417423982
+colombia_f_1927_1943,pre-boom,old,Transport & other external,0.00188082518334293,,TRUE,6.7924417423982
+colombia_f_1978_1995,post-boom,total,total,0.026637595541182,0.00874875189000599,TRUE,6.7924417423982
+colombia_f_1978_1995,post-boom,total,Circulatory & diabetes,0.000592191221298741,,TRUE,6.7924417423982
+colombia_f_1978_1995,post-boom,total,Drug overdose,9.75222527243056e-05,,TRUE,6.7924417423982
+colombia_f_1978_1995,post-boom,total,HIV/AIDS,-0.00850050278530674,,TRUE,6.7924417423982
+colombia_f_1978_1995,post-boom,total,Homicide,0.01055019568688,,TRUE,6.7924417423982
+colombia_f_1978_1995,post-boom,total,Liver (cirrhosis),-0.000667002134581002,,TRUE,6.7924417423982
+colombia_f_1978_1995,post-boom,total,Lung cancer,-0.000599859364086056,,TRUE,6.7924417423982
+colombia_f_1978_1995,post-boom,total,"Other (incl. other digestive, ill-defined)",-0.00132536374831019,,TRUE,6.7924417423982
+colombia_f_1978_1995,post-boom,total,Other infectious & respiratory,0.000347992339774691,,TRUE,6.7924417423982
+colombia_f_1978_1995,post-boom,total,Other neoplasms,0.0210717016664609,,TRUE,6.7924417423982
+colombia_f_1978_1995,post-boom,total,Suicide,-0.000195607171007637,,TRUE,6.7924417423982
+colombia_f_1978_1995,post-boom,total,Transport & other external,0.00526632757733498,,TRUE,6.7924417423982
+colombia_f_1978_1995,post-boom,young,total,0.0302840116312197,0.00490534639619936,TRUE,6.7924417423982
+colombia_f_1978_1995,post-boom,young,Circulatory & diabetes,0.00878103919348653,,TRUE,6.7924417423982
+colombia_f_1978_1995,post-boom,young,Drug overdose,5.58869620706183e-05,,TRUE,6.7924417423982
+colombia_f_1978_1995,post-boom,young,HIV/AIDS,-0.00541521605734311,,TRUE,6.7924417423982
+colombia_f_1978_1995,post-boom,young,Homicide,0.00725589303425057,,TRUE,6.7924417423982
+colombia_f_1978_1995,post-boom,young,Liver (cirrhosis),0.000227423658668784,,TRUE,6.7924417423982
+colombia_f_1978_1995,post-boom,young,Lung cancer,0.000304378493882294,,TRUE,6.7924417423982
+colombia_f_1978_1995,post-boom,young,"Other (incl. other digestive, ill-defined)",0.000433930442242519,,TRUE,6.7924417423982
+colombia_f_1978_1995,post-boom,young,Other infectious & respiratory,0.0017310389368089,,TRUE,6.7924417423982
+colombia_f_1978_1995,post-boom,young,Other neoplasms,0.0125392848594712,,TRUE,6.7924417423982
+colombia_f_1978_1995,post-boom,young,Suicide,1.38323087191562e-05,,TRUE,6.7924417423982
+colombia_f_1978_1995,post-boom,young,Transport & other external,0.00435651979896223,,TRUE,6.7924417423982
+netherlands_m_1949_1983,boom-era,total,total,0.0293496125086017,0.00720114610885272,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,total,Circulatory & diabetes,-0.0114141912095318,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,total,Drug overdose,0.00700052056094487,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,total,HIV/AIDS,0.00252992625829419,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,total,Homicide,-3.99818245084902e-07,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,total,Liver (cirrhosis),0.0016548729073809,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,total,Lung cancer,-0.00365291067046323,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,total,"Other (incl. other digestive, ill-defined)",0.0119657638059751,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,total,Other infectious & respiratory,0.00372457788202012,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,total,Other neoplasms,0.00610537359289767,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,total,Suicide,0.00135624210324111,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,total,Transport & other external,0.0100798370960878,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,young,total,0.0331483168912257,0.00588390381944888,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,young,Circulatory & diabetes,-0.00517743658476231,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,young,Drug overdose,0.00688983056719935,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,young,HIV/AIDS,0.00377636611366054,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,young,Homicide,-2.36978569065837e-05,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,young,Liver (cirrhosis),0.000887568588055403,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,young,Lung cancer,-0.00190102049977341,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,young,"Other (incl. other digestive, ill-defined)",0.00960382062532638,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,young,Other infectious & respiratory,0.00270866383467753,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,young,Other neoplasms,0.00342048906950306,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,young,Suicide,0.00448537880104795,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,young,Transport & other external,0.0084783542331978,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,old,total,0.010858638857862,0.00146880034618372,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,old,Circulatory & diabetes,0.00485122951288207,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,old,Drug overdose,0.000143737810534809,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,old,HIV/AIDS,-5.4162265459597e-05,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,old,Homicide,6.59785631214845e-06,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,old,Liver (cirrhosis),0.00067959557993207,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,old,Lung cancer,-3.45378426828471e-05,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,old,"Other (incl. other digestive, ill-defined)",0.00158105523310158,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,old,Other infectious & respiratory,0.00509448477081756,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,old,Other neoplasms,-0.00267582892838273,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,old,Suicide,0.00128056672313468,,TRUE,10.3526249819581
+netherlands_m_1949_1983,boom-era,old,Transport & other external,-1.40995923277044e-05,,TRUE,10.3526249819581
+netherlands_f_1941_1973,boom-era,total,total,0.0744507979926956,0.0123406315270241,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,total,Circulatory & diabetes,-0.00463363206159791,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,total,Drug overdose,0.000874171748941732,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,total,HIV/AIDS,0.000782829979380814,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,total,Homicide,0.000911148039015345,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,total,Liver (cirrhosis),0.00274897970771678,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,total,Lung cancer,0.0267380985817274,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,total,"Other (incl. other digestive, ill-defined)",0.0179416614076242,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,total,Other infectious & respiratory,0.00973542690045366,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,total,Other neoplasms,0.0181430021565684,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,total,Suicide,-0.0030537982749573,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,total,Transport & other external,0.00426290980782249,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,young,total,0.0378669399111016,0.00787530629438425,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,young,Circulatory & diabetes,0.00318891547899229,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,young,Drug overdose,0.000624592101524335,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,young,HIV/AIDS,0.000921737461466437,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,young,Homicide,0.000693390842203956,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,young,Liver (cirrhosis),0.0018413654209708,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,young,Lung cancer,0.00851022142143869,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,young,"Other (incl. other digestive, ill-defined)",0.011464042055625,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,young,Other infectious & respiratory,0.00363595981586286,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,young,Other neoplasms,0.00443457520504729,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,young,Suicide,0.000231262562379184,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,young,Transport & other external,0.00232087754559076,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,old,total,0.0103222185137703,0.00119211609043086,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,old,Circulatory & diabetes,0.000484698922946929,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,old,Drug overdose,-9.98116115809008e-06,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,old,HIV/AIDS,-1.20481934111402e-05,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,old,Homicide,-6.64810361837446e-06,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,old,Liver (cirrhosis),0.000450517393977285,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,old,Lung cancer,0.00407869968917712,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,old,"Other (incl. other digestive, ill-defined)",0.000237867681539226,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,old,Other infectious & respiratory,0.000928121414333921,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,old,Other neoplasms,0.00388075841607506,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,old,Suicide,1.12024015101127e-06,,TRUE,11.8669703390678
+netherlands_f_1941_1973,boom-era,old,Transport & other external,0.000289112213757329,,TRUE,11.8669703390678
+belgium_m_1943_1983,boom-era,total,total,0.04016152023833,0.00869159383553863,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,total,Circulatory & diabetes,-0.00372513859794027,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,total,Drug overdose,0.000923007850871734,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,total,HIV/AIDS,0.000949168657470094,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,total,Homicide,0.000586206670355444,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,total,Liver (cirrhosis),0.00528770817795369,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,total,Lung cancer,0.00260766995893362,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,total,"Other (incl. other digestive, ill-defined)",0.0103459567695629,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,total,Other infectious & respiratory,0.00180962119891581,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,total,Other neoplasms,0.0054731330796858,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,total,Suicide,-0.00085030307774079,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,total,Transport & other external,0.0167544895502619,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,young,total,0.037349671488247,0.00583730994390883,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,young,Circulatory & diabetes,0.00109308013188326,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,young,Drug overdose,0.00124303013114514,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,young,HIV/AIDS,0.00122577705028685,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,young,Homicide,0.000651594931417875,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,young,Liver (cirrhosis),0.00393095752864768,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,young,Lung cancer,-0.000197558257281241,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,young,"Other (incl. other digestive, ill-defined)",0.00820773033389668,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,young,Other infectious & respiratory,0.001629018347609,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,young,Other neoplasms,0.00160231336028819,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,young,Suicide,0.00306215831593523,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,young,Transport & other external,0.0149015696144183,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,old,total,0.016691807783056,0.00125692801465464,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,old,Circulatory & diabetes,0.0045214832319349,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,old,Drug overdose,-6.68192013941777e-05,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,old,HIV/AIDS,7.64826022990301e-06,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,old,Homicide,-5.05950902208744e-06,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,old,Liver (cirrhosis),0.00180314939901921,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,old,Lung cancer,0.0019224390497566,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,old,"Other (incl. other digestive, ill-defined)",0.00286031479910476,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,old,Other infectious & respiratory,0.000698476033835399,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,old,Other neoplasms,0.00448309639621612,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,old,Suicide,-9.24224295735258e-05,,TRUE,9.90369784123745
+belgium_m_1943_1983,boom-era,old,Transport & other external,0.00055950175294894,,TRUE,9.90369784123745
+belgium_f_1943_1974,boom-era,total,total,0.066528985502329,0.00811214288881037,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,total,Circulatory & diabetes,-0.00200798453457683,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,total,Drug overdose,-0.000991637003076676,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,total,HIV/AIDS,0.00191415006382345,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,total,Homicide,3.75117112480179e-07,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,total,Liver (cirrhosis),0.00580638631295086,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,total,Lung cancer,0.0162809457404216,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,total,"Other (incl. other digestive, ill-defined)",0.0115570525136602,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,total,Other infectious & respiratory,0.0129662141361744,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,total,Other neoplasms,0.0103817820273618,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,total,Suicide,0.00143031975041438,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,total,Transport & other external,0.00919138137806345,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,young,total,0.0440727538598841,0.00523167209320551,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,young,Circulatory & diabetes,0.00604336461185125,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,young,Drug overdose,-0.00040839145315641,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,young,HIV/AIDS,0.00206913125002925,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,young,Homicide,3.3963443580431e-07,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,young,Liver (cirrhosis),0.00489662393382465,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,young,Lung cancer,0.00564529280097156,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,young,"Other (incl. other digestive, ill-defined)",0.00847358958121501,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,young,Other infectious & respiratory,0.00523735619892535,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,young,Other neoplasms,0.00150687349756303,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,young,Suicide,0.00392256932796974,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,young,Transport & other external,0.00668600447625488,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,old,total,0.0187670709951003,0.00100987229765078,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,old,Circulatory & diabetes,0.00619816926773131,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,old,Drug overdose,-1.28400296722108e-05,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,old,HIV/AIDS,-5.48473887857744e-06,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,old,Homicide,2.49837405647606e-09,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,old,Liver (cirrhosis),0.00114988344418608,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,old,Lung cancer,0.00387330652949753,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,old,"Other (incl. other digestive, ill-defined)",0.00314825616059555,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,old,Other infectious & respiratory,0.00190626775577082,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,old,Other neoplasms,0.00213684022241777,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,old,Suicide,-0.000158226669637559,,TRUE,9.43070783248658
+belgium_f_1943_1974,boom-era,old,Transport & other external,0.000530896554715503,,TRUE,9.43070783248658
