@@ -1,6 +1,6 @@
 # Builds docs/refinement_report.html (self-contained): methods compared on
 # real and simulated data. Numbers come from output/tables, written by
-# code/18, 24-33 and 35. Text: docs/refinement_report_body.html, where {{expr}} is
+# code/18, 24-33, 35, 35b and 35d. Text: docs/refinement_report_body.html, where {{expr}} is
 # R code evaluated here.
 # run from the project root: Rscript docs/build_refinement_report.R
 source("code/00_setup.R"); source("code/refine_functions.R")
@@ -103,6 +103,12 @@ t_agree <- { d <- mh[, .(gap = 100 * mean(est - h), opp = sum(est * h < 0)), by 
   tab(data.table(Method = mnm[k], `Total: mean gap to H` = f(w$gap, n1(w$gap)), `Total: opposite sign to H` = f(w$opp, as.character(w$opp)), `Causes: correlation with H, median (lowest)` = f(w$r, sprintf("%.2f (%.2f)", w$r, w$lo)), `Causes: log points moved, mean` = f(w$mv, n1(w$mv)), `Causes: same leading cause` = f(w$top, paste(w$top, "of", w$n)))) }
 rbm <- mg[paste(country, sex) %in% rob_H[, paste(country, sex)]]; same <- function(m, v) rbm[method == m, paste(sum(get(v)), "of", .N)]
 lung <- mp[cause == "lung_cancer" & paste(country, sex) %in% rob_H[, paste(country, sex)], .(v = sum(contribution)), by = method]; lung_less <- function(m) sprintf("%.0f%%", 100 * (1 - lung[method == m, v] / lung[method == "H", v]))
+# ---- scorecard on simulated data (35d) ------------------------------------------------------
+scs <- rt("methods_score"); scc <- rt("methods_score_cells"); sck <- rt("methods_score_checks"); SC <- function(m, v = "overall", tr = "own") sprintf("%.0f", scs[truth == tr & method == m][[v]]); SY <- function(m) SC(m, tr = "own, yardstick of H, without mixed_trend")
+CE <- function(m, p, v, s = NULL) scc[method == m & part == p & (is.null(s) | scen %in% s), mean(get(v))]; RW <- function(m) sprintf("%.0f%%", 100 * sck[check == "random weights" & first == m, share]); aln <- function(v) c("no", "one", "two", "three", "four", "five")[v + 1]
+t_score <- { k <- c(scs[truth == "own" & !is.na(overall)][order(-overall), method], "coda", "coda_clr", "apci", "allcause"); k <- c(setdiff(k, "zero"), "zero"); nmk <- c(H = "H (main)", G = "G", fixed_age = "Fixed-age G", joint = "Joint (Camarda)", joint_ap = "Joint, age x period", age_cohort = "Age x cohort spline", improvement = "Improvement rates", coda = "CoDA", coda_clr = "CoDA, classical", apci = "APC-I", allcause = "All-cause APC", zero = "Always zero (reference)")
+  g <- function(p, v, s = NULL) vapply(k, function(m) CE(m, p, v, s), 1); f2 <- function(v) ifelse(is.na(v), "", n1(v)); nt <- setdiff(unique(scc$scen), "mixed_trend"); ov <- scs[truth == "own"][match(k, method), overall]
+  tab(data.table(Method = nmk[k], `Overall score` = ifelse(is.na(ov), "", sprintf("%.0f", ov)), `Size: typical error` = f2(g("size", "error", nt)), `Same, if cause trends are cohort trends` = f2(g("size", "error", "mixed_trend")), `No effect: mean estimate` = f2(g("false", "est")), `Causes: points misplaced` = f2(g("split", "error", nt)), `Same, if cause trends are cohort trends ` = f2(g("split", "error", "mixed_trend")))) }
 body <- paste(readLines("docs/refinement_report_body.html", encoding = "UTF-8"), collapse = "\n")
 k <- gregexpr("\\{\\{.*?\\}\\}", body, perl = TRUE); ex <- regmatches(body, k)[[1]]
 regmatches(body, k) <- list(vapply(ex, function(e) { v <- eval(parse(text = gsub("^\\{\\{|\\}\\}$", "", e))); stopifnot(length(v) == 1, !is.na(v), !grepl("NA", substr(v, 1, 40))); as.character(v) }, ""))
