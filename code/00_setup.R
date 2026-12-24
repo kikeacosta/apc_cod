@@ -27,14 +27,17 @@ file_who_pop <- "C:/Users/kikep/gits/colombia_homicidios/data_input/who_mdb/mort
 who_countries <- c("2450" = "usa", "4080" = "france", "4308" = "uk", "4180" = "italy", "4280" = "spain",
                    "2090" = "canada", "2130" = "colombia", "4210" = "netherlands", "4020" = "belgium",
                    "2070" = "brazil", "2310" = "mexico", "3160" = "japan", "4272" = "russia", "2020" = "argentina",
-                   "4303" = "ukraine")
+                   "4303" = "ukraine", "5020" = "australia", "4150" = "hungary")
 who_iso3 <- c(usa = "USA", france = "FRA", uk = "GBR", italy = "ITA", spain = "ESP", canada = "CAN", colombia = "COL",
               netherlands = "NLD", belgium = "BEL", brazil = "BRA", mexico = "MEX", japan = "JPN", russia = "RUS",
-              argentina = "ARG", ukraine = "UKR")
+              argentina = "ARG", ukraine = "UKR", australia = "AUS", hungary = "HUN")
 # countries of the report's WHO sections (15-21): the original 9 (user,
 # 2026-12-11). 14 fits every country of who_iso3; env WHO_CTRYS=all runs
 # 15-21 on all of them, outputs suffixed "_all"
 who_report_ctrys <- c("usa", "france", "uk", "italy", "spain", "canada", "colombia", "netherlands", "belgium")
+# countries of H and of the method comparison (33, 35b): the 9 plus three added
+# by the user on 2026-12-24. 15-32 stay on the 9
+who_index_ctrys <- c(who_report_ctrys, "australia", "japan", "hungary")
 who_ctrys <- if (Sys.getenv("WHO_CTRYS") == "all") names(who_iso3) else who_report_ctrys
 who_ctry_sfx <- if (identical(who_ctrys, who_report_ctrys)) "" else "_all"
 # countries whose all-cause fits (both sexes) observe every cohort of xs: the
@@ -125,7 +128,7 @@ fine_groups <- list(
     genitourinary = c("kidney_disease", "oth_urinary", "genital"), musc_skin = c("musculoskeletal", "skin"),
     other_rest = c("blood", "eye_ear", "maternal", "congenital", "perinatal")))
 fine_map <- rbindlist(lapply(names(fine_groups), function(p) rbindlist(lapply(names(fine_groups[[p]]), function(g) data.table(parent = p, group = g, item = fine_groups[[p]][[g]])))))
-fine_ctrys <- setdiff(who_report_ctrys, "colombia")
+fine_ctrys <- setdiff(if (exists("who_index_ctrys")) who_index_ctrys else who_report_ctrys, "colombia")   # who_index_ctrys: 12 countries of 33, on the method-comparison branch
 who_fine <- Sys.getenv("WHO_CAUSES") == "fine"; who_cause_sfx <- if (who_fine) "_fine" else ""
 if (who_fine) {
   script <- basename(sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE)))

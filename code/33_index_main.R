@@ -17,10 +17,12 @@
 #       deaths with and without the effect, weights as in H
 #       coverage: error structure re-estimated in every data set
 #       one seed per job, so the results do not depend on the number of workers
-# run     Rscript code/33_index_main.R real [workers]
+# run     Rscript code/33_index_main.R real [workers] [countries]
+#         countries, e.g. japan,hungary: only those are run, the other rows of the
+#         tables are kept; Holm p-values are always over all rows
 #         Rscript code/33_index_main.R sim  [workers]      (after 14)
 # output  output/tables/refine_H_{main,causes,curves,G,G_causes}.csv, refine_H_sim.csv
-#         env WHO_CAUSES=fine (00_setup.R; after 37): finer causes, 8 countries,
+#         env WHO_CAUSES=fine (00_setup.R; after 37): finer causes, all countries but Colombia,
 #         suffix "_fine". causes with no deaths in a sex (prostate...) are left out
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 rm(list = ls()); source("code/00_setup.R"); source("code/refine_functions.R")
@@ -58,7 +60,9 @@ if (mode == "real") {
       cur = id(data.table(cohort = xs, H = cu$total, se = cu$se)),
       G = id(data.table(allcause = sum(con * curv(fa)), period = g(0 * dr), half = g(dr / 2), cohort = g(dr), overdose = g(ifelse(cs == "overdose", dev, 0)), dev_low = best(-1), dev_high = best(1), bad = sum(!vapply(c(M, N, O), `[[`, TRUE, "converged")))))
   }
-  out <- par_pops(CJ(country = who_report_ctrys, sex = c("m", "f"), sorted = FALSE), one_pop, nw = nw, export = c("cs", "icd10", "old_fit")); b <- function(n) rbindlist(lapply(out, `[[`, n))
+  only <- if (length(args) > 2) strsplit(args[3], ",")[[1]] else who_index_ctrys; stopifnot(only %in% who_index_ctrys)
+  out <- par_pops(CJ(country = only, sex = c("m", "f"), sorted = FALSE), one_pop, nw = nw, export = c("cs", "icd10", "old_fit"))
+  b <- function(n) { x <- rbindlist(lapply(out, `[[`, n)); if (length(args) > 2) x <- rbind(fread(out_csv(c(main = "main", cau = "causes", cur = "curves", G = "G", gca = "G_causes")[[n]]))[!country %in% only], x, fill = TRUE); x[order(match(country, who_index_ctrys), sex == "f")] }
   mn <- b("main"); mn[, p := 2 * pnorm(-abs(est / se))][, p_holm := p.adjust(p, "holm"), by = version]; cau <- b("cau"); G <- b("G")
   fwrite(mn, out_csv("main")); fwrite(cau, out_csv("causes")); fwrite(b("cur"), out_csv("curves")); fwrite(G, out_csv("G")); fwrite(b("gca"), out_csv("G_causes"))
   say("fits not converged:", G[, sum(bad)]); say("H, contrast 1946-1964 against neighbours (log points x 100), SE; p of the main version adjusted for all the populations (Holm)")

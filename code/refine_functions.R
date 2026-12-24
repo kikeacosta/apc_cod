@@ -166,7 +166,7 @@ p_adjusted <- function(t_obs, null) (1 + sum(null >= t_obs)) / (length(null) + 1
 
 lab_ctry <- c(usa = "USA", canada = "Canada", uk = "UK", france = "France", netherlands = "Netherlands", belgium = "Belgium",
               italy = "Italy", spain = "Spain", colombia = "Colombia", brazil = "Brazil", mexico = "Mexico",
-              japan = "Japan", russia = "Russia", argentina = "Argentina", ukraine = "Ukraine")
+              japan = "Japan", russia = "Russia", argentina = "Argentina", ukraine = "Ukraine", australia = "Australia", hungary = "Hungary")
 ref_theme <- theme_minimal(base_size = 9) +
   theme(panel.grid.minor = element_blank(), panel.grid.major = element_line(colour = "#e7e7e7", linewidth = 0.3),
         axis.text = element_text(colour = "#666666"), axis.title = element_text(colour = "#666666"), legend.position = "top",

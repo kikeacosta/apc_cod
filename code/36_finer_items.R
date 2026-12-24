@@ -49,8 +49,8 @@ exp10 <- function(s) unlist(lapply(sp(s), function(r) { p <- strsplit(r, "-")[[1
 m10 <- item_map[, .(c3 = exp10(icd10)), by = .(parent, item)]; stopifnot(!anyDuplicated(m10$c3))
 m9 <- item_map[btl != "", .(code = sp(btl)), by = .(parent, item)]; r9 <- item_map[rest9 != "", .(parent, item, code = rest9)]
 
-# ---- raw rows, 9 report countries (UK 2000 = sum of its parts, as in 11) -------
-codes <- names(who_countries)[who_countries %in% who_report_ctrys]; parts <- c("4310", "4320", "4330"); dcols <- paste0("Deaths", 1:26); by9 <- c("Country", "Year", "Sex", "parent", "item")
+# ---- raw rows, report countries and those of the finer list (UK 2000 = sum of its parts, as in 11) -------
+ctrys <- union(who_report_ctrys, fine_ctrys); codes <- names(who_countries)[who_countries %in% ctrys]; parts <- c("4310", "4320", "4330"); dcols <- paste0("Deaths", 1:26); by9 <- c("Country", "Year", "Sex", "parent", "item")
 read_who <- function(z, codes, dir, dcols) {
   library(data.table); setDTthreads(1); td <- tempfile(); dir.create(td); on.exit(unlink(td, recursive = TRUE)); f <- utils::unzip(paste0(dir, z), exdir = td)
   x <- fread(f[grepl("^Mort", basename(f), ignore.case = TRUE)], colClasses = "character", showProgress = FALSE, select = c("Country", "Admin1", "SubDiv", "Year", "List", "Cause", "Sex", "Frmat", dcols))
@@ -75,7 +75,7 @@ l[, age := age_group(fcase(k == 2, 0L, k <= 6, k - 2L, k <= 25, 5L * (k - 6L), d
 o <- l[, .(deaths = sum(deaths)), by = .(country = who_countries[Country], year = as.integer(Year), sex = fcase(Sex == "1", "m", Sex == "2", "f", default = "u"), age, parent, item)][abs(deaths) > 1e-9]
 if (nrow(o[deaths < 0])) { say("negative cells (sub-item larger than its group):"); print(o[deaths < 0]) }
 old <- fread("data_inter/deaths_who.csv.gz"); ky <- c("country", "year", "sex", "age", "cause")
-ck <- merge(o[, .(new = sum(deaths)), by = .(country, year, sex, age, cause = parent)], old[country %in% who_report_ctrys & cause %in% c(N, O)], by = ky, all = TRUE); ck[is.na(new), new := 0][is.na(deaths), deaths := 0]
+ck <- merge(o[, .(new = sum(deaths)), by = .(country, year, sex, age, cause = parent)], old[country %in% ctrys & cause %in% c(N, O)], by = ky, all = TRUE); ck[is.na(new), new := 0][is.na(deaths), deaths := 0]
 say("cells of the two groups", nrow(ck), "| largest difference from deaths_who.csv.gz", ck[, max(abs(new - deaths))]); stopifnot(ck[, max(abs(new - deaths))] < 1e-6)
 setorder(o, country, year, sex, age, parent, item); fwrite(o, "data_inter/deaths_who_items.csv.gz")
 

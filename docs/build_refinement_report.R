@@ -1,6 +1,6 @@
 # Builds docs/refinement_report.html (self-contained): methods compared on
 # real and simulated data. Numbers come from output/tables, written by
-# code/18 and 24-33. Text: docs/refinement_report_body.html, where {{expr}} is
+# code/18, 24-33, 35, 35b and 35d. Text: docs/refinement_report_body.html, where {{expr}} is
 # R code evaluated here.
 # run from the project root: Rscript docs/build_refinement_report.R
 source("code/00_setup.R"); source("code/refine_functions.R")
@@ -70,20 +70,20 @@ t_vil <- { w <- vi[method != "all-cause model"]; w[, `:=`(pl = c(usa = "US men",
 # ---- H, the main measure (code/33) -------------------------------------------------------
 hm <- rt("refine_H_main"); hc <- rt("refine_H_causes"); hg <- rt("refine_H_G"); hgc <- rt("refine_H_G_causes"); hsim <- rt("refine_H_sim"); da <- rt("refine_drift_average")
 pn <- function(ct, sx) sprintf("%s %s", lab_ctry[ct], ifelse(sx == "m", "men", "women")); pops <- function(d) paste(pn(d$country, d$sex), collapse = ", ")
-ord <- CJ(country = names(lab_ctry)[1:9], sex = c("m", "f"), sorted = FALSE); hm <- hm[ord, on = .(country, sex)]
+ord <- CJ(country = names(lab_ctry)[names(lab_ctry) %in% who_index_ctrys], sex = c("m", "f"), sorted = FALSE); hm <- hm[ord, on = .(country, sex)]
 vl <- c(no_step = "No ICD-10 step", w_all = "Weights: all deaths", w_30_59 = "Weights: ages 30-59", near = "Nearer neighbours", old_knots = "Original knots")
 rank_h <- hm[version == "main"][order(est), pn(country, sex)]; hm[, row := factor(pn(country, sex), rank_h)]; red <- "#e34948"
 p4 <- ggplot(hm[version != "main"], aes(100 * est, row)) + geom_vline(xintercept = 0, colour = "#999999", linewidth = 0.4) +
   geom_point(aes(shape = vl[version]), size = 1.9, colour = "#8a8a8a", stroke = 0.6) + scale_shape_manual(values = c(0, 1, 2, 5, 4), name = NULL) +
   geom_linerange(data = hm[version == "main"], aes(xmin = 100 * (est - 1.96 * se), xmax = 100 * (est + 1.96 * se)), colour = blue, linewidth = 0.8) + geom_point(data = hm[version == "main"], size = 2.8, colour = blue) +
   labs(x = "Cohorts 1946-1964 against 1925-1943 and 1967-1985 (log points x 100). Blue: main version, 95% interval. Grey: one choice changed", y = NULL) + ref_theme + theme(axis.text.y = element_text(colour = "#191919"))
-ggsave("figures/report_H_main.png", p4, width = 10, height = 5.2, dpi = 160, bg = "white")
+ggsave("figures/report_H_main.png", p4, width = 10, height = 6.6, dpi = 160, bg = "white")
 hq2 <- hc[, .(est = sum(est)), by = .(country, sex, group = cause_grp[cause])]; hq2 <- rbind(hq2, hq2[, .(group = "Total (H)", est = sum(est)), by = .(country, sex)])
 hq2[, `:=`(col = factor(pn(country, sex), rev(rank_h)), g = factor(group, c("Total (H)", rev(cause_grp_order))))]
 p5 <- ggplot(hq2, aes(col, g, fill = pmax(pmin(100 * est, 8), -8))) + geom_tile(data = hq2[g != "Total (H)"], colour = "white", linewidth = 0.8) + geom_text(aes(label = sub("^-0.0$", "0.0", sprintf("%.1f", 100 * est)), fontface = ifelse(g == "Total (H)", "bold", "plain")), size = 2.9, colour = "#191919") +
   scale_fill_gradient2(low = blue, mid = "#efefef", high = red, limits = c(-8, 8), breaks = c(-8, -4, 0, 4, 8), labels = c("-8", "-4", "0", "4", "8"), name = "Log points x 100") + scale_x_discrete(position = "top", labels = function(v) sub(" ", "\n", v)) +
   labs(x = NULL, y = NULL) + ref_theme + theme(panel.grid = element_blank(), panel.grid.major = element_blank(), axis.text = element_text(colour = "#191919"), legend.position = "bottom")
-ggsave("figures/report_H_causes.png", p5, width = 13, height = 4.8, dpi = 160, bg = "white")
+ggsave("figures/report_H_causes.png", p5, width = 15.5, height = 4.8, dpi = 160, bg = "white")
 HM <- function(ct, sx, v = "main", ci = TRUE) { q <- hm[country == ct & sex == sx & version == v]; if (ci) sprintf("%s (%s to %s)", n1(100 * q$est), n1(100 * (q$est - 1.96 * q$se)), n1(100 * (q$est + 1.96 * q$se))) else n1(100 * q$est) }
 HC <- function(ct, sx, k) n1(100 * hc[country == ct & sex == sx & cause == k, est]); GG <- function(ct, sx, k) n1(100 * hg[country == ct & sex == sx][[k]]); GC <- function(ct, sx, k, w) n1(100 * hgc[country == ct & sex == sx & cause == k][[w]])
 hz <- hm[, .(lo = min(est / se), main = est[version == "main"], ph = p_holm[version == "main"]), by = .(country, sex)]; rob_H <- hz[lo > 1.96]; weak_H <- hz[lo <= 1.96 & main > 0 & ph < .05]; none_H <- hz[ph >= .05]; neg_H <- hz[main < 0 & ph < .05]
@@ -92,6 +92,23 @@ sl2 <- c(sl[1:5], ageper = "Trap: time change at young ages only", null_icd = "N
 t_Hsim <- { w <- dcast(hb, scen ~ method, value.var = c("bias", "rmse"))[match(names(sl2), scen)]; f <- function(v) ifelse(is.na(v), "", n1(v)); tab(w[, .(`Planted effect` = sl2[scen], `H: bias` = f(bias_H), `H: typical error` = f(rmse_H), `No ICD-10 step: bias` = f(`bias_H without step`), `No ICD-10 step: typical error` = f(`rmse_H without step`), `Original knots: bias` = f(`bias_H, knots of 14`), `Original knots: typical error` = f(`rmse_H, knots of 14`), `H: 95% interval covers truth` = pc(hs2$cover[match(scen, hs2$scen)]))]) }
 t_H <- { w <- dcast(hm, row ~ version, value.var = "est"); q <- hm[version == "main"]; q <- q[order(-est)]; w <- w[match(q$row, row)]; tab(data.table(Population = as.character(q$row), `H (main)` = mapply(HM, q$country, q$sex), `Adjusted p` = ifelse(q$p_holm < .001, "&lt;0.001", sprintf("%.3f", q$p_holm)), `No ICD-10 step` = n1(100 * w$no_step), `Weights: all deaths` = n1(100 * w$w_all), `Weights: ages 30-59` = n1(100 * w$w_30_59), `Nearer neighbours` = n1(100 * w$near), `Original knots` = n1(100 * w$old_knots))) }
 t_drift <- { w <- hg[ord, on = .(country, sex)]; tab(data.table(Population = pn(w$country, w$sex), `H (main)` = n1(100 * hm[version == "main", est]), `All-cause model` = n1(100 * w$allcause), `G: trends in period` = n1(100 * w$period), `G: half in each` = n1(100 * w$half), `G: trends in cohort` = n1(100 * w$cohort), `G: range, all-cause trend shared` = paste(n1(100 * w$dev_low), "to", n1(100 * w$dev_high)))) }
+# ---- every method on the comparison of H (code/35b and 35) -------------------------------
+mt <- rt("methods_contrast"); mne <- mt[se > .1]; mt <- mt[!mne, on = .(country, sex, method)]; mp <- rt("methods_partition"); mg <- rt("methods_agreement")
+mnm <- c(H = "H", G = "G", fixed_age = "Fixed-age G", joint = "Joint model (Camarda)", joint_ap = "Joint, age x period", age_cohort = "Age x cohort spline", coda = "CoDA", allcause = "All-cause APC model", apci = "APC-I", H_quad = "H without quadratic trend", improvement = "Improvement rates (Villegas)")
+MT <- function(ct, sx, k) n1(100 * mt[country == ct & sex == sx & method == k, est]); MP <- function(ct, sx, k, m) n1(100 * mp[country == ct & sex == sx & cause == k & method == m, partition])
+mh <- merge(mt[!method %in% c("H", "H_quad")], mt[method %in% c("H", "H_quad"), .(country, sex, hm = method, h = est, hse = se)], by = c("country", "sex"), allow.cartesian = TRUE)[hm == ifelse(method == "improvement", "H_quad", "H")]
+t_methods <- { w <- dcast(mt, country + sex ~ method, value.var = "est")[order(-H)]; tab(cbind(data.table(Population = pn(w$country, w$sex)), setNames(w[, lapply(.SD, function(v) ifelse(is.na(v), "n.e.", n1(100 * v))), .SDcols = setdiff(names(mnm), "coda")], mnm[setdiff(names(mnm), "coda")]))) }
+t_part <- { w <- dcast(mp[, .(v = 100 * mean(partition)), by = .(method, cause)], cause ~ method, value.var = "v")[order(-H)]; k <- setdiff(names(mnm), c("allcause", "apci")); tab(cbind(data.table(Cause = sub("^(.)", "\\U\\1", sub("hiv", "HIV/AIDS", gsub("_", " ", w$cause)), perl = TRUE)), setNames(w[, lapply(.SD, n1), .SDcols = k], mnm[k]))) }
+t_agree <- { d <- mh[, .(gap = 100 * mean(est - h), opp = sum(est * h < 0)), by = method]; a <- mg[, .(r = median(r_partition), lo = min(r_partition), mv = 100 * mean(moved), top = sum(top_partition), n = .N), by = method]; k <- setdiff(names(mnm), c("H", "H_quad")); w <- merge(a, d, by = "method", all = TRUE)[match(k, method)]; f <- function(v, s) ifelse(is.na(v), "&ndash;", s)
+  tab(data.table(Method = mnm[k], `Total: mean gap to H` = f(w$gap, n1(w$gap)), `Total: opposite sign to H` = f(w$opp, as.character(w$opp)), `Causes: correlation with H, median (lowest)` = f(w$r, sprintf("%.2f (%.2f)", w$r, w$lo)), `Causes: log points moved, mean` = f(w$mv, n1(w$mv)), `Causes: same leading cause` = f(w$top, paste(w$top, "of", w$n)))) }
+rbm <- mg[paste(country, sex) %in% rob_H[, paste(country, sex)]]; same <- function(m, v) rbm[method == m, paste(sum(get(v)), "of", .N)]
+lung <- mp[cause == "lung_cancer" & paste(country, sex) %in% rob_H[, paste(country, sex)], .(v = sum(contribution)), by = method]; lung_less <- function(m) sprintf("%.0f%%", 100 * (1 - lung[method == m, v] / lung[method == "H", v]))
+# ---- scorecard on simulated data (35d) ------------------------------------------------------
+scs <- rt("methods_score"); scc <- rt("methods_score_cells"); sck <- rt("methods_score_checks"); SC <- function(m, v = "overall", tr = "own") sprintf("%.0f", scs[truth == tr & method == m][[v]]); SY <- function(m) SC(m, tr = "own, yardstick of H, without mixed_trend")
+CE <- function(m, p, v, s = NULL) scc[method == m & part == p & (is.null(s) | scen %in% s), mean(get(v))]; RW <- function(m) sprintf("%.0f%%", 100 * sck[check == "random weights" & first == m, share]); aln <- function(v) c("no", "one", "two", "three", "four", "five")[v + 1]
+t_score <- { k <- c(scs[truth == "own" & !is.na(overall)][order(-overall), method], "coda", "coda_clr", "apci", "allcause"); k <- c(setdiff(k, "zero"), "zero"); nmk <- c(H = "H (main)", G = "G", fixed_age = "Fixed-age G", joint = "Joint (Camarda)", joint_ap = "Joint, age x period", age_cohort = "Age x cohort spline", improvement = "Improvement rates", coda = "CoDA", coda_clr = "CoDA, classical", apci = "APC-I", allcause = "All-cause APC", zero = "Always zero (reference)")
+  g <- function(p, v, s = NULL) vapply(k, function(m) CE(m, p, v, s), 1); f2 <- function(v) ifelse(is.na(v), "", n1(v)); nt <- setdiff(unique(scc$scen), "mixed_trend"); ov <- scs[truth == "own"][match(k, method), overall]
+  tab(data.table(Method = nmk[k], `Overall score` = ifelse(is.na(ov), "", sprintf("%.0f", ov)), `Size: typical error` = f2(g("size", "error", nt)), `Same, if cause trends are cohort trends` = f2(g("size", "error", "mixed_trend")), `No effect: mean estimate` = f2(g("false", "est")), `Causes: points misplaced` = f2(g("split", "error", nt)), `Same, if cause trends are cohort trends ` = f2(g("split", "error", "mixed_trend")))) }
 body <- paste(readLines("docs/refinement_report_body.html", encoding = "UTF-8"), collapse = "\n")
 k <- gregexpr("\\{\\{.*?\\}\\}", body, perl = TRUE); ex <- regmatches(body, k)[[1]]
 regmatches(body, k) <- list(vapply(ex, function(e) { v <- eval(parse(text = gsub("^\\{\\{|\\}\\}$", "", e))); stopifnot(length(v) == 1, !is.na(v), !grepl("NA", substr(v, 1, 40))); as.character(v) }, ""))
