@@ -20,10 +20,12 @@
 # run     Rscript code/33_index_main.R real [workers]
 #         Rscript code/33_index_main.R sim  [workers]      (after 14)
 # output  output/tables/refine_H_{main,causes,curves,G,G_causes}.csv, refine_H_sim.csv
+#         env WHO_CAUSES=fine (00_setup.R; after 37): finer causes, 8 countries,
+#         suffix "_fine". causes with no deaths in a sex (prostate...) are left out
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 rm(list = ls()); source("code/00_setup.R"); source("code/refine_functions.R")
 args <- commandArgs(TRUE); mode <- args[1]; nw <- if (length(args) > 1) as.integer(args[2]) else 7L; stopifnot(mode %in% c("real", "sim")); options(width = 230)
-cs <- setdiff(who_causes, "covid"); nsim <- 50
+cs <- setdiff(who_causes, "covid"); nsim <- 50; out_csv <- function(n) paste0("output/tables/refine_H_", n, who_cause_sfx, ".csv")
 icd10 <- fread("output/tables/who_coverage.csv")[grepl("^10", list), .(y0 = min(from)), by = country]
 # knots of 14, unpenalised, with the step
 old_fit <- function(y, d, y0, spec, eta0 = NULL) {
@@ -35,7 +37,7 @@ old_fit <- function(y, d, y0, spec, eta0 = NULL) {
 
 if (mode == "real") {
   one_pop <- function(ct, sx) {
-    source("code/joint_functions.R"); source("code/index_functions.R"); xs <- index_xs; key <- paste(ct, sx, cs, sep = "|"); fk <- fits[key]; d <- fk[[1]]$data; co <- d$year - d$age; grid <- fk[[1]]$spec$cohort_grid; y0 <- icd10[country == ct, y0]
+    source("code/joint_functions.R"); source("code/index_functions.R"); xs <- index_xs; cs <- Filter(function(k) is_live(fits[[paste(ct, sx, k, sep = "|")]]), cs); key <- paste(ct, sx, cs, sep = "|"); fk <- fits[key]; d <- fk[[1]]$data; co <- d$year - d$age; grid <- fk[[1]]$spec$cohort_grid; y0 <- icd10[country == ct, y0]
     Y <- sapply(fk, function(f) f$data$deaths); con <- index_contrast(xs); near <- index_contrast(xs, 1930:1943, 1946:1964, 1967:1980)
     fit_all <- function(y0) { ds <- index_design(d, grid, y0); lapply(seq_along(cs), function(j) { r <- reml_fit(Y[, j], d$pop, ds); index_fit(Y[, j], d, ds, r$sp, r$b) }) }
     M <- setNames(fit_all(y0), key); N <- setNames(fit_all(NULL), key); O <- setNames(lapply(seq_along(cs), function(j) old_fit(Y[, j], d, y0, fk[[j]]$spec, log(pmax(fk[[j]]$data$fitted, 1e-8)))), key)
@@ -58,14 +60,14 @@ if (mode == "real") {
   }
   out <- par_pops(CJ(country = who_report_ctrys, sex = c("m", "f"), sorted = FALSE), one_pop, nw = nw, export = c("cs", "icd10", "old_fit")); b <- function(n) rbindlist(lapply(out, `[[`, n))
   mn <- b("main"); mn[, p := 2 * pnorm(-abs(est / se))][, p_holm := p.adjust(p, "holm"), by = version]; cau <- b("cau"); G <- b("G")
-  fwrite(mn, "output/tables/refine_H_main.csv"); fwrite(cau, "output/tables/refine_H_causes.csv"); fwrite(b("cur"), "output/tables/refine_H_curves.csv"); fwrite(G, "output/tables/refine_H_G.csv"); fwrite(b("gca"), "output/tables/refine_H_G_causes.csv")
-  say("fits not converged:", G[, sum(bad)]); say("H, contrast 1946-1964 against neighbours (log points x 100), SE; p of the main version adjusted for 18 populations (Holm)")
+  fwrite(mn, out_csv("main")); fwrite(cau, out_csv("causes")); fwrite(b("cur"), out_csv("curves")); fwrite(G, out_csv("G")); fwrite(b("gca"), out_csv("G_causes"))
+  say("fits not converged:", G[, sum(bad)]); say("H, contrast 1946-1964 against neighbours (log points x 100), SE; p of the main version adjusted for all the populations (Holm)")
   print(merge(dcast(mn[, .(country, sex, version = factor(version, unique(version)), l = sprintf("%.1f (%.1f)", 100 * est, 100 * se))], country + sex ~ version, value.var = "l"), mn[version == "main", .(country, sex, p_holm = signif(p_holm, 2))], by = c("country", "sex")))
   say("G on the same fits, by where the cause drifts go; all-cause model with the same design"); print(G[, lapply(.SD, function(z) if (is.numeric(z)) round(100 * z, 1) else z), .SDcols = 1:9])
   say("contributions to H by cause (log points x 100)"); print(dcast(cau, cause ~ paste(country, sex), value.var = "est", fun.aggregate = function(z) round(100 * z[1], 1)))
 } else {
   one_job <- function(ct, job) {
-    source("code/joint_functions.R"); source("code/index_functions.R"); xs <- index_xs; set.seed(1946 + match(paste(ct, job), paste(jobs$country, jobs$sex))); sx <- sub("_.*", "", job); scen <- sub("^._", "", job); sc0 <- sub("_icd", "", scen); key <- paste(ct, sx, cs, sep = "|"); fk <- fits[key]; d <- fk[[1]]$data; co <- d$year - d$age; grid <- fk[[1]]$spec$cohort_grid; y0 <- icd10[country == ct, y0]
+    source("code/joint_functions.R"); source("code/index_functions.R"); xs <- index_xs; set.seed(1946 + match(paste(ct, job), paste(jobs$country, jobs$sex))); sx <- sub("_.*", "", job); scen <- sub("^._", "", job); sc0 <- sub("_icd", "", scen); cs <- Filter(function(k) is_live(fits[[paste(ct, sx, k, sep = "|")]]), cs); key <- paste(ct, sx, cs, sep = "|"); fk <- fits[key]; d <- fk[[1]]$data; co <- d$year - d$age; grid <- fk[[1]]$spec$cohort_grid; y0 <- icd10[country == ct, y0]
     base <- sapply(fk, function(f) f$data$fitted * exp(-as.vector(f$bases$C %*% f$coef[f$block == "C"])[match(co, f$spec$cohort_grid)])); colnames(base) <- cs
     ds <- index_design(d, grid, y0); d0 <- index_design(d, grid)
     if (sc0 == "ageper") for (k in c("overdose", "other_external")) base[, k] <- base[, k] * exp(.5 * plogis((d$year - 2000) / 2) * (d$age < 50))
@@ -88,7 +90,7 @@ if (mode == "real") {
     rbindlist(res)
   }
   jobs <- CJ(country = c("usa", "spain"), sex = as.vector(outer(c("m", "f"), c("null", "shared", "single", "mixed", "agevar", "ageper", "null_icd", "shared_icd"), paste, sep = "_")), sorted = FALSE)
-  s <- rbindlist(par_pops(jobs, one_job, nw = nw, export = c("cs", "icd10", "old_fit", "nsim", "jobs"))); fwrite(s, "output/tables/refine_H_sim.csv"); say("fits not converged:", s[, sum(!conv)], "of", nrow(s))
+  s <- rbindlist(par_pops(jobs, one_job, nw = nw, export = c("cs", "icd10", "old_fit", "nsim", "jobs"))); fwrite(s, out_csv("sim")); say("fits not converged:", s[, sum(!conv)], "of", nrow(s))
   q <- s[, .(truth = 100 * mean(truth), mean = 100 * mean(est), sd = 100 * sd(est), rmse = 100 * sqrt(mean((est - truth)^2)), se = 100 * mean(se), cover = 100 * mean(abs(est - truth) < 1.96 * se)), by = .(pop, scen, method, what)]
   say("contrast (log points x 100)"); print(q[what == "contrast", lapply(.SD, function(z) if (is.numeric(z)) round(z, 1) else z)][, !"what"], nrows = 100)
   say("mean over populations and scenarios"); print(s[what == "contrast", .(rmse = round(100 * sqrt(mean((est - truth)^2)), 2), bias = round(100 * mean(est - truth), 2), cover = round(100 * mean(abs(est - truth) < 1.96 * se), 1)), by = .(scen, method)])

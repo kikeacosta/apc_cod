@@ -106,6 +106,33 @@ who_ax <- function(m, sx) {
 who_causes <- c("infectious", "hiv", "lung_cancer", "other_neoplasms", "diabetes", "circulatory", "respiratory", "liver",
                 "other_digestive", "ill_defined", "transport", "overdose", "suicide", "homicide", "other_external", "covid",
                 "other")
+
+# Finer causes (2026-12-23): env WHO_CAUSES=fine splits other_neoplasms
+# and other into the groups below (items of 36; codes and reasons in
+# output/tables/finer_cause_list.csv). they add up exactly to the two groups.
+# inputs and outputs get the suffix "_fine". Colombia is left out: its ICD-9
+# list (09A) does not name pancreas, ovary, brain, lymphoma, Parkinson or other nervous
+# items. only 33 and 36-39 know the switch; the others stop, so
+# that no existing table is overwritten
+fine_groups <- list(
+  other_neoplasms = list(upper_aerodig = c("mouth_pharynx", "oesophagus", "larynx"), stomach = "stomach", colorectal = "colorectal",
+    liver_biliary = c("liver_primary", "biliary_oth_digestive"), pancreas = "pancreas", breast = "breast_f", uterus = c("cervix", "uterus_other"),
+    ovary = "ovary", prostate = "prostate", bladder_kidney = c("bladder", "kidney_oth_genital"), melanoma = "melanoma", brain = "brain",
+    lymph_leuk = c("leukaemia", "lymphoma_myeloma"), unknown_site = c("site_unknown_oth", "pleura_oth_thorax"), benign_uncertain = "benign_uncertain",
+    neopl_rest = c("small_intestine", "bone", "other_skin", "soft_tissue", "placenta", "testis")),
+  other = list(alcohol = "alcohol", drugs_mental = c("drugs", "oth_mental"), neurodegen = c("dementia", "alzheimer_mnd_oth", "parkinson"),
+    nervous_rest = c("multiple_sclerosis", "epilepsy", "oth_nervous"), endocrine_nutr = c("endocrine", "nutrition"),
+    genitourinary = c("kidney_disease", "oth_urinary", "genital"), musc_skin = c("musculoskeletal", "skin"),
+    other_rest = c("blood", "eye_ear", "maternal", "congenital", "perinatal")))
+fine_map <- rbindlist(lapply(names(fine_groups), function(p) rbindlist(lapply(names(fine_groups[[p]]), function(g) data.table(parent = p, group = g, item = fine_groups[[p]][[g]])))))
+fine_ctrys <- setdiff(who_report_ctrys, "colombia")
+who_fine <- Sys.getenv("WHO_CAUSES") == "fine"; who_cause_sfx <- if (who_fine) "_fine" else ""
+if (who_fine) {
+  script <- basename(sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE)))
+  if (length(script) && !grepl("^(33|36|37|38|39)_", script)) stop(script, " does not know WHO_CAUSES=fine")
+  who_causes <- c(setdiff(who_causes, c("covid", names(fine_groups))), unique(fine_map$group), "covid")
+  who_ctrys <- who_report_ctrys <- who_index_ctrys <- fine_ctrys   # who_index_ctrys: country list of 33 on the method-comparison branch
+}
 split_icd10 <- function(code, cause) {
   c3 <- substr(toupper(gsub("[^A-Za-z0-9]", "", code)), 1, 3)
   fcase(c3 %in% c("X40", "X41", "X42", "X43", "X44"), "overdose",

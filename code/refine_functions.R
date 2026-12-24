@@ -98,7 +98,7 @@ par_pops <- function(pops, f, nw = 6, export = character()) {
   cl <- parallel::makeCluster(min(nw, nrow(pops))); on.exit(parallel::stopCluster(cl))
   parallel::clusterExport(cl, export, envir = globalenv())
   parallel::clusterEvalQ(cl, {source("code/00_setup.R"); source("code/apc_functions.R"); source("code/decomp_functions.R")
-    source("code/refine_functions.R"); data.table::setDTthreads(1); fits <- readRDS("data_inter/fits_who.rds"); NULL})
+    source("code/refine_functions.R"); data.table::setDTthreads(1); fits <- readRDS(paste0("data_inter/fits_who", who_cause_sfx, ".rds")); NULL})
   parallel::clusterSetRNGStream(cl, 1946)
   parallel::clusterMap(cl, f, pops$country, pops$sex, SIMPLIFY = FALSE, USE.NAMES = FALSE)
 }

@@ -1,0 +1,104 @@
+01:06:30 fits not converged: 432 of 6880 
+01:06:30 contrast (log points x 100) 
+        pop       scen         method truth  mean    sd  rmse        se cover
+     <char>     <char>         <char> <num> <num> <num> <num>     <num> <num>
+ 1:   usa_m       null              H   0.0   0.0   0.8   0.8       0.9    96
+ 2:   usa_m       null H without step   0.0   0.1   0.7   0.7        NA    NA
+ 3:   usa_m       null H, knots of 14   0.0   0.1   0.9   0.9        NA    NA
+ 4:   usa_f       null              H   0.0   0.0   0.7   0.7       0.7    92
+ 5:   usa_f       null H without step   0.0   0.0   0.6   0.6        NA    NA
+ 6:   usa_f       null H, knots of 14   0.0   0.1   1.1   1.1        NA    NA
+ 7:   usa_m     shared              H   6.8   6.7   0.7   0.7       1.0   100
+ 8:   usa_m     shared H without step   6.8   6.7   0.7   0.7        NA    NA
+ 9:   usa_m     shared H, knots of 14   6.8   7.1   0.8   0.9        NA    NA
+10:   usa_f     shared              H   6.8   6.8   0.8   0.8       0.9    96
+11:   usa_f     shared H without step   6.8   6.8   0.8   0.8        NA    NA
+12:   usa_f     shared H, knots of 14   6.8   6.8   0.9   0.9        NA    NA
+13:   usa_m     single              H   2.1   2.4   0.9   1.0       0.9    94
+14:   usa_m     single H without step   2.1   2.2   0.8   0.8        NA    NA
+15:   usa_m     single H, knots of 14   2.1   3.4   1.0   1.6        NA    NA
+16:   usa_f     single              H   2.1   2.3   0.4   0.4       0.5    98
+17:   usa_f     single H without step   2.1   2.2   0.3   0.3        NA    NA
+18:   usa_f     single H, knots of 14   2.1   2.7   0.8   1.0        NA    NA
+19:   usa_m      mixed              H   0.2   0.4   1.1   1.1       1.0    92
+20:   usa_m      mixed H without step   0.2   0.4   0.9   0.9        NA    NA
+21:   usa_f      mixed              H   0.3   0.4   0.6   0.6       0.8    98
+22:   usa_f      mixed H without step   0.3   0.4   0.6   0.6        NA    NA
+23:   usa_m     agevar              H   2.5   2.0   0.6   0.7       0.8    98
+24:   usa_m     agevar H without step   2.5   2.3   0.5   0.6        NA    NA
+25:   usa_f     agevar              H   1.7   1.5   0.8   0.8       0.8    96
+26:   usa_f     agevar H without step   1.7   1.7   0.7   0.7        NA    NA
+27:   usa_m     ageper              H   0.0  -0.4   0.9   0.9       0.9    92
+28:   usa_m     ageper H without step   0.0  -0.7   0.6   0.9        NA    NA
+29:   usa_f     ageper              H   0.0  -0.4   0.7   0.8       0.7    94
+30:   usa_f     ageper H without step   0.0  -0.7   0.6   0.9        NA    NA
+31:   usa_m   null_icd              H   0.0   0.0   0.7   0.7       0.8    98
+32:   usa_m   null_icd H without step   0.0   0.4   0.6   0.7        NA    NA
+33:   usa_f   null_icd              H   0.0   0.2   0.6   0.7       0.7    90
+34:   usa_f   null_icd H without step   0.0   1.1   0.5   1.2        NA    NA
+35:   usa_m shared_icd              H   6.8   6.8   1.2   1.2       1.0    90
+36:   usa_m shared_icd H without step   6.8   7.0   1.0   1.1        NA    NA
+37:   usa_f shared_icd              H   6.8   6.9   0.9   0.9       0.9    92
+38:   usa_f shared_icd H without step   6.8   8.1   0.7   1.5        NA    NA
+39: spain_m       null              H   0.0   0.0   1.1   1.1       1.1    94
+40: spain_m       null H without step   0.0  -0.1   0.7   0.7        NA    NA
+41: spain_m       null H, knots of 14   0.0   0.0   2.1   2.1        NA    NA
+42: spain_f       null              H   0.0   0.0   0.5   0.5       0.4    98
+43: spain_f       null H without step   0.0   0.0   0.4   0.4        NA    NA
+44: spain_f       null H, knots of 14   0.0   0.0   1.3   1.3        NA    NA
+45: spain_m     shared              H   6.8   5.5   1.5   1.9       1.4    82
+46: spain_m     shared H without step   6.8   5.5   1.1   1.7        NA    NA
+47: spain_m     shared H, knots of 14   6.8   7.0   2.0   1.9        NA    NA
+48: spain_f     shared              H   6.8   5.0   1.1   2.1  203937.7    92
+49: spain_f     shared H without step   6.8   4.9   0.8   2.0        NA    NA
+50: spain_f     shared H, knots of 14   6.8   7.2   1.0   1.0        NA    NA
+51: spain_m     single              H   3.7   3.8   1.5   1.5       1.5    94
+52: spain_m     single H without step   3.7   3.8   1.2   1.2        NA    NA
+53: spain_m     single H, knots of 14   3.7   4.8   1.9   2.2        NA    NA
+54: spain_f     single              H   2.0   2.1   0.6   0.6       0.7    98
+55: spain_f     single H without step   2.0   2.0   0.5   0.5        NA    NA
+56: spain_f     single H, knots of 14   2.0   1.9   1.4   1.4        NA    NA
+57: spain_m      mixed              H   0.4   0.7   1.3   1.3       1.3    96
+58: spain_m      mixed H without step   0.4   0.6   0.8   0.9        NA    NA
+59: spain_f      mixed              H  -0.2   0.1   0.7   0.8 5033041.3   100
+60: spain_f      mixed H without step  -0.2   0.0   0.5   0.5        NA    NA
+61: spain_m     agevar              H   3.0   2.3   1.1   1.3       1.3    92
+62: spain_m     agevar H without step   3.0   2.5   1.0   1.1        NA    NA
+63: spain_f     agevar              H   1.5   1.3   0.6   0.6       0.6    94
+64: spain_f     agevar H without step   1.5   1.2   0.5   0.5        NA    NA
+65: spain_m     ageper              H   0.0  -0.7   1.1   1.3       1.3    94
+66: spain_m     ageper H without step   0.0  -0.8   0.8   1.2        NA    NA
+67: spain_f     ageper              H   0.0   0.0   0.7   0.7       0.7    98
+68: spain_f     ageper H without step   0.0  -0.2   0.4   0.5        NA    NA
+69: spain_m   null_icd              H   0.0   0.1   0.6   0.5       0.6   100
+70: spain_m   null_icd H without step   0.0   2.0   1.0   2.3        NA    NA
+71: spain_f   null_icd              H   0.0   0.0   0.6   0.6 1176210.9    98
+72: spain_f   null_icd H without step   0.0   1.8   0.7   1.9        NA    NA
+73: spain_m shared_icd              H   6.8   5.5   1.2   1.7       1.4    88
+74: spain_m shared_icd H without step   6.8   8.1   1.1   1.8        NA    NA
+75: spain_f shared_icd              H   6.8   4.3   0.8   2.6       0.9    20
+76: spain_f shared_icd H without step   6.8   8.1   0.8   1.5        NA    NA
+        pop       scen         method truth  mean    sd  rmse        se cover
+     <char>     <char>         <char> <num> <num> <num> <num>     <num> <num>
+01:06:30 mean over populations and scenarios 
+          scen         method  rmse  bias cover
+        <char>         <char> <num> <num> <num>
+ 1:       null              H  0.80 -0.03  95.0
+ 2:       null H without step  0.62  0.01    NA
+ 3:       null H, knots of 14  1.40  0.03    NA
+ 4:     shared              H  1.51 -0.77  92.5
+ 5:     shared H without step  1.43 -0.80    NA
+ 6:     shared H, knots of 14  1.25  0.27    NA
+ 7:     single              H  0.94  0.13  96.0
+ 8:     single H without step  0.79  0.07    NA
+ 9:     single H, knots of 14  1.60  0.70    NA
+10:      mixed              H  0.99  0.23  96.5
+11:      mixed H without step  0.73  0.16    NA
+12:     agevar              H  0.89 -0.38  95.0
+13:     agevar H without step  0.75 -0.25    NA
+14:     ageper              H  0.94 -0.38  94.5
+15:     ageper H without step  0.92 -0.62    NA
+16:   null_icd              H  0.62  0.05  96.5
+17:   null_icd H without step  1.64  1.33    NA
+18: shared_icd              H  1.72 -0.89  72.5
+19: shared_icd H without step  1.49  1.09    NA
