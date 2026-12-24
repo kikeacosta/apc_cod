@@ -112,7 +112,7 @@ who_causes <- c("infectious", "hiv", "lung_cancer", "other_neoplasms", "diabetes
 # output/tables/finer_cause_list.csv). they add up exactly to the two groups.
 # inputs and outputs get the suffix "_fine". Colombia is left out: its ICD-9
 # list (09A) does not name pancreas, ovary, brain, lymphoma, Parkinson or other nervous
-# items. only 33 and 36-39 know the switch; the others stop, so
+# items. only 33 and 36-40 know the switch; the others stop, so
 # that no existing table is overwritten
 fine_groups <- list(
   other_neoplasms = list(upper_aerodig = c("mouth_pharynx", "oesophagus", "larynx"), stomach = "stomach", colorectal = "colorectal",
@@ -129,7 +129,7 @@ fine_ctrys <- setdiff(who_report_ctrys, "colombia")
 who_fine <- Sys.getenv("WHO_CAUSES") == "fine"; who_cause_sfx <- if (who_fine) "_fine" else ""
 if (who_fine) {
   script <- basename(sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE)))
-  if (length(script) && !grepl("^(33|36|37|38|39)_", script)) stop(script, " does not know WHO_CAUSES=fine")
+  if (length(script) && !grepl("^(33|36|37|38|39|40)_", script)) stop(script, " does not know WHO_CAUSES=fine")
   who_causes <- c(setdiff(who_causes, c("covid", names(fine_groups))), unique(fine_map$group), "covid")
   who_ctrys <- who_report_ctrys <- who_index_ctrys <- fine_ctrys   # who_index_ctrys: country list of 33 on the method-comparison branch
 }
