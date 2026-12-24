@@ -1,0 +1,42 @@
+12:43:33 deaths a year: 404135 | shares: 42 15 10 11 22 
+12:43:33 1 same deaths with gamma = 0, largest relative difference: 3.6e-15 
+12:43:33 2 truth x 100, planted and period 
+          H        G fixed_age improvement
+      <num>    <num>     <num>       <num>
+1: 13.65958 10.60984  9.605439    4.024895
+2: 13.65958 12.33275 10.514448    5.173335
+12:43:34 3 truths without cohort curvature are 0 
+12:43:34 4 no noise: share of each planted curve recovered 
+     A      P      C
+[1,] 1 0.9996 0.9999
+[2,] 1 0.9994 1.0000
+[3,] 1 0.9785 0.9974
+[4,] 1 1.0000 1.0000
+[5,] 1 1.0000 1.0000
+12:43:34   largest error of the slopes a year: 3.6e-05 
+12:43:34   H x 100 by cause, estimated and true 
+      [,1] [,2] [,3]  [,4] [,5]
+est  -1.45 7.68 8.34 -3.26 2.33
+true -1.45 7.68 8.36 -3.26 2.33
+12:44:29 5 one data set of the example, 53 seconds; penalty x 100 
+Key: <method>
+        method linear ageper  full
+        <fctr>  <num>  <num> <num>
+1:           H    0.6    0.6  14.3
+2:           G    0.5    0.4  12.9
+3:   fixed_age    0.6    0.5  11.1
+4:       joint    0.5    0.4  12.9
+5:    joint_ap    0.6    0.5  13.0
+6:  age_cohort    0.5    0.5  12.9
+7: improvement    0.0    3.0  13.3
+8:    allcause   -5.9   -2.9  10.3
+9:        apci   -4.3   -2.2   6.6
+     step reading     H     G fixed_age improvement
+   <char>  <char> <num> <num>     <num>       <num>
+1: linear planted   0.0  -1.5      -1.1         0.7
+2: linear  period   0.0   0.0       0.0         0.0
+3: ageper planted   0.0  -2.1      -1.2        -1.2
+4: ageper  period   0.0   0.0       0.0         0.0
+5:   full planted  13.7  10.6       9.6         4.0
+6:   full  period  13.7  12.3      10.5         5.2
+12:44:29 all converged: TRUE 

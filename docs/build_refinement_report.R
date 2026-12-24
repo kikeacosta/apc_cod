@@ -1,6 +1,6 @@
 # Builds docs/refinement_report.html (self-contained): methods compared on
 # real and simulated data. Numbers come from output/tables, written by
-# code/18, 24-33, 35, 35b, 35d and 36-41. H uses the finer cause list (tables
+# code/18, 24-33, 35, 35b, 35d, 36-41 and 43b. H uses the finer cause list (tables
 # "_fine"; Colombia 16 causes); the comparison of methods uses 16 causes. Text: docs/refinement_report_body.html, where {{expr}} is
 # R code evaluated here.
 # run from the project root: Rscript docs/build_refinement_report.R
@@ -82,7 +82,7 @@ p4 <- ggplot(hm[version != "main"], aes(100 * est, row)) + geom_vline(xintercept
   geom_linerange(data = hm[version == "main"], aes(xmin = 100 * (est - 1.96 * se), xmax = 100 * (est + 1.96 * se)), colour = blue, linewidth = 0.8) + geom_point(data = hm[version == "main"], size = 2.8, colour = blue) +
   labs(x = "Cohorts 1946-1964 against 1925-1943 and 1967-1985 (log points x 100). Blue: main version, 95% interval. Grey: one choice changed", y = NULL) + ref_theme + theme(axis.text.y = element_text(colour = "#191919"))
 ggsave("figures/report_H_main_fine.png", p4, width = 10, height = 6.6, dpi = 160, bg = "white")
-# rows of Figure 5: contributions of the finer causes added up (H is additive)
+# rows of Figure 7: contributions of the finer causes added up (H is additive)
 fg <- c(cause_grp[c("circulatory", "diabetes", "lung_cancer", "liver", "overdose", "suicide", "homicide", "transport", "other_external", "hiv", "infectious", "respiratory")], upper_aerodig = "Cancer: mouth, throat, oesophagus", stomach = "Cancer: stomach", colorectal = "Cancer: colon, rectum",
   liver_biliary = "Cancer: liver, bile ducts, pancreas", pancreas = "Cancer: liver, bile ducts, pancreas", breast = "Cancer: breast", uterus = "Cancer: uterus, ovary, prostate", ovary = "Cancer: uterus, ovary, prostate", prostate = "Cancer: uterus, ovary, prostate",
   neurodegen = "Dementia & nervous system", nervous_rest = "Dementia & nervous system", alcohol = "Alcohol & mental disorders", drugs_mental = "Alcohol & mental disorders")
@@ -133,6 +133,19 @@ CE <- function(m, p, v, s = NULL) scc[method == m & part == p & (is.null(s) | sc
 t_score <- { k <- c(scs[truth == "own" & !is.na(overall)][order(-overall), method], "coda", "coda_clr", "apci", "allcause"); k <- c(setdiff(k, "zero"), "zero"); nmk <- c(H = "H (main)", G = "G", fixed_age = "Fixed-age G", joint = "Joint (Camarda)", joint_ap = "Joint, age x period", age_cohort = "Age x cohort spline", improvement = "Improvement rates", coda = "CoDA", coda_clr = "CoDA, classical", apci = "APC-I", allcause = "All-cause APC", zero = "Always zero (reference)")
   g <- function(p, v, s = NULL) vapply(k, function(m) CE(m, p, v, s), 1); f2 <- function(v) ifelse(is.na(v), "", n1(v)); nt <- setdiff(unique(scc$scen), "mixed_trend"); ov <- scs[truth == "own"][match(k, method), overall]
   tab(data.table(Method = nmk[k], `Overall score` = ifelse(is.na(ov), "", sprintf("%.0f", ov)), `Size: typical error` = f2(g("size", "error", nt)), `Same, if cause trends are cohort trends` = f2(g("size", "error", "mixed_trend")), `No effect: mean estimate` = f2(g("false", "est")), `Causes: points misplaced` = f2(g("split", "error", nt)), `Same, if cause trends are cohort trends ` = f2(g("split", "error", "mixed_trend")))) }
+# ---- five artificial causes (43b) -------------------------------------------------------------
+as1 <- rt("artificial_score"); ap1 <- rt("artificial_penalty"); ac1 <- rt("artificial_curves")[step == "full"]; al1 <- rt("artificial_slopes")[step == "full"]; ax1 <- rt("artificial_extra"); AN <- readRDS("data_inter/artificial_sim.rds")$total[world > 0, uniqueN(paste(world, size, step))]
+AS <- function(m, r, v = "overall") sprintf("%.0f", as1[method == m & reading == r][[v]]); AP <- function(m, r, s = "full", v = "rmse") ap1[method == m & reading == r & step %in% s, mean(get(v))]; AT <- function(m) AP(m, "period", v = "typical")
+AC <- function(q) { v <- ac1[dim == q & model %in% c("separate", "joint"), range(recovered)]; if (diff(round(100 * v)) >= 1) sprintf("%.0f-%.0f%%", 100 * v[1], 100 * v[2]) else pc(mean(v)) }; AL <- function(v) sprintf("%.1f", al1[model == "separate", mean(get(v))]); AX <- function(w, m = "G") ax1[what == w & method == m, value]
+ADIF <- as1[reading == "period" & method == "G", sprintf("%.1f points (95%% interval %.1f to %.1f)", H_minus, d_lo, d_hi)]
+# mean |true penalty| of H in the scorecard: over populations and the seven situations with an effect (mixed_trend: deaths of mixed)
+# RH: |H| of the 24 real populations (Colombia: 16 causes). TX, AX2: largest true penalty in each test
+RH <- { z <- rbind(rt("refine_H_main_fine"), rt("refine_H_main")[country == "colombia"])[version == "main"]; stopifnot(nrow(z) == 24, !anyDuplicated(z[, .(country, sex)])); abs(100 * z$est) }
+TX <- readRDS("data_inter/methods_sim.rds")$truth[, .(t = abs(100 * sum(H))), by = .(pop, scen)][, max(t)]; AX2 <- readRDS("data_inter/artificial_sim.rds")$truth[world > 0 & step == "full" & reading == "period", .(t = abs(100 * sum(H))), by = .(world, size)][, max(t)]
+TS <- { z <- readRDS("data_inter/methods_sim.rds")$truth; z[!scen %in% c("none", "none_icd", "shock", "crisis", "mixed_trend"), .(t = abs(100 * sum(H))), by = .(pop, scen)][, mean(t)] }; nt7 <- setdiff(unique(scc[part == "size", scen]), "mixed_trend")
+t_two <- tab(data.table(` ` = c("Deaths start from", "Causes", "Cohort effects", "True penalty, mean size", "True penalty, largest", "Typical error of H, with an effect", "Same, without one", "Score of H / G", "Dimensions checked"),
+  `Scorecard (Figure 3)` = c("our fits of real deaths", "16, real sizes", "one bump or block, the same in the causes affected", n1(TS), n1(TX), n1(CE("H", "size", "error", nt7)), n1(CE("H", "false", "error")), paste(SY("H"), "/", SY("G")), "cohort"),
+  `Five artificial causes` = c("formulas with random parameters", "5, none rare", "a different curve in every cause", n1(AT("H")), n1(AX2), n1(AP("H", "period")), n1(AP("H", "period", c("linear", "ageper"))), paste(AS("H", "period"), "/", AS("G", "period")), "age, period and cohort")), integer(0))
 body <- paste(readLines("docs/refinement_report_body.html", encoding = "UTF-8"), collapse = "\n")
 k <- gregexpr("\\{\\{.*?\\}\\}", body, perl = TRUE); ex <- regmatches(body, k)[[1]]
 regmatches(body, k) <- list(vapply(ex, function(e) { v <- eval(parse(text = gsub("^\\{\\{|\\}\\}$", "", e))); stopifnot(length(v) == 1, !is.na(v), !grepl("NA", substr(v, 1, 40))); as.character(v) }, ""))

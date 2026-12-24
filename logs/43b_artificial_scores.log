@@ -1,0 +1,165 @@
+12:39:12 worlds with both sizes and the three steps: 60 | data sets with a fit not converged: 0 of 360 
+12:39:14 extra 
+         method                              what        value
+         <char>                            <char>        <num>
+ 1:           G              rmse, true H under 5  0.829240717
+ 2:       joint              rmse, true H under 5  0.830768049
+ 3:    joint_ap              rmse, true H under 5  0.874418095
+ 4:  age_cohort              rmse, true H under 5  0.832397657
+ 5:    allcause              rmse, true H under 5  4.786514838
+ 6:        apci              rmse, true H under 5  4.054939700
+ 7:           H              rmse, true H under 5  0.785638797
+ 8:   fixed_age              rmse, true H under 5  0.763817964
+ 9: improvement              rmse, true H under 5  2.015483491
+10:           G              share over 2, linear  0.008333333
+11:       joint              share over 2, linear  0.008333333
+12:    joint_ap              share over 2, linear  0.008333333
+13:  age_cohort              share over 2, linear  0.008333333
+14:    allcause              share over 2, linear  0.650000000
+15:        apci              share over 2, linear  0.591666667
+16:           H              share over 2, linear  0.000000000
+17:   fixed_age              share over 2, linear  0.000000000
+18: improvement              share over 2, linear  0.066666667
+19:           G            worlds, true H under 5 17.000000000
+20:           G difference between the two truths  5.828738106
+21:           G             share with other sign  0.133333333
+         method                              what        value
+         <char>                            <char>        <num>
+12:39:14 scores, reading: planted 
+         method  size  false split overall    lo    hi first H_minus  d_lo  d_hi
+         <char> <num>  <num> <num>   <num> <num> <num> <num>   <num> <num> <num>
+ 1:           H 92.27  94.48 93.24   93.33 92.10 94.27     1      NA    NA    NA
+ 2:   fixed_age 77.60  78.40 86.86   80.95 76.23 84.47     0   12.50  9.34 16.39
+ 3: improvement 51.19  72.05 57.70   60.31 51.03 66.98     0   33.29 26.60 41.83
+ 4:    joint_ap 48.45  49.32 61.29   53.02 41.18 61.90     0   40.54 31.83 51.76
+ 5:       joint 48.51  49.17 61.27   52.98 41.12 61.84     0   40.58 31.89 51.70
+ 6:           G 48.48  49.16 61.25   52.97 41.12 61.82     0   40.60 31.92 51.72
+ 7:  age_cohort 48.44  49.15 61.25   52.94 41.05 61.82     0   40.62 31.91 51.74
+ 8:        zero  0.00 100.00  0.00   33.33 33.33 33.33    NA      NA    NA    NA
+ 9:        coda    NA     NA 93.18      NA    NA    NA    NA      NA    NA    NA
+10:    coda_clr    NA     NA 92.07      NA    NA    NA    NA      NA    NA    NA
+11:    allcause 61.53  64.57    NA      NA    NA    NA    NA      NA    NA    NA
+12:        apci 56.00  66.01    NA      NA    NA    NA    NA      NA    NA    NA
+12:39:14 scores, reading: period 
+         method  size  false split overall    lo    hi first H_minus  d_lo  d_hi
+         <char> <num>  <num> <num>   <num> <num> <num> <num>   <num> <num> <num>
+ 1:           H 92.27  94.48 93.24   93.33 92.10 94.27  0.53      NA    NA    NA
+ 2:   fixed_age 92.24  94.54 93.14   93.31 91.98 94.35  0.44    0.03 -0.51  0.61
+ 3:           G 91.98  94.19 93.07   93.08 91.72 94.12  0.03    0.25 -0.21  0.74
+ 4:       joint 92.02  93.95 93.04   93.01 91.62 94.04  0.00    0.33 -0.15  0.83
+ 5:  age_cohort 91.97  93.74 92.95   92.88 91.53 93.91  0.00    0.45 -0.04  0.95
+ 6:    joint_ap 91.67  93.58 92.90   92.72 91.31 93.73  0.00    0.62  0.12  1.12
+ 7: improvement 60.79  82.91 61.45   68.38 62.03 72.86  0.00   25.08 20.54 30.54
+ 8:        zero  0.00 100.00  0.00   33.33 33.33 33.33    NA      NA    NA    NA
+ 9:        coda    NA     NA 93.18      NA    NA    NA    NA      NA    NA    NA
+10:    coda_clr    NA     NA 92.07      NA    NA    NA    NA      NA    NA    NA
+11:    allcause 42.41  46.09    NA      NA    NA    NA    NA      NA    NA    NA
+12:        apci 49.02  59.22    NA      NA    NA    NA    NA      NA    NA    NA
+12:39:14 scores, reading: truth_H 
+         method  size  false split overall    lo    hi first H_minus  d_lo  d_hi
+         <char> <num>  <num> <num>   <num> <num> <num> <num>   <num> <num> <num>
+ 1:           H 92.27  94.48 93.24   93.33 92.10 94.27     1      NA    NA    NA
+ 2:           G 67.64  94.40 77.57   79.87 75.95 82.84     0   13.54 10.88 16.66
+ 3:       joint 67.65  94.17 77.56   79.80 75.85 82.78     0   13.62 10.95 16.72
+ 4:  age_cohort 67.72  93.96 77.55   79.75 75.79 82.76     0   13.67 10.99 16.75
+ 5:    joint_ap 67.68  93.82 77.53   79.67 75.69 82.67     0   13.74 11.06 16.83
+ 6:   fixed_age 63.82  94.62 75.67   78.04 73.20 81.84     0   15.39 11.83 19.52
+ 7: improvement 26.25  88.63 36.88   50.59 43.92 56.15     0   42.79 37.76 48.54
+ 8:        zero  0.00 100.00  0.00   33.33 33.33 33.33    NA      NA    NA    NA
+ 9:        coda    NA     NA 93.18      NA    NA    NA    NA      NA    NA    NA
+10:    coda_clr    NA     NA 92.07      NA    NA    NA    NA      NA    NA    NA
+11:    allcause 35.05  48.06    NA      NA    NA    NA    NA      NA    NA    NA
+12:        apci 39.24  60.71    NA      NA    NA    NA    NA      NA    NA    NA
+12:39:14 penalty, full step 
+         method   size  rmse  bias typical slope   cor reading lead_cause
+         <char> <char> <num> <num>   <num> <num> <num>  <char>      <num>
+ 1:           G  large  0.84 -0.15   10.97  0.99  1.00  period       0.90
+ 2:       joint  large  0.84 -0.15   10.97  0.99  1.00  period       0.90
+ 3:  age_cohort  large  0.85 -0.14   10.97  0.99  1.00  period       0.90
+ 4:           H  large  0.86 -0.17   11.38  1.00  1.00  period       0.97
+ 5:   fixed_age  large  0.86 -0.16   11.21  1.00  1.00  period       0.92
+ 6:    joint_ap  large  0.89 -0.12   10.97  0.99  1.00  period       0.92
+ 7: improvement  large  3.02 -0.50    7.57  0.99  0.96  period       0.75
+ 8:        apci  large  5.64 -1.47   10.97  0.81  0.92  period         NA
+ 9:    allcause  large  6.38 -1.39   10.97  0.89  0.90  period         NA
+10:   fixed_age  small  0.88 -0.12   11.21  1.00  1.00  period       0.95
+11:           H  small  0.90 -0.11   11.38  1.00  1.00  period       0.93
+12:       joint  small  0.91 -0.14   10.97  0.99  1.00  period       0.90
+13:  age_cohort  small  0.91 -0.14   10.97  0.99  1.00  period       0.90
+14:           G  small  0.92 -0.15   10.97  0.99  1.00  period       0.90
+15:    joint_ap  small  0.93 -0.15   10.97  0.99  1.00  period       0.90
+16: improvement  small  2.92 -0.39    7.57  1.00  0.97  period       0.70
+17:        apci  small  5.54 -1.41   10.97  0.83  0.92  period         NA
+18:    allcause  small  6.25 -1.37   10.97  0.90  0.90  period         NA
+19:           H  large  0.86 -0.17   11.38  1.00  1.00 planted       0.97
+20:   fixed_age  large  2.55  1.92   11.48  0.98  0.99 planted       0.92
+21: improvement  large  3.62 -0.51    7.31  0.97  0.95 planted       0.75
+22:    allcause  large  4.40  0.31   11.40  0.88  0.96 planted         NA
+23:        apci  large  5.06  0.23   11.40  0.78  0.95 planted         NA
+24:       joint  large  5.80  1.54   11.40  0.86  0.93 planted       0.90
+25:           G  large  5.80  1.54   11.40  0.86  0.93 planted       0.90
+26:  age_cohort  large  5.81  1.56   11.40  0.86  0.93 planted       0.90
+27:    joint_ap  large  5.82  1.57   11.40  0.86  0.93 planted       0.92
+28:           H  small  0.90 -0.11   11.38  1.00  1.00 planted       0.93
+29:   fixed_age  small  2.59  1.96   11.48  0.98  0.99 planted       0.95
+30: improvement  small  3.52 -0.39    7.31  0.99  0.95 planted       0.70
+31:    allcause  small  4.37  0.32   11.40  0.89  0.96 planted         NA
+32:        apci  small  4.98  0.29   11.40  0.79  0.95 planted         NA
+33:    joint_ap  small  5.94  1.54   11.40  0.86  0.92 planted       0.90
+34:       joint  small  5.95  1.55   11.40  0.85  0.92 planted       0.90
+35:           G  small  5.95  1.55   11.40  0.85  0.92 planted       0.90
+36:  age_cohort  small  5.95  1.56   11.40  0.86  0.92 planted       0.90
+37:        coda  large    NA    NA      NA    NA    NA    <NA>       0.97
+38:    coda_clr  large    NA    NA      NA    NA    NA    <NA>       0.95
+39:        coda  small    NA    NA      NA    NA    NA    <NA>       0.93
+40:    coda_clr  small    NA    NA      NA    NA    NA    <NA>       0.95
+         method   size  rmse  bias typical slope   cor reading lead_cause
+         <char> <char> <num> <num>   <num> <num> <num>  <char>      <num>
+12:39:14 no cohort curvature: RMSE (reading period) 
+Key: <method>
+        method large_ageper large_linear small_ageper small_linear
+        <fctr>        <num>        <num>        <num>        <num>
+1:           H         0.67         0.72         0.55         0.57
+2:           G         0.68         0.73         0.56         0.58
+3:   fixed_age         0.67         0.70         0.54         0.54
+4:       joint         0.69         0.75         0.59         0.62
+5:    joint_ap         0.77         0.84         0.59         0.62
+6:  age_cohort         0.72         0.79         0.60         0.63
+7: improvement         1.44         0.88         1.63         1.22
+8:    allcause         6.20         5.69         6.10         5.66
+9:        apci         4.76         4.18         4.75         4.20
+12:39:14 share of the planted curves recovered, full step 
+Key: <model>
+        model large_A large_C large_P small_A small_C small_P
+       <char>   <num>   <num>   <num>   <num>   <num>   <num>
+1: age_cohort    0.97    0.94    0.95    0.97    0.94    0.96
+2:      joint    0.97    0.94    0.96    0.97    0.94    0.96
+3:   joint_ap    0.97    0.94    0.95    0.97    0.94    0.96
+4:   separate    0.97    0.94    0.96    0.97    0.94    0.96
+12:39:15 median curve 
+Key: <model>
+        model large_A large_C large_P small_A small_C small_P
+       <char>   <num>   <num>   <num>   <num>   <num>   <num>
+1: age_cohort    0.99    0.97    0.97    0.98    0.97    0.97
+2:      joint    0.99    0.97    0.97    0.98    0.97    0.97
+3:   joint_ap    0.99    0.97    0.96    0.98    0.97    0.97
+4:   separate    0.99    0.97    0.97    0.98    0.97    0.97
+12:39:15 cohort curve when there is none, RMS x 100 
+Key: <model>
+        model large_ageper large_linear small_ageper small_linear
+       <char>        <num>        <num>        <num>        <num>
+1: age_cohort         2.77         2.94         1.76         1.96
+2:      joint         2.51         2.67         1.68         1.88
+3:   joint_ap         2.76         2.93         1.74         1.93
+4:   separate         2.48         2.62         1.65         1.83
+12:39:15 linear trends, typical error, % a year 
+     step   size      model age_sum period_sum if_all_period spread_period_sum
+   <char> <char>     <char>   <num>      <num>         <num>             <num>
+1:   full  large   separate   0.127      0.151         1.211             1.844
+2:   full  large      joint   0.126      0.151         1.211             1.844
+3:   full  large   joint_ap   0.126      0.154         1.212             1.844
+4:   full  large age_cohort   0.127      0.155         1.212             1.844
+5:   full  small   separate   0.126      0.159         1.232             1.844
+6:   full  small      joint   0.126      0.160         1.231             1.844
+7:   full  small   joint_ap   0.126      0.161         1.230             1.844
+8:   full  small age_cohort   0.126      0.161         1.230             1.844
