@@ -1,6 +1,6 @@
-10:08:20 unchanged causes: largest difference in contribution 1.1e-16 | in weight 9.7e-17 
-10:08:21 weights of the finer groups add up to the old one, largest difference 5.6e-16 
-10:08:21 H (log points x 100) with 16 causes and with the finer list; the two groups, before and after 
+11:50:25 unchanged causes: largest difference in contribution 9.7e-15 | in weight 9.7e-17 
+11:50:28 weights of the finer groups add up to the old one, largest difference 5.6e-16 
+11:50:30 H (log points x 100) with 16 causes and with the finer list; the two groups, before and after 
         country    sex  H_16 se_16  p_16 H_fine se_fine p_fine other_16 other_neoplasms_16 other_fine other_neoplasms_fine change robust
          <char> <char> <num> <num> <num>  <num>   <num>  <num>    <num>              <num>      <num>                <num>  <num> <lgcl>
  1:       spain      m 23.80  1.23  0.00  24.90    1.31   0.00     1.25               4.90       1.51                 5.74   1.10   TRUE
@@ -12,14 +12,22 @@
  7: netherlands      f 18.10  1.14  0.00  16.90    1.18   0.00     1.35               3.83       1.26                 2.68  -1.23   TRUE
  8:       italy      f  6.93  1.35  0.00   7.60    1.38   0.00     1.28               1.76       1.39                 2.32   0.67   TRUE
  9:         usa      m  7.14  0.91  0.00   7.39    0.91   0.00     1.28               0.70       1.21                 1.02   0.26   TRUE
-10:      canada      f  3.13  0.87  0.00   3.16    0.92   0.00     0.28              -0.06       0.17                 0.08   0.03  FALSE
-11:      canada      m  0.36  0.82  1.00   0.61    0.83   0.93     0.45              -0.42       0.36                -0.09   0.24  FALSE
-12:       italy      m  1.92  1.22  0.43   3.69    1.19   0.01     0.62              -0.50       1.09                 0.80   1.78  FALSE
-13: netherlands      m  3.68  0.94  0.00   4.16    0.95   0.00     0.74               1.18       0.81                 1.58   0.48  FALSE
-14:          uk      f -2.09  1.29  0.43  -2.39    1.29   0.19     1.45              -0.66       1.30                -0.81  -0.30  FALSE
-15:          uk      m -2.32  1.12  0.19  -2.43    1.04   0.08     1.66               0.46       1.36                 0.66  -0.11  FALSE
-16:         usa      f  0.27  0.58  1.00   0.25    0.64   0.93     0.59              -0.31       0.52                -0.25  -0.01  FALSE
-10:08:21 contribution to H of each finer group, nine robust populations 
+10:   australia      f -1.81  0.91  0.23  -2.15    0.92   0.10     0.71               0.43       0.49                 0.30  -0.34  FALSE
+11:   australia      m -2.29  0.99  0.14  -2.44    0.95   0.06     1.68              -0.11       1.04                 0.39  -0.14  FALSE
+12:      canada      f  3.13  0.87  0.00   3.16    0.92   0.00     0.28              -0.06       0.17                 0.08   0.03  FALSE
+13:      canada      m  0.36  0.82  1.00   0.61    0.83   0.93     0.45              -0.42       0.36                -0.09   0.24  FALSE
+14:     hungary      f 34.20  1.72  0.00  34.00    1.71   0.00     1.13               4.90       0.88                 4.94  -0.21  FALSE
+15:     hungary      m 37.20  1.69  0.00  38.70    1.65   0.00     1.49               6.82       1.53                 8.28   1.49  FALSE
+16:       italy      m  1.92  1.22  0.43   3.69    1.19   0.01     0.62              -0.50       1.09                 0.80   1.78  FALSE
+17:       japan      f  3.23  1.18  0.05   5.77    1.02   0.00     0.62               4.15       0.92                 6.39   2.54  FALSE
+18:       japan      m  4.41  1.40  0.01   6.04    1.40   0.00     0.59               1.92       0.84                 3.30   1.64  FALSE
+19: netherlands      m  3.68  0.94  0.00   4.16    0.95   0.00     0.74               1.18       0.81                 1.58   0.48  FALSE
+20:          uk      f -2.09  1.29  0.43  -2.39    1.29   0.19     1.45              -0.66       1.30                -0.81  -0.30  FALSE
+21:          uk      m -2.32  1.12  0.23  -2.43    1.04   0.10     1.66               0.46       1.36                 0.66  -0.11  FALSE
+22:         usa      f  0.27  0.58  1.00   0.25    0.64   0.93     0.59              -0.31       0.52                -0.25  -0.01  FALSE
+        country    sex  H_16 se_16  p_16 H_fine se_fine p_fine other_16 other_neoplasms_16 other_fine other_neoplasms_fine change robust
+         <char> <char> <num> <num> <num>  <num>   <num>  <num>    <num>              <num>      <num>                <num>  <num> <lgcl>
+11:50:32 contribution to H of each finer group, nine robust populations 
              parent            cause spain m spain f france m france f belgium m belgium f netherlands f italy f usa m
              <char>           <char>   <num>   <num>    <num>    <num>     <num>     <num>         <num>   <num> <num>
  1:           other          alcohol     0.3     0.1      0.6      0.6       0.8       0.5           0.2     0.0   0.3
@@ -48,7 +56,7 @@
 24: other_neoplasms          stomach     0.2     0.0     -0.2     -0.2      -0.2      -0.2          -0.1     0.2  -0.1
              parent            cause spain m spain f france m france f belgium m belgium f netherlands f italy f usa m
              <char>           <char>   <num>   <num>    <num>    <num>     <num>     <num>         <num>   <num> <num>
-10:08:21 the same without the ICD-10 step 
+11:50:35 the same without the ICD-10 step 
              parent            cause spain m spain f france m france f belgium m belgium f netherlands f italy f usa m
              <char>           <char>   <num>   <num>    <num>    <num>     <num>     <num>         <num>   <num> <num>
  1:           other          alcohol     0.2     0.1      0.4      0.4       0.8       0.5           0.3     0.0   0.2
@@ -77,7 +85,7 @@
 24: other_neoplasms          stomach     0.2     0.1     -0.2     -0.2      -0.2      -0.1          -0.1     0.1  -0.1
              parent            cause spain m spain f france m france f belgium m belgium f netherlands f italy f usa m
              <char>           <char>   <num>   <num>    <num>    <num>     <num>     <num>         <num>   <num> <num>
-10:08:22 SE 
+11:50:37 SE 
              parent            cause spain m spain f france m france f belgium m belgium f netherlands f italy f usa m
              <char>           <char>   <num>   <num>    <num>    <num>     <num>     <num>         <num>   <num> <num>
  1:           other          alcohol     0.0     0.0      0.1      0.1       0.1       0.1           0.0     0.0   0.0
@@ -106,11 +114,11 @@
 24: other_neoplasms          stomach     0.1     0.1      0.0      0.0       0.1       0.1           0.1     0.1   0.0
              parent            cause spain m spain f france m france f belgium m belgium f netherlands f italy f usa m
              <char>           <char>   <num>   <num>    <num>    <num>     <num>     <num>         <num>   <num> <num>
-10:08:22 flagged: 
+11:50:37 flagged: 
        pop  cause   est no_step
     <fctr> <char> <num>   <num>
 1: spain f breast   0.2     0.8
-10:08:22 five largest causes of all, finer list 
+11:50:37 five largest causes of all, finer list 
        country    sex                                                                         top
         <char> <char>                                                                      <char>
 1:       spain      m  lung_cancer 7.3, hiv 3.6, liver 2.3, upper_aerodig 2.1, other_external 1.2
@@ -122,7 +130,7 @@
 7: netherlands      f    lung_cancer 8.0, circulatory 1.8, breast 1.1, respiratory 1.0, liver 0.6
 8:       italy      f        lung_cancer 3.1, hiv 1.2, breast 0.5, lymph_leuk 0.5, colorectal 0.3
 9:         usa      m   hiv 3.0, overdose 1.5, infectious 1.0, lung_cancer 0.9, liver_biliary 0.8
-10:08:22 old two groups; finer groups with and without a clear meaning; smoking and alcohol causes inside the two groups (upper aerodigestive, pancreas, bladder and kidney, liver and biliary, alcohol) 
+11:50:37 old two groups; finer groups with and without a clear meaning; smoking and alcohol causes inside the two groups (upper aerodigestive, pancreas, bladder and kidney, liver and biliary, alcohol) 
        country    sex old_two old_H     H unclear named  lung smoke_alc_two liver_cirrhosis pct_old_two pct_unclear pct_smoke_alc_all
         <char> <char>   <num> <num> <num>   <num> <num> <num>         <num>           <num>       <num>       <num>             <num>
 1:       spain      m     6.2  23.8  24.9     1.4   5.9   7.3           3.7             2.3        25.8         5.5              53.4
@@ -134,13 +142,13 @@
 7: netherlands      f     5.2  18.1  16.9     1.1   2.8   8.0           1.1             0.6        28.6         6.7              57.8
 8:       italy      f     3.0   6.9   7.6     1.3   2.4   3.1           0.4             0.3        43.9        17.7              49.9
 9:         usa      m     2.0   7.1   7.4     0.9   1.3   0.9           1.5             0.5        27.7        12.5              38.5
-10:08:22 simulated data sets with a fit that did not converge: 16 0, fine 108 
-10:08:23 all scenarios 
+11:50:39 simulated data sets with a fit that did not converge: 16 0, fine 108 
+11:50:46 all scenarios 
      list  sets truth  bias  rmse cover
    <char> <num> <num> <num> <num> <num>
 1:     16  1600  2.28 -0.16  1.00 93.25
 2:   fine  1492  2.28 -0.23  1.09 91.76
-10:08:24 by population and scenario 
+11:50:47 by population and scenario 
 Key: <scen, pop>
           scen     pop sets_16 sets_fine bias_16 bias_fine rmse_16 rmse_fine cover_16 cover_fine
         <char>  <char>   <num>     <num>   <num>     <num>   <num>     <num>    <num>      <num>

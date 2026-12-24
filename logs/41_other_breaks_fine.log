@@ -1,0 +1,23 @@
+11:43:46 all converged: TRUE 
+11:43:46 H, log points x 100 
+     country    sex       main extra_steps
+      <char> <char>     <char>      <char>
+1: australia      f -2.2 (0.9)  -2.7 (1.3)
+2: australia      m -2.4 (1.0)  -3.6 (1.3)
+3:   hungary      f 34.0 (1.7)  34.5 (2.1)
+4:   hungary      m 38.7 (1.6)  38.0 (2.0)
+5:     japan      f  5.8 (1.0)   5.9 (1.2)
+6:     japan      m  6.0 (1.4)   4.9 (1.6)
+11:43:46 causes that move by 0.3 or more 
+      country    sex          cause  main extra_steps
+       <char> <char>         <char> <num>       <num>
+ 1: australia      f    lung_cancer   1.4         1.7
+ 2: australia      m    lung_cancer  -0.7        -1.3
+ 3: australia      m    circulatory  -5.0        -5.9
+ 4:   hungary      f    lung_cancer  10.0        10.7
+ 5:   hungary      f    circulatory   7.8         8.4
+ 6:   hungary      f          liver   5.6         4.5
+ 7:   hungary      f other_external   0.3         0.6
+ 8:   hungary      m    lung_cancer   6.8         7.2
+ 9:   hungary      m          liver   7.1         5.8
+10:   hungary      m other_external   1.4         1.7

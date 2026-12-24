@@ -1,27 +1,39 @@
-01:07:10 all fits converged: TRUE 
+11:47:55 all fits converged: TRUE 
 Key: <country, sex>
         country    sex truth_none truth_real finer_none finer_real joined_none joined_real
          <char> <char>      <num>      <num>      <num>      <num>       <num>       <num>
- 1:     belgium      f          0        4.1          0        3.9         0.3         4.0
- 2:     belgium      m          0        5.2          0        5.1        -0.5         4.1
- 3:      canada      f          0        0.2          0        0.3        -0.1         0.2
- 4:      canada      m          0        0.3          0        0.3        -0.5         0.0
- 5:      france      f          0        2.4          0        2.4         0.1         2.2
- 6:      france      m          0        4.5          0        4.6        -1.0         2.8
- 7:       italy      f          0        3.7          0        3.6        -0.7         3.0
- 8:       italy      m          0        1.9          0        1.9        -1.4         0.2
- 9: netherlands      f          0        3.9          0        3.9         0.7         5.0
-10: netherlands      m          0        2.4          0        2.5        -0.5         2.1
-11:       spain      f          0        5.5          0        5.2         0.1         5.1
-12:       spain      m          0        7.2          0        7.1        -0.5         6.0
-13:          uk      f          0        0.5          0        0.4         0.5         0.7
-14:          uk      m          0        2.0          0        1.9        -0.1         2.1
-15:         usa      f          0        0.3          0        0.3         0.2         0.3
-16:         usa      m          0        2.2          0        2.2        -0.1         2.0
-01:07:10 mean absolute error by group 
+ 1:   australia      f          0        0.8          0        0.8         0.6         1.1
+ 2:   australia      m          0        1.4          0        1.3        -0.1         1.5
+ 3:     belgium      f          0        4.1          0        3.9         0.3         4.0
+ 4:     belgium      m          0        5.2          0        5.1        -0.5         4.1
+ 5:      canada      f          0        0.2          0        0.3        -0.1         0.2
+ 6:      canada      m          0        0.3          0        0.3        -0.5         0.0
+ 7:      france      f          0        2.4          0        2.4         0.1         2.2
+ 8:      france      m          0        4.5          0        4.6        -1.0         2.8
+ 9:     hungary      f          0        5.8          0        5.5         0.1         5.6
+10:     hungary      m          0        9.8          0        9.6         0.0         8.1
+11:       italy      f          0        3.7          0        3.6        -0.7         3.0
+12:       italy      m          0        1.9          0        1.9        -1.4         0.2
+13:       japan      f          0        7.3          0        7.3        -1.3         4.9
+14:       japan      m          0        4.2          0        4.2        -0.7         2.6
+15: netherlands      f          0        3.9          0        3.9         0.7         5.0
+16: netherlands      m          0        2.4          0        2.5        -0.5         2.1
+17:       spain      f          0        5.5          0        5.2         0.1         5.1
+18:       spain      m          0        7.2          0        7.1        -0.5         6.0
+19:          uk      f          0        0.5          0        0.4         0.5         0.7
+20:          uk      m          0        2.0          0        1.9        -0.1         2.1
+21:         usa      f          0        0.3          0        0.3         0.2         0.3
+22:         usa      m          0        2.2          0        2.2        -0.1         2.0
+        country    sex truth_none truth_real finer_none finer_real joined_none joined_real
+         <char> <char>      <num>      <num>      <num>      <num>       <num>       <num>
+11:47:57 mean absolute error by group 
    effect          parent finer joined
    <char>          <char> <num>  <num>
-1:   none other_neoplasms  0.01   0.45
-2:   none           other  0.00   0.13
-3:   real other_neoplasms  0.06   0.52
-4:   real           other  0.06   0.17
+1:   none other_neoplasms  0.00   0.45
+2:   none           other  0.00   0.14
+3:   real other_neoplasms  0.07   0.65
+4:   real           other  0.05   0.20
+
+real	3m1.538s
+user	0m0.015s
+sys	0m0.078s
