@@ -14,10 +14,11 @@
 <li><b>Two flaws in the earlier fits are fixed.</b> The change to ICD-10 is now modelled. And the spline knots, placed where deaths are concentrated, overstated a lung cancer effect by 22-28% even without noise; evenly spaced knots with a smoothness penalty remove this.</li>
 <li><b>H recovers planted effects in simulations.</b> Typical error is {{n1(min(hq$rmse))}}-{{n1(max(hq$rmse))}} across eight scenarios, and its 95% intervals cover the truth in {{sprintf("%.0f",100*hs2[,mean(cover)])}}% of data sets. Its weak point is a small effect shared by all causes in Spain, where it misses up to {{HS("spain_f","shared_icd")}} of {{HS("spain_f","shared_icd","truth")}}.</li>
 <li><b>On the same simulated data, H scores highest of the seven methods that give both a total and a split by cause, but narrowly:</b> {{SC("H")}} of 100, against {{SC("G")}} for G. Its lead comes mainly from not depending on where cause trends belong. The all-cause model, APC-I and improvement rates score far lower.</li>
+<li><b>A second simulation, with five artificial causes that owe nothing to our fits, gives the same ranking.</b> If cause trends are period trends, H, G and the joint models tie ({{AS("H","period")}} and {{AS("G","period")}} of 100 for H and G). If part of them are cohort trends, H stays at {{AS("H","planted")}} and G falls to {{AS("G","planted")}}. It is an easier test than the first, and still uses the kind of model H assumes.</li>
 <li><b>What H is not:</b> the ratio of all-cause deaths. It is a weighted average of cause-specific effects, and its size depends on the weights.</li>
 <li><b>Contribution:</b> worthwhile, but narrower than the abstract suggests. Villegas et al. (2023) already split the cohort component of an all-cause model exactly into causes, for improvement rates. What appears new is a cohort effect built from the causes, split exactly, that does not depend on where cause trends are placed.</li>
 </ul>
-<p class="meta">Units throughout: log points x 100, close to a percentage difference. For H, the comparison is cohorts 1946-1964 against the average of 1925-1943 and 1967-1985. For the methods compared in Figure 6, "excess" is the mean over a run of cohorts after removing the linear cohort trend.</p>
+<p class="meta">Units throughout: log points x 100, close to a percentage difference. For H, the comparison is cohorts 1946-1964 against the average of 1925-1943 and 1967-1985. For the methods compared in Figure 8, "excess" is the mean over a run of cohorts after removing the linear cohort trend.</p>
 
 <h2>1. Brief literature review</h2>
 <h3>Cohort effects and their identification</h3>
@@ -98,7 +99,7 @@
 <tr><td>Age x cohort spline</td><td>One flexible model; exact split by cause and age</td><td>No gain in accuracy here; can mistake age-specific time change for cohort</td><td>Exploration only</td></tr></tbody></table></div>
 
 <h2>4. Performance on simulated data</h2>
-<p>This section uses 16 causes, also for H, because the other methods were run only on that list. The exception is "Tests of the main measure, H".</p>
+<p>This section uses 16 causes, also for H, because the other methods were run only on that list. The exceptions are "Tests of the main measure, H" and the test with five artificial causes.</p>
 <p>We simulated deaths by cause for US and Spanish men, starting from their fitted age patterns and time trends with all cohort effects removed. We then planted a bump centred on cohort 1956 and added noise with the error structure estimated from the real data. Each scenario has 30 simulated data sets per run; the current G was included in up to three separate runs, which are pooled. Each method is scored against the true value of the quantity it estimates. In this section the truth puts all cause trends in period, which is what G assumes. The deaths would be identical if the trends were cohort trends, but the truth for G would not be.</p>
 <figure>{{img("figures/report_sim_bias.png","Dot plot of estimation error by method and scenario for US and Spanish men; the all-cause model is far from zero for US men, the other methods are near zero")}}<figcaption><b>Figure 1. Error in the excess of cohorts 1948-1964.</b> Zero is perfect recovery, for each method's own target. The all-cause model fails for US men in every scenario shown. Not every method was run in every scenario.</figcaption></figure>
 <figure>{{img("figures/report_sim_rmse.png","Heat table of typical error by method and scenario")}}<figcaption><b>Figure 2. Typical error (root mean squared error) by method and scenario.</b> Lower is better; empty cells were not run. Rows for the two bands estimate smaller quantities, so their errors are not directly comparable with the others.</figcaption></figure>
@@ -158,9 +159,34 @@
 <li><b>The leading cause is safer for some effects than others.</b> H finds it in {{pc(CE("H","split","hit","lung"))}} of data sets for lung cancer only, {{pc(CE("H","split","hit","mixed"))}} for mixed causes, but {{pc(CE("H","split","hit","ages"))}} when effects appear only at some ages and {{pc(CE("H","split","hit","buildup"))}} when they build up with age. In some of these cases two causes are almost equally large.</li>
 </ul>
 
+<h3>Five artificial causes: a test that does not start from our fits</h3>
+<p>The tests above start from our own fits of real deaths. This one does not. Five invented causes follow formulas. Each has its own linear trends of age, period and cohort, and its own nonlinear curve in each dimension: a bump, a step, a change of slope, a wave, a block or an epidemic. We drew 60 such worlds at random, each with 50 and with 5 million people, and built every world in three steps: linear trends only, then nonlinear age and period effects, then nonlinear cohort effects. The first two steps have no cohort curve and serve to find false penalties. The scores follow the rules of the scorecard and were written before the first run. All {{AN}} data sets converged.</p>
+<figure>{{img("figures/report_artificial_example.png","Fifteen small line charts, five causes by age, period and cohort; the estimated curves follow the planted ones closely, with small ripples near sharp changes")}}<figcaption><b>Figure 4. What was put in and what came back, in one example.</b> Nonlinear effects of age, period and cohort in a population of 50 million. This example was drawn by hand and does not enter the scores.</figcaption></figure>
+<ul>
+<li><b>The nonlinear effects come back in all three dimensions.</b> The cause models recover {{AC("A")}} of the variation of the age curves, {{AC("P")}} for period and {{AC("C")}} for cohort. Separate and joint fits do equally well.</li>
+<li><b>The three linear trends do not come back, with any method.</b> Period is age plus cohort, so the deaths only show two sums: the age trend minus the cohort trend, and the period trend plus the cohort trend. Those two come back with a typical error of {{AL("period_sum")}}% a year or less. Reading the second one as a pure period trend is typically wrong by {{AL("if_all_period")}}% a year, which is the size of the cohort trends we put in.</li>
+</ul>
+<p>So the same deaths allow two readings, and G has a different true value in each. With the trends as planted, part of them belongs to cohorts. With all trends in period, none does. The two true values of G differ by {{n1(AX("difference between the two truths"))}} points in a typical world, and in {{pc(AX("share with other sign"))}} of the worlds they have opposite signs. H has the same true value in both.</p>
+<figure>{{img("figures/report_artificial_scores.png","Scorecard with two halves; with all trends in period six methods score about 93, with the trends as planted only H stays at 93 while G and the joint models fall to 53")}}<figcaption><b>Figure 5. Scores on five artificial causes.</b> The estimates are the same in both halves; only the true value they are compared with changes.</figcaption></figure>
+<ul>
+<li><b>If all trends are period trends, six methods tie.</b> H scores {{AS("H","period")}}, the fixed-age G {{AS("fixed_age","period")}}, G {{AS("G","period")}} and the joint model {{AS("joint","period")}}. The lead of H over G is {{ADIF}}.</li>
+<li><b>If the trends are as planted, only H holds.</b> It stays at {{AS("H","planted")}}, while the fixed-age G falls to {{AS("fixed_age","planted")}} and G and the joint model to {{AS("G","planted")}}. H does not fit the deaths better: H and G use the same fits. It asks a question whose answer does not depend on where the trends belong.</li>
+<li><b>The all-cause model and APC-I see penalties in plain linear trends.</b> With linear trends only, all read as period, they report a penalty of more than two points in {{pc(AX("share over 2, linear","allcause"))}} and {{pc(AX("share over 2, linear","apci"))}} of data sets. H never does. If the trends are as planted, though, the all-cause model comes closer than G to the true all-cause effect (typical error {{n1(AP("allcause","planted"))}} against {{n1(AP("G","planted"))}}).</li>
+<li><b>CoDA again splits the causes as well as H</b> ({{AS("coda","period","split")}} and {{AS("H","period","split")}}), and improvement rates again split them worst ({{AS("improvement","period","split")}}).</li>
+</ul>
+<h3>What this test adds to the scorecard</h3>
+{{t_two}}
+<p class="meta">Log points x 100, except the scores. All trends in period, one yardstick for both methods in the first column. Error without an effect: mean over the situations that have none.</p>
+<ul>
+<li><b>It confirms the ranking; it does not change it.</b> The same six methods tie, and the same three fall behind, with deaths that owe nothing to our fits.</li>
+<li><b>It adds three things.</b> It checks age and period effects too, which the scorecard does not. It shows how much the reading of cause trends matters for G, with trends that were really planted. And it covers penalties of the size we find in real data: H has a median size of {{n1(median(RH))}} in the 24 populations and reaches {{n1(max(RH))}}, while the scorecard stops at {{n1(TX)}}.</li>
+<li><b>Its higher scores do not mean better methods.</b> Scores compare the error with the size of the true effect, and here the effects are about {{sprintf("%.0f", AT("H") / TS)}} times larger. The error of H is only a little smaller. The test is also easier in other ways: no rare causes, no coding change and no effect that varies with age. Where the true penalty is under five points, the error is {{n1(AX("rmse, true H under 5","H"))}} for H and {{n1(AX("rmse, true H under 5","allcause"))}} for the all-cause model.</li>
+<li><b>It does not settle whether our tests favour H.</b> The artificial deaths still come from an additive model for each cause, the same family as H, G and the joint models. Only deaths from a different kind of model can answer that.</li>
+</ul>
+
 <h2>5. Performance on real data</h2>
 <h3>Main results: H</h3>
-<figure>{{img("figures/report_H_main_fine.png","Mortality of cohorts 1946-1964 relative to neighbouring cohorts in 24 populations, with 95 percent intervals and alternative versions")}}<figcaption><b>Figure 4. Mortality of cohorts 1946-1964 relative to their neighbours, measured by H.</b> Grey marks show five versions, each changing one choice. Finer cause list, except Colombia.</figcaption></figure>
+<figure>{{img("figures/report_H_main_fine.png","Mortality of cohorts 1946-1964 relative to neighbouring cohorts in 24 populations, with 95 percent intervals and alternative versions")}}<figcaption><b>Figure 6. Mortality of cohorts 1946-1964 relative to their neighbours, measured by H.</b> Grey marks show five versions, each changing one choice. Finer cause list, except Colombia.</figcaption></figure>
 {{t_H}}
 <p class="meta">95% intervals in brackets. P-values are adjusted for testing 24 populations (Holm). "H, 16 causes" is the main version with the earlier cause list. "Original knots" uses the spline setup of the earlier fits.</p>
 <ul>
@@ -170,7 +196,7 @@
 <li><b>The ICD-10 step moves H by up to {{n1(100*max(abs(dcast(hm,country+sex~version,value.var="est")[,main-no_step])))}} points.</b> It raises the excess of Dutch women and removes most of the excess of Canadian men ({{HM("canada","m","no_step",ci=FALSE)}} to {{HM("canada","m",ci=FALSE)}}).</li>
 </ul>
 <h3>Which causes?</h3>
-<figure>{{img("figures/report_H_causes_fine.png","Heat table of contributions to H by cause group and population")}}<figcaption><b>Figure 5. Contribution of each cause to H.</b> Log points x 100; columns add up to the total. Red raises the mortality of cohorts 1946-1964 relative to their neighbours, blue lowers it. The finer causes are added up into the rows shown. Colombia has 16 causes, so all its cancers except lung are in "Other neoplasms".</figcaption></figure>
+<figure>{{img("figures/report_H_causes_fine.png","Heat table of contributions to H by cause group and population")}}<figcaption><b>Figure 7. Contribution of each cause to H.</b> Log points x 100; columns add up to the total. Red raises the mortality of cohorts 1946-1964 relative to their neighbours, blue lowers it. The finer causes are added up into the rows shown. Colombia has 16 causes, so all its cancers except lung are in "Other neoplasms".</figcaption></figure>
 <ul>
 <li><b>Spanish men:</b> lung cancer {{HC("spain","m","lung_cancer")}}, HIV/AIDS {{HC("spain","m","hiv")}}, liver cirrhosis {{HC("spain","m","liver")}} and cancers of the mouth, throat, oesophagus and larynx {{HC("spain","m","upper_aerodig")}}, of a total of {{HM("spain","m",ci=FALSE)}}.</li>
 <li><b>French women:</b> lung cancer {{HC("france","f","lung_cancer")}} of {{HM("france","f",ci=FALSE)}}; liver cirrhosis {{HC("france","f","liver")}} and ill-defined causes {{HC("france","f","ill_defined")}} follow.</li>
@@ -201,7 +227,7 @@
 </ul>
 <h3>How the other methods compare</h3>
 <p>This comparison uses the original fits of the first nine countries and the runs of cohorts detected on G, so it is about how the methods differ, not about the size of the penalty.</p>
-<figure>{{img("figures/report_real_methods.png","Excess of sixteen boom-era runs by country and sex under five methods, with intervals")}}<figcaption><b>Figure 6. The same boom-era runs measured by five methods.</b> Runs were detected on the current G, which favours it slightly. The all-cause model has no interval because its corrected errors were not computed.</figcaption></figure>
+<figure>{{img("figures/report_real_methods.png","Excess of sixteen boom-era runs by country and sex under five methods, with intervals")}}<figcaption><b>Figure 8. The same boom-era runs measured by five methods.</b> Runs were detected on the current G, which favours it slightly. The all-cause model has no interval because its corrected errors were not computed.</figcaption></figure>
 {{t_real}}
 <ul>
 <li><b>Agreement.</b> The joint additive curve correlates with the current G at {{sprintf("%.2f",min(cj$r))}}-{{sprintf("%.2f",max(cj$r))}} across their 18 populations. For Spanish men the excess is {{R("spain_m_1943_1976","Current G")}} with the current G and {{R("spain_m_1943_1976","Joint additive")}} with the joint model; for French women {{R("france_f_1947_1976","Current G")}} and {{R("france_f_1947_1976","Joint additive")}}; for US men {{R("usa_m_1951_1966","Current G")}} and {{R("usa_m_1951_1966","Joint additive")}}.</li>
@@ -210,7 +236,7 @@
 </ul>
 <h3>Every method on the same cohorts</h3>
 <p>Here every method that allows it is run on the same deaths, ages and cohorts: 1946-1964 against their neighbours, in 24 populations. All of them, H included, use 16 causes, so H differs here from the main results, by up to {{n1(max(abs(mv$d)))}} points. The joint models follow Camarda et al. (2016). CoDA is missing from this part because it works on the shares of causes and has no total.</p>
-<figure>{{img("figures/report_method_comparison.png","Dot plots of the penalty of cohorts 1946-1964 in 24 populations under nine methods, each compared with H; the all-cause model and APC-I are mostly below H")}}<figcaption><b>Figure 7. The penalty of cohorts 1946-1964 under nine methods.</b> They do not measure the same quantity: H averages the cause effects with fixed weights; G, the joint models and the all-cause model refer to all-cause deaths. The band on G is its range over trend assumptions, not a confidence interval.</figcaption></figure>
+<figure>{{img("figures/report_method_comparison.png","Dot plots of the penalty of cohorts 1946-1964 in 24 populations under nine methods, each compared with H; the all-cause model and APC-I are mostly below H")}}<figcaption><b>Figure 9. The penalty of cohorts 1946-1964 under nine methods.</b> They do not measure the same quantity: H averages the cause effects with fixed weights; G, the joint models and the all-cause model refer to all-cause deaths. The band on G is its range over trend assumptions, not a confidence interval.</figcaption></figure>
 {{t_methods}}
 <p class="meta">Compare improvement rates with H without its quadratic trend, because they cannot identify that trend. n.e.: not estimable. Fixed-age G breaks down for Hungarian women (68, standard error 74) because it applies a cohort effect estimated from 37 HIV deaths to all of ages 30-59.</p>
 <ul>
@@ -219,13 +245,13 @@
 <li><b>The all-cause model and APC-I are lower still,</b> by {{sub("&minus;","",n1(100*mh[method=="allcause",mean(est-h)]),fixed=TRUE)}} and {{sub("&minus;","",n1(100*mh[method=="apci",mean(est-h)]),fixed=TRUE)}} points on average, and take the opposite sign to H in {{mh[method=="allcause",sum(est*h<0)]}} and {{mh[method=="apci",sum(est*h<0)]}} of 24 populations. A likely reason is the changing cause mix: in simulations with no cohort effect, the all-cause model still gave US men an excess of {{Q("usa","null","all-cause model")}}. In the scorecard of section 4, both are below zero on average when there is no cohort effect.</li>
 </ul>
 <h3>Does the split by cause depend on the method?</h3>
-<figure>{{img("figures/report_method_comparison_causes.png","Stacked bars of cause contributions by population under seven methods; the pattern is similar in all but improvement rates")}}<figcaption><b>Figure 8. Contribution of each cause under seven methods.</b> G and the joint models have their cause trends in period; their split changes if they are placed elsewhere.</figcaption></figure>
-<p>CoDA gives no contributions, only which causes stand out from the average cause. To put it beside the others, Figure 9 shows for every method the contribution of a cause minus what its share of deaths would give: contribution &minus; share of deaths x total. These values add up to zero, so they compare the split and ignore the size of the penalty.</p>
-<figure>{{img("figures/report_method_comparison_partition.png","Dot plots by cause group: H and CoDA nearly coincide, and the range of the other methods is close to them, except for a smaller lung cancer part")}}<figcaption><b>Figure 9. Which causes stand out, by method.</b> Improvement rates are in the tables only, because they are on another scale.</figcaption></figure>
+<figure>{{img("figures/report_method_comparison_causes.png","Stacked bars of cause contributions by population under seven methods; the pattern is similar in all but improvement rates")}}<figcaption><b>Figure 10. Contribution of each cause under seven methods.</b> G and the joint models have their cause trends in period; their split changes if they are placed elsewhere.</figcaption></figure>
+<p>CoDA gives no contributions, only which causes stand out from the average cause. To put it beside the others, Figure 11 shows for every method the contribution of a cause minus what its share of deaths would give: contribution &minus; share of deaths x total. These values add up to zero, so they compare the split and ignore the size of the penalty.</p>
+<figure>{{img("figures/report_method_comparison_partition.png","Dot plots by cause group: H and CoDA nearly coincide, and the range of the other methods is close to them, except for a smaller lung cancer part")}}<figcaption><b>Figure 11. Which causes stand out, by method.</b> Improvement rates are in the tables only, because they are on another scale.</figcaption></figure>
 {{t_agree}}
-<p class="meta">Improvement rates are compared with H without its quadratic trend. Causes: over the 16 causes, on the values of Figure 9. Log points moved: how much would have to move between causes to turn one split into the other. For scale, the split of H is itself {{n1(100*mg[method=="G",mean(moved_of)])}} points away from the shares of deaths on average, and {{n1(100*mg[method=="improvement",mean(moved_of)])}} without its quadratic trend.</p>
+<p class="meta">Improvement rates are compared with H without its quadratic trend. Causes: over the 16 causes, on the values of Figure 11. Log points moved: how much would have to move between causes to turn one split into the other. For scale, the split of H is itself {{n1(100*mg[method=="G",mean(moved_of)])}} points away from the shares of deaths on average, and {{n1(100*mg[method=="improvement",mean(moved_of)])}} without its quadratic trend.</p>
 {{t_part}}
-<p class="meta">Mean over the 24 populations of the values of Figure 9, log points x 100. Fixed-age G without Hungarian women.</p>
+<p class="meta">Mean over the 24 populations of the values of Figure 11, log points x 100. Fixed-age G without Hungarian women.</p>
 <ul>
 <li><b>Similar, not identical.</b> With G and the joint model, about {{n1(100*mg[method=="G",mean(moved)])}} of the {{n1(100*mg[method=="G",mean(moved_of)])}} points that set causes apart would have to move to match H. In the {{nrow(rob16)}} populations with a robust penalty on this list, the largest contributor is the same as under H in {{same("G","top_contribution")}} with G and {{same("joint","top_contribution")}} with the joint model. The exceptions are Belgian men and Spanish women, where lung cancer and other neoplasms are close.</li>
 <li><b>Lung cancer is the part that changes most.</b> Added over these populations, it is {{lung_less("G")}} smaller with G and {{lung_less("joint")}} smaller with the joint model than with H, though still the leading cause in most.</li>
@@ -258,7 +284,7 @@
 <li>Justify the weights of H, and show the results with at least one alternative set.</li>
 <li>Check with outside comparability ratios that the ICD-10 step has the right size.</li>
 <li>Make the comparison with Villegas et al. a central part of the paper, and repeat it with single-year ages and their own cohort parameters.</li>
-<li>Simulate from a different kind of model, not only from our own fits with effects added.</li>
+<li>Simulate from a different kind of model. The five artificial causes no longer start from our fits, but they are still additive in age, period and cohort for each cause.</li>
 </ol>
 
 <h2>7. Recommendations</h2>
@@ -275,7 +301,8 @@
 
 <h2>8. Limitations of this comparison</h2>
 <ul>
-<li>The simulated data start from our own additive fits, which may favour methods built on them, H included. Some situations of the scorecard break the additive model, but none comes from a different kind of model.</li>
+<li>Most simulated data start from our own additive fits, which may favour methods built on them, H included. The five artificial causes do not, but they follow an additive model too. Some situations of the scorecard break the additive model, but none comes from a different kind of model.</li>
+<li>The five artificial causes include no rare causes, coding changes or effects that vary with age. Their scores cannot be compared with those of the scorecard, because the planted effects are larger.</li>
 <li>Figures 1 and 2 cover only two populations, both men, with 30 data sets per scenario and run. The scorecard has six populations, 20 data sets each, and two shapes of cohort effect. Small differences between methods are not meaningful, and false-alarm rates are rough.</li>
 <li>The finer cause list understates small effects shared by many causes where deaths are few. Its simulations cover the US, Spain, Belgium, French men and Dutch women only.</li>
 <li>The scorecard and the comparison of methods use 16 causes. We do not know whether the ranking would be the same on the finer list.</li>
@@ -284,7 +311,7 @@
 <li>The uncertainty of H treats the weights and the smoothing as known, and a step at one year cannot capture coding changes that came in gradually.</li>
 <li>The scorecard compares estimates, not standard errors. Those were tested for H and G only. In 118 of its 1,320 data sets at least one fit did not converge; in the cases inspected it was HIV in Hungarian men, a cause with few deaths. H is still first without them.</li>
 <li>Hungary's penalty may include part of its mortality crisis before the mid-1990s, if that crisis hit some ages harder than others. Allowing each cause its own age-by-period pattern lowers it only slightly, from {{MT("hungary","m","joint")}} to {{MT("hungary","m","joint_ap")}} in men and from {{MT("hungary","f","joint")}} to {{MT("hungary","f","joint_ap")}} in women.</li>
-<li>Smoothing parameters were chosen once per scenario for the joint and spline models, not for every data set.</li>
+<li>Smoothing parameters were chosen once per scenario for the joint and spline models, not for every data set, except in the test with five artificial causes.</li>
 <li>The published alternatives were adapted to our data, cohorts and splines, so they are not exact replications. The compositional model has the mean structure of Graziani and Nigri's, but is not their Bayesian Dirichlet model. The model of Cairns was not run. The cohort rates of Acosta et al. and the band fits cannot be computed for this comparison, because no single age band observes all three groups of cohorts in full.</li>
 </ul>
 
