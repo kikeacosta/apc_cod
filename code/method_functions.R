@@ -1,6 +1,6 @@
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Every method of 35b as one function of the deaths, without standard errors
-# (sourced by 35c, after refine_, joint_ and index_functions.R)
+# (sourced by 35c and 35e, after refine_, joint_ and index_functions.R)
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # same estimators as 35b: Rscript code/35c_method_scores.R check compares them
 # with its tables on the real data. smoothing is chosen once (method_setup) and
@@ -50,3 +50,68 @@ all_methods <- function(Y, s, start = NULL, coda_tol = 1e-6) {
   part <- do.call(cbind, part)[, split_methods]
   list(part = part, total = c(colSums(part), allcause = sum(con * curv(fa, s$xs)), apci = sum(s$la * log(pmax(ya, .5) / d$pop))), share = cbind(coda = w * e, coda_clr = w * clr), w = w, conv = conv, it = it, b = sapply(M, `[[`, "coef"), ba = fa$coef, B = B)
 }
+# ---- simulated deaths (35c, 35e); need fits, cs, icd10 -------------------------------------
+# planted log effect by cell and cause; situations in the header of 35c
+planted_effect <- function(d, grid, sc0) {
+  co <- d$year - d$age
+  flat <- function(v) { m <- lm(v ~ x, data.frame(v = v, x = grid), subset = grid %in% index_xs); (v - predict(m, data.frame(x = grid)))[match(co, grid)] }      # no line over 1915-1995
+  b <- flat(exp(-(grid - 1956)^2 / 72)); Hc <- matrix(0, nrow(d), length(cs), dimnames = list(NULL, cs)); mix <- c(hiv = .6, overdose = .5, lung_cancer = .2, circulatory = -.1)
+  if (sc0 == "shared") Hc[] <- .1 * b
+  if (sc0 == "lung") Hc[, "lung_cancer"] <- .5 * b
+  if (sc0 == "mixed") for (k in names(mix)) Hc[, k] <- mix[k] * b
+  if (sc0 == "sharp") { b <- flat(1 * (grid %in% 1946:1964)); for (k in names(mix)) Hc[, k] <- mix[k] * b }
+  if (sc0 == "ages") { for (k in c("hiv", "overdose", "other_external")) Hc[, k] <- .5 * b * (d$age < 50); Hc[, "lung_cancer"] <- .3 * b * (d$age >= 50) }
+  if (sc0 == "buildup") { g <- pmin((d$age - 20) / 40, 1); Hc[, "lung_cancer"] <- .5 * b * g; Hc[, "liver"] <- .4 * b * g; Hc[, "circulatory"] <- .15 * b * g }
+  Hc
+}
+# deaths of one situation: base without cohort effect, planted log effect Hc by
+# cell and cause, and the linear drifts of the causes (for mixed_trend)
+plant <- function(ct, sx, scen) {
+  fk <- fits[paste(ct, sx, cs, sep = "|")]; d <- fk[[1]]$data; co <- d$year - d$age; grid <- fk[[1]]$spec$cohort_grid; y0 <- icd10[country == ct, y0]; sc0 <- sub("_icd", "", scen)
+  base <- sapply(fk, function(f) f$data$fitted * exp(-as.vector(f$bases$C %*% f$coef[f$block == "C"])[match(co, f$spec$cohort_grid)])); colnames(base) <- cs
+  if (sc0 == "shock") for (k in c("overdose", "other_external")) base[, k] <- base[, k] * exp(.5 * plogis((d$year - 2000) / 2) * (d$age < 50))
+  if (sc0 == "crisis") for (k in c("circulatory", "liver", "suicide", "other_external")) base[, k] <- base[, k] * exp(log(1.3) * exp(-(d$year - 1990)^2 / 32) * (d$age >= 40 & d$age < 65))
+  if (scen != sc0) { ds <- index_design(d, grid, y0); for (j in seq_along(cs)) { r <- reml_fit(fk[[j]]$data$deaths, d$pop, ds); base[, j] <- base[, j] * exp(pmax(pmin(as.vector(ds$X$step %*% r$b[ds$blk == "step"]), 1.5), -1.5)) } }
+  Hc <- planted_effect(d, grid, sc0)
+  list(d = d, co = co, grid = grid, y0 = y0, base = base, Hc = Hc, M = base * exp(Hc), drift = { dr <- vapply(fk, function(f) f$coef[f$block == "d"], 1); ifelse(cs == "hiv" | abs(dr) > .2, 0, dr) })
+}
+# true contributions by cause, in the terms of each method. lines over cohorts
+# are taken out by cause, as no method can see them; mixed_trend puts half of
+# each drift back into the truth of G
+truth_of <- function(p, trend = FALSE, xs = index_xs) {
+  con <- index_contrast(xs); L <- cbind(1, xs - 1955, (xs - 1955)^2); conq <- as.vector(con %*% (diag(length(xs)) - L %*% solve(crossprod(L), t(L)))); D <- cohort_sums(p$M, p$co, xs); C <- detrend_matrix(xs) %*% log(D / cohort_sums(p$base, p$co, xs)); w <- index_weights(p$M, p$co %in% 1946:1964)
+  if (trend) C <- C + .5 * (xs - 1955) %o% p$drift
+  u <- p$d$age >= 30 & p$d$age < 60; S <- colSums(apply(p$base[u, ] / p$d$pop[u], 2, function(m) tapply(m, p$d$age[u], mean)) * as.vector(tapply(p$d$pop[u], p$d$age[u], sum))); k <- kappa_of(D, C)
+  data.table(cause = cs, w = w, H = w * as.vector(con %*% C), G = as.vector(con %*% k), fixed_age = as.vector(con %*% kappa_of(rep(1, length(xs)) %o% S * exp(C), C)), improvement = as.vector(conq %*% k))
+}
+
+# ---- rival backgrounds: expected deaths (cells x causes) without a cohort term ----------
+# Lee-Carter by Poisson likelihood; b drawn towards equal ages where deaths are few
+lee_carter <- function(y, pop, age, year) {
+  a <- factor(age); t <- factor(year); na <- nlevels(a); mt <- function(v) tapply(v, list(a, t), sum); Y <- mt(y) + .1; E <- mt(pop); al <- log(rowSums(Y) / rowSums(E)); b <- rep(1 / na, na); k <- na * log(colSums(Y) / colSums(E * exp(al))); cap <- function(v) pmax(pmin(v, 1), -1); dv <- Inf
+  mu <- function() E * exp(al + b %o% k)
+  for (it in 1:3000) {
+    M <- mu(); al <- al + cap(rowSums(Y - M) / rowSums(M)); M <- mu(); k <- k + cap(colSums((Y - M) * b) / colSums(M * b^2)); al <- al + b * mean(k); k <- k - mean(k); M <- mu()
+    b <- b + pmax(pmin((as.vector((Y - M) %*% k) - 400 * (b - 1 / na)) / (as.vector(M %*% k^2) + 400), .05), -.05); s <- sum(b); b <- b / s; k <- k * s; M <- mu(); d1 <- 2 * sum(Y * log(Y / M) - Y + M); if (abs(dv - d1) < 1e-7 * (abs(d1) + 1)) break; dv <- d1
+  }
+  list(mu = mu()[cbind(as.integer(a), as.integer(t))], it = it, dev = d1)
+}
+# all-cause deaths under three models without a cohort effect
+total_model <- function(ya, d, type) {
+  x <- list(a = factor(d$age), t = factor(d$year), s = d$year - 1999, co = factor(d$year - d$age)); f <- function(form) glm(form, family = quasipoisson(), offset = log(d$pop), data = x)$fitted.values
+  if (type == "shares") return(f(ya ~ a + t)); if (type == "improve") return(f(ya ~ a + a:s + t))
+  Ba <- ns(d$age, df = 5); Bp <- ns(d$year, df = 7); Q <- do.call(cbind, lapply(1:5, function(j) Ba[, j] * Bp)); s <- svd(qr.resid(qr(model.matrix(~ a + t + co, x)), Q)); x$Q <- s$u[, s$d > 1e-6 * s$d[1]]; f(ya ~ a + t + Q)
+}
+# cause shares: logit model, age + trend + smooth year; cell effects make the causes add up
+share_model <- function(Y, d, grid) {
+  z <- index_design(d, grid); z$X$C <- NULL; z$pen$C <- NULL; z$Xm <- unname(do.call(cbind, z$X)); z$blk <- rep(names(z$X), vapply(z$X, ncol, 1)); r <- lapply(seq_len(ncol(Y)), function(j) reml_fit(Y[, j], d$pop, z)); F <- lapply(seq_len(ncol(Y)), function(j) index_fit(Y[, j], d, z, r[[j]]$sp, r[[j]]$b, light = TRUE)); dd <- copy(d); ya <- rowSums(Y); s <- 0
+  rate <- function() sapply(F, function(f) f$data$fitted / f$data$pop)
+  for (it in 1:300) { R <- rate(); s1 <- R / rowSums(R); if (max(abs(s1 - s)) < 1e-6) break; s <- s1; dd[, pop := ya / rowSums(R)]; F <- lapply(seq_len(ncol(Y)), function(j) index_fit(Y[, j], dd, z, r[[j]]$sp, F[[j]]$coef, light = TRUE)) }
+  s1
+}
+background <- function(ct, sx, world) {
+  fk <- fits[paste(ct, sx, cs, sep = "|")]; d <- fk[[1]]$data; Y <- sapply(fk, function(f) f$data$deaths); grid <- fk[[1]]$spec$cohort_grid
+  base <- if (world == "leecarter") sapply(seq_along(cs), function(j) lee_carter(Y[, j], d$pop, d$age, d$year)$mu) else total_model(rowSums(Y), d, world) * share_model(Y, d, grid); colnames(base) <- cs
+  list(d = d, co = d$year - d$age, grid = grid, y0 = icd10[country == ct, y0], base = base, Y = Y)
+}
+with_effect <- function(p, scen) { p$Hc <- if (scen == "none") 0 * p$base else planted_effect(p$d, p$grid, scen); p$M <- p$base * exp(p$Hc); p }
