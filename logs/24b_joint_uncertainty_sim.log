@@ -1,0 +1,33 @@
+15:20:16 SE / true SD (r_) and coverage of the 95 % interval (cov_), by error structure; 300 simulations each 
+    country    sex  errors true_sd r_indep r_comp r_kernel cov_indep cov_comp cov_kernel
+     <char> <char>  <char>   <num>   <num>  <num>    <num>     <num>    <num>      <num>
+ 1:   spain      m    none    0.35    1.00   1.22     0.76      0.95     0.98       0.78
+ 2:   spain      m    cell    0.56    0.63   1.16     0.74      0.78     0.98       0.75
+ 3:   spain      m  ar_age    1.00    0.34   1.14     0.55      0.49     0.98       0.63
+ 4:   spain      m ar_age9    1.32    0.25   0.88     0.36      0.38     0.92       0.44
+ 5:   spain      m    year    1.03    0.32   0.63     0.47      0.46     0.78       0.55
+ 6:   spain      m  cohort    1.81    0.18   0.34     0.44      0.27     0.49       0.60
+ 7:     usa      m    none    0.24    1.02   1.25     0.75      0.95     0.98       0.80
+ 8:     usa      m    cell    0.35    0.69   1.20     0.71      0.85     0.97       0.73
+ 9:     usa      m  ar_age    0.63    0.37   1.14     0.55      0.57     0.98       0.64
+10:     usa      m ar_age9    0.84    0.28   0.88     0.35      0.40     0.90       0.41
+11:     usa      m    year    0.47    0.48   0.76     0.47      0.67     0.86       0.54
+12:     usa      m  cohort    1.27    0.18   0.31     0.34      0.28     0.44       0.46
+13:  france      f    none    0.30    1.09   1.32     0.83      0.97     0.99       0.82
+14:  france      f    cell    0.54    0.61   1.12     0.68      0.78     0.97       0.76
+15:  france      f  ar_age    0.96    0.34   1.12     0.57      0.54     0.98       0.68
+16:  france      f ar_age9    1.23    0.26   0.88     0.36      0.35     0.90       0.41
+17:  france      f    year    1.06    0.29   0.62     0.50      0.44     0.78       0.62
+18:  france      f  cohort    1.81    0.17   0.33     0.43      0.28     0.49       0.62
+19:  canada      m    none    0.42    1.00   1.21     0.72      0.96     0.98       0.75
+20:  canada      m    cell    0.71    0.59   1.08     0.63      0.75     0.97       0.74
+21:  canada      m  ar_age    1.21    0.34   1.11     0.51      0.52     0.97       0.62
+22:  canada      m ar_age9    1.58    0.25   0.87     0.35      0.38     0.90       0.44
+23:  canada      m    year    0.98    0.40   0.69     0.46      0.58     0.83       0.55
+24:  canada      m  cohort    2.61    0.15   0.27     0.32      0.23     0.38       0.45
+    country    sex  errors true_sd r_indep r_comp r_kernel cov_indep cov_comp cov_kernel
+     <char> <char>  <char>   <num>   <num>  <num>    <num>     <num>    <num>      <num>
+
+real	0m38.269s
+user	0m0.046s
+sys	0m0.000s

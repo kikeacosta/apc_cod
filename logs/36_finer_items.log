@@ -1,0 +1,31 @@
+11:36:07 rows 1743935 
+11:36:22 cells of the two groups 41542 | largest difference from deaths_who.csv.gz 0 
+             parent            group pct_boom_min pct_boom_max min_deaths_per_year jump_min jump_max median_abs_jump
+             <char>           <char>        <num>        <num>               <num>    <num>    <num>           <num>
+ 1: other_neoplasms    upper_aerodig          0.8          6.1                 214      -18        7               4
+ 2: other_neoplasms          stomach          0.5          6.5                 264      -18        7               2
+ 3: other_neoplasms       colorectal          2.2          6.4                 840       -9        5               2
+ 4: other_neoplasms    liver_biliary          1.3          5.2                 352      -12       11               4
+ 5: other_neoplasms         pancreas          1.5          3.8                 415       -5        9               3
+ 6: other_neoplasms           breast          6.8         13.2                1696       -6        5               3
+ 7: other_neoplasms           uterus          2.0          3.8                 403      -15        6               2
+ 8: other_neoplasms            ovary          2.1          3.5                 504      -10        8               4
+ 9: other_neoplasms         prostate          0.6          1.7                 785      -11       10               5
+10: other_neoplasms   bladder_kidney          1.0          2.6                 328      -13        7               2
+11: other_neoplasms         melanoma          0.1          1.9                  86      -12       40               3
+12: other_neoplasms            brain          0.4          2.2                 239       -8       23               4
+13: other_neoplasms       lymph_leuk          1.3          4.2                 549       -5       11               2
+14: other_neoplasms     unknown_site          1.0          4.3                 345        0       33              18
+15: other_neoplasms benign_uncertain          0.3          1.5                 107      -12       77              24
+16: other_neoplasms       neopl_rest          0.5          1.2                  97      -13       16               5
+17:           other          alcohol          0.0          2.1                  27      -39       87              18
+18:           other     drugs_mental          0.2          1.1                  57      -77       76              41
+19:           other       neurodegen          0.6          2.5                 382      -11       48               9
+20:           other     nervous_rest          0.8          2.4                 210       -8       40              13
+21:           other   endocrine_nutr          0.2          1.5                  68      -29       30              13
+22:           other    genitourinary          0.4          2.0                 342      -17       15               7
+23:           other        musc_skin          0.2          1.2                  99      -17       75              19
+24:           other       other_rest          0.3          1.3                 114      -48       22              14
+             parent            group pct_boom_min pct_boom_max min_deaths_per_year jump_min jump_max median_abs_jump
+             <char>           <char>        <num>        <num>               <num>    <num>    <num>           <num>
+11:36:35 done 

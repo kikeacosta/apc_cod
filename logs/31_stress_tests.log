@@ -1,0 +1,204 @@
+19:09:09 fits that did not converge, of 16 causes 
+        country    sex agegroup   icd period3
+         <char> <char>    <num> <num>   <num>
+ 1:         usa      m        0     0       0
+ 2:         usa      f        0     0       0
+ 3:      france      m        0     0       0
+ 4:      france      f        0     0       0
+ 5:          uk      m        0     0       0
+ 6:          uk      f        0     0       0
+ 7:       italy      m        0     0       0
+ 8:       italy      f        0     0       0
+ 9:       spain      m        0     0       0
+10:       spain      f        0     0       0
+11:      canada      m        0     0       0
+12:      canada      f        0     0       0
+13:    colombia      m        0     0       0
+14:    colombia      f        0     0       0
+15: netherlands      m        0     0       0
+16: netherlands      f        0     0       0
+17:     belgium      m        0     0       0
+18:     belgium      f        0     0       0
+19:09:09 mean excess of each run (log points x 100), runs as detected on the current G 
+Key: <id, type>
+                         id            type current line_core line_mid drift_half drift_all curvature_index agegroup   icd period3 trend25_85
+                     <char>          <char>   <num>     <num>    <num>      <num>     <num>           <num>    <num> <num>   <num>      <num>
+ 1:     belgium_f_1943_1974        boom-era     6.9       7.2      7.5        7.4       9.9            15.0      7.1   6.8     7.8        5.0
+ 2:     belgium_m_1943_1983        boom-era     4.8       6.1      7.9        4.7       5.1            14.5      4.9   5.8     5.5        1.8
+ 3:      canada_f_1922_1946 partly boom-era     1.6       1.2      0.8        1.0       0.7             1.4      1.5   2.1     1.2       -0.5
+ 4:      canada_f_1951_1958 partly boom-era     1.1       2.0      1.2       -0.6      -0.4             6.7      1.3   0.1     2.9        2.4
+ 5:      canada_f_1985_1995       post-boom     7.4       5.9      5.6        8.8       7.3            -3.0      7.5   8.3     5.2       14.3
+ 6:      canada_m_1915_1933        pre-boom     2.2       1.1     -1.0        4.6       5.0            -6.8      2.0   3.4     0.9        3.0
+ 7:      canada_m_1953_1966        boom-era     1.2       2.8      5.8       -1.8      -2.6            12.8      1.2  -1.8     2.5        1.9
+ 8:      canada_m_1981_1992       post-boom     2.8       1.2     -1.5        6.1       7.1            -7.0      2.8   5.1     1.9        3.3
+ 9:    colombia_f_1927_1943        pre-boom    10.7      10.6     10.4        9.4       8.7            11.2     10.6  10.5    11.6        5.7
+10:    colombia_f_1978_1995       post-boom     2.6       2.1     -0.2        4.3       3.6             0.4      2.6   3.4     2.5        8.2
+11:    colombia_m_1920_1942        pre-boom     5.7       5.6      5.1        4.8       3.5             4.7      5.7   5.9     6.3        2.0
+12:    colombia_m_1978_1983       post-boom     3.3       3.1      2.5        1.7       0.1             2.9      3.3   4.4     2.8        8.8
+13:    colombia_m_1985_1995       post-boom     6.3       5.9      4.1        4.3      -0.3            -0.8      6.3   8.2     7.2       13.6
+14:      france_f_1947_1976        boom-era     8.3       8.2      8.3        9.8      14.2            14.7      8.3   7.7     8.1        5.5
+15:      france_m_1946_1975        boom-era     7.0       7.6      9.6        8.1      10.9            19.8      7.1   7.0    10.6        4.4
+16:       italy_f_1945_1978        boom-era     4.4       4.3      4.9        3.7       5.1            17.3      4.7   5.1     3.1        2.2
+17:       italy_m_1922_1934        pre-boom     3.4       2.7      0.8        3.4       3.1           -10.8      3.3   2.2     3.8        4.6
+18:       italy_m_1958_1985 partly boom-era     5.6       6.4      8.3        5.8       6.1            19.4      5.7   7.4     4.4        1.8
+19: netherlands_f_1941_1973        boom-era     8.4       8.3      8.0        7.8       9.9            14.2      8.6  10.7     9.5        5.3
+20: netherlands_m_1949_1983        boom-era     2.9       3.6      5.8        1.3       1.5             7.4      2.9   3.9     3.9        1.0
+21:       spain_f_1948_1978        boom-era    11.9      12.0     13.5       11.0      13.3            31.8     12.0  10.2    11.4        6.7
+22:       spain_m_1943_1976        boom-era    18.4      19.3     21.9       17.1      18.5            48.5     18.6  17.1    19.4       10.0
+23:          uk_f_1915_1933        pre-boom     3.7       3.6      1.7        5.4       5.0            -1.8      3.5   2.4     3.8        6.4
+24:          uk_f_1969_1990       post-boom     3.7       4.0      4.2        4.5       5.0             1.4      3.6   4.1     3.3        2.6
+25:          uk_m_1915_1929        pre-boom     5.4       4.1     -1.9        9.7      11.3            -6.5      5.4   3.8     5.8       14.8
+26:          uk_m_1962_1986 partly boom-era     8.9       9.8     12.9        7.9       7.8             9.5      8.8  10.6     6.7        2.9
+27:         usa_f_1920_1935        pre-boom     1.7       1.2      0.9        3.2       3.4            -0.2      1.5   2.2     0.7        1.6
+28:         usa_f_1955_1970        boom-era     3.1       4.4      5.3       -0.1      -0.6             6.5      3.0   2.3     5.0        3.7
+29:         usa_f_1986_1995       post-boom     1.6       0.0     -1.1        5.0       4.6            -4.6      1.7   2.7    -1.8        2.7
+30:         usa_m_1915_1929        pre-boom     2.1       0.8     -1.5        6.0       7.2            -8.6      2.0   2.3     0.6        3.9
+31:         usa_m_1951_1966        boom-era     4.8       6.3      9.1        0.5      -1.0            15.6      4.8   3.9     5.4        5.1
+32:         usa_m_1980_1992       post-boom     1.9       0.5     -2.1        6.1       7.5            -7.2      1.9   2.5     1.9        1.0
+                         id            type current line_core line_mid drift_half drift_all curvature_index agegroup   icd period3 trend25_85
+                     <char>          <char>   <num>     <num>    <num>      <num>     <num>           <num>    <num> <num>   <num>      <num>
+19:09:09 correlation of each curve with the current G, over cohorts 
+Key: <country, sex>
+        country    sex line_core line_mid drift_half drift_all curvature_index agegroup   icd period3 trend25_85
+         <char> <char>     <num>    <num>      <num>     <num>           <num>    <num> <num>   <num>      <num>
+ 1:     belgium      f      1.00     0.99       0.99      0.97            0.92     0.99  1.00    0.99       0.97
+ 2:     belgium      m      0.99     0.98       0.99      0.97            0.92     0.99  0.98    0.98       0.90
+ 3:      canada      f      0.99     0.99       0.94      0.89            0.08     1.00  0.99    0.95       0.77
+ 4:      canada      m      0.86     0.26       0.87      0.82           -0.25     1.00  0.84    0.89       1.00
+ 5:    colombia      f      1.00     0.93       0.96      0.96            0.94     1.00  0.99    0.99       0.83
+ 6:    colombia      m      1.00     0.97       0.95      0.57            0.73     1.00  0.97    0.97       0.83
+ 7:      france      f      1.00     1.00       0.99      0.97            0.93     0.99  1.00    1.00       0.92
+ 8:      france      m      1.00     0.99       1.00      0.98            0.94     1.00  1.00    0.98       0.96
+ 9:       italy      f      1.00     0.99       0.91      0.93            0.95     0.99  0.99    0.95       0.96
+10:       italy      m      0.99     0.89       1.00      0.99            0.59     1.00  0.98    0.98       0.91
+11: netherlands      f      1.00     0.98       0.99      0.99            0.97     1.00  1.00    1.00       1.00
+12: netherlands      m      1.00     0.95       0.69      0.70            0.70     1.00  0.95    0.98       0.87
+13:       spain      f      1.00     1.00       0.98      0.99            0.94     1.00  0.99    1.00       0.92
+14:       spain      m      1.00     1.00       1.00      1.00            0.99     1.00  1.00    1.00       0.97
+15:          uk      f      0.99     0.75       0.98      0.98            0.13     1.00  0.89    0.99       0.94
+16:          uk      m      0.99     0.78       0.92      0.87            0.50     1.00  0.98    0.98       0.77
+17:         usa      f      0.95     0.87       0.74      0.67            0.37     1.00  0.98    0.77       0.99
+18:         usa      m      0.94     0.70       0.76      0.67            0.32     1.00  0.99    0.91       0.97
+19:09:09 no cohort curvature in any cause: all-cause model against the drift given to cohorts; mean over 1948-1964 and correlation 
+        country    sex allcause drift_half drift_all     r
+         <char> <char>    <num>      <num>     <num> <num>
+ 1:         usa      m     -8.3       -5.0      -6.3  0.91
+ 2:         usa      f     -7.5       -4.1      -4.6  0.90
+ 3:      france      m      1.3        0.5       3.3  0.93
+ 4:      france      f      3.7        1.3       6.1  0.98
+ 5:          uk      m     -9.1       -5.6      -7.2  0.98
+ 6:          uk      f     -3.9       -2.4      -2.1  0.86
+ 7:       italy      m     -2.0       -1.4      -0.8  0.72
+ 8:       italy      f     -0.8       -1.6      -0.6  0.91
+ 9:       spain      m     -1.9       -2.1      -0.4  0.44
+10:       spain      f     -0.8       -1.9       0.0  0.92
+11:      canada      m     -7.2       -4.1      -4.6  0.80
+12:      canada      f     -4.8       -2.7      -2.5  0.72
+13:    colombia      m      5.0        2.7       7.4  0.78
+14:    colombia      f     -3.3       -2.3      -1.4  0.92
+15: netherlands      m     -5.8       -3.3      -3.4  0.89
+16: netherlands      f     -1.4       -0.8       1.1 -0.12
+17:     belgium      m     -4.1       -2.4      -2.4  0.91
+18:     belgium      f      0.3       -0.2       2.1  0.75
+19:09:09 cause shares of the positive contributions (%), three headline runs 
+Key: <id, cause>
+                    id           cause current drift_half drift_all curvature_index   icd period3
+                <char>          <char>   <num>      <num>     <num>           <num> <num>   <num>
+ 1: france_f_1947_1976     circulatory       5          0         0               0     7       3
+ 2: france_f_1947_1976        diabetes       1          0         0               0     1       1
+ 3: france_f_1947_1976             hiv       5          4         2              28     5       6
+ 4: france_f_1947_1976        homicide       1          2         2               1     1       1
+ 5: france_f_1947_1976     ill_defined      20         14         8              12    18      18
+ 6: france_f_1947_1976      infectious       2          1         1               1     0       3
+ 7: france_f_1947_1976           liver       7          1         0               8     8       7
+ 8: france_f_1947_1976     lung_cancer      21         17        13              27    26      23
+ 9: france_f_1947_1976           other      13         10         5               6    14      13
+10: france_f_1947_1976 other_digestive       2          0         0               1     1       3
+11: france_f_1947_1976  other_external       9         12        11               4     3       8
+12: france_f_1947_1976 other_neoplasms       2          0         0               3     5       7
+13: france_f_1947_1976        overdose       0          0         0               1     1       0
+14: france_f_1947_1976     respiratory       6          3         1               3     5       6
+15: france_f_1947_1976         suicide       5         13        13               5     5       2
+16: france_f_1947_1976       transport       0         24        43               1     0       0
+17:  spain_m_1943_1976     circulatory      13          0         0               4     6      13
+18:  spain_m_1943_1976        diabetes       1          0         0               0     1       1
+19:  spain_m_1943_1976             hiv      14         13        10              50    14      14
+20:  spain_m_1943_1976        homicide       0          1         2               0     1       0
+21:  spain_m_1943_1976     ill_defined       1          2         1               1     2       2
+22:  spain_m_1943_1976      infectious       3          2         2               2     3       2
+23:  spain_m_1943_1976           liver       8          4         2               5     8       7
+24:  spain_m_1943_1976     lung_cancer      15         11         5              10    17      16
+25:  spain_m_1943_1976           other       4          4         3               1     7       2
+26:  spain_m_1943_1976 other_digestive       3          2         1               2     3       3
+27:  spain_m_1943_1976  other_external      11         18        21               3    15      10
+28:  spain_m_1943_1976 other_neoplasms      10          6         0               7    10      15
+29:  spain_m_1943_1976        overdose       9          4         2               8     7      11
+30:  spain_m_1943_1976     respiratory       2          0         0               0     1       1
+31:  spain_m_1943_1976         suicide       2          3         2               3     1       1
+32:  spain_m_1943_1976       transport       4         29        50               4     4       2
+33:    usa_m_1951_1966     circulatory       0          0         0               0     0       0
+34:    usa_m_1951_1966        diabetes       0          1         2               0     0       0
+35:    usa_m_1951_1966             hiv      28         22        16              44    28      27
+36:    usa_m_1951_1966        homicide       0          7        19               2     0       0
+37:    usa_m_1951_1966     ill_defined       2          3         3               1     4       1
+38:    usa_m_1951_1966      infectious       9          9         6               9     7       8
+39:    usa_m_1951_1966           liver       5          4         3               6     1       6
+40:    usa_m_1951_1966     lung_cancer       6          0         0               5     7       9
+41:    usa_m_1951_1966           other      12         11         9               6    13      11
+42:    usa_m_1951_1966 other_digestive       1          1         0               1     1       2
+43:    usa_m_1951_1966  other_external      12         13        11               6    14      13
+44:    usa_m_1951_1966 other_neoplasms       7          0         0               5     5       9
+45:    usa_m_1951_1966        overdose       0          0         0               3     3       0
+46:    usa_m_1951_1966     respiratory       2          0         0               0     0       2
+47:    usa_m_1951_1966         suicide       2          4         3               4     0       2
+48:    usa_m_1951_1966       transport      14         25        27               8    16       9
+                    id           cause current drift_half drift_all curvature_index   icd period3
+                <char>          <char>   <num>      <num>     <num>           <num> <num>   <num>
+19:09:09 contrast 1946-1964 against 1925-1943 and 1967-1985 (log points x 100), by where the drift goes; SE in brackets 
+Key: <country, sex, allcause_model>
+        country    sex allcause_model     period     smoking        half      cohort      lowest    highest  dev_lowest dev_highest    icd period3 agegroup
+         <char> <char>          <num>     <char>      <char>      <char>      <char>      <char>     <char>      <char>      <char> <char>  <char>   <char>
+ 1:     belgium      f           11.7 12.5 (0.9)  12.4 (0.9)  12.9 (0.9)  15.3 (0.9)   6.9 (0.8) 23.4 (0.9)   9.3 (0.9)  18.1 (0.9)   12.1    13.2     12.7
+ 2:     belgium      m            4.3  9.6 (1.3)   4.8 (1.3)   7.3 (1.3)   7.0 (1.2)  -4.5 (1.2) 23.8 (1.3)   0.8 (1.3)  15.2 (1.3)    9.0     9.7      8.2
+ 3:      canada      f           -4.1  2.7 (0.8)   0.8 (0.8)   0.4 (0.8)   0.4 (0.8)  -5.4 (0.8)  9.1 (0.8)  -3.4 (0.8)   6.2 (0.8)    0.8     3.8      2.3
+ 4:      canada      m           -5.1  1.5 (1.0)  -2.4 (1.0)  -2.8 (1.0)  -3.8 (1.0) -13.2 (0.9) 11.5 (1.0)  -9.0 (1.0)   6.1 (1.0)   -2.7     1.9      0.5
+ 5:    colombia      f          -11.5 -8.2 (0.8)  -8.8 (0.8) -10.0 (0.8)  -9.3 (0.8) -17.3 (0.8)  3.7 (0.8) -13.6 (0.8)  -3.5 (0.8)  -10.1    -8.2     -8.7
+ 6:    colombia      m           -4.3 -7.5 (1.3)  -8.7 (1.3)  -4.2 (1.3)   0.8 (1.3) -19.0 (1.3) 15.1 (1.4) -10.9 (1.3)   4.4 (1.3)  -10.3    -6.9     -7.9
+ 7:      france      f           12.9 11.0 (0.8)  11.4 (0.8)  12.3 (0.8)  16.5 (0.8)   6.2 (0.7) 23.8 (0.8)   8.7 (0.7)  18.6 (0.8)   11.3    11.2     11.6
+ 8:      france      m           10.6  9.9 (0.9)   8.2 (0.9)  10.4 (0.9)  12.9 (0.9)   0.0 (0.8) 26.1 (0.9)   6.0 (0.8)  16.5 (0.9)    9.7    13.3      9.6
+ 9:       italy      f            3.8  5.0 (1.1)   5.2 (1.1)   4.0 (1.1)   5.2 (1.1)  -0.8 (1.1) 13.8 (1.2)   1.5 (1.1)   8.5 (1.1)    6.1     5.0      5.7
+10:       italy      m           -5.0 -2.4 (1.1)  -5.0 (1.1)  -3.5 (1.1)  -2.8 (1.1) -13.4 (1.1) 12.0 (1.1)  -7.4 (1.1)   2.2 (1.1)   -2.4    -2.2     -3.2
+11: netherlands      f           11.5 13.4 (1.2)  14.4 (1.2)  13.4 (1.2)  15.8 (1.2)   9.6 (1.1) 20.7 (1.2)  10.3 (1.1)  18.5 (1.2)   16.2    14.3     14.0
+12: netherlands      m           -2.2  2.4 (1.0)  -0.6 (1.0)  -0.3 (1.0)  -0.4 (1.0)  -8.0 (1.0) 12.2 (1.1)  -5.6 (1.0)   7.2 (1.1)    3.3     2.9      2.1
+13:       spain      f           10.5 12.3 (0.9)  12.5 (0.9)  10.9 (0.9)  12.7 (0.9)   6.1 (0.8) 21.8 (0.9)   7.4 (0.9)  17.2 (0.9)   10.0    12.7     12.6
+14:       spain      m           19.3 22.5 (1.4)  20.0 (1.4)  20.8 (1.4)  22.3 (1.4)  10.4 (1.3) 38.3 (1.5)  16.1 (1.4)  28.6 (1.4)   19.8    24.0     22.1
+15:          uk      f           -9.3 -6.8 (1.1)  -8.0 (1.1)  -8.7 (1.1)  -8.5 (1.1) -12.9 (1.0) -1.0 (1.1) -11.6 (1.0)  -3.8 (1.1)   -5.6    -7.2     -6.8
+16:          uk      m          -14.8 -7.8 (1.1) -10.9 (1.1) -12.9 (1.1) -14.6 (1.1) -21.0 (1.1) -0.5 (1.1) -18.6 (1.1)  -4.3 (1.1)   -7.7    -8.4     -9.1
+17:         usa      f           -6.6  1.6 (0.6)   0.4 (0.6)  -2.5 (0.6)  -3.4 (0.6)  -7.2 (0.6)  4.9 (0.6)  -6.6 (0.6)   4.4 (0.6)    0.1     1.8      0.9
+18:         usa      m           -1.4  5.8 (0.8)   2.5 (0.8)   0.5 (0.8)  -1.3 (0.8)  -7.7 (0.8) 11.9 (0.8)  -4.4 (0.8)   8.7 (0.8)    3.8     6.3      4.8
+19:09:09 contrast above zero (one-sided 5 %) wherever the drift goes: 
+[1] "france f"      "spain m"       "spain f"       "netherlands f" "belgium f"    
+19:09:09 the same with the all-cause drift common to all causes: 
+[1] "france m"      "france f"      "spain m"       "spain f"       "netherlands f" "belgium f"    
+19:09:09 all-cause drift against the death-weighted average of the cause drifts (% a year) 
+        country    sex all_cause average
+         <char> <char>     <num>   <num>
+ 1:         usa      m     -1.21   -1.36
+ 2:         usa      f     -0.56   -0.80
+ 3:      france      m     -2.29   -2.28
+ 4:      france      f     -1.97   -1.85
+ 5:          uk      m     -1.82   -2.17
+ 6:          uk      f     -1.56   -1.80
+ 7:       italy      m     -2.56   -2.67
+ 8:       italy      f     -2.26   -2.45
+ 9:       spain      m     -2.65   -2.76
+10:       spain      f     -2.40   -2.54
+11:      canada      m     -1.87   -2.06
+12:      canada      f     -1.23   -1.56
+13:    colombia      m     -2.32   -2.45
+14:    colombia      f     -2.27   -2.45
+15: netherlands      m     -2.13   -2.32
+16: netherlands      f     -1.41   -1.58
+17:     belgium      m     -2.14   -2.59
+18:     belgium      f     -1.91   -2.07
+19:09:09 mean and largest gap: 0.19 0.46 

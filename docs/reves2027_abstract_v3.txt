@@ -1,0 +1,11 @@
+Decomposing cohort effects in mortality into cause-specific contributions, with an application to the mortality penalty of baby-boom cohorts
+
+Objectives: Age-period-cohort (APC) models reveal cohort effects in all-cause mortality, but these are rarely attributed to causes of death. Cause-specific models are usually fit separately, and combining their cohort effects can depend on unidentifiable linear trends. We develop a cohort index that avoids this dependence and splits exactly into cause contributions. We first apply it to the mortality penalty of cohorts born during the post-World War II baby boom, whose drivers (smoking, HIV/AIDS, drugs, alcohol, "deaths of despair") remain speculative.
+
+Methods: We fit a smooth APC model to each of 16 causes, allowing for coding jumps at the adoption of ICD-10. The index averages their cohort effects with fixed weights (each cause's share of deaths among cohorts 1946-1964). Comparing these cohorts with their neighbours (1925-1943, 1967-1985) cancels linear trends. In simulations with known effects, the typical error was about one percentage point. We study eight Western high-income countries by sex (WHO Mortality Database, WPP 2024; 1979-2019, ages 20-79).
+
+Preliminary results: Nine of 16 populations show a penalty under all specifications tested: both sexes in Spain, France and Belgium, women in the Netherlands and Italy, and US men (Figure). It is largest in Spanish men (+27%), where lung cancer accounts for 31%, other neoplasms 21% and HIV/AIDS 15%. Lung cancer is the largest or joint-largest contributor to all eight European penalties (19-45%). In US men (+7%), HIV/AIDS contributes most, followed by drug overdose, while lower circulatory mortality offsets part of it.
+
+Conclusions: The index attributes cohort penalties to causes of death without relying on unidentifiable trends. Lung cancer, which points to smoking, is a common thread in Europe but explains less than half of each penalty; other contributors differ by country and sex. We will test whether the penalties persist over the life course and why their causes differ.
+
+Keywords: cohort effects; causes of death; age-period-cohort models; decomposition; baby boomers

@@ -1,15 +1,19 @@
-img <- base64enc::base64encode("figures/reves_abstract_fig.png")
+imgs <- c(G = base64enc::base64encode("figures/reves_abstract_fig.png"), H = base64enc::base64encode("figures/reves_abstract_H_fig.png"))
 p <- function(s) { m <- regmatches(s, regexec("^([A-Za-z ]+:) (.*)$", s))[[1]]
   sprintf('<p style="font-family:Arial;font-size:11pt;margin:0 0 4pt 0;text-align:justify"><b>%s</b> %s</p>', m[2], m[3]) }
-# v1: boomer-first original; v2: method first, boomers as first application
-for (v in c("", "_v2")) {
+cap <- c(G = '<b>Figure.</b> Boom-era cohort penalties split into causes of death. Top: all-cause cohort curvature implied by the cause-specific models (line; detrended over cohorts 1915-1995) and the contributions of 11 cause groups that add up to it (bars); y-scales differ by panel; lighter bars below zero are causes that offset it. Shaded: disadvantaged cohorts and their excess mortality relative to the cohort trend. Bottom: share of each cause in that excess (causes that add to it; labels 10% or more). WHO Mortality Database and WPP 2024; age-period-cohort models 1979-2019 (Spain 1980-2019), ages 20-79—preliminary estimates.',
+  H = '<b>Figure.</b> Mortality penalty of cohorts 1946-1964 split into causes of death. Points: cohort index of these cohorts relative to cohorts 1925-1943 and 1967-1985, with 95% intervals; percentages are the same value as a relative difference. Bars: cause contributions, which add up to the point; bars left of zero offset the penalty. Filled points and bold: penalty present under all specifications tested. Other: infectious, respiratory, other digestive, ill-defined and residual causes. WHO Mortality Database and WPP 2024; 1979-2019 (Spain 1980-2019), ages 20-79—preliminary estimates.')
+# v1: boomer-first original; v2: method first, boomers as first application; both on G
+# v3: as v2, on the main measure H (code 33 and 34)
+for (v in c("", "_v2", "_v3")) {
+  g <- if (v == "_v3") "H" else "G"
   x <- readLines(sprintf("docs/reves2027_abstract%s.txt", v), encoding = "UTF-8"); x <- x[nzchar(x)]
   html <- c('<html><head><meta charset="utf-8"></head><body>',
     sprintf('<p style="font-family:Arial;font-size:12pt;font-weight:bold;margin:0 0 4pt 0">%s</p>', x[1]),
     '<p style="font-family:Arial;font-size:9pt;margin:0 0 8pt 0">Enrique Acosta (Centre for Demographic Studies - CED)</p>',
     vapply(x[-1], p, ""),
-    sprintf('<p style="margin:6pt 0 2pt 0"><img src="data:image/png;base64,%s" width="643" height="326"></p>', img),
-    '<p style="font-family:Arial;font-size:9pt;margin:0;text-align:justify"><b>Figure.</b> Boom-era cohort penalties split into causes of death. Top: all-cause cohort curvature implied by the cause-specific models (line; detrended over cohorts 1915-1995) and the contributions of 11 cause groups that add up to it (bars); y-scales differ by panel; lighter bars below zero are causes that offset it. Shaded: disadvantaged cohorts and their excess mortality relative to the cohort trend. Bottom: share of each cause in that excess (causes that add to it; labels 10% or more). WHO Mortality Database and WPP 2024; age-period-cohort models 1979-2019 (Spain 1980-2019), ages 20-79—preliminary estimates.</p>',
+    sprintf('<p style="margin:6pt 0 2pt 0"><img src="data:image/png;base64,%s" width="643" height="326"></p>', imgs[[g]]),
+    sprintf('<p style="font-family:Arial;font-size:9pt;margin:0;text-align:justify">%s</p>', cap[[g]]),
     '</body></html>')
   writeLines(html, sprintf("docs/reves2027_abstract%s.html", v), useBytes = TRUE)
 }
