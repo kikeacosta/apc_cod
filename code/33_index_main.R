@@ -24,6 +24,9 @@
 # output  output/tables/refine_H_{main,causes,curves,G,G_causes}.csv, refine_H_sim.csv
 #         env WHO_CAUSES=fine (00_setup.R; after 37): finer causes, all countries but Colombia,
 #         suffix "_fine". causes with no deaths in a sex (prostate...) are left out
+#         env WHO_CAUSES=mech (after 43): the same with three more causes split, suffix "_mech"
+#         data_inter/H_cov{,_fine,_mech}.rds: covariance of the contributions between causes and
+#         detrended cohort curve of each cause (main version), to group causes with their se (44)
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 rm(list = ls()); source("code/00_setup.R"); source("code/refine_functions.R")
 args <- commandArgs(TRUE); mode <- args[1]; nw <- if (length(args) > 1) as.integer(args[2]) else 7L; stopifnot(mode %in% c("real", "sim")); options(width = 230)
@@ -55,7 +58,8 @@ if (mode == "real") {
     g <- function(sl) sum(con * rowSums(kappa_of(D, C + outer(xs - 1955, sl)))); dev <- ifelse(hold, 0, dr - da)
     best <- function(sg) max(vapply(c(0, 1), function(st) { f <- rep(st, length(cs)); v <- sg * g(f * dev); repeat { u <- vapply(seq_along(cs), function(j) { h <- f; h[j] <- 1 - h[j]; sg * g(h * dev) }, 1); if (max(u) <= v + 1e-10) break; j <- which.max(u); f[j] <- 1 - f[j]; v <- u[j] }; v }, 1)) * sg
     gk <- function(sl) colSums(con * kappa_of(D, C + outer(xs - 1955, sl)))
-    list(gca = id(data.table(cause = cs, period = gk(0 * dr), half = gk(dr / 2), cohort = gk(dr))), main = id(rbindlist(lapply(names(v), function(n) data.table(version = n, est = v[[n]]$total, se = v[[n]]$se)))),
+    Lk <- sapply(seq_along(cs), function(j) { l <- numeric(ncol(v$main$L)); i <- which(V$M$idx == j); l[i] <- v$main$L[1, i]; l }); K <- t(Lk) %*% V$M$V %*% Lk; stopifnot(abs(sum(K) - v$main$se^2) < 1e-10); dimnames(K) <- list(cs, cs); colnames(C) <- cs
+    list(cov = list(country = ct, sex = sx, cause = cs, w = as.vector(w$boom), est = as.vector(v$main$part), V = K, curves = C), gca = id(data.table(cause = cs, period = gk(0 * dr), half = gk(dr / 2), cohort = gk(dr))), main = id(rbindlist(lapply(names(v), function(n) data.table(version = n, est = v[[n]]$total, se = v[[n]]$se)))),
       cau = id(data.table(cause = cs, w = w$boom, est = as.vector(v$main$part), se = as.vector(v$main$part_se), curvature = as.vector(v$main$part) / w$boom, no_step = as.vector(v$no_step$part))),
       cur = id(data.table(cohort = xs, H = cu$total, se = cu$se)),
       G = id(data.table(allcause = sum(con * curv(fa)), period = g(0 * dr), half = g(dr / 2), cohort = g(dr), overdose = g(ifelse(cs == "overdose", dev, 0)), dev_low = best(-1), dev_high = best(1), bad = sum(!vapply(c(M, N, O), `[[`, TRUE, "converged")))))
@@ -64,7 +68,7 @@ if (mode == "real") {
   out <- par_pops(CJ(country = only, sex = c("m", "f"), sorted = FALSE), one_pop, nw = nw, export = c("cs", "icd10", "old_fit"))
   b <- function(n) { x <- rbindlist(lapply(out, `[[`, n)); if (length(args) > 2) x <- rbind(fread(out_csv(c(main = "main", cau = "causes", cur = "curves", G = "G", gca = "G_causes")[[n]]))[!country %in% only], x, fill = TRUE); x[order(match(country, who_index_ctrys), sex == "f")] }
   mn <- b("main"); mn[, p := 2 * pnorm(-abs(est / se))][, p_holm := p.adjust(p, "holm"), by = version]; cau <- b("cau"); G <- b("G")
-  fwrite(mn, out_csv("main")); fwrite(cau, out_csv("causes")); fwrite(b("cur"), out_csv("curves")); fwrite(G, out_csv("G")); fwrite(b("gca"), out_csv("G_causes"))
+  fwrite(mn, out_csv("main")); fwrite(cau, out_csv("causes")); fwrite(b("cur"), out_csv("curves")); fwrite(G, out_csv("G")); fwrite(b("gca"), out_csv("G_causes")); if (length(args) < 3) saveRDS(lapply(out, `[[`, "cov"), paste0("data_inter/H_cov", who_cause_sfx, ".rds"))
   say("fits not converged:", G[, sum(bad)]); say("H, contrast 1946-1964 against neighbours (log points x 100), SE; p of the main version adjusted for all the populations (Holm)")
   print(merge(dcast(mn[, .(country, sex, version = factor(version, unique(version)), l = sprintf("%.1f (%.1f)", 100 * est, 100 * se))], country + sex ~ version, value.var = "l"), mn[version == "main", .(country, sex, p_holm = signif(p_holm, 2))], by = c("country", "sex")))
   say("G on the same fits, by where the cause drifts go; all-cause model with the same design"); print(G[, lapply(.SD, function(z) if (is.numeric(z)) round(100 * z, 1) else z), .SDcols = 1:9])

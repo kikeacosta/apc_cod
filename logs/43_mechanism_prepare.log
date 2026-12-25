@@ -1,0 +1,12 @@
+01:46:51 cells 32328 | largest difference from deaths_who.csv.gz 0 
+01:46:54 jump at ICD-10 (%), median of absolute values and range 
+             k median   min   max
+        <char>  <num> <num> <num>
+1: infect_rest   12.0   -16   101
+2:   hepatitis   54.0   -65   405
+3:   resp_rest   16.0   -46    34
+4:        copd    7.0   -48    30
+5:   circ_rest    6.5   -36     4
+6:         ihd    1.5    -2    32
+7:      stroke    3.0    -6    19
+01:47:05 new fits 154 | not converged 0 | copied 748 

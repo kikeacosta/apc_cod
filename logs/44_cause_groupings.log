@@ -1,0 +1,82 @@
+              cause                                        label residual  mean   max n_over_1 share   main
+             <char>                                       <char>   <lgcl> <num> <num>    <int> <num> <lgcl>
+ 1:     lung_cancer                                  Lung cancer    FALSE  4.84  9.99       11    28   TRUE
+ 2:           liver                              Liver cirrhosis    FALSE  1.96  7.05        7    39   TRUE
+ 3:   upper_aerodig           Mouth, throat & oesophageal cancer    FALSE  1.42  5.57        5    48   TRUE
+ 4:             ihd                      Ischaemic heart disease    FALSE  1.11  6.93        2    54   TRUE
+ 5:             hiv                                     HIV/AIDS    FALSE  0.96  3.62        5    60   TRUE
+ 6:  other_external                        Other external causes     TRUE  0.60  1.36        2    63  FALSE
+ 7:            copd                                 COPD, asthma    FALSE  0.60  2.15        2    66   TRUE
+ 8: other_digestive                              Other digestive     TRUE  0.45  1.24        2    69  FALSE
+ 9:     ill_defined                                  Ill-defined     TRUE  0.39  1.38        2    71  FALSE
+10:         alcohol                        Alcohol use disorders    FALSE  0.39  0.92        0    74  FALSE
+11:          stroke                                       Stroke    FALSE  0.36  1.55        3    76   TRUE
+12:      lymph_leuk                          Lymphoma, leukaemia    FALSE  0.36  0.62        0    78  FALSE
+13:    unknown_site               Cancer, site unknown or pleura     TRUE  0.31  1.04        1    80  FALSE
+14:        pancreas                            Pancreatic cancer    FALSE  0.30  0.60        0    81  FALSE
+15:          breast                                Breast cancer    FALSE  0.30  1.15        2    83   TRUE
+16:   liver_biliary Cancer of liver, bile ducts, other digestive    FALSE  0.26  0.83        0    84  FALSE
+17:         suicide                                      Suicide    FALSE  0.25  1.73        1    86  FALSE
+18:    nervous_rest                         Other nervous system     TRUE  0.21  0.40        0    87  FALSE
+19:     infect_rest                             Other infections     TRUE  0.21  0.38        0    88  FALSE
+20:      neurodegen           Dementia, Parkinson, motor neurone    FALSE  0.20  0.31        0    89  FALSE
+21:       circ_rest                            Other circulatory     TRUE  0.20  1.39        2    91  FALSE
+22:       hepatitis                              Viral hepatitis    FALSE  0.17  0.89        0    92  FALSE
+23:          uterus                     Cancer of cervix, uterus    FALSE  0.15  0.98        0    93  FALSE
+24:      other_rest        Blood, eye, ear, maternal, congenital     TRUE  0.15  0.38        0    93  FALSE
+              cause                                        label residual  mean   max n_over_1 share   main
+             <char>                                       <char>   <lgcl> <num> <num>    <int> <num> <lgcl>
+02:06:09 figures/boomer_main_causes.png written 
+02:06:11 figures/boomer_mechanisms.png written 
+02:06:11 main causes, by population (mean: 12 populations) 
+                                 group  mean hun_m hun_f spa_m net_f bel_f bel_m fra_m spa_f fra_f usa_m ita_f jap_m jap_f ita_m net_m can_f can_m usa_f  uk_m aus_f  uk_f aus_m
+                                <char> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num>
+ 1:                        Lung cancer   4.8   6.8  10.0   7.3   8.0   4.7   2.3   3.2   5.3   4.5   0.9   3.1   2.1   1.6   0.7  -0.4   6.3   1.8   1.5   0.1   1.4   2.0  -0.7
+ 2: Mouth, throat & oesophageal cancer   1.4   5.6   1.9   2.1   0.6   0.7   2.2   1.7   0.8   0.7   0.2   0.2   0.4   0.0   0.3   1.4   0.0   0.1   0.0   0.6   0.0   0.1   0.3
+ 3:                    Liver cirrhosis   2.0   7.1   5.6   2.3   0.6   1.2   2.1   1.2   0.7   1.7   0.5   0.3   0.4  -0.3   0.5   0.7  -0.3  -0.3  -0.2   0.9  -0.1   0.1   0.3
+ 4:                           HIV/AIDS   1.0   0.0   0.0   3.6   0.1   0.1   0.2   1.6   1.3   0.4   3.0   1.2   0.0   0.0   3.5   0.9   0.0   1.4   1.0   0.3   0.0   0.1   1.1
+ 5:                             Stroke   0.4   1.6   1.6   0.2   1.1   0.8   0.4   0.0   0.1   0.0  -0.2   0.0  -1.2  -1.2  -0.2   0.1  -0.1  -0.3   0.0  -0.4  -0.6  -0.2  -0.5
+ 6:            Ischaemic heart disease   1.1   6.9   5.7   0.9   0.4   0.2   0.6   0.3  -0.2  -0.2  -1.2   0.2  -0.2  -0.4   0.5  -0.4  -1.0  -1.3  -1.6  -2.7  -1.9  -1.7  -3.1
+ 7:                      Breast cancer   0.3    NA   0.7    NA   1.1   1.1    NA    NA   0.2  -0.1    NA   0.5    NA   3.4    NA    NA  -0.3    NA   0.0    NA   1.1  -0.2    NA
+ 8:                       COPD, asthma   0.6   0.8   2.2   0.1   0.9   1.6   0.8   0.1   0.2   0.3  -0.1   0.1   0.1   0.1  -0.3   0.0  -0.1  -0.2  -0.1  -0.1   0.3   0.1  -0.6
+ 9:                      Other cancers   1.9   2.7   2.3   3.7   0.9   0.6   1.3   2.0   3.3   0.8   0.9   1.6   2.9   3.0   0.5   0.2   0.3  -0.2  -0.3   0.0  -0.8  -0.7   0.0
+10:                       Other causes   3.8   8.7   5.0   5.1   3.2   3.5   4.5   3.4   1.3   4.1   4.6   0.9   1.6  -0.3  -0.5   2.3  -1.2   0.6   0.6   0.1  -0.8  -1.1   1.2
+02:06:11 mechanisms 
+                            group  mean hun_m hun_f spa_m net_f bel_f bel_m fra_m spa_f fra_f usa_m ita_f jap_m jap_f ita_m net_m can_f can_m usa_f  uk_m aus_f  uk_f aus_m
+                           <char> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num> <num>
+ 1:                       Tobacco   5.4   7.6  12.1   7.4   8.9   6.3   3.1   3.3   5.5   4.8   0.7   3.2   2.2   1.7   0.4  -0.4   6.2   1.6   1.5   0.0   1.7   2.1  -1.2
+ 2:             Tobacco & alcohol   1.4   5.6   1.9   2.1   0.6   0.7   2.2   1.7   0.8   0.7   0.2   0.2   0.4   0.0   0.3   1.4   0.0   0.1   0.0   0.6   0.0   0.1   0.3
+ 3:                       Alcohol   2.4   8.0   5.9   2.5   0.9   1.7   3.0   1.7   0.7   2.2   0.8   0.3   0.5  -0.3   0.6   1.0  -0.4  -0.2  -0.1   1.2   0.0   0.2   0.4
+ 4:                         Drugs   0.2  -0.1  -0.1   0.5   0.0   0.1   0.0  -0.1   0.2   0.1   1.7   0.2   0.1   0.0   0.6   0.2  -0.3   0.1   0.6  -0.1   0.3  -0.2   1.0
+ 5: Suicide, violence & accidents   0.8   3.3   0.9   0.9   0.8   0.7   1.2   0.9   0.1   1.1   1.0  -0.6  -1.3  -1.5  -1.1   1.4   0.5   1.4   0.5   0.3   0.0  -0.1   0.9
+ 6:         HIV & viral hepatitis   1.1   0.1   0.3   3.8   0.1   0.1   0.2   1.6   1.4   0.4   3.9   1.3   0.4   0.2   3.6   0.9   0.1   1.9   1.3   0.3   0.0   0.1   1.3
+ 7:      Heart, stroke & diabetes   1.8  10.3   8.6   1.5   2.0   1.3   1.7   0.2  -0.9  -0.2  -2.3  -0.3  -1.0  -1.7  -0.4  -0.5  -2.5  -3.2  -3.1  -4.7  -3.9  -3.5  -5.1
+ 8: Breast & reproductive cancers   0.6   0.2   1.8   0.1   1.3   1.3   0.1   0.0   1.0   0.4   0.0   0.6  -0.1   3.7   0.0   0.0   0.1  -0.1   0.2   0.1   1.3  -0.2   0.1
+ 9:                 Other cancers   1.6   2.5   1.2   3.6   0.8   0.4   1.2   2.0   2.5   0.2   0.8   1.5   2.9   2.8   0.5   0.2   0.0  -0.1  -0.4   0.0  -1.0  -0.7   0.0
+10:                  Other causes   2.0   2.6   2.3   2.8   1.5   1.9   1.9   2.1   1.6   2.3   1.5   1.5   2.0   1.0   0.6   0.5  -0.1   0.1   0.6   1.2   0.3   0.7   0.4
+02:06:11 tobacco and alcohol, narrow and wide: mean over the 12 populations and share of H 
+              set  mean share_of_H   min   max
+           <char> <num>      <num> <num> <num>
+1: tobacco_narrow   5.4         31   0.7  12.1
+2:   tobacco_wide   7.3         42   1.1  14.6
+3: alcohol_narrow   2.4         14   0.3   8.0
+4:   alcohol_wide   4.0         23   0.5  14.2
+5:         either   9.2         53   1.7  21.2
+02:06:12 mean correlation of cohort curves: same mechanism 0.4 | different 0.15 
+                              ma pairs     r lowest
+                          <char> <int> <num>  <num>
+1:                       Alcohol     1  0.71   0.71
+2:      Heart, stroke & diabetes     6  0.56   0.28
+3:                       Tobacco     1  0.47   0.47
+4:                         Drugs     1  0.47   0.47
+5:         HIV & viral hepatitis     1  0.60   0.60
+6: Suicide, violence & accidents     6  0.25   0.15
+7: Breast & reproductive cancers     3  0.19  -0.18
+02:06:12 mouth, throat & oesophageal cancer with 
+         other     r
+        <char> <num>
+1:       liver  0.56
+2: lung_cancer  0.55
+3:       ovary  0.53
+4:     alcohol  0.52
+5:      breast  0.44
