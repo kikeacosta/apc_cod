@@ -19,6 +19,12 @@ index_contrast <- function(xs, lo = 1925:1943, mid = 1946:1964, hi = 1967:1985) 
   v <- (xs %in% mid) / length(mid) - ((xs %in% lo) / length(lo) + (xs %in% hi) / length(hi)) / 2
   stopifnot(abs(sum(v)) < 1e-12, abs(sum(v * xs)) < 1e-9); v
 }
+# strict contrast: the same after taking the constant, linear and quadratic trend in
+#   cohort out of H. a * p = (a^2 + p^2 - c^2) / 2: mortality improvement that
+#   changes steadily with age is a quadratic trend in cohort, and only lines
+#   cancel in H. also linear in C_k, so it splits exactly with the same weights.
+#   conservative: part of a real bump looks quadratic and goes too (45)
+index_strict <- function(con, xs) { L <- cbind(1, xs - 1955, (xs - 1955)^2); as.vector(con %*% (diag(length(xs)) - L %*% solve(crossprod(L), t(L)))) }
 # cause models of H: evenly spaced knots (3 years, 4 cohorts) with a
 # second-difference penalty, joint_design() of 27. the knots of 14 sit where the
 # deaths are: for lung cancer the last one is at cohort 1955-58, and a bump at
