@@ -1,0 +1,208 @@
+a,b,r,pops,ma,mb
+alcohol,circ_rest,-0.150237122045622,22,Alcohol,"Heart, stroke & diabetes"
+alcohol,copd,0.478969510579756,22,Alcohol,Tobacco
+alcohol,diabetes,0.0810262996321824,22,Alcohol,"Heart, stroke & diabetes"
+alcohol,drugs_mental,0.469643422420443,22,Alcohol,Drugs
+alcohol,hepatitis,0.560565839766985,22,Alcohol,HIV & viral hepatitis
+alcohol,hiv,0.602820003991538,22,Alcohol,HIV & viral hepatitis
+alcohol,homicide,0.364901651375779,22,Alcohol,"Suicide, violence & accidents"
+alcohol,ihd,-0.0256201617597284,22,Alcohol,"Heart, stroke & diabetes"
+alcohol,liver,0.712867379674511,22,Alcohol,Alcohol
+alcohol,lung_cancer,0.592539688529023,22,Alcohol,Tobacco
+alcohol,other_external,0.441270474404962,22,Alcohol,"Suicide, violence & accidents"
+alcohol,overdose,0.186008013797559,22,Alcohol,Drugs
+alcohol,prostate,0.304026210823125,11,Alcohol,Breast & reproductive cancers
+alcohol,stroke,0.023078442994278,22,Alcohol,"Heart, stroke & diabetes"
+alcohol,suicide,-0.127172585900495,22,Alcohol,"Suicide, violence & accidents"
+alcohol,transport,0.149057153968478,22,Alcohol,"Suicide, violence & accidents"
+alcohol,upper_aerodig,0.523482996028987,22,Alcohol,Tobacco & alcohol
+circ_rest,copd,0.231347215806021,22,"Heart, stroke & diabetes",Tobacco
+circ_rest,diabetes,0.279052296930041,22,"Heart, stroke & diabetes","Heart, stroke & diabetes"
+circ_rest,drugs_mental,0.0840825654959451,22,"Heart, stroke & diabetes",Drugs
+circ_rest,hepatitis,0.0275386275292969,22,"Heart, stroke & diabetes",HIV & viral hepatitis
+circ_rest,hiv,-0.13050408570277,22,"Heart, stroke & diabetes",HIV & viral hepatitis
+circ_rest,homicide,0.296589505798219,22,"Heart, stroke & diabetes","Suicide, violence & accidents"
+circ_rest,ihd,0.641974731241315,22,"Heart, stroke & diabetes","Heart, stroke & diabetes"
+circ_rest,liver,0.0597962290629185,22,"Heart, stroke & diabetes",Alcohol
+circ_rest,lung_cancer,-0.20309076558586,22,"Heart, stroke & diabetes",Tobacco
+circ_rest,other_external,-0.104776734865653,22,"Heart, stroke & diabetes","Suicide, violence & accidents"
+circ_rest,overdose,0.292237964304123,22,"Heart, stroke & diabetes",Drugs
+circ_rest,prostate,0.183023276992473,11,"Heart, stroke & diabetes",Breast & reproductive cancers
+circ_rest,stroke,0.693414168068517,22,"Heart, stroke & diabetes","Heart, stroke & diabetes"
+circ_rest,suicide,0.435897042523173,22,"Heart, stroke & diabetes","Suicide, violence & accidents"
+circ_rest,transport,0.320982304667231,22,"Heart, stroke & diabetes","Suicide, violence & accidents"
+circ_rest,upper_aerodig,-0.211983958173258,22,"Heart, stroke & diabetes",Tobacco & alcohol
+copd,diabetes,0.0407687306731585,22,Tobacco,"Heart, stroke & diabetes"
+copd,drugs_mental,0.292840254735029,22,Tobacco,Drugs
+copd,hepatitis,0.353812953979698,22,Tobacco,HIV & viral hepatitis
+copd,hiv,0.282836103883798,22,Tobacco,HIV & viral hepatitis
+copd,homicide,0.35675812524167,22,Tobacco,"Suicide, violence & accidents"
+copd,ihd,0.147999251187019,22,Tobacco,"Heart, stroke & diabetes"
+copd,liver,0.444397617736193,22,Tobacco,Alcohol
+copd,lung_cancer,0.469154126855658,22,Tobacco,Tobacco
+copd,other_external,0.242476647263289,22,Tobacco,"Suicide, violence & accidents"
+copd,overdose,0.0816802088467727,22,Tobacco,Drugs
+copd,prostate,0.267733227304819,11,Tobacco,Breast & reproductive cancers
+copd,stroke,0.350307611475135,22,Tobacco,"Heart, stroke & diabetes"
+copd,suicide,0.0645051327647527,22,Tobacco,"Suicide, violence & accidents"
+copd,transport,0.102065726743966,22,Tobacco,"Suicide, violence & accidents"
+copd,upper_aerodig,0.343044361527431,22,Tobacco,Tobacco & alcohol
+diabetes,drugs_mental,0.146698985495049,22,"Heart, stroke & diabetes",Drugs
+diabetes,hepatitis,-0.143511056746595,22,"Heart, stroke & diabetes",HIV & viral hepatitis
+diabetes,hiv,0.0438491958203602,22,"Heart, stroke & diabetes",HIV & viral hepatitis
+diabetes,homicide,0.312648503298182,22,"Heart, stroke & diabetes","Suicide, violence & accidents"
+diabetes,ihd,0.629156289282171,22,"Heart, stroke & diabetes","Heart, stroke & diabetes"
+diabetes,liver,0.387485405893104,22,"Heart, stroke & diabetes",Alcohol
+diabetes,lung_cancer,0.127353605779664,22,"Heart, stroke & diabetes",Tobacco
+diabetes,other_external,-0.147861335877374,22,"Heart, stroke & diabetes","Suicide, violence & accidents"
+diabetes,overdose,0.0973419721735157,22,"Heart, stroke & diabetes",Drugs
+diabetes,prostate,0.121739555573411,11,"Heart, stroke & diabetes",Breast & reproductive cancers
+diabetes,stroke,0.448852829862906,22,"Heart, stroke & diabetes","Heart, stroke & diabetes"
+diabetes,suicide,0.179153252177129,22,"Heart, stroke & diabetes","Suicide, violence & accidents"
+diabetes,transport,0.0397266033693768,22,"Heart, stroke & diabetes","Suicide, violence & accidents"
+diabetes,upper_aerodig,0.0543331643844753,22,"Heart, stroke & diabetes",Tobacco & alcohol
+drugs_mental,hepatitis,0.347363303071865,22,Drugs,HIV & viral hepatitis
+drugs_mental,hiv,0.308255297792832,22,Drugs,HIV & viral hepatitis
+drugs_mental,homicide,0.324816001961699,22,Drugs,"Suicide, violence & accidents"
+drugs_mental,ihd,0.0380787604569135,22,Drugs,"Heart, stroke & diabetes"
+drugs_mental,liver,0.36752187590497,22,Drugs,Alcohol
+drugs_mental,lung_cancer,0.0988647625491418,22,Drugs,Tobacco
+drugs_mental,other_external,0.196617370483277,22,Drugs,"Suicide, violence & accidents"
+drugs_mental,overdose,0.471797819500631,22,Drugs,Drugs
+drugs_mental,prostate,0.235255851046177,11,Drugs,Breast & reproductive cancers
+drugs_mental,stroke,0.122369995769393,22,Drugs,"Heart, stroke & diabetes"
+drugs_mental,suicide,0.0998319857090226,22,Drugs,"Suicide, violence & accidents"
+drugs_mental,transport,0.310780974616141,22,Drugs,"Suicide, violence & accidents"
+drugs_mental,upper_aerodig,-0.00901554506668362,22,Drugs,Tobacco & alcohol
+hepatitis,hiv,0.602405188066103,22,HIV & viral hepatitis,HIV & viral hepatitis
+hepatitis,homicide,0.287874891037449,22,HIV & viral hepatitis,"Suicide, violence & accidents"
+hepatitis,ihd,-0.0655004079370561,22,HIV & viral hepatitis,"Heart, stroke & diabetes"
+hepatitis,liver,0.397134078704947,22,HIV & viral hepatitis,Alcohol
+hepatitis,lung_cancer,0.213544363292414,22,HIV & viral hepatitis,Tobacco
+hepatitis,other_external,0.50956052747201,22,HIV & viral hepatitis,"Suicide, violence & accidents"
+hepatitis,overdose,0.325513434384699,22,HIV & viral hepatitis,Drugs
+hepatitis,prostate,0.270475402649546,11,HIV & viral hepatitis,Breast & reproductive cancers
+hepatitis,stroke,-0.00711592443314142,22,HIV & viral hepatitis,"Heart, stroke & diabetes"
+hepatitis,suicide,0.0104197864619325,22,HIV & viral hepatitis,"Suicide, violence & accidents"
+hepatitis,transport,0.327295875591781,22,HIV & viral hepatitis,"Suicide, violence & accidents"
+hepatitis,upper_aerodig,0.201600790254675,22,HIV & viral hepatitis,Tobacco & alcohol
+hiv,homicide,0.168223128654383,22,HIV & viral hepatitis,"Suicide, violence & accidents"
+hiv,ihd,-0.0341917348901056,22,HIV & viral hepatitis,"Heart, stroke & diabetes"
+hiv,liver,0.413084702755229,22,HIV & viral hepatitis,Alcohol
+hiv,lung_cancer,0.388596673378326,22,HIV & viral hepatitis,Tobacco
+hiv,other_external,0.50341312874012,22,HIV & viral hepatitis,"Suicide, violence & accidents"
+hiv,overdose,0.103844909410072,22,HIV & viral hepatitis,Drugs
+hiv,prostate,0.113301497631065,11,HIV & viral hepatitis,Breast & reproductive cancers
+hiv,stroke,-0.0333994166552091,22,HIV & viral hepatitis,"Heart, stroke & diabetes"
+hiv,suicide,-0.0696125538859817,22,HIV & viral hepatitis,"Suicide, violence & accidents"
+hiv,transport,0.148353111456088,22,HIV & viral hepatitis,"Suicide, violence & accidents"
+hiv,upper_aerodig,0.286437585879869,22,HIV & viral hepatitis,Tobacco & alcohol
+homicide,ihd,0.273579399137449,22,"Suicide, violence & accidents","Heart, stroke & diabetes"
+homicide,liver,0.450301156280553,22,"Suicide, violence & accidents",Alcohol
+homicide,lung_cancer,0.109267530894036,22,"Suicide, violence & accidents",Tobacco
+homicide,other_external,0.216685334492681,22,"Suicide, violence & accidents","Suicide, violence & accidents"
+homicide,overdose,0.244529946480078,22,"Suicide, violence & accidents",Drugs
+homicide,prostate,0.384203327514974,11,"Suicide, violence & accidents",Breast & reproductive cancers
+homicide,stroke,0.472005558536445,22,"Suicide, violence & accidents","Heart, stroke & diabetes"
+homicide,suicide,0.289928835769285,22,"Suicide, violence & accidents","Suicide, violence & accidents"
+homicide,transport,0.213069228752175,22,"Suicide, violence & accidents","Suicide, violence & accidents"
+homicide,upper_aerodig,0.0677438579806011,22,"Suicide, violence & accidents",Tobacco & alcohol
+ihd,liver,0.241577696293071,22,"Heart, stroke & diabetes",Alcohol
+ihd,lung_cancer,0.09185446361071,22,"Heart, stroke & diabetes",Tobacco
+ihd,other_external,-0.2076235970243,22,"Heart, stroke & diabetes","Suicide, violence & accidents"
+ihd,overdose,0.264464102999803,22,"Heart, stroke & diabetes",Drugs
+ihd,prostate,0.0456431167002071,11,"Heart, stroke & diabetes",Breast & reproductive cancers
+ihd,stroke,0.67789275962429,22,"Heart, stroke & diabetes","Heart, stroke & diabetes"
+ihd,suicide,0.30430813913707,22,"Heart, stroke & diabetes","Suicide, violence & accidents"
+ihd,transport,0.147359863592891,22,"Heart, stroke & diabetes","Suicide, violence & accidents"
+ihd,upper_aerodig,-0.0322598264696914,22,"Heart, stroke & diabetes",Tobacco & alcohol
+liver,lung_cancer,0.365646906151403,22,Alcohol,Tobacco
+liver,other_external,0.425512508301121,22,Alcohol,"Suicide, violence & accidents"
+liver,overdose,0.331631151919423,22,Alcohol,Drugs
+liver,prostate,0.312257035026013,11,Alcohol,Breast & reproductive cancers
+liver,stroke,0.317706715756897,22,Alcohol,"Heart, stroke & diabetes"
+liver,suicide,0.155780421838076,22,Alcohol,"Suicide, violence & accidents"
+liver,transport,0.155532318254819,22,Alcohol,"Suicide, violence & accidents"
+liver,upper_aerodig,0.559465209544055,22,Alcohol,Tobacco & alcohol
+lung_cancer,other_external,0.160181319228877,22,Tobacco,"Suicide, violence & accidents"
+lung_cancer,overdose,-0.235665365978009,22,Tobacco,Drugs
+lung_cancer,prostate,-0.221464670917352,11,Tobacco,Breast & reproductive cancers
+lung_cancer,stroke,-0.0787896845007704,22,Tobacco,"Heart, stroke & diabetes"
+lung_cancer,suicide,-0.298867740776136,22,Tobacco,"Suicide, violence & accidents"
+lung_cancer,transport,-0.278860885573583,22,Tobacco,"Suicide, violence & accidents"
+lung_cancer,upper_aerodig,0.55455400236771,22,Tobacco,Tobacco & alcohol
+other_external,overdose,0.249121829828205,22,"Suicide, violence & accidents",Drugs
+other_external,prostate,0.278176459723768,11,"Suicide, violence & accidents",Breast & reproductive cancers
+other_external,stroke,0.0221659045528711,22,"Suicide, violence & accidents","Heart, stroke & diabetes"
+other_external,suicide,0.149291133318328,22,"Suicide, violence & accidents","Suicide, violence & accidents"
+other_external,transport,0.240898366789288,22,"Suicide, violence & accidents","Suicide, violence & accidents"
+other_external,upper_aerodig,0.324801425278267,22,"Suicide, violence & accidents",Tobacco & alcohol
+overdose,prostate,0.162905827800584,11,Drugs,Breast & reproductive cancers
+overdose,stroke,0.337714645968132,22,Drugs,"Heart, stroke & diabetes"
+overdose,suicide,0.344524594288254,22,Drugs,"Suicide, violence & accidents"
+overdose,transport,0.373426908154605,22,Drugs,"Suicide, violence & accidents"
+overdose,upper_aerodig,-0.152950038540997,22,Drugs,Tobacco & alcohol
+prostate,stroke,0.437454978462011,11,Breast & reproductive cancers,"Heart, stroke & diabetes"
+prostate,suicide,0.461768594876739,11,Breast & reproductive cancers,"Suicide, violence & accidents"
+prostate,transport,0.38171689573314,11,Breast & reproductive cancers,"Suicide, violence & accidents"
+prostate,upper_aerodig,0.0472912292965958,11,Breast & reproductive cancers,Tobacco & alcohol
+stroke,suicide,0.61965724156148,22,"Heart, stroke & diabetes","Suicide, violence & accidents"
+stroke,transport,0.397876976876558,22,"Heart, stroke & diabetes","Suicide, violence & accidents"
+stroke,upper_aerodig,-0.0359188319501751,22,"Heart, stroke & diabetes",Tobacco & alcohol
+suicide,transport,0.373638768240118,22,"Suicide, violence & accidents","Suicide, violence & accidents"
+suicide,upper_aerodig,-0.195214380336496,22,"Suicide, violence & accidents",Tobacco & alcohol
+transport,upper_aerodig,-0.188107537053444,22,"Suicide, violence & accidents",Tobacco & alcohol
+alcohol,breast,0.577879992254421,11,Alcohol,Breast & reproductive cancers
+alcohol,ovary,0.498288230682295,11,Alcohol,Breast & reproductive cancers
+alcohol,uterus,0.132715553313723,11,Alcohol,Breast & reproductive cancers
+breast,circ_rest,-0.28163149647746,11,Breast & reproductive cancers,"Heart, stroke & diabetes"
+breast,copd,0.231041542636702,11,Breast & reproductive cancers,Tobacco
+breast,diabetes,-0.112436173387236,11,Breast & reproductive cancers,"Heart, stroke & diabetes"
+breast,drugs_mental,0.190078070376812,11,Breast & reproductive cancers,Drugs
+breast,hepatitis,0.120470781533276,11,Breast & reproductive cancers,HIV & viral hepatitis
+breast,hiv,0.00843714133765059,11,Breast & reproductive cancers,HIV & viral hepatitis
+breast,homicide,0.10987485165592,11,Breast & reproductive cancers,"Suicide, violence & accidents"
+breast,ihd,-0.197406694964257,11,Breast & reproductive cancers,"Heart, stroke & diabetes"
+breast,liver,0.369501719560644,11,Breast & reproductive cancers,Alcohol
+breast,lung_cancer,0.512804128883454,11,Breast & reproductive cancers,Tobacco
+breast,other_external,-0.130382176814669,11,Breast & reproductive cancers,"Suicide, violence & accidents"
+breast,ovary,0.692435032615516,11,Breast & reproductive cancers,Breast & reproductive cancers
+breast,overdose,-0.0250713645706753,11,Breast & reproductive cancers,Drugs
+breast,stroke,-0.244266214200597,11,Breast & reproductive cancers,"Heart, stroke & diabetes"
+breast,suicide,-0.306322704413074,11,Breast & reproductive cancers,"Suicide, violence & accidents"
+breast,transport,-0.163541426227518,11,Breast & reproductive cancers,"Suicide, violence & accidents"
+breast,upper_aerodig,0.438908276751228,11,Breast & reproductive cancers,Tobacco & alcohol
+breast,uterus,-0.179075597646165,11,Breast & reproductive cancers,Breast & reproductive cancers
+circ_rest,ovary,-0.462780819619497,11,"Heart, stroke & diabetes",Breast & reproductive cancers
+circ_rest,uterus,-0.00206892295376481,11,"Heart, stroke & diabetes",Breast & reproductive cancers
+copd,ovary,0.356540042224543,11,Tobacco,Breast & reproductive cancers
+copd,uterus,0.280730753434256,11,Tobacco,Breast & reproductive cancers
+diabetes,ovary,-0.152150474680214,11,"Heart, stroke & diabetes",Breast & reproductive cancers
+diabetes,uterus,-0.184140455552403,11,"Heart, stroke & diabetes",Breast & reproductive cancers
+drugs_mental,ovary,-0.0196530441887534,11,Drugs,Breast & reproductive cancers
+drugs_mental,uterus,-0.142593591593208,11,Drugs,Breast & reproductive cancers
+hepatitis,ovary,0.137026911533314,11,HIV & viral hepatitis,Breast & reproductive cancers
+hepatitis,uterus,0.0846556772136582,11,HIV & viral hepatitis,Breast & reproductive cancers
+hiv,ovary,0.00856376952654837,11,HIV & viral hepatitis,Breast & reproductive cancers
+hiv,uterus,0.189887814022642,11,HIV & viral hepatitis,Breast & reproductive cancers
+homicide,ovary,-0.160269314455207,11,"Suicide, violence & accidents",Breast & reproductive cancers
+homicide,uterus,-0.0127917496006042,11,"Suicide, violence & accidents",Breast & reproductive cancers
+ihd,ovary,-0.403079349650495,11,"Heart, stroke & diabetes",Breast & reproductive cancers
+ihd,uterus,-0.160943404918599,11,"Heart, stroke & diabetes",Breast & reproductive cancers
+liver,ovary,0.258069036238832,11,Alcohol,Breast & reproductive cancers
+liver,uterus,0.0629140727620175,11,Alcohol,Breast & reproductive cancers
+lung_cancer,ovary,0.603162039120296,11,Tobacco,Breast & reproductive cancers
+lung_cancer,uterus,0.224480460829176,11,Tobacco,Breast & reproductive cancers
+other_external,ovary,-0.176892173935365,11,"Suicide, violence & accidents",Breast & reproductive cancers
+other_external,uterus,0.459425373859718,11,"Suicide, violence & accidents",Breast & reproductive cancers
+ovary,overdose,-0.337431514750976,11,Breast & reproductive cancers,Drugs
+ovary,stroke,-0.472637959356429,11,Breast & reproductive cancers,"Heart, stroke & diabetes"
+ovary,suicide,-0.578812146415481,11,Breast & reproductive cancers,"Suicide, violence & accidents"
+ovary,transport,-0.441901217757734,11,Breast & reproductive cancers,"Suicide, violence & accidents"
+ovary,upper_aerodig,0.527787357122037,11,Breast & reproductive cancers,Tobacco & alcohol
+ovary,uterus,0.0491634132599391,11,Breast & reproductive cancers,Breast & reproductive cancers
+overdose,uterus,-0.152173835474491,11,Drugs,Breast & reproductive cancers
+stroke,uterus,0.0616783522665472,11,"Heart, stroke & diabetes",Breast & reproductive cancers
+suicide,uterus,0.0688867658410832,11,"Suicide, violence & accidents",Breast & reproductive cancers
+transport,uterus,-0.214178258678172,11,"Suicide, violence & accidents",Breast & reproductive cancers
+upper_aerodig,uterus,0.265061276274722,11,Tobacco & alcohol,Breast & reproductive cancers

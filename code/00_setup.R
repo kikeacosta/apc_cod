@@ -115,7 +115,7 @@ who_causes <- c("infectious", "hiv", "lung_cancer", "other_neoplasms", "diabetes
 # output/tables/finer_cause_list.csv). they add up exactly to the two groups.
 # inputs and outputs get the suffix "_fine". Colombia is left out: its ICD-9
 # list (09A) does not name pancreas, ovary, brain, lymphoma, Parkinson or other nervous
-# items (Australia, Japan and Hungary have them). only 33 and 36-41 know the switch; the others stop, so
+# items (Australia, Japan and Hungary have them). only 33, 36-41, 43 and 44 know the switch; the others stop, so
 # that no existing table is overwritten
 fine_groups <- list(
   other_neoplasms = list(upper_aerodig = c("mouth_pharynx", "oesophagus", "larynx"), stomach = "stomach", colorectal = "colorectal",
@@ -129,11 +129,14 @@ fine_groups <- list(
     other_rest = c("blood", "eye_ear", "maternal", "congenital", "perinatal")))
 fine_map <- rbindlist(lapply(names(fine_groups), function(p) rbindlist(lapply(names(fine_groups[[p]]), function(g) data.table(parent = p, group = g, item = fine_groups[[p]][[g]])))))
 fine_ctrys <- setdiff(if (exists("who_index_ctrys")) who_index_ctrys else who_report_ctrys, "colombia")   # who_index_ctrys: 12 countries of 33, on the method-comparison branch
-who_fine <- Sys.getenv("WHO_CAUSES") == "fine"; who_cause_sfx <- if (who_fine) "_fine" else ""
+# WHO_CAUSES=mech: the finer list with three more causes split, to group causes by mechanism (43); suffix "_mech"
+mech_groups <- list(respiratory = c("copd", "resp_rest"), infectious = c("hepatitis", "infect_rest"), circulatory = c("ihd", "stroke", "circ_rest"))
+who_mech <- Sys.getenv("WHO_CAUSES") == "mech"; who_fine <- who_mech || Sys.getenv("WHO_CAUSES") == "fine"; who_cause_sfx <- if (who_mech) "_mech" else if (who_fine) "_fine" else ""
 if (who_fine) {
   script <- basename(sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE)))
-  if (length(script) && !grepl("^(33|36|37|38|39|40|41)_", script)) stop(script, " does not know WHO_CAUSES=fine")
+  if (length(script) && !grepl(if (who_mech) "^(33|41|43|44)_" else "^(33|36|37|38|39|40|41)_", script)) stop(script, " does not know WHO_CAUSES=", Sys.getenv("WHO_CAUSES"))
   who_causes <- c(setdiff(who_causes, c("covid", names(fine_groups))), unique(fine_map$group), "covid")
+  if (who_mech) who_causes <- c(setdiff(who_causes, c("covid", names(mech_groups))), unlist(mech_groups, use.names = FALSE), "covid")
   who_ctrys <- who_report_ctrys <- who_index_ctrys <- fine_ctrys   # who_index_ctrys: country list of 33 on the method-comparison branch
 }
 split_icd10 <- function(code, cause) {

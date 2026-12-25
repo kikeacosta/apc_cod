@@ -1,13 +1,16 @@
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# 34. Figure of the REVES 2027 abstract, version 3 (main measure H)
+# 34. Figures of the REVES 2027 abstract, versions 3 and 4 (main measure H)
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # bars   contribution of each cause group to H, cohorts 1946-1964 against
 #        1925-1943 and 1967-1985; causes that offset the penalty go left
 # point  H with its 95% interval; filled where the interval of every version
 #        of 33 lies above zero (the "nine populations" of the abstract)
 # label  exp(H) - 1
+# v3     16 causes. v4: finer cause list (33 with WHO_CAUSES=fine), with cancers of
+#        the mouth, throat and oesophagus on their own; its order of causes passes
+#        the checks for colour-blind readers (v3 has pink next to green)
 # run    Rscript code/34_reves_abstract_H_figure.R   (after 33 real)
-# output figures/reves_abstract_H_fig.png
+# output figures/reves_abstract_H_fig.png (v3), reves_abstract_H_fine_fig.png (v4)
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 rm(list = ls()); source("code/00_setup.R")
 nm <- c(spain = "Spain", netherlands = "Netherlands", belgium = "Belgium", france = "France", italy = "Italy", usa = "United States", canada = "Canada", uk = "United Kingdom")
@@ -16,9 +19,12 @@ to <- setNames(cause_grp_order, cause_grp_order); to[c("Suicide", "Homicide", "T
 to[c("Other neoplasms", "Liver (cirrhosis)")] <- c("Other neoplasms", "Liver cirrhosis")
 ord <- c("Lung cancer", "Other neoplasms", "HIV/AIDS", "Drug overdose", "Liver cirrhosis", "Other external causes", "Circulatory & diabetes", "Other")
 src <- c("Lung cancer", "Other neoplasms", "HIV/AIDS", "Drug overdose", "Liver (cirrhosis)", "Transport & other external", "Circulatory & diabetes", "Other (incl. other digestive, ill-defined)"); pal <- setNames(cause_grp_pal[src], ord)
+ua <- "Mouth, throat & oesophageal cancer"; ord4 <- c("Lung cancer", ua, "Other neoplasms", "Liver cirrhosis", "HIV/AIDS", "Other external causes", "Drug overdose", "Circulatory & diabetes", "Other")
+gr4 <- c(setNames(to[cause_grp], names(cause_grp)), unique(fine_map[, .(group, parent)])[, setNames(fcase(group == "upper_aerodig", ua, parent == "other_neoplasms", "Other neoplasms", default = "Other"), group)])
 lb <- function(d) d[, `:=`(ctry = factor(nm[country], rev(nm)), sx = factor(sex, c("m", "f"), c("Men", "Women")))]
-g <- fread("output/tables/refine_H_causes.csv")[country %in% names(nm)][, .(est = 100 * sum(est)), by = .(country, sex, group = factor(to[cause_grp[cause]], ord))]; lb(g)
-m <- fread("output/tables/refine_H_main.csv")[country %in% names(nm)]; m <- m[, .(H = 100 * est[version == "main"], se = 100 * se[version == "main"], all = all(est - 1.96 * se > 0)), by = .(country, sex)]; lb(m)
+draw <- function(sfx, gr, ord, pal, file) {
+g <- fread(paste0("output/tables/refine_H_causes", sfx, ".csv"))[country %in% names(nm)][, .(est = 100 * sum(est)), by = .(country, sex, group = factor(gr[cause], ord))]; lb(g)
+m <- fread(paste0("output/tables/refine_H_main", sfx, ".csv"))[country %in% names(nm)]; m <- m[, .(H = 100 * est[version == "main"], se = 100 * se[version == "main"], all = all(est - 1.96 * se > 0)), by = .(country, sex)]; lb(m)
 stopifnot(!anyNA(g), max(abs(merge(g[, .(s = sum(est)), by = .(country, sex)], m, by = c("country", "sex"))[, s - H])) < 1e-8, m[, sum(all)] == 9)
 m[, lab := sprintf("%+.0f%%", 100 * (exp(H / 100) - 1))][lab %in% c("+0%", "-0%"), lab := "0%"]; m <- merge(m, g[, .(top = sum(pmax(est, 0))), by = .(country, sex)], by = c("country", "sex")); m[, x := pmax(top, H + 1.96 * se) + .8]
 ink <- "#191919"; ink2 <- "#666666"
@@ -33,4 +39,7 @@ p <- ggplot(g, aes(est, ctry)) +
   theme(panel.grid.minor = element_blank(), panel.grid.major.y = element_blank(), panel.grid.major.x = element_line(linewidth = .25, colour = "#e6e6e6"), panel.spacing.x = unit(10, "pt"), plot.margin = margin(2, 3, 1, 2),
         strip.text = element_text(face = "bold", hjust = 0, size = 7.5, colour = ink), axis.text.x = element_text(colour = ink2, size = 6), axis.text.y = element_text(colour = ink, size = 6.8), axis.title.x = element_text(size = 6.5, colour = ink2),
         legend.position = "bottom", legend.text = element_text(size = 6.4, colour = ink), legend.key.size = unit(7, "pt"), legend.margin = margin(0, 0, 0, 0), legend.box.margin = margin(-3, 0, 0, 0)) + guides(fill = guide_legend(nrow = 2, byrow = TRUE))
-ggsave("figures/reves_abstract_H_fig.png", p, width = 17, height = 8.6, units = "cm", dpi = 400, bg = "white"); say("REVES abstract figure (H) written")
+ggsave(file, p, width = 17, height = 8.6, units = "cm", dpi = 400, bg = "white"); say(file, "written")
+}
+draw("", setNames(to[cause_grp], names(cause_grp)), ord, pal, "figures/reves_abstract_H_fig.png")
+draw("_fine", gr4, ord4, c(pal, setNames("#9c2f86", ua))[ord4], "figures/reves_abstract_H_fine_fig.png")

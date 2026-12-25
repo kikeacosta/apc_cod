@@ -83,33 +83,6 @@ if (mode == "check") {                                                       # s
   chk <- rbindlist(par_pops(pops6[c(1, 5)], one_real, nw = nw, export = c("cs", "icd10", "load_functions"))); say("largest difference from the tables of 35b"); print(chk); stopifnot(chk[, max(total, causes, coda)] < 1e-6)
 }
 
-# deaths of one situation: base without cohort effect, planted log effect Hc by
-# cell and cause, and the linear drifts of the causes (for mixed_trend)
-plant <- function(ct, sx, scen) {
-  fk <- fits[paste(ct, sx, cs, sep = "|")]; d <- fk[[1]]$data; co <- d$year - d$age; grid <- fk[[1]]$spec$cohort_grid; y0 <- icd10[country == ct, y0]; sc0 <- sub("_icd", "", scen)
-  base <- sapply(fk, function(f) f$data$fitted * exp(-as.vector(f$bases$C %*% f$coef[f$block == "C"])[match(co, f$spec$cohort_grid)])); colnames(base) <- cs
-  if (sc0 == "shock") for (k in c("overdose", "other_external")) base[, k] <- base[, k] * exp(.5 * plogis((d$year - 2000) / 2) * (d$age < 50))
-  if (sc0 == "crisis") for (k in c("circulatory", "liver", "suicide", "other_external")) base[, k] <- base[, k] * exp(log(1.3) * exp(-(d$year - 1990)^2 / 32) * (d$age >= 40 & d$age < 65))
-  if (scen != sc0) { ds <- index_design(d, grid, y0); for (j in seq_along(cs)) { r <- reml_fit(fk[[j]]$data$deaths, d$pop, ds); base[, j] <- base[, j] * exp(pmax(pmin(as.vector(ds$X$step %*% r$b[ds$blk == "step"]), 1.5), -1.5)) } }
-  flat <- function(v) { m <- lm(v ~ x, data.frame(v = v, x = grid), subset = grid %in% index_xs); (v - predict(m, data.frame(x = grid)))[match(co, grid)] }      # no line over 1915-1995
-  b <- flat(exp(-(grid - 1956)^2 / 72)); Hc <- 0 * base; mix <- c(hiv = .6, overdose = .5, lung_cancer = .2, circulatory = -.1)
-  if (sc0 == "shared") Hc[] <- .1 * b
-  if (sc0 == "lung") Hc[, "lung_cancer"] <- .5 * b
-  if (sc0 == "mixed") for (k in names(mix)) Hc[, k] <- mix[k] * b
-  if (sc0 == "sharp") { b <- flat(1 * (grid %in% 1946:1964)); for (k in names(mix)) Hc[, k] <- mix[k] * b }
-  if (sc0 == "ages") { for (k in c("hiv", "overdose", "other_external")) Hc[, k] <- .5 * b * (d$age < 50); Hc[, "lung_cancer"] <- .3 * b * (d$age >= 50) }
-  if (sc0 == "buildup") { g <- pmin((d$age - 20) / 40, 1); Hc[, "lung_cancer"] <- .5 * b * g; Hc[, "liver"] <- .4 * b * g; Hc[, "circulatory"] <- .15 * b * g }
-  list(d = d, co = co, grid = grid, y0 = y0, base = base, Hc = Hc, M = base * exp(Hc), drift = { dr <- vapply(fk, function(f) f$coef[f$block == "d"], 1); ifelse(cs == "hiv" | abs(dr) > .2, 0, dr) })
-}
-# true contributions by cause, in the terms of each method. lines over cohorts
-# are taken out by cause, as no method can see them; mixed_trend puts half of
-# each drift back into the truth of G
-truth_of <- function(p, trend = FALSE, xs = index_xs) {
-  con <- index_contrast(xs); L <- cbind(1, xs - 1955, (xs - 1955)^2); conq <- as.vector(con %*% (diag(length(xs)) - L %*% solve(crossprod(L), t(L)))); D <- cohort_sums(p$M, p$co, xs); C <- detrend_matrix(xs) %*% log(D / cohort_sums(p$base, p$co, xs)); w <- index_weights(p$M, p$co %in% 1946:1964)
-  if (trend) C <- C + .5 * (xs - 1955) %o% p$drift
-  u <- p$d$age >= 30 & p$d$age < 60; S <- colSums(apply(p$base[u, ] / p$d$pop[u], 2, function(m) tapply(m, p$d$age[u], mean)) * as.vector(tapply(p$d$pop[u], p$d$age[u], sum))); k <- kappa_of(D, C)
-  data.table(cause = cs, w = w, H = w * as.vector(con %*% C), G = as.vector(con %*% k), fixed_age = as.vector(con %*% kappa_of(rep(1, length(xs)) %o% S * exp(C), C)), improvement = as.vector(conq %*% k))
-}
 one_job <- function(ct, job) {
   part <- file.path(parts, paste0(ct, "_", job, ".rds")); if (file.exists(part)) return(readRDS(part))
   load_functions(); sx <- substr(job, 1, 1); scen <- substring(job, 3); set.seed(1946 + match(paste(ct, job), paste(jobs$country, jobs$sex))); p <- plant(ct, sx, scen); f0 <- fits[[paste(ct, sx, "all", sep = "|")]]; d <- p$d; id <- data.table(pop = paste(ct, sx, sep = "_"), scen = scen)
@@ -123,7 +96,7 @@ one_job <- function(ct, job) {
 }
 if (mode == "sim") {
   jobs <- if (nsim < 20) CJ(country = "usa", sex = paste0("m_", scens[c(3, 5)]), sorted = FALSE) else rbindlist(lapply(scens, function(z) pops6[, .(country, sex = paste(sex, z, sep = "_"))]))
-  t0 <- Sys.time(); out <- par_pops(jobs, one_job, nw = nw, export = c("cs", "icd10", "nsim", "jobs", "parts", "load_functions", "plant", "truth_of")); out <- lapply(setNames(nm = names(out[[1]])), function(n) rbindlist(lapply(out, `[[`, n)))
+  t0 <- Sys.time(); out <- par_pops(jobs, one_job, nw = nw, export = c("cs", "icd10", "nsim", "jobs", "parts", "load_functions")); out <- lapply(setNames(nm = names(out[[1]])), function(n) rbindlist(lapply(out, `[[`, n)))
   say("minutes:", round(as.numeric(difftime(Sys.time(), t0, units = "mins")), 1), "| data sets:", nrow(unique(out$total[, .(pop, scen, sim)])), "| not converged:", nrow(unique(out$total[conv == FALSE, .(pop, scen, sim)])), "| CoDA iterations, most:", out$total[, max(it)]); print(out$time[, .(jobs = .N, mean = round(mean(min), 2), max = round(max(min), 2))])
   saveRDS(out, raw); if (nsim < 20) { print(dcast(out$total, scen + sim ~ factor(method, unique(method)), value.var = "est", fun.aggregate = function(v) round(100 * v, 1))); print(out$truth[, lapply(.SD, function(v) round(100 * sum(v), 1)), by = scen, .SDcols = c("H", "G", "fixed_age", "improvement")]) }
 }

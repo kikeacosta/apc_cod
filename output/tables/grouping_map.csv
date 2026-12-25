@@ -1,0 +1,43 @@
+cause,label,mechanism,icd10,icd9,btl,residual,main
+lung_cancer,Lung cancer,Tobacco,C33-C34,162,B101,FALSE,Lung cancer
+copd,"COPD, asthma",Tobacco,J40-J47,490-496,B323-B325,FALSE,"COPD, asthma"
+upper_aerodig,"Mouth, throat & oesophageal cancer",Tobacco & alcohol,C00-C15 C32,140-150 161,B08 B090 B100,FALSE,"Mouth, throat & oesophageal cancer"
+liver,Liver cirrhosis,Alcohol,K70 K73-K74,571,B347,FALSE,Liver cirrhosis
+alcohol,Alcohol use disorders,Alcohol,F10,303,B215,FALSE,Other causes
+overdose,"Drug overdose, accidental",Drugs,X40-X44,E850-E858,B480,FALSE,Other causes
+drugs_mental,"Drug use, other mental disorders",Drugs,F04-F09 F11-F99,291-302 304-319,"B21 except B210, B215",TRUE,Other causes
+suicide,Suicide,"Suicide, violence & accidents",X60-X84 Y87.0,E950-E959,B54,FALSE,Other causes
+homicide,Homicide,"Suicide, violence & accidents",X85-Y09 Y35 Y87.1 Y89.0,E960-E978,B55 B569,FALSE,Other causes
+transport,Transport accidents,"Suicide, violence & accidents",V01-V99,E800-E848,B47,FALSE,Other causes
+other_external,Other external causes,"Suicide, violence & accidents",W00-X39 X45-X59 Y10-Y34 Y36-Y86 Y87.2 Y88 Y89.1 Y89.9 Y90-Y98,E860-E949 E980-E999,"B48-B53 B56 except B480, B569",TRUE,Other causes
+hiv,HIV/AIDS,HIV & viral hepatitis,B20-B24,279.5-279.6,B184 B185,FALSE,HIV/AIDS
+hepatitis,Viral hepatitis,HIV & viral hepatitis,B15-B19,070,B046,FALSE,Other causes
+ihd,Ischaemic heart disease,"Heart, stroke & diabetes",I20-I25,410-414,B27,FALSE,Ischaemic heart disease
+stroke,Stroke,"Heart, stroke & diabetes",I60-I69,430-438,B29,FALSE,Stroke
+circ_rest,Other circulatory,"Heart, stroke & diabetes",I00-I15 I26-I52 I70-I99,390-405 415-429 440-459,B25 B26 B28 B30,TRUE,Other causes
+diabetes,Diabetes,"Heart, stroke & diabetes",E10-E14,250,B181,FALSE,Other causes
+breast,Breast cancer,Breast & reproductive cancers,"C50, women",174,B113,FALSE,Breast cancer
+uterus,"Cancer of cervix, uterus",Breast & reproductive cancers,C53-C55,179 180 182,B120 B122,FALSE,Other cancers
+ovary,Ovarian cancer,Breast & reproductive cancers,C56-C57,183,B123,FALSE,Other cancers
+prostate,Prostate cancer,Breast & reproductive cancers,C61,185,B124,FALSE,Other cancers
+stomach,Stomach cancer,Other cancers,C16,151,B091,FALSE,Other cancers
+colorectal,Colorectal cancer,Other cancers,C18-C21,153-154,B093 B094,FALSE,Other cancers
+liver_biliary,"Cancer of liver, bile ducts, other digestive",Other cancers,C22-C24 C26 C48,155-156 158-159,"B095, rest of B09",FALSE,Other cancers
+pancreas,Pancreatic cancer,Other cancers,C25,157,B096,FALSE,Other cancers
+bladder_kidney,"Cancer of bladder, kidney",Other cancers,C51-C52 C60 C63-C68,184 187-189,"B126, rest of B12",FALSE,Other cancers
+melanoma,Melanoma,Other cancers,C43,172,B111,FALSE,Other cancers
+brain,Brain cancer,Other cancers,C71,191,B130,FALSE,Other cancers
+lymph_leuk,"Lymphoma, leukaemia",Other cancers,C81-C96,200-208,B14,FALSE,Other cancers
+unknown_site,"Cancer, site unknown or pleura",Other cancers,C30-C31 C37-C39 C45 C69-C70 C72-C80 C97,160 163-165 190 192-199,"rest of B10, B13",TRUE,Other cancers
+neopl_rest,Other named cancers,Other cancers,"C17 C40-C41 C44 C46-C47 C49 C50, men C58 C62",152 170-171 173 175 181 186,"B092 B110 B112 B121 B125, rest of B11",TRUE,Other cancers
+benign_uncertain,Benign or uncertain tumours,Other cancers,D00-D48,210-239,B15-B17,TRUE,Other cancers
+resp_rest,"Pneumonia, other respiratory",Other causes,J00-J39 J60-J99,460-487 500-519,B31 B32 except B323-B325,TRUE,Other causes
+infect_rest,Other infections,Other causes,A00-B09 B25-B99,001-069 071-139,B01-B07 except B046,TRUE,Other causes
+other_digestive,Other digestive,Other causes,K00-K67 K71-K72 K75-K93,520-570 572-579,B33 B34 except B347,TRUE,Other causes
+neurodegen,"Dementia, Parkinson, motor neurone",Other causes,F00-F03 G10-G14 G20-G26 G30-G32 G95,290 330-336,B210 B221 B222,FALSE,Other causes
+nervous_rest,Other nervous system,Other causes,G00-G09 G35-G37 G40-G94 G96-G99,320-326 337-359,"B22 except B221, B222",TRUE,Other causes
+endocrine_nutr,"Endocrine, nutritional",Other causes,E00-E07 E15-E90,240-246 251-278 279.0-279.4 279.8-279.9,"B18 B19 except B181, B184, B185",TRUE,Other causes
+genitourinary,Genitourinary,Other causes,N00-N99,580-629,B35-B37,TRUE,Other causes
+musc_skin,"Musculoskeletal, skin",Other causes,L00-M99,680-739,B42 B43,TRUE,Other causes
+ill_defined,Ill-defined,Other causes,R00-R99,780-799,B46,TRUE,Other causes
+other_rest,"Blood, eye, ear, maternal, congenital",Other causes,D50-D89 H00-H95 O00-Q99,280-289 360-389 630-676 740-779,B20 B23 B24 B38-B41 B44 B45,TRUE,Other causes
