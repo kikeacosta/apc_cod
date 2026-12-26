@@ -1,10 +1,10 @@
 # The H method: cohort effects split by cause of death
 
-Kike Acosta · 24 December 2026, updated 25 December 2026
+Kike Acosta · 24 December 2026, updated 26 December 2026
 
 **H measures how far the mortality of a group of birth cohorts lies above or below what their neighbours suggest, averaged over causes of death with the same weights for every cohort.** Because the weights are fixed, H splits exactly into causes. It also does not depend on whether each cause’s linear trend is called a period trend or a cohort trend, which no data can tell. A stricter version, **strict H**, goes beside it: it also leaves out the quadratic trend over cohorts, which can come from mortality changing faster at some ages than at others.
 
-For US men born in 1946–1964, H is +7.4 (95% interval 5.6 to 9.2). Averaged over the causes they died from, their mortality is about 7.7% above the line between the cohorts born before and after them. HIV/AIDS adds 3.0 of those points, and circulatory diseases take 2.9 away. Strict H is +8.5 (6.8 to 10.2).
+For US men born in 1946–1964, H is +7.4 (95% interval 5.6 to 9.2). Averaged over the causes they died from, their mortality is about 7.7% above the line between the cohorts born before and after them. HIV/AIDS adds 3.0 of those points, and circulatory diseases take 2.9 away. Strict H is +8.5 (6.8 to 10.2). The most cautious test, strict H with different speeds by age, still gives +6.8 (5.7 to 7.9); it uses 16 causes, where H is +7.1 and strict H +8.3.
 
 ## H in brief
 
@@ -188,6 +188,8 @@ Here bₖ is the same coefficient for the curve C(c) of cause k. So strict H als
 **Strict H is a check, not the true value.** A real bump also looks partly quadratic, so a planted effect of 6.8 comes out as 5.0. H may count a part that is false, and strict H may drop a part that is real. H stays the main measure, and strict H goes beside it.
 
 For US men the quadratic trend lowers H, so strict H is larger. For Spanish men it makes up about half of H. The leading causes stay the same: HIV/AIDS in US men (+1.5) and lung cancer in Spanish men (+3.8).
+
+**For US men, too, H is the number to report first.** The result of the most cautious test goes beside it: strict H with different speeds by age, described below, gives +6.8 (5.7 to 7.9). That test uses 16 causes, where H is +7.1 and strict H +8.3. Two warnings go with H for US men: it is no larger than the largest false penalty in our tests (+7.1 against +10.7), and its size depends on the method.
 
 ## What can be proved about H
 
@@ -416,7 +418,6 @@ Strict H is above zero in 11 of the 12 populations where every version of H is. 
 3. How should an age-varying effect be checked, given that H cannot show it?
 4. Is the ICD-10 step the right size? It could be tested against published comparability ratios.
 5. Where a reader needs a statement about all-cause mortality, is G with its range enough?
-6. How should H and strict H be reported together? Here H is the main number and strict H goes beside it. Where H is small, as for US men, the claim could rest on strict H instead.
 
 ## Notation, code and sources
 
