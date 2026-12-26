@@ -9,13 +9,17 @@
 #   split    contributions add up to H
 #   G        G(c) = -log sum_k s_k(c) exp(-C_k(c)), s_k the cohort's own shares
 #   bridge   from H to G: average in logs or of ratios, then weights by cohort
+#   strict   strict H = H + 441 b, b the coefficient of c^2 in H(c); same split; a
+#            quadratic added to every cause leaves it as it is; the example where
+#            mortality changes at different speeds by age gives H +11, strict H 0
+#   tests    numbers quoted from the tests of 35e-35h and 43b (16 causes, 5 causes)
 # reads the finer fits directly, so it runs without WHO_CAUSES (guard of 00)
-# run     Rscript code/42_H_method_figures.R fit usa     (after 33 with both lists, 35b)
+# run     Rscript code/42_H_method_figures.R fit usa     (after 33 with both lists, 35b, 35e-35h, 43b, 45)
 #         Rscript code/42_H_method_figures.R fit spain   (slow, once; can run side by side)
 #         Rscript code/42_H_method_figures.R             (figures and numbers, seconds)
 # output  output/fits/Hdoc_{usa,spain}.rds
-#         figures/Hdoc_{lexis,lines,weights,buildup,skyline,methods}.png
-#         output/tables/Hdoc_{causes,bridge}.csv; numbers of the text in the log
+#         figures/Hdoc_{lexis,lines,weights,buildup,skyline,methods,populations}.png
+#         output/tables/Hdoc_{causes,bridge,strict}.csv; numbers of the text in the log
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 rm(list = ls()); source("code/00_setup.R"); source("code/apc_functions.R"); source("code/decomp_functions.R"); source("code/refine_functions.R"); source("code/joint_functions.R"); source("code/index_functions.R")
 options(width = 200); stopifnot(!who_fine)
@@ -110,6 +114,39 @@ sky <- function(pp) {
     scale_fill_manual(values = c("TRUE" = "#f0a8a3", "FALSE" = "#a9c9f0"), guide = "none") + scale_x_continuous(breaks = seq(0, 100, 25), labels = function(v) paste0(v, "%"), limits = c(0, 100.5), expand = c(0, 0)) + scale_y_continuous(expand = expansion(mult = c(.04, .06))) + labs(x = if (pp == "Spanish men") "Share of the deaths of cohorts 1946\u20131964" else NULL, y = "Effect (log points \u00d7 100)", title = pp) + th + theme(panel.grid.major.x = element_blank())
 }
 save_png("skyline", sky("US men") / sky("Spanish men"), 9, 7.6)
+
+# ---- strict H: the same comparison without the quadratic trend over cohorts ---------------------------------
+z2 <- (xs - 1955)^2; cs2 <- index_strict(con, xs); b2 <- function(v) lm.fit(cbind(1, xs - 1955, z2), v)$coefficients[[3]]; stopifnot(abs(sum(con * xs^2) + 441) < 1e-8)                 # comparison of c^2
+sth <- fread("output/tables/refine_H_strict.csv")[list == 38 & version == "main"]; sf <- function(v, se) sprintf("%s (%s to %s)", r1(100 * v), r1(100 * (v - 1.96 * se)), r1(100 * (v + 1.96 * se)))
+for (o in list(us, es)) {
+  h <- as.vector(o$C %*% o$w); ref <- sth[country == o$ct & sex == "m"]; sk1 <- apply(o$C, 2, function(v) sum(con * v) + 441 * b2(v)); set.seed(1); qd <- outer(xs, rnorm(length(o$w), 0, .01)) + outer(z2, rnorm(length(o$w), 0, .001))
+  stopifnot(abs(sum(con * h) + 441 * b2(h) - ref$strict) < 1e-8, abs(sum(cs2 * h) - ref$strict) < 1e-8, abs(sum(o$w * sk1) - ref$strict) < 1e-8, max(abs(cs2 %*% (o$C + qd) - cs2 %*% o$C)) < 1e-10, max(abs(con %*% (o$C + qd) - con %*% o$C)) > .01)
+  say("strict H", o$ct, "men:", sf(ref$strict, ref$strict_se), "| H", sf(ref$H, ref$H_se), "| share", round(ref$strict / ref$H, 2), "| b x 100:", signif(100 * b2(h), 3))
+}
+# example: no cohort effect; mortality falls 2% a year at age 30, not at all at 70, on a line. exact algebra, then the cause model of H fitted to those deaths
+ex <- copy(us$d); ey <- ex$year - mean(unique(ex$year)); eta <- -.02 * (70 - ex$age) / 40 * ey; ec <- (us$co - 1955)^2; al <- lm.fit(cbind(model.matrix(~ factor(ex$age) + factor(ex$year)), us$co, ec), eta); g2 <- tail(al$coefficients, 1); stopifnot(max(abs(al$residuals)) < 1e-10, abs(g2 + .00025) < 1e-10)
+dy <- exp(-9 + .08 * (ex$age - 22) + eta) * ex$pop * 5; dsx <- index_design(ex, us$M[[1]]$spec$cohort_grid, NULL); rx <- reml_fit(dy, ex$pop, dsx); cx <- curv(index_fit(dy, ex, dsx, rx$sp, rx$b)); toy2 <- 100 * c(exact = -441 * g2[[1]], H = sum(con * cx), strict = sum(cs2 * cx)); say("different speeds by age, no cohort effect"); print(round(toy2, 3)); stopifnot(abs(toy2 - c(11.025, 11.025, 0)) < .05)
+nc <- fread("output/tables/methods_neutral_copy.csv"); pt2 <- fread("output/tables/age_speed_test.csv")[effect == "shared" & world == "own", .(H = mean(truth_H), strict = mean(truth_Hq))]; say("planted bump, the same in every cause: H", r1(pt2$H), "strict H", r1(pt2$strict))
+ms <- sth[sex == "m"]; fwrite(rbind(data.table(case = "different speeds by age, no cohort effect", H = toy2[["H"]], strict = toy2[["strict"]]), data.table(case = "planted bump, same in every cause", pt2), ms[country %in% c("usa", "spain"), .(case = paste(country, "men"), H = 100 * H, H_lo = 100 * (H - 1.96 * H_se), H_hi = 100 * (H + 1.96 * H_se), strict = 100 * strict, strict_lo = 100 * (strict - 1.96 * strict_se), strict_hi = 100 * (strict + 1.96 * strict_se))], fill = TRUE), "output/tables/Hdoc_strict.csv")
+
+# ---- 7. H and strict H in 24 populations, 38 causes (Colombia 16) ---------------------------------------------
+fine16 <- function(a, b) rbind(a, b[country == "colombia"], fill = TRUE); hm <- fine16(fread("output/tables/refine_H_main_fine.csv"), fread("output/tables/refine_H_main.csv")); st <- fine16(sth, fread("output/tables/refine_H_strict.csv")[list == 16 & version == "main"]); lc <- c(usa = "US", canada = "Canada", uk = "UK", france = "France", netherlands = "Netherlands", belgium = "Belgium", italy = "Italy", spain = "Spain", colombia = "Colombia", australia = "Australia", japan = "Japan", hungary = "Hungary")
+nm <- function(ct, sx) paste0(lc[ct], ifelse(sx == "m", " men", " women"), ifelse(ct == "colombia", " (16 causes)", "")); m0 <- hm[version == "main"][st, on = .(country, sex)]; stopifnot(nrow(m0) == 24, !anyNA(lc[m0$country]), abs(m0$est - m0$H) < 1e-6, abs(m0$se - m0$H_se) < 1e-6); lv7 <- m0[order(est), nm(country, sex)]
+pp <- rbind(m0[, .(row = nm(country, sex), est, se, m = "H", dy = 0)], m0[, .(row = nm(country, sex), est = strict, se = strict_se, m = "Strict H", dy = -.36)])[, y := match(row, lv7) + dy]; vl <- c(w_all = "Weights: all deaths", w_30_59 = "Weights: ages 30\u201359", near = "Nearer neighbours", no_step = "No ICD-10 step", old_knots = "Original knots"); vv <- hm[version != "main"][, `:=`(y = match(nm(country, sex), lv7), v = factor(vl[version], vl))]; stopifnot(!anyNA(vv$v), vv[, uniqueN(v)] == 5)
+p7 <- ggplot(pp, aes(100 * est, y)) + geom_vline(xintercept = 0, colour = "#999999", linewidth = .4) + geom_point(data = vv, aes(shape = v), size = 1.9, colour = "#8a8a8a", stroke = .6) + geom_linerange(aes(xmin = 100 * (est - 1.96 * se), xmax = 100 * (est + 1.96 * se), colour = m), linewidth = .8) + geom_point(aes(colour = m), size = 2.5) +
+  scale_colour_manual(values = c(H = blue, "Strict H" = "#eb6834"), name = NULL) + scale_shape_manual(values = c(4, 5, 0, 1, 2), name = "H, one choice changed") + scale_y_continuous(breaks = seq_along(lv7) - .15, labels = lv7, expand = expansion(add = c(.5, .4))) + guides(colour = guide_legend(order = 1), shape = guide_legend(order = 2)) +
+  labs(x = "Mortality of cohorts 1946\u20131964 relative to their neighbours (log points \u00d7 100), 95% intervals", y = NULL) + th + theme(axis.text.y = element_text(colour = ink, size = 10.5), panel.grid.major.y = element_blank(), legend.box = "vertical", legend.box.just = "left", legend.location = "plot", legend.margin = margin(0, 0, 0, 0), legend.spacing.y = unit(2, "pt"), legend.title = element_text(size = 10.5), legend.text = element_text(size = 10.5))
+save_png("populations", p7, 9.4, 8.2)
+clear <- hm[, .(lo = min(est / se)), by = .(country, sex)][lo > 1.96]; mc0 <- m0[clear, on = .(country, sex)]; say("every version of H above zero:", nrow(mc0), "| strict H above zero in", mc0[, sum(strict > 1.96 * strict_se)], "| not in:", mc0[strict <= 1.96 * strict_se, paste(nm(country, sex), sf(strict, strict_se))]); stopifnot(nrow(mc0) == 12, mc0[, sum(strict > 1.96 * strict_se)] == 11)
+
+# ---- numbers quoted from the tests that do not start from our model (35e-35h) and from 43b --------------------
+sc <- fread("output/tables/methods_neutral_scores.csv")[truth == "own"]; ce <- fread("output/tables/methods_neutral_cells.csv")[scen == "none" & world %in% c("leecarter", "inter", "improve", "shares")]; fl <- ce[, .(lo = r1(min(est)), hi = r1(max(est))), by = method]
+say("scores on real deaths with an added effect (spike) and on Lee-Carter"); print(dcast(sc[world %in% c("spike", "leecarter") & !is.na(overall)], method ~ world, value.var = "overall")[, .(method, spike = round(spike), leecarter = round(leecarter))]); say("mean estimate on deaths from four models without a cohort effect"); print(fl); say("the same for APC-I and the all-cause model on deaths from our own type of model"); print(fread("output/tables/methods_neutral_cells.csv")[world == "additive" & scen == "none" & method %in% c("allcause", "apci", "H"), .(method, r1(est))])
+ts <- fread("output/tables/age_speed_test.csv")[effect == "none" & world != "own" & model %in% c("current", "full"), .(H = mean(H), strict = mean(Hq), n = .N), by = .(world, model)]; say("same four models, runs of 35h: H, strict H, and strict H with own speeds by age (full)"); print(ts[, .(H = paste(r1(min(H)), r1(max(H))), strict = paste(r1(min(strict)), r1(max(strict))), n = n[1]), by = model])
+ar <- fread("output/tables/age_speed_real.csv"); aw <- dcast(ar[what == "Hq" & model != "trend"], country + sex ~ model, value.var = c("est", "se"))[ar[what == "H" & model == "current", .(country, sex, H = est)], on = .(country, sex)][, `:=`(lo = est_full - 1.96 * se_full, hi = est_full + 1.96 * se_full)][, holds := lo > 0 & est_current > 0 & est_full >= .5 * est_current]
+c16 <- fread("output/tables/refine_H_main.csv")[, .(z = min(est / se)), by = .(country, sex)][z > 1.96]; a11 <- aw[c16, on = .(country, sex)]; say("clear penalties with 16 causes:", nrow(a11), "| hold:", sum(a11$holds), "| strict H left:", round(100 * a11[, sum(est_full) / sum(est_current)]), "% | strict H of H:", round(100 * a11[, sum(est_current) / sum(H)]), "%"); stopifnot(nrow(a11) == 11, all(a11$holds))
+print(aw[paste(country, sex) %in% c("usa m", "usa f", "japan m", "italy f", "canada m", "canada f"), .(pop = nm(country, sex), H = r1(H), strict = r1(est_current), own_speeds = r1(est_full), lo = r1(lo), hi = r1(hi), holds)]); say("US men, false penalties of H without noise:", nc[country == "usa" & sex == "m" & group == "background", paste(r1(H), collapse = " ")], "| real", nc[country == "usa" & sex == "m" & group == "real", r1(H)])
+lf <- fread("output/tables/methods_neutral_fit.csv")[, .(a = sum(additive), l = sum(lee_carter)), by = .(country, sex)]; say("our model fits better than Lee-Carter in", lf[, sum(a < l)], "of", nrow(lf)); say("five artificial causes: scores with all trends in period, and as planted"); print(dcast(fread("output/tables/artificial_score.csv")[reading %in% c("period", "planted") & method %in% c("H", "G", "fixed_age", "joint")], method ~ reading, value.var = "overall")[, .(method, period = round(period), planted = round(planted))])
 
 # ---- from H to G -----------------------------------------------------------------------------------------
 bridge <- function(o) {
