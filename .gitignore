@@ -15,3 +15,6 @@ Thumbs.db
 # Models of code/46 (146 MB, over the GitHub limit): made again in 3 minutes by
 # Rscript code/46_general_H.R fit
 data_inter/H_models.rds
+
+# Records of the literature searches (abstracts are copyrighted)
+data_inter/lit_cache/
