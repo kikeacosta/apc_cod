@@ -60,7 +60,7 @@ bd <- g[, `:=`(row = factor(pn(country, sex), ord), ml = factor(ml[["G"]], ml))]
 p1 <- ggplot(d, aes(est, row)) + geom_linerange(data = bd, aes(y = row, xmin = low, xmax = high), inherit.aes = FALSE, linewidth = 2.6, colour = "#d3e3f8") + geom_vline(xintercept = 0, linewidth = .4, colour = ink2) +
   geom_point(data = ref, aes(x, row), shape = 124, size = 3, colour = "#8a8a8a") + geom_linerange(aes(xmin = est - 1.96 * se, xmax = est + 1.96 * se), linewidth = .7, colour = blue) + geom_point(size = 2, shape = 21, colour = "white", fill = blue, stroke = .4) +
   geom_text(data = nl, aes(1, row, label = "not estimable"), hjust = 0, size = 2.7, colour = ink2) + facet_wrap(~ml, nrow = 2) + scale_x_continuous(breaks = seq(-40, 40, 10)) + th + theme(panel.spacing.x = unit(12, "pt")) +
-  labs(x = xl, y = NULL, caption = "Blue: estimate and 95% interval. Grey tick: H. Pale band on G: its range as cause trends move between period and cohort. Not estimable: standard error above 10.\n* On another scale. Improvement rates cannot identify a quadratic cohort trend; it is also removed from H in that panel. APC-I defines a cohort effect as an age-by-period interaction.")
+  labs(x = xl, y = NULL, caption = "Blue: estimate and 95% interval. Grey tick: H. Pale band on G: its range as cause trends move between period and cohort. Not estimable: standard error above 10.\n* On another scale. The model of improvement rates we ran cannot identify a quadratic cohort trend; it is also removed from H in that panel. APC-I defines a cohort effect as an age-by-period interaction.")
 ggsave(png_of(""), p1, width = 13, height = 10.6, dpi = 170, bg = "white")
 
 # ---- causes by method ------------------------------------------------------------------

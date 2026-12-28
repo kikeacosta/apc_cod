@@ -171,7 +171,7 @@ Report contributions in points, with the negative ones shown.
 
 ## Strict H: the same comparison without the quadratic trend
 
-**Strict H takes any quadratic trend over cohorts out of H.** Such a trend may be a cohort effect, but it may also come from mortality changing at different speeds by age (step 2).
+**Strict H takes any quadratic trend over cohorts out of H.** Such a trend may be a cohort effect, but it may also come from mortality changing at different speeds by age (step 2). Redondo Lourés and Cairns (2021) also show cohort effects by cause without their linear and quadratic trends.
 
 **Why it is needed.** Suppose no cause has a cohort effect, but mortality falls 2% a year at age 30, not at all at age 70, and along a straight line in between. The change then contains the term 0.0005 × age × year, which equals −0.00025 c² plus terms of age and of year. The comparison of c² is −441, so H reports −0.00025 × (−441) = 0.110, or +11.0 points, that are not there. Strict H reports 0. If mortality fell faster at older ages instead, H would report an equally false deficit.
 
@@ -245,6 +245,8 @@ How to read these results:
 - **Strict H stays above zero in all 21,** with its own 95% interval, and keeps 86% of H overall. The all-cause model is also clearly above zero in all of them.
 - **Do not compare these values with those for 1946–1964.** They use nine cohorts instead of 19, closer neighbours and other causes. In Spanish men, lung cancer leads in the worked example and HIV/AIDS leads here.
 - **Closer neighbours reduce one known problem.** For groups of nine, the comparison of c² is −81 instead of −441. The example with mortality falling at different speeds by age would then give a false +2.0, not +11.0.
+- **The selected cohorts are not where the worsening began.** H compares cohorts with those on both sides, so a lasting turn for the worse shows as an advantage at the turning point. In the United States, all-cause mortality bends upwards at cohort 1946 for men and 1949 for women (Reynolds 2019). H is lowest close to there, at 1945 and 1948, and peaks later, at 1957 and 1961.
+- **Choosing cohorts from the data is not new.** Acosta et al. (2020) and Blanpain (2020) did so with other rules. Here one rule serves all populations, and its band allows for the search.
 - **The smallest penalties are the least certain.** The tests in the next sections use the fixed cohorts 1946–1964. For selected cohorts only false penalties were tested, as follows.
 
 ### Does the search find penalties that are not there?
@@ -365,7 +367,7 @@ So H finds an effect that is there, but it can also report one that is not. US m
 
 ### Attributes side by side
 
-**Given an additive age-period-cohort model for each cause, H is invariant to how linear trends are allocated between period and cohort, and it splits exactly into causes.** G is not invariant, and improvement-rate decompositions lose the quadratic part of the cohort effect.
+**Given an additive age-period-cohort model for each cause, H is invariant to how linear trends are allocated between period and cohort, and it splits exactly into causes.** G is not invariant. An exact split is not new: Villegas et al. (2023) proved one for the cohort effect of an all-cause model of improvement rates. What sets H apart is that it is built from the causes, not from a model of all deaths.
 
 ● yes · ◐ partly · ○ no · – does not apply
 
@@ -386,7 +388,7 @@ So H finds an effect that is there, but it can also report one that is not. US m
 Notes on the table:
 
 - **Cause mix, G family:** not misled if the trends of the causes are period trends.
-- **Improvement rates:** a cohort trend in improvement is not identified, so a quadratic part of the mortality effect is lost. Compare them with strict H.
+- **Improvement rates:** the row describes the model we ran, which has age, period and cohort terms (APCi). In it a cohort trend in improvement is not identified, so a quadratic part of the mortality effect is lost. Compare it with strict H. Another model of the same authors has no age term (PCi). It keeps the quadratic part, but we have not tested it.
 - **CoDA:** gives each cause relative to the average cause, not its contribution to a total.
 - **Cohort rates:** a gap between two chosen cohorts, which mixes cohort with period change.
 - **False penalty:** the average result on deaths from each of the four models without a cohort effect, where the true value is 0 (16 causes). Strict H was run on other data sets from the same models, where H gives +4.4 to +7.7. A small value is not enough on its own: on deaths from our type of model without a cohort effect, the all-cause model gives −3.8 and APC-I −2.3.
@@ -420,7 +422,7 @@ In the G rows the deaths fit equally well. For Spanish men the assumption matter
 
 ![Stacked bars of cause contributions under eight methods for US men, Spanish men and French women, with the total of each method as a dot](../figures/Hdoc_methods.png)
 
-**Figure 7. Cohorts 1946–1964 against their neighbours, eight methods.** Black dot: total. APC-I and the all-cause model have no split. \*Improvement rates are on another scale, because they lose the quadratic part of the cohort effect.
+**Figure 7. Cohorts 1946–1964 against their neighbours, eight methods.** Black dot: total. APC-I and the all-cause model have no split. \*Improvement rates are on another scale, because the model we ran loses the quadratic part of the cohort effect.
 
 - **Where the effect is large, every method finds it.** In the nine populations where H is above 10, all eight totals are positive. Their size still varies: +15.0 to +21.5 for Spanish men, leaving aside improvement rates.
 - **Where it is modest, the method decides.** US men go from +6.7 (H) to −4.8 (all-cause model). HIV/AIDS and overdose raise the total and circulatory diseases lower it in all the cause-based splits except improvement rates.
@@ -473,7 +475,7 @@ Strict H is above zero in 11 of the 12 populations where every version of H is. 
 
 ### Limits of the method
 
-- **Change at different speeds by age can look like a cohort effect.** H can then report a penalty, or a deficit, that is not there. Strict H removes the part that looks like a quadratic trend, and the test with different speeds by age checks the rest.
+- **Change at different speeds by age can look like a cohort effect.** H can then report a penalty, or a deficit, that is not there. Strict H removes the part that looks like a quadratic trend, and the test with different speeds by age checks the rest. Luo and Hodges (2020) make this objection to all additive models.
 - **One effect for all ages.** H assumes that a cohort’s excess is the same at 25 and at 70. The three groups are seen at different ages, so this assumption carries the comparison.
 - **Steady trends are invisible.** A penalty that grows evenly from cohort to cohort gives H = 0. This is the price of using only what the data can tell.
 - **A smooth arch counts as an excess.** H is positive whenever the cohorts studied lie above the line, even without a clear peak there. Look at the curve H(c) and at strict H, not only at the number.
@@ -514,10 +516,13 @@ Strict H is above zero in 11 of the 12 populations where every version of H is. 
 **Sources.** Descriptions of published methods follow the project’s method comparison (`docs/refinement_report.html`); check the papers before citing.
 
 - Acosta E, Gagnon A, Ouellette N, Bourbeau RR, Nepomuceno MR, van Raalte AA (2020). [The boomer penalty](https://doi.org/10.4054/mpidr-wp-2020-003). MPIDR WP-2020-003.
+- Blanpain N (2020). La mortalité stagne à l’âge adulte pour les générations nées entre 1941 et 1955. INSEE, working paper F2020-04.
 - Camarda CG, Eilers PHC, Gampe J (2016). [Sums of smooth exponentials to decompose complex series of counts](https://doi.org/10.1177/1471082X16641796). Statistical Modelling 16(4).
 - Carstensen B (2007). Age-period-cohort models for the Lexis diagram. Statistics in Medicine 26.
 - Graziani R, Nigri A (2026). [An age-period-cohort model in a Dirichlet framework](https://doi.org/10.1016/j.insmatheco.2025.103194). Insurance: Mathematics and Economics 126.
 - Holford TR (1983). The estimation of age, period and cohort effects for vital rates. Biometrics 39.
 - Lee RD, Carter LR (1992). Modeling and forecasting U.S. mortality. Journal of the American Statistical Association 87(419).
 - Luo L, Hodges JS (2020). [The age-period-cohort-interaction model](https://doi.org/10.1177/0049124119882451). Sociological Methods & Research 51(3).
+- Redondo Lourés C, Cairns AJG (2021). [Cause of death specific cohort effects in U.S. mortality](https://doi.org/10.1016/j.insmatheco.2021.03.026). Insurance: Mathematics and Economics.
+- Reynolds N (2019). The broad decline in health and human capital of Americans born after 1947. Working paper. Published in 2025 in [AER: Insights](https://doi.org/10.1257/aeri.20230588); its numbers may differ.
 - Villegas AM, Bajekal M, Haberman S (2023). [On the decomposition of mortality models into causes of death](https://www.researchgate.net/publication/367238452_On_the_decomposition_of_mortality_models_into_causes_of_death). Society of Actuaries.
