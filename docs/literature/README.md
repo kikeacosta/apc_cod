@@ -43,10 +43,10 @@ Neither turned up in the databases used here:
 
 ## Reading so far (28 December 2026)
 
-- **Main text read:** 15 of the 31 papers, and Cairns (2023). Figures and supplements were not seen. For Reynolds (2025) we read the 2019 job market version.
+- **Main text read:** 20 of the 31 papers, and Cairns (2023). Figures and supplements were not seen. For Reynolds (2025) we read the 2019 job market version.
 - **Read in an earlier session:** Graziani and Nigri (2026), and Villegas et al. (2023, symposium paper).
 - **Abstract only:** Muszyńska et al. (2026).
-- **Not read, no copy yet:** 14. Several are free, but the publishers block automatic downloads, so they have to be opened by hand.
+- **Not read, no copy yet:** 9. Several are free, but the publishers block automatic downloads, so they have to be opened by hand.
 
 ## Google Scholar searches to run by hand
 

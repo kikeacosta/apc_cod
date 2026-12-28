@@ -248,6 +248,10 @@ How to read these results:
 - **The smallest penalties are the least certain.** The tests in the next sections use the fixed cohorts 1946–1964. For selected cohorts only false penalties were tested, as follows.
 - **The selected cohorts are not where the worsening began.** H compares cohorts with those on both sides, so a lasting turn for the worse shows as an advantage at the turning point. In the United States, all-cause mortality bends upwards at cohort 1946 for men and 1949 for women (Reynolds 2019). H is lowest close to there, at 1945 and 1948, and peaks later, at 1957 and 1961.
 - **Choosing cohorts from the data is not new.** Acosta et al. (2020) and Blanpain (2020) did so with other rules. Here one rule serves all populations, and its band allows for the search.
+- **Overdose in the United States is an open question.** It leads in US men and comes second in US women, but studies disagree on whether this is a cohort effect. Masters et al. (2018) find that drug deaths follow the period, with little cohort effect; they cover only Whites aged 25–54. Zang et al. (2019) do find a cohort part, noticeable in men but minor in women.
+- **Lung cancer in US women may depend on age.** It is their first cause here, but Zang et al. find no rise for cancer as one group. One reason may be that their data stop at age 54, while ours reach 79.
+- **HIV/AIDS in Spain has outside support.** New AIDS cases among people who inject drugs peak in men born in 1962 and women born in 1961–1964, in data that end before combination therapy (Castilla et al. 1997). AIDS deaths peak in cohorts of the early 1960s (Valdes 2013). That study suspects, without direct evidence, that some AIDS deaths were recorded under other causes. If so, part of our overdose or ill-defined deaths in Spain may belong to HIV/AIDS.
+- **HIV/AIDS in Italy still has to be checked.** Castilla et al. cite an Italian study of AIDS cases that found no clear cohort effect (Verdecchia et al. 1994). We have not read it yet.
 
 ### Does the search find penalties that are not there?
 
@@ -261,7 +265,7 @@ We simulated deaths without any cohort effect in the 24 populations and ran the 
 
 ## What can be proved about H
 
-**1. H is identified, given the model.** Replace every C(c) by C(c) + α + λc, with a different α and λ for each cause. Each Δ is unchanged (step 2), so H and every contribution are unchanged too. Two conditions apply. The additive model of step 1 must hold: if mortality changes at different speeds by age, part of that change enters C(c) as a quadratic trend, and H counts it. And the weights, cohorts and cause list are our choices, not facts in the data. Strict H stays the same under more changes: each cause may also gain a quadratic trend, C(c) + α + λc + γc².
+**1. H is identified, given the model.** Replace every C(c) by C(c) + α + λc, with a different α and λ for each cause. Each Δ is unchanged (step 2), so H and every contribution are unchanged too. Two conditions apply. The additive model of step 1 must hold: if mortality changes at different speeds by age, part of that change enters C(c) as a quadratic trend, and H counts it. And the weights, cohorts and cause list are our choices, not facts in the data. Strict H stays the same under more changes: each cause may also gain a quadratic trend, C(c) + α + λc + γc². That only the linear parts are not identified is well established (review by Fosse and Winship 2019).
 
 **2. The split is exact.** H is a sum over causes by definition, so there is no residual or interaction term. The same holds for strict H.
 
@@ -519,10 +523,16 @@ Strict H is above zero in 11 of the 12 populations where every version of H is. 
 - Blanpain N (2020). La mortalité stagne à l’âge adulte pour les générations nées entre 1941 et 1955. INSEE, working paper F2020-04.
 - Camarda CG, Eilers PHC, Gampe J (2016). [Sums of smooth exponentials to decompose complex series of counts](https://doi.org/10.1177/1471082X16641796). Statistical Modelling 16(4).
 - Carstensen B (2007). Age-period-cohort models for the Lexis diagram. Statistics in Medicine 26.
+- Castilla J, Pollán M, López-Abente G (1997). [The AIDS epidemic among Spanish drug users](https://doi.org/10.2105/ajph.87.5.770). American Journal of Public Health 87(5).
+- Fosse E, Winship C (2019). [Analyzing age-period-cohort data: a review and critique](https://doi.org/10.1146/annurev-soc-073018-022616). Annual Review of Sociology 45.
 - Graziani R, Nigri A (2026). [An age-period-cohort model in a Dirichlet framework](https://doi.org/10.1016/j.insmatheco.2025.103194). Insurance: Mathematics and Economics 126.
 - Holford TR (1983). The estimation of age, period and cohort effects for vital rates. Biometrics 39.
 - Lee RD, Carter LR (1992). Modeling and forecasting U.S. mortality. Journal of the American Statistical Association 87(419).
 - Luo L, Hodges JS (2020). [The age-period-cohort-interaction model](https://doi.org/10.1177/0049124119882451). Sociological Methods & Research 51(3).
+- Masters RK, Tilstra AM, Simon DH (2018). [Explaining recent mortality trends among younger and middle-aged White Americans](https://doi.org/10.1093/ije/dyx127). International Journal of Epidemiology 47(1).
 - Redondo Lourés C, Cairns AJG (2021). [Cause of death specific cohort effects in U.S. mortality](https://doi.org/10.1016/j.insmatheco.2021.03.026). Insurance: Mathematics and Economics.
 - Reynolds N (2019). The broad decline in health and human capital of Americans born after 1947. Working paper. Published in 2025 in [AER: Insights](https://doi.org/10.1257/aeri.20230588); its numbers may differ.
+- Valdes B (2013). [Demographic analysis of AIDS mortality in Spain](https://doi.org/10.3917/popu.1303.0539). Population (English edition) 68(3).
+- Verdecchia A, Mariotto A, Capocaccia R, Mariotti S (1994). An age and period reconstruction of the HIV epidemic in Italy. International Journal of Epidemiology 23. Not read, cited from Castilla et al.
 - Villegas AM, Bajekal M, Haberman S (2023). [On the decomposition of mortality models into causes of death](https://www.researchgate.net/publication/367238452_On_the_decomposition_of_mortality_models_into_causes_of_death). Society of Actuaries.
+- Zang E, Zheng H, Yang YC, Land KC (2019). [Recent trends in US mortality in early and middle adulthood](https://doi.org/10.1093/ije/dyy255). International Journal of Epidemiology 48(3).
