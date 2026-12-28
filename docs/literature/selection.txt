@@ -1,0 +1,134 @@
+topic|priority|title_start|why
+A1|1|Key Drivers of Long-Term Rates of Mortality Improvements|Companion of the closest rival; its abstract mentions mortality rates, not only improvement rates
+A1|1|Cause of death specific cohort effects in U.S. mortality|Cohort effects cause by cause, US; basis of the common cohort effect model
+A1|1|An age–period–cohort model in a Dirichlet framework|Cohort effects on cause shares
+A1|1|The boomer penalty: excess mortality|Direct split of cohort rates by cause; starting point of the project
+A1|1|A Cause-of-Death Decomposition of Young Adult|Causes constrained to add up to the total
+A1|2|A Dirichlet-Multinomial-Poisson framework|Total and causes in one model; age and year only in the abstract
+A1|2|The analysis of heterogeneous time trends in multivariate|Joint APC models for several outcomes
+A1|2|Sums of smooth exponentials|Method behind the joint model
+A1|2|Reflection on modern methods: cause of death decomposition of cohort|Cause split of cohort survival
+A1|2|Gender differences in the cross-sectional and cohort age dependence of cause|Early work on causes by cohort, US
+A1|3|Predicting Mortality from Period, Cohort or Cause|Period, cohort and cause trends in four European countries
+A1|3|Improving Overall Mortality Forecasts by Analysing Cause|Same line of work, forecasting
+A1|3|Modelling mortality by cause of death and socio|Later work of the Villegas group
+A2|1|Analyzing Age-Period-Cohort Data: A Review|Current statement of the identification problem
+A2|1|The Age-Period-Cohort-Interaction Model|Main critique of additive models like ours
+A2|1|Age period cohort analysis: a review of what we should|What reviewers will expect us to respect
+A2|2|The Estimation of Age, Period and Cohort Effects for Vital|What is identified; source of our definition
+A2|1|Methods for disentangling period and cohort changes in mortality risk|Compares graphical and model approaches on mortality
+A2|2|Age–period–cohort models for the Lexis diagram|Model form we use
+A2|2|Bounding Analyses of Age-Period-Cohort|Alternative to leaving trends out
+A2|2|Dissecting the Lexis Table|Identified summaries of cohort change
+A2|2|Identification of the age-period-cohort model|Formal treatment through second differences
+A2|2|Identifiability in age/period/cohort mortality|Identification in mortality models
+A2|2|APC curvature plots|Our earlier use of curvatures
+A2|2|Estimable Functions of Age, Period|Early case for estimable functions
+A2|3|Models for temporal variation in cancer rates. II|Classic on drift
+A2|3|Variation in Vital Rates by Age, Period|Classic in demography
+A2|3|Testing Persistence of Cohort Effects|Do cohort effects last over life? Bears on our constant effect
+A2|3|What is a cohort effect?|Definitions of a cohort effect
+A3|2|Are mortality projections always more pessimistic|Why causes and total disagree
+A3|2|A decomposition method based on a model|Exact decomposition in demography
+A3|2|Coherent forecasting of multiple-decrement|Origin of the compositional approach
+A3|2|Forecasting Causes of Death by Using Compositional|Compositional approach by cause
+A3|2|A forecast reconciliation approach to cause|Alternative way to make causes add up
+A3|3|A compositional approach to modeling cause-specific mortality with zero|Zero counts, a problem for our small causes
+A3|3|Forecasting Mortality Trends Allowing for Cause|Dependence between causes
+A3|3|Smoothing, Decomposing and Forecasting|Update of the Camarda approach
+A4|2|Comparability of cause of death between ICD-9 and ICD-10|US ratios, to check our ICD-10 step
+A4|2|Comparability between ICD-9 and ICD-10 for the leading causes of death in Spain|Spanish ratios
+A4|2|The effect of ICD-10 on continuity|French ratios
+A4|2|«Bridge Coding» ICD-9|Bridge coding, Italy
+A4|2|The implementation of an automated coding system|Coding change, Netherlands
+A4|2|The Joinpoint-Jump and Joinpoint-Comparability|Model for jumps at coding changes
+A4|3|Mortality trends by cause of death in England and Wales 1980|Automated coding, England and Wales
+A4|3|Comparing ICD-9 and ICD-10: The impact on intentional|Injuries, Italy and Norway
+B1|1|Insights into US life expectancy stagnation|1950s cohorts as a turning point, by cause group
+B1|1|Reexamining the Dominance of Birth Cohort|Argues against cohort effects as the dominant force
+B1|1|Cohort patterns in mortality trends among the elderly|Seven European countries, by cause
+B1|1|Why life expectancy improvements slowed|Detrended APC on nine European populations
+B1|2|Cohort mortality forecasts indicate signs|Slower gains for cohorts born after 1939, 23 countries
+B1|2|The Cohort Effect: Insights|Golden cohort; the advantaged side of our method
+B1|2|The ‘Golden Generations’|Golden cohort in context
+B1|2|Age-specific mortality trends in France and Italy|Cohort effects in two of our countries
+B1|2|Faltering mortality improvements at young-middle|High-income English-speaking countries
+B1|2|Progress Stalled?|Review of the recent slowdown
+B1|2|Trends in life expectancy and age-specific mortality in England|Compared with 22 high-income countries
+B1|3|The slowdown in mortality improvement rates 2011|Multi-country slowdown
+B1|3|Recent trends in life expectancy across high income|International setting
+B1|3|Trend breaks in life expectancy in the United|Dates the US slowdown to the 1950s
+B1|3|The Dangers of Drawing Cohort Profiles|Reading cohorts from period data
+B2|1|The Broad Decline in Health and Human Capital|US cohorts born after 1947 worse on many outcomes
+B2|1|La mortalité stagne|French cohorts 1941-1955, by cause
+B2|1|Recent trends in US mortality in early and middle|Cohort patterns by cause, US
+B2|2|Increased Mortality of White Americans|Earlier paper on cohorts born after the war
+B2|2|Are Recent Cohorts Getting Worse?|Physiology and behaviour across US cohorts
+B2|2|Cohort Differences in Physical Health|Post-war cohorts in the US and Europe
+B2|2|Baby Boomers in Germany|Causes of death; cohorts 1955-1969
+B2|3|Understanding the health decline of Americans|Explanations for the US decline
+B2|3|Differentials in key health risk factors between five post-war|Risk factors of post-war cohorts, England
+B3|1|Demographic Analysis of AIDS|Spain; AIDS by age and period
+B3|2|Structural breaks in Italian|Italy; argues for period, not cohort, change
+B3|2|Stagnation in Mortality Decline Among Elders|Netherlands
+B3|2|Life expectancy and age–period–cohort effects: analysis|Spain; all-cause APC
+B3|2|Age, Period, Cohort and Early Mortality|Italy; adult mortality by cohort
+B3|2|Trends in U.S. adult chronic disease mortality|US; APC by chronic cause
+B3|3|Deviating Trends in Dutch|Netherlands, by cause
+B3|3|Period‐Based Mortality Change|Counterweight: period turning points
+B4a|1|Smoking and inequalities in mortality in 11|Smoking by cohort in Europe
+B4a|1|Lung cancer mortality trends in 36 European|Cohort patterns by sex and region
+B4a|1|Use of an age-period-cohort model to reveal|How smoking shapes cohort mortality
+B4a|2|Progression of the smoking epidemic in high|High-income regions, by cohort and sex
+B4a|2|A new method for estimating smoking|Would let us split H into smoking and the rest
+B4a|2|Lung cancer mortality trends among women across Spain|Spain, women
+B4a|2|Why did Danish women|A stagnation traced to the smoking of some cohorts
+B4a|2|Evolution of birth-cohort patterns in lifestyle|Eight countries, lifestyle cancers
+B4a|3|Trends in smoking-attributable mortality in Spain|Spain, recent
+B4a|3|Smoking epidemic in Europe in the 21st|Europe, outlook
+B4b|1|The role of birth cohorts in long|Cirrhosis cohorts in eight European countries
+B4b|2|Trends of liver cirrhosis mortality in Europe|Earlier European APC
+B4b|2|Effect of Age, Birth Cohort and Period of Death on Italian|Italy
+B4b|3|Changes in mortality due to major alcohol|France, Germany and Nordic countries
+B4b|3|Age, period and cohort effects in alcohol|US, long series
+B4c|1|Explaining recent mortality trends among younger|Period rather than cohort reading of US deaths
+B4c|2|Increasing US mortality due to accidental poisoning|Baby boomers and overdose
+B4c|1|Age and generational patterns of overdose|Overdose by generation, US
+B4c|2|Trends in “Deaths of Despair”|Cause-specific APC, US
+B4c|2|Temporal and geographical variation in deaths of despair|Europe, 23 countries
+B4c|2|Rising morbidity and mortality in midlife|Origin of the despair argument
+B4c|2|Deaths from ‘diseases of despair’ in Britain|Britain, by birth cohort
+B4c|3|Drug-related deaths in Scotland|A vulnerable cohort in one country
+B4d|1|The AIDS epidemic among Spanish drug|Spain; cohorts of the 1950s and 1960s
+B4d|1|An age-period-cohort analysis of 50|AIDS in drug users across Europe
+B4d|2|Mortality related to HCV and other chronic|Italy, APC
+B4d|2|Liver cancer: A leading cause|US cohorts 1945-1965
+B4d|3|Insight into the Infection Dynamics|AIDS deaths by cohort, New York
+B4e|1|US life expectancy stalls due to cardiovascular|Circulatory diseases against drugs
+B4e|2|High coronary heart disease rates among Dutch|Dutch baby-boom women
+B4e|2|Is the long-term decline in cardio|High-income countries
+B4e|2|Cardiovascular Mortality Gap|US against other countries
+B4e|3|Age, Period, and Cohort Effects on Mortality From Ischemic|Southern Spain
+B4e|3|Differential trends in myocardial|France, APC
+B4f|2|Cohort Variations in Suicide Rates among Families|Cohort traits and suicide across nations
+B4f|2|A changing epidemiology of suicide?|US baby boomers
+B4f|3|Age-Period-Cohort Analysis of Suicide Mortality Rates in Spain|Spain
+B4f|3|The evolution of suicide mortality in Europe|Europe, recent
+B5a|1|The Easterlin Effect|Review of the cohort-size argument
+B5a|1|Cohort size and age-specific suicide|The effect depends on age, sex and country
+B5a|2|Cohort Size and Suicide Mortality in Canada|Tests two theories on Canadian cohorts
+B5a|3|Socioeconomic ramifications of changing cohort|Early US test
+B5b|2|Effects of Early-Life Conditions on Adult|Classic review
+B5b|2|Inflammatory Exposure|Early infections and later mortality
+B5b|2|Prenatal Famine Exposure and Adult Mortality|Dutch famine, by cause
+B5b|2|The relative importance of shocks|Early against later shocks in cohorts
+B5b|3|No Increased Mortality in Later Life|Evidence against famine effects
+B5b|3|Unaccompanied Evacuation|War childhood, Finland
+B5c|1|Stages of the cigarette epidemic|How smoking spreads across cohorts and sexes
+B5c|1|Diffusion, cohort change, and social|Smoking diffusion as a cohort process
+B5c|2|The Cohort as a Concept|Cohorts as agents of social change
+B5c|2|Educational inequalities in smoking over the life cycle|France, by cohort and sex
+B5c|3|Gender equality and smoking|Spain, women's later uptake
+B6|1|The Baby Boom and Its Causes|Timing and size of the boom by country
+B6|2|Revisiting mid-twentieth-century fertility|Global view
+B6|3|Understanding the Baby Boom Generation|What the term means outside the US
