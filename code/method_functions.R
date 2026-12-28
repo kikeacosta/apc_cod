@@ -50,6 +50,22 @@ all_methods <- function(Y, s, start = NULL, coda_tol = 1e-6) {
   part <- do.call(cbind, part)[, split_methods]
   list(part = part, total = c(colSums(part), allcause = sum(con * curv(fa, s$xs)), apci = sum(s$la * log(pmax(ya, .5) / d$pop))), share = cbind(coda = w * e, coda_clr = w * clr), w = w, conv = conv, it = it, b = sapply(M, `[[`, "coef"), ba = fa$coef, B = B)
 }
+# ---- weights of H in the saved simulations (35d, 35f) ------------------------------------------
+# 35c and 35e saved contributions, weight x effect, under the weights of cohorts 1946-1964.
+# adds w_H, the weights of H, to the tables of truths and causes. with symmetric weights
+# (h_sym, 00_setup.R) w_H comes from 47 (expected deaths of each situation), and the
+# contributions of H, CoDA and the truth of H are taken again: effect = contribution / old
+# weight. no other method uses the weights of H, so the rest stays as saved
+sim_weights <- function(o, file = "output/tables/symmetric_weights.csv") {
+  o <- lapply(o[c("truth", "total", "causes")], copy); own <- !"world" %in% names(o$truth); if (own) o <- lapply(o, function(z) z[, world := "additive"])
+  if (!h_sym) { o$truth[, w_H := w]; o$causes[, w_H := w] } else {
+    W <- fread(file)[, .(world, pop, scen, cause, w_H = w_new)]; by <- c("world", "pop", "scen"); u <- function(v, w) ifelse(w > 0, v / w, 0)
+    o$truth <- W[o$truth, on = c(by, "cause")][, H := w_H * u(H, w)]; o$causes <- W[o$causes, on = c(by, "cause")]; stopifnot(!anyNA(o$truth$w_H), !anyNA(o$causes$w_H))
+    o$causes[method == "H", part := w_H * u(part, w)]; o$causes[method %in% share_methods, part := { e <- u(part, w); w_H * (e - sum(w_H * e)) }, by = c(by, "sim", "method")]
+    o$total[o$causes[method == "H", .(est = sum(part)), by = c(by, "sim", "method")], on = c(by, "sim", "method"), est := i.est]
+  }
+  if (own) o <- lapply(o, function(z) z[, world := NULL]); o
+}
 # ---- simulated deaths (35c, 35e); need fits, cs, icd10 -------------------------------------
 # planted log effect by cell and cause; situations in the header of 35c
 planted_effect <- function(d, grid, sc0) {

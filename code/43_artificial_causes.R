@@ -44,7 +44,11 @@
 #         Rscript code/43_artificial_causes.R sim [workers] [worlds] [folder]
 #         finished worlds are kept in folder and not run again: more worlds can be
 #         added later. fewer than 50 worlds: a trial, not saved
+#         Rscript code/43_artificial_causes.R weights     (a minute, no fits)
+#         symmetric weights of H for the saved worlds: the deaths are drawn again from
+#         the same seeds; the weights of 1946-1964 must come out as they were saved
 # output  data_inter/artificial_sim.rds   (scored and drawn by 43b)
+#         output/tables/artificial_weights.csv   (from weights; read by 43b)
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 rm(list = ls()); options(width = 200)
 load_all <- function() {
@@ -54,7 +58,7 @@ load_all <- function() {
   step_cols <<- function(age, year, y0) matrix(0, length(age), 0)
 }
 load_all()
-args <- commandArgs(TRUE); mode <- args[1]; stopifnot(mode %in% c("check", "sim"))
+args <- commandArgs(TRUE); mode <- args[1]; stopifnot(mode %in% c("check", "sim", "weights"))
 K <- 5L; ages <- seq(22, 77, 5); years <- 1979:2019; cohorts <- 1902:1997; steps <- c("linear", "ageper", "full"); sizes <- c(large = 50e6, small = 5e6)
 
 # ---- one world: parameters and curves of the five causes ---------------------------
@@ -114,8 +118,9 @@ setup_of <- function(Y, d) {
 fits_of <- function(m, s) list(separate = list(B = m$b, blk = s$ds$blk), joint = list(B = m$B$joint, blk = rep(names(s$z$joint$X), vapply(s$z$joint$X, ncol, 1))),
   joint_ap = list(B = m$B$joint_ap, blk = rep(names(s$z$joint_ap$X), vapply(s$z$joint_ap$X, ncol, 1))), age_cohort = list(B = m$B$age_cohort, blk = rep(names(s$z$age_cohort$X), vapply(s$z$age_cohort$X, ncol, 1))))
 
+noise_of <- function(w, size, d) { set.seed(420000 + 10 * w + (size == "small")); draw_errors(noise_W(size), d$year, d$age, 1)[, , 1] }
 one_world <- function(w, size) {
-  wd <- draw_world(w); d <- cells(sizes[[size]]); set.seed(420000 + 10 * w + (size == "small")); E <- draw_errors(noise_W(size), d$year, d$age, 1)[, , 1]; id <- data.table(world = w, size = size); out <- list(); t0 <- Sys.time()
+  wd <- draw_world(w); d <- cells(sizes[[size]]); E <- noise_of(w, size, d); id <- data.table(world = w, size = size); out <- list(); t0 <- Sys.time()
   for (st in steps) {                                        # the same noise in the three steps
     m <- deaths_of(wd, d, st); Y <- pmax(round(m$M + sqrt(m$M) * E), 0); s <- setup_of(Y, d); r <- all_methods(Y, s, coda_tol = 2e-5); pt <- cbind(r$part, r$share); tc <- true_curves(wd, st); ii <- cbind(id, step = st)
     out$truth[[st]] <- cbind(ii, rbind(cbind(reading = "planted", truth_of(wd, m, d, st, TRUE)), cbind(reading = "period", truth_of(wd, m, d, st, FALSE))))
@@ -132,7 +137,14 @@ one_world <- function(w, size) {
   out <- lapply(out, rbindlist); out$time <- cbind(id, sec = as.numeric(difftime(Sys.time(), t0, units = "secs"))); out
 }
 
-if (mode == "check") {
+if (mode == "weights") {
+  h_sym <- TRUE; o <- readRDS("data_inter/artificial_sim.rds"); jobs <- unique(o$truth[, .(world, size)]); id <- c("world", "size", "step", "cause")
+  # true: from the expected deaths; est: from the simulated deaths, as each method saw them
+  z <- rbindlist(Map(function(w, size) { wd <- draw_world(w); d <- cells(sizes[[size]]); E <- noise_of(w, size, d); rbindlist(lapply(steps, function(st) {
+    m <- deaths_of(wd, d, st); Y <- pmax(round(m$M + sqrt(m$M) * E), 0); data.table(world = w, size = size, step = st, cause = 1:K, old_true = index_weights(m$M, m$co %in% 1946:1964), old_est = index_weights(Y, m$co %in% 1946:1964), true = h_weights(m$M, m$co), est = h_weights(Y, m$co)) })) }, jobs$world, jobs$size))
+  a <- z[unique(o$truth[, c(id, "w"), with = FALSE]), on = id]; b <- z[unique(o$causes[, c(id, "w"), with = FALSE]), on = id]; say("data sets:", nrow(z) / K, "| largest difference with the saved weights of 1946-1964: true", signif(a[, max(abs(old_true - w))], 2), "estimated", signif(b[, max(abs(old_est - w))], 2))
+  stopifnot(!anyNA(a), !anyNA(b), nrow(a) == nrow(z), nrow(b) == nrow(z), a[, max(abs(old_true - w))] < 1e-9, b[, max(abs(old_est - w))] < 1e-9); fwrite(z, "output/tables/artificial_weights.csv"); say("saved")
+} else if (mode == "check") {
   wd <- draw_world(0); d <- cells(sizes[["large"]]); m <- deaths_of(wd, d, "full")
   say("deaths a year:", round(sum(m$M) / length(years)), "| shares:", paste(round(100 * colSums(m$M) / sum(m$M)), collapse = " "))
   # 1 the deaths do not tell the two readings apart

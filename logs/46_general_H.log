@@ -1,0 +1,102 @@
+05:08:10 largest difference from 45 with the old weights, log points x 100: 5e-14 
+05:08:10 properties hold in all the populations 
+05:08:25 post-war cohorts, log points x 100 
+        country    sex                    H              strict target neighbours                pace
+         <char> <char>               <char>              <char>  <num>      <num>              <char>
+ 1:     hungary      m  36.3 (33.2 to 39.5) 21.0 (18.2 to 23.9)   40.2       32.5  14.0 (9.8 to 18.1)
+ 2:     hungary      f  30.7 (27.1 to 34.2) 14.9 (12.6 to 17.2)   34.9       26.5 17.1 (13.0 to 21.2)
+ 3:       spain      m  22.5 (20.0 to 25.0)  10.2 (8.1 to 12.3)   25.2       19.7 21.3 (18.1 to 24.4)
+ 4: netherlands      f  15.0 (12.9 to 17.2)    6.7 (5.2 to 8.1)   17.0       13.0    4.7 (2.2 to 7.2)
+ 5:     belgium      f  12.7 (10.4 to 14.9)    6.9 (5.6 to 8.1)   14.6       10.7    4.1 (1.8 to 6.3)
+ 6:     belgium      m  12.5 (10.0 to 15.0)    7.6 (6.1 to 9.1)   14.5       10.4    3.5 (0.8 to 6.2)
+ 7:      france      m   11.6 (9.9 to 13.3)   9.3 (7.7 to 10.9)   13.5        9.7    6.5 (4.4 to 8.7)
+ 8:       spain      f   11.0 (9.1 to 12.8)    4.2 (2.9 to 5.4)   12.9        9.0 20.4 (18.4 to 22.5)
+ 9:      france      f   10.4 (8.7 to 12.2)    7.3 (5.9 to 8.7)   12.1        8.8  10.1 (8.1 to 12.0)
+10:         usa      m     7.7 (5.9 to 9.5)   8.5 (6.8 to 10.3)    8.5        6.9    3.0 (0.6 to 5.4)
+11:       italy      f     7.0 (4.4 to 9.7)    1.8 (0.3 to 3.3)    8.1        6.0   7.5 (4.7 to 10.2)
+12:       japan      m     4.7 (2.0 to 7.5)   2.1 (-0.7 to 4.9)    6.1        3.3  -2.0 (-5.7 to 1.6)
+13: netherlands      m     4.5 (2.6 to 6.4)    1.9 (0.9 to 2.9)    4.7        4.3    2.6 (0.6 to 4.5)
+14:       japan      f     3.7 (1.6 to 5.7)    2.0 (0.3 to 3.8)    5.8        1.5    2.8 (0.2 to 5.3)
+15:       italy      m     3.1 (0.9 to 5.4)  -0.7 (-2.2 to 0.8)    5.0        1.3  11.9 (9.4 to 14.3)
+16:      canada      f     2.0 (0.2 to 3.8)    3.3 (2.0 to 4.5)    3.7        0.4   0.3 (-1.7 to 2.2)
+17:      canada      m    1.2 (-0.5 to 2.9)    4.3 (3.1 to 5.4)    1.6        0.8    2.6 (0.7 to 4.5)
+18:         usa      f    1.2 (-0.1 to 2.4)    2.4 (1.2 to 3.5)    1.1        1.3   9.3 (7.7 to 10.8)
+19:          uk      m   -1.9 (-3.9 to 0.2)  -1.1 (-2.8 to 0.5)   -1.2       -2.5 12.8 (10.3 to 15.3)
+20:   australia      m  -2.4 (-4.3 to -0.5) -4.0 (-5.2 to -2.7)   -1.9       -2.9 17.0 (15.0 to 19.1)
+21:   australia      f  -2.6 (-4.4 to -0.8) -4.3 (-5.4 to -3.2)   -1.4       -3.8   8.4 (6.6 to 10.3)
+22:          uk      f  -2.9 (-5.3 to -0.6) -2.6 (-4.3 to -0.9)   -1.6       -4.2    6.2 (3.6 to 8.8)
+23:    colombia      m  -7.8 (-9.9 to -5.6) -3.7 (-5.1 to -2.2)   -7.5       -8.1 -4.7 (-7.2 to -2.2)
+24:    colombia      f -8.2 (-10.2 to -6.2) -7.0 (-8.6 to -5.3)   -8.5       -7.8 -6.2 (-8.8 to -3.7)
+        country    sex                    H              strict target neighbours                pace
+         <char> <char>               <char>              <char>  <num>      <num>              <char>
+05:08:25 runs of centres with the simultaneous band off zero 
+        country    sex      state  from    to  peak     H strict strict_share
+         <char> <char>     <char> <int> <int> <int> <num>  <num>        <num>
+ 1:         usa      m advantaged  1935  1947  1942  -5.4   -4.5         0.77
+ 2:         usa      m  penalised  1950  1964  1957  10.7   10.8         1.00
+ 3:         usa      m advantaged  1967  1976  1972  -8.1   -8.3         1.00
+ 4:         usa      f  penalised  1934  1936  1934   3.1    3.7         1.00
+ 5:         usa      f advantaged  1939  1952  1946  -5.9   -5.5         0.93
+ 6:         usa      f  penalised  1955  1966  1961   7.2    7.6         1.00
+ 7:         usa      f advantaged  1970  1976  1975  -6.5   -5.8         1.00
+ 8:      france      m advantaged  1934  1946  1940  -6.6   -7.2         1.00
+ 9:      france      m  penalised  1948  1967  1958  12.2   11.1         0.95
+10:      france      f advantaged  1934  1947  1940  -5.2   -6.1         1.00
+11:      france      f  penalised  1950  1969  1960  10.4    9.0         0.90
+12:      france      f advantaged  1975  1976  1976  -4.3   -5.5         1.00
+13:          uk      m advantaged  1935  1954  1943  -4.0   -3.3         0.85
+14:          uk      m  penalised  1960  1976  1971  12.6   12.3         1.00
+15:          uk      f  penalised  1934  1936  1934   3.5    3.9         0.67
+16:          uk      f advantaged  1939  1953  1945  -3.4   -3.4         0.93
+17:          uk      f  penalised  1967  1976  1976   4.7    5.2         1.00
+18:       italy      m  penalised  1934  1935  1934   2.9    2.2         0.50
+19:       italy      m advantaged  1938  1950  1943  -3.3   -4.4         1.00
+20:       italy      m  penalised  1954  1976  1964  10.3    8.1         0.91
+21:       italy      f advantaged  1937  1944  1941  -2.4   -4.3         1.00
+22:       italy      f  penalised  1951  1971  1963   7.0    4.7         0.71
+23:       spain      m advantaged  1934  1946  1940  -4.6   -8.5         1.00
+24:       spain      m  penalised  1950  1973  1963  23.2   17.8         0.83
+25:       spain      f advantaged  1935  1950  1944  -7.5   -9.6         1.00
+26:       spain      f  penalised  1952  1974  1963  16.0   12.7         0.83
+27:      canada      m  penalised  1934  1935  1934   2.2    4.1         1.00
+28:      canada      m advantaged  1938  1948  1943  -3.2   -1.8         0.36
+29:      canada      m  penalised  1952  1964  1959   5.2    6.1         1.00
+30:      canada      m advantaged  1969  1976  1975  -5.1   -4.2         1.00
+31:      canada      f  penalised  1934  1938  1934   3.1    3.5         0.80
+32:      canada      f advantaged  1945  1945  1945  -1.0   -1.0         0.00
+33:      canada      f  penalised  1952  1963  1958   4.3    4.7         1.00
+34:      canada      f advantaged  1968  1976  1976  -7.0   -5.5         1.00
+35: netherlands      m  penalised  1934  1934  1934   1.1    0.7         0.00
+36: netherlands      m advantaged  1937  1945  1942  -2.4   -3.0         0.89
+37: netherlands      m  penalised  1949  1967  1957   4.4    3.3         0.74
+38: netherlands      f advantaged  1937  1943  1940  -2.5   -5.8         1.00
+39: netherlands      f  penalised  1946  1967  1957  10.9    7.5         0.73
+40:     belgium      m advantaged  1934  1943  1937  -5.4   -7.4         1.00
+41:     belgium      m  penalised  1945  1976  1954  10.2    8.2         0.69
+42:     belgium      f advantaged  1934  1943  1937  -5.3   -7.4         1.00
+43:     belgium      f  penalised  1946  1967  1955   9.2    6.7         0.82
+44:   australia      m  penalised  1934  1935  1934   2.9    4.2         1.00
+45:   australia      m advantaged  1938  1954  1946  -7.9   -7.8         0.94
+46:   australia      m  penalised  1957  1976  1974  13.7   11.6         0.95
+47:   australia      f  penalised  1934  1938  1934   4.7    5.0         1.00
+48:   australia      f advantaged  1942  1955  1949  -4.5   -5.2         1.00
+49:   australia      f  penalised  1960  1976  1974   6.8    5.8         1.00
+50:       japan      m  penalised  1934  1936  1934   2.8    1.2         0.00
+51:       japan      m advantaged  1940  1943  1942  -2.4   -4.0         1.00
+52:       japan      m  penalised  1948  1957  1954   5.2    4.0         0.70
+53:       japan      f advantaged  1937  1946  1942  -3.3   -4.1         1.00
+54:       japan      f  penalised  1950  1961  1956   4.1    3.2         0.75
+55:     hungary      m advantaged  1934  1943  1939  -3.5   -9.8         1.00
+56:     hungary      m  penalised  1946  1968  1959  27.1   21.2         0.78
+57:     hungary      m advantaged  1972  1976  1976 -12.0  -16.1         1.00
+58:     hungary      f advantaged  1935  1945  1941  -4.7  -11.3         1.00
+59:     hungary      f  penalised  1948  1968  1959  23.3   17.0         0.81
+60:     hungary      f advantaged  1976  1976  1976  -5.9   -9.9         1.00
+61:    colombia      m  penalised  1934  1940  1934   8.9   10.0         1.00
+62:    colombia      m advantaged  1944  1952  1948  -3.5   -2.2         0.44
+63:    colombia      m advantaged  1957  1972  1966  -5.8   -3.9         0.56
+64:    colombia      f  penalised  1934  1942  1934  15.8   16.3         1.00
+65:    colombia      f advantaged  1945  1971  1949  -5.3   -4.8         1.00
+        country    sex      state  from    to  peak     H strict strict_share
+         <char> <char>     <char> <int> <int> <int> <num>  <num>        <num>
+05:08:27 figures/general_H_scan.png written 

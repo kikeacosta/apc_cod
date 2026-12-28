@@ -65,3 +65,50 @@ index_est <- function(fk, w, A, V = NULL, xs = index_xs) {
   q <- function(i) sqrt(pmax(0, rowSums((L[, i, drop = FALSE] %*% V$V[i, i]) * L[, i, drop = FALSE])))
   o$se <- q(seq_along(V$idx)); o$part_se <- matrix(sapply(seq_along(fk), function(j) q(which(V$idx == j))), nrow(A)); o$L <- L; o
 }
+
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# H for any group of cohorts (46). the post-war contrast above is one case
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# groups   a target group (mid) and a neighbour on each side (lo, hi), centres
+#          evenly spaced, so that lines cancel
+# weights  symmetric: half from the cause shares of the target, a quarter from
+#          each neighbour. no group sets the standard alone: with the roles of
+#          target and neighbours swapped, H only changes sign. weights of the
+#          target alone (33) do not have this property. H is linear in the
+#          weights, so the symmetric H is the mean of the H with the weights of
+#          the target and the H with those of the neighbours
+# level    H < 0: advantaged, mortality below the line between the neighbours.
+#          H > 0: penalised. H = half of (change from lo to mid minus change from
+#          mid to hi), so a cohort is advantaged when mortality fell faster up to
+#          it than after it. always relative: a penalty next door is an advantage here
+# pace     slope over cohorts inside the target minus the mean slope inside the
+#          neighbours, log points per 10 cohorts. < 0: mortality fell faster from
+#          cohort to cohort than in the neighbours. lines and quadratics both
+#          cancel, as the centres are evenly spaced. this, not the level, is how
+#          "golden" generations are defined from improvement rates
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# weights of the main version, from cells x causes: h_sym of 00_setup.R
+h_weights <- function(Y, co, g = index_postwar) {
+  s <- lapply(g, function(z) index_weights(Y, co %in% z)); if (h_sym) (s$mid + (s$lo + s$hi) / 2) / 2 else s$mid
+}
+index_groups <- function(centre, n, gap = 0) { stopifnot(n %% 2 == 1); f <- function(x) (x - (n - 1) / 2):(x + (n - 1) / 2); list(lo = f(centre - n - gap), mid = f(centre), hi = f(centre + n + gap)) }
+index_postwar <- index_groups(1955, 19, 2)     # 1946-1964 against 1925-1943 and 1967-1985
+index_pace <- function(xs, g) {
+  slope <- function(s) { stopifnot(s %in% xs); z <- xs - mean(s); (xs %in% s) * z / sum(z[xs %in% s]^2) }
+  v <- 10 * (slope(g$mid) - (slope(g$lo) + slope(g$hi)) / 2); stopifnot(abs(sum(v)) < 1e-9, abs(sum(v * xs)) < 1e-6, abs(sum(v * (xs - 1955)^2)) < 1e-6); v
+}
+# D: deaths, cohorts (row names) x causes
+index_group_weights <- function(D, g, type = "symmetric") {
+  s <- lapply(g, function(z) index_weights(D, as.integer(rownames(D)) %in% z)); nb <- (s$lo + s$hi) / 2
+  switch(type, symmetric = (s$mid + nb) / 2, target = s$mid, neighbours = nb, stop("weights: symmetric, target or neighbours"))
+}
+# m: models of one population saved by 46 (UC: cohort basis at xs; b: coefficients
+# x causes; V: their joint covariance, causes one after another; D). three rows:
+# H, strict H and pace; total and part add up exactly. L: coefficients of each total
+index_general <- function(m, g, type = "symmetric") {
+  stopifnot(unlist(g) %in% m$xs); con <- index_contrast(m$xs, g$lo, g$mid, g$hi); w <- index_group_weights(m$D, g, type)
+  A <- rbind(H = con, strict = index_strict(con, m$xs), pace = index_pace(m$xs, g)) %*% m$UC; q <- ncol(A); K <- length(w)
+  part <- (A %*% m$b) * rep(w, each = 3); colnames(part) <- colnames(m$b); L <- t(apply(A, 1, function(a) as.vector(outer(a, w))))
+  part_se <- sapply(seq_len(K), function(k) { i <- (k - 1) * q + seq_len(q); w[k] * sqrt(pmax(0, rowSums((A %*% m$V[i, i]) * A))) }); dimnames(part_se) <- dimnames(part)
+  list(w = setNames(as.vector(w), colnames(m$b)), total = rowSums(part), se = sqrt(pmax(rowSums((L %*% m$V) * L), 0)), part = part, part_se = part_se, L = L)
+}

@@ -1,0 +1,112 @@
+07:00:08 not estimable: hungary f fixed_age 
+07:00:12 log points x 100 
+        country    sex     H     G fixed_age joint joint_ap age_cohort allcause improvement  apci H_quad
+         <char> <char> <num> <num>     <num> <num>    <num>      <num>    <num>       <num> <num>  <num>
+ 1:     hungary      m  34.8  33.2      36.1  33.3     32.2       31.8     36.9        16.4  27.9   23.0
+ 2:     hungary      f  30.9  29.9        NA  30.1     28.7       28.2     28.4        20.3  24.0   17.1
+ 3:       spain      m  21.5  19.0      20.3  19.1     18.5       18.2     20.2         7.8  15.0   10.1
+ 4: netherlands      f  16.3  15.9      14.5  15.9     14.8       15.0     12.0        10.2   9.3    6.7
+ 5:     belgium      f  12.3  12.2      11.3  12.2     11.8       12.0     10.0         6.8   8.8    7.2
+ 6:       spain      f  11.1  10.3       9.5  10.4     11.1       10.7      9.3         3.9   9.0    5.5
+ 7:     belgium      m  11.0   9.1      11.4   9.1      8.5        8.5      4.9         4.0   1.4    7.3
+ 8:      france      f  10.6  10.7      10.2  10.8     10.5       10.5     10.3         4.9  12.0    6.7
+ 9:      france      m  10.2   9.2      10.6   9.2      8.2        8.5      8.4         8.2   8.6    7.8
+10:         usa      m   6.7   3.9       5.0   3.9      4.4        4.9     -4.8         6.4   0.6    8.3
+11:       italy      f   5.9   5.9       4.5   6.0      4.7        4.4      3.0         1.1   3.7    1.6
+12: netherlands      m   3.8   3.0       2.4   2.9      2.6        2.5     -2.1         2.3  -2.3    1.4
+13:       japan      m   3.3   3.9       1.8   3.9      3.7        4.1     -0.9        -0.6  -3.2    1.7
+14:       japan      f   1.8   2.1       1.2   2.1      2.3        1.8     -1.7        -1.5  -0.6    1.6
+15:      canada      f   1.5   0.3      -0.1   0.3      0.4        0.5     -5.5         2.5  -2.8    3.2
+16:         usa      f   0.5  -0.6      -0.9  -0.5     -0.3       -0.4     -8.1         1.6  -4.0    1.7
+17:      canada      m   0.2  -2.3      -1.7  -2.3     -1.6       -1.5     -9.9         1.6  -3.3    4.0
+18:       italy      m   0.2  -1.9      -1.0  -1.9     -3.1       -3.3     -5.2        -2.9  -5.6   -1.7
+19:   australia      m  -2.5  -5.4      -5.7  -5.5     -5.5       -5.4     -9.7        -3.8  -9.9   -4.4
+20:          uk      m  -2.6  -6.1      -5.6  -6.0     -7.0       -6.8    -13.0        -2.8 -14.0   -2.3
+21:   australia      f  -2.8  -3.8      -4.4  -3.8     -4.0       -4.1     -7.3        -2.4  -7.4   -5.3
+22:          uk      f  -3.2  -4.6      -4.8  -4.5     -6.0       -6.4     -8.4        -3.4  -8.4   -3.2
+23:    colombia      m  -7.8  -9.4      -8.0  -9.5     -8.2       -8.5      0.6        -6.4  -4.4   -3.7
+24:    colombia      f  -8.2  -9.6      -8.6  -9.6     -9.3       -9.4    -11.6        -9.7 -10.1   -7.0
+        country    sex     H     G fixed_age joint joint_ap age_cohort allcause improvement  apci H_quad
+         <char> <char> <num> <num>     <num> <num>    <num>      <num>    <num>       <num> <num>  <num>
+07:00:12 each method against H (improvement rates: against H without a quadratic trend) 
+        method mean_diff max_diff     r rank_r opposite_sign opposite_and_both_clear
+        <fctr>     <num>    <num> <num>  <num>         <int>                   <int>
+1:           G      -1.3      3.6  1.00   0.99             3                       0
+2:   fixed_age      -1.2      3.2  1.00   0.98             4                       0
+3:       joint      -1.2      3.5  1.00   0.99             3                       0
+4:    joint_ap      -1.6      4.5  0.99   0.99             3                       0
+5:  age_cohort      -1.7      4.3  0.99   0.99             3                       0
+6:    allcause      -4.2     11.6  0.95   0.88             9                       1
+7: improvement      -1.0      6.7  0.95   0.94             2                       0
+8:        apci      -4.6     11.4  0.95   0.96             7                       1
+07:00:12 contribution by cause, mean of the populations 
+Key: <cause>
+              cause     H     G fixed_age joint joint_ap age_cohort H_quad improvement
+             <char> <num> <num>     <num> <num>    <num>      <num>  <num>       <num>
+ 1:     circulatory  -0.8  -1.0      -1.6  -1.0     -1.3       -1.3    0.2        -0.1
+ 2:        diabetes  -0.1  -0.2      -0.1  -0.2     -0.1       -0.2    0.0        -0.1
+ 3:             hiv   0.7   0.7       0.5   0.7      0.7        0.7    0.3         0.8
+ 4:        homicide  -0.2  -0.3      -0.3  -0.3     -0.2       -0.2   -0.1        -0.1
+ 5:     ill_defined   0.2   0.1       0.1   0.1      0.1        0.1    0.1         0.1
+ 6:      infectious   0.3   0.3       0.2   0.3      0.3        0.3    0.1         0.2
+ 7:           liver   0.8   0.8       1.0   0.8      0.8        0.8    0.4         0.4
+ 8:     lung_cancer   2.3   2.1       1.8   2.1      2.0        2.0    1.3         0.9
+ 9:           other   1.1   0.9       0.8   0.9      0.8        0.8    0.2         0.2
+10: other_digestive   0.2   0.2       0.2   0.2      0.2        0.2    0.1         0.1
+11:  other_external   0.5   0.5       0.5   0.5      0.5        0.5    0.1         0.2
+12: other_neoplasms   1.4   1.4       1.3   1.4      1.4        1.4    0.6         0.1
+13:        overdose   0.1  -0.1       0.1  -0.1     -0.1       -0.1    0.2         0.0
+14:     respiratory   0.1   0.1       0.0   0.1      0.2        0.2    0.0        -0.1
+15:         suicide   0.1   0.0       0.1   0.0      0.0        0.0    0.3         0.4
+16:       transport  -0.1  -0.3      -0.1  -0.3     -0.3       -0.3   -0.2        -0.3
+07:00:12 partition by cause, mean of the populations 
+Key: <cause>
+              cause     H     G fixed_age joint joint_ap age_cohort  coda H_quad improvement
+             <char> <num> <num>     <num> <num>    <num>      <num> <num>  <num>       <num>
+ 1:     circulatory  -2.3  -2.2      -2.5  -2.2     -2.4       -2.4  -2.4   -0.6        -0.7
+ 2:        diabetes  -0.2  -0.2      -0.2  -0.2     -0.2       -0.2  -0.2   -0.1        -0.1
+ 3:             hiv   0.7   0.7       0.5   0.7      0.7        0.7   0.7    0.2         0.8
+ 4:        homicide  -0.2  -0.2      -0.2  -0.2     -0.1       -0.2  -0.2    0.0         0.0
+ 5:     ill_defined   0.0  -0.1      -0.1  -0.1     -0.1       -0.1   0.0    0.0         0.0
+ 6:      infectious   0.2   0.2       0.2   0.2      0.2        0.2   0.2    0.1         0.1
+ 7:           liver   0.5   0.6       0.7   0.6      0.5        0.5   0.5    0.2         0.3
+ 8:     lung_cancer   1.8   1.6       1.4   1.6      1.6        1.5   1.7    0.9         0.7
+ 9:           other   0.6   0.6       0.5   0.6      0.5        0.5   0.6   -0.1         0.0
+10: other_digestive   0.0   0.0       0.1   0.0      0.1        0.1   0.0    0.1         0.0
+11:  other_external   0.3   0.3       0.3   0.3      0.3        0.3   0.3    0.0         0.1
+12: other_neoplasms  -0.5  -0.2       0.1  -0.2      0.0        0.0  -0.5   -0.4        -0.7
+13:        overdose   0.1  -0.1       0.1  -0.1     -0.1       -0.1   0.1    0.2         0.0
+14:     respiratory  -0.2  -0.1      -0.2  -0.1     -0.1        0.0  -0.2   -0.2        -0.2
+15:         suicide  -0.3  -0.3      -0.3  -0.3     -0.3       -0.3  -0.3    0.0         0.2
+16:       transport  -0.4  -0.5      -0.4  -0.5     -0.5       -0.5  -0.3   -0.3        -0.4
+07:00:12 agreement with H by cause: median and lowest correlation over causes, log points moved between causes, populations with the same leading cause 
+        method     r r_min         lowest moved moved_max    of same_top r_contr same_top_contr     n
+        <fctr> <num> <num>         <char> <num>     <num> <num>    <int>   <num>          <int> <int>
+1:           G 0.977  0.92 Colombia women   1.1       2.1   5.2       18   0.989             18    24
+2:   fixed_age 0.979  0.93      Italy men   1.3       2.5   5.1       18   0.982             18    23
+3:       joint 0.979  0.93 Colombia women   1.2       2.2   5.2       18   0.989             18    24
+4:    joint_ap 0.969  0.93         UK men   1.3       2.4   5.2       18   0.980             16    24
+5:  age_cohort 0.970  0.93 Colombia women   1.3       2.4   5.2       18   0.978             16    24
+6:        coda 0.999  0.98    Belgium men   0.3       1.1   5.2       24      NA             NA    24
+7: improvement 0.768  0.08 Colombia women   2.7       4.0   2.5       14   0.756             11    24
+07:00:12 cause behind the gap to H in the total: how often, mean gap in that cause 
+         method   gap_cause     n   gap
+         <fctr>      <char> <int> <num>
+ 1:           G circulatory     7  -0.6
+ 2:           G    overdose     5  -1.1
+ 3:           G lung_cancer     4  -0.8
+ 4:   fixed_age circulatory     9  -1.0
+ 5:   fixed_age lung_cancer     5  -1.0
+ 6:   fixed_age         hiv     4  -1.1
+ 7:       joint circulatory     7  -0.5
+ 8:       joint    overdose     5  -1.1
+ 9:       joint   transport     4  -0.6
+10:    joint_ap circulatory     8  -1.0
+11:    joint_ap    overdose     3  -1.0
+12:    joint_ap lung_cancer     3  -1.1
+13:  age_cohort circulatory     8  -1.0
+14:  age_cohort    overdose     4  -1.0
+15:  age_cohort lung_cancer     3  -1.1
+16: improvement         hiv     5   1.8
+17: improvement lung_cancer     4  -0.8
+18: improvement   transport     3   0.2

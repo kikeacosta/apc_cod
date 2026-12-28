@@ -11,14 +11,16 @@
 #   weights        random weights (Dirichlet, all 1) for parts, situations and
 #                  populations: how often each method is first
 #   draws          data sets drawn again within situation and population
+# the split takes the causes apart from their share of deaths: weights of H when judged by the truth of H, of cohorts 1946-1964 otherwise
 # run     Rscript code/35d_method_scorecard.R   (after 35c sim)
+#         env H_WEIGHTS=symmetric: the main version since 2026-12-26 (after 47 weights): tables with suffix "_sym". without it the figure gets the suffix "_1946_64"
 # output  figures/report_method_scores.png
 #         output/tables/methods_score.csv          scores by method and truth
 #         output/tables/methods_score_cells.csv    by situation, means of populations
 #         output/tables/methods_score_checks.csv   ranking under each check
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-rm(list = ls()); source("code/00_setup.R"); options(width = 230); args <- commandArgs(TRUE)
-o <- if (length(args)) { z <- lapply(list.files(args[1], full.names = TRUE), readRDS); lapply(setNames(nm = names(z[[1]])), function(n) rbindlist(lapply(z, `[[`, n))) } else readRDS("data_inter/methods_sim.rds")
+rm(list = ls()); source("code/00_setup.R"); source("code/method_functions.R"); options(width = 230); args <- commandArgs(TRUE); out <- function(n) paste0("output/tables/methods_score", n, h_sfx, ".csv")
+o <- if (length(args)) { z <- lapply(list.files(args[1], full.names = TRUE), readRDS); lapply(setNames(nm = names(z[[1]])), function(n) rbindlist(lapply(z, `[[`, n))) } else readRDS("data_inter/methods_sim.rds"); o <- sim_weights(o)
 ml <- c(H = "H (main measure)", G = "G", fixed_age = "Fixed-age G", joint = "Joint model (Camarda)", joint_ap = "Joint, age x period", age_cohort = "Age x cohort spline", improvement = "Improvement rates (Villegas)", allcause = "All-cause APC model", apci = "APC-I (Luo & Hodges)", coda = "CoDA", coda_clr = "CoDA, classical", zero = "Reference: always zero")
 sl <- c(shared = "Same effect in every cause", lung = "Lung cancer only", mixed = "Mixed, partly offsetting", ages = "Only at some ages", buildup = "Builds up with age", sharp = "Sharp cohort block", mixed_icd = "Mixed + coding change", mixed_trend = "Mixed + cohort trends", none = "Nothing", none_icd = "Coding change only", shock = "Overdose rise, under 50", crisis = "Mortality crisis, 40-64")
 eff <- names(sl)[1:8]; nul <- names(sl)[9:12]; dif <- setdiff(eff, "shared"); full <- names(ml)[1:7]
@@ -26,13 +28,13 @@ own <- c(H = "H", G = "G", fixed_age = "fixed_age", joint = "G", joint_ap = "G",
 
 # ---- one row per data set: error in the penalty, error in the split -----------------
 again <- function(d) rbind(d, copy(d[scen == "mixed"])[, scen := "mixed_trend"])                # same deaths, other truth
-tr <- melt(o$truth, id.vars = c("pop", "scen", "cause", "w"), variable.name = "target", value.name = "t", variable.factor = FALSE)[, t := 100 * t]; tr[, `:=`(tot = sum(t), pt = t - w * sum(t)), by = .(pop, scen, target)]
-T0 <- unique(tr[, .(pop, scen, target, truth = tot)]); tot <- again(o$total)[, .(pop, scen, sim, method, est = 100 * est, conv)]; cau <- again(o$causes)[, .(pop, scen, sim, method, cause, w, part = 100 * part)]
+tr <- melt(o$truth, id.vars = c("pop", "scen", "cause", "w", "w_H"), variable.name = "target", value.name = "t", variable.factor = FALSE)[, t := 100 * t]; tr[, `:=`(tot = sum(t), pt = t - (if (target[1] == "H") w_H else w) * sum(t)), by = .(pop, scen, target)]
+T0 <- unique(tr[, .(pop, scen, target, truth = tot)]); tot <- again(o$total)[, .(pop, scen, sim, method, est = 100 * est, conv)]; cau <- again(o$causes)[, .(pop, scen, sim, method, cause, w, w_H, part = 100 * part)]
 tot <- rbind(tot, tot[method == "H"][, `:=`(method = "zero", est = 0)]); cau <- rbind(cau, cau[method == "H"][, `:=`(method = "zero", part = 0)])      # reference: always answer zero
-cau[, p := if (method[1] %in% c("coda", "coda_clr")) part else part - w * sum(part), by = .(pop, scen, sim, method)]; stopifnot(cau[, sum(p), by = .(pop, scen, sim, method)][, max(abs(V1))] < 1e-6, !anyNA(tot$est), !anyNA(cau$p))
+split_of <- function(d) { d[, p := if (method[1] %in% share_methods) part else part - (if (target[1] == "H") w_H else w) * sum(part), by = .(pop, scen, sim, method)]; stopifnot(d[, sum(p), by = .(pop, scen, sim, method)][, max(abs(V1))] < 1e-6, !anyNA(d$p)); d }; stopifnot(!anyNA(tot$est), !anyNA(cau$part))
 judged <- function(target, drop = character()) {                                                              # target: named vector, method -> truth
   a <- merge(copy(tot)[, target := target[method]], T0, by = c("pop", "scen", "target"))[, .(pop, scen, sim, method, est, truth, e2 = (est - truth)^2)]
-  b <- merge(copy(cau)[, target := target[method]], tr[, .(pop, scen, target, cause, pt)], by = c("pop", "scen", "target", "cause"))[, .(moved = sum(abs(p - pt)) / 2, size = sum(abs(pt)) / 2, hit = max(abs(p)) > 1e-9 && cause[which.max(abs(p))] == cause[which.max(abs(pt))]), by = .(pop, scen, sim, method)]
+  b <- merge(split_of(copy(cau)[, target := target[method]]), tr[, .(pop, scen, target, cause, pt)], by = c("pop", "scen", "target", "cause"))[, .(moved = sum(abs(p - pt)) / 2, size = sum(abs(pt)) / 2, hit = max(abs(p)) > 1e-9 && cause[which.max(abs(p))] == cause[which.max(abs(pt))]), by = .(pop, scen, sim, method)]
   a <- a[!scen %in% drop]; b <- b[!scen %in% drop]; ta <- unique(a[scen %in% eff, .(pop, scen, method, truth)])[, .(typ = mean(abs(truth))), by = .(pop, method)]; tb <- unique(b[scen %in% dif, .(pop, scen, method, size)])[, .(typ = mean(size)), by = .(pop, method)]
   list(a = merge(a, ta, by = c("pop", "method")), b = merge(b, tb, by = c("pop", "method")))
 }
@@ -44,12 +46,12 @@ cells <- function(j, wt = NULL) {
 }
 overall <- function(r) { z <- dcast(r[, .(score = mean(score)), by = .(method, part)], method ~ part, value.var = "score")[, overall := (size + false + split) / 3]; z[order(-overall, -split, -size)] }
 J <- list(own = judged(own), H = judged(replace(own, TRUE, "H")), G = judged(replace(own, TRUE, "G"))); C1 <- lapply(J, cells); O <- lapply(C1, overall)
-fwrite(rbindlist(O, idcol = "truth")[, .(truth, method, size, false, split, overall)], "output/tables/methods_score.csv")
+fwrite(rbindlist(O, idcol = "truth")[, .(truth, method, size, false, split, overall)], out(""))
 ce <- C1$own[, .(score = mean(score), error = mean(err)), by = .(part, scen, method)]
 ce <- merge(ce, J$own$a[, .(truth = mean(truth), est = mean(est)), by = .(scen, method)], by = c("scen", "method"), all.x = TRUE)
 ce <- merge(ce, J$own$b[scen %in% setdiff(dif, "sharp"), .(hit = mean(hit)), by = .(scen, method)][, part := "split"], by = c("part", "scen", "method"), all.x = TRUE); ce[part == "split", `:=`(truth = NA, est = NA)]
 fa <- J$own$a[scen %in% nul, .(alarm = mean(abs(est) > 1.96 * sd(est))), by = .(pop, scen, method)][, .(alarm = mean(alarm)), by = .(scen, method)][, part := "false"]; ce <- merge(ce, fa, by = c("part", "scen", "method"), all.x = TRUE)
-fwrite(ce, "output/tables/methods_score_cells.csv")
+fwrite(ce, out("_cells"))
 
 # ---- does the ranking hold? --------------------------------------------------------------
 rk <- function(z) z[method %in% full][order(-overall), .(first = method[1], second = method[2], lead = overall[1] - overall[2], H = overall[method == "H"], rank_H = which(method == "H"))]
@@ -64,10 +66,10 @@ W <- vapply(seq_len(nb), function(i) { a <- ex(unique(q$part)); b <- ex(pp); g <
 ids <- unique(J$own$a[, .(pop, scen, sim)]); nz <- max(ids$sim); base <- unique(ids[scen != "mixed_trend", .(pop, scen)]); jj <- lapply(J$own, function(z) z[method %in% full])
 B <- rbindlist(lapply(seq_len(300), function(i) { wt <- base[, .(sim = seq_len(nz), n = tabulate(sample.int(nz, nz, TRUE), nz)), by = .(pop, scen)]; cbind(draw = i, overall(cells(jj, again(wt)))) }))
 fr <- rbind(data.table(check = "random weights", first = W), data.table(check = "data sets drawn again", first = B[, method[which.max(overall)], by = draw]$V1))[, .(n = .N), by = .(check, first)][, .(first, share = n / sum(n)), by = check]
-fwrite(rbind(ck, fr[, .(check, first, share)], fill = TRUE), "output/tables/methods_score_checks.csv")
+fwrite(rbind(ck, fr[, .(check, first, share)], fill = TRUE), out("_checks"))
 ci <- B[, .(lo = quantile(overall, .025), hi = quantile(overall, .975)), by = method]
 nt <- overall(same(cells(judged(own, "mixed_trend"))[method %in% full]))            # the methods without the situation that only H and CoDA cannot lose
-fwrite(nt[, .(truth = "own, yardstick of H, without mixed_trend", method, size, false, split, overall)], "output/tables/methods_score.csv", append = TRUE)
+fwrite(nt[, .(truth = "own, yardstick of H, without mixed_trend", method, size, false, split, overall)], out(""), append = TRUE)
 
 # ---- printed summary --------------------------------------------------------------------------
 rd <- function(x, k = 0) x[, lapply(.SD, function(z) if (is.numeric(z)) round(z, k) else z)]; mt <- function(z) factor(z, names(ml))
@@ -85,7 +87,7 @@ d[, `:=`(row = factor(ml[method], rev(ml[ordm])), g = factor(gl[g], gl), lab = f
 ink <- "#191919"; ink2 <- "#666666"; ramp <- c("#f4f7fb", "#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#1c5cab")
 p <- ggplot(d, aes(lab, row, fill = score)) + geom_tile(colour = "white", linewidth = 1.1) + geom_text(aes(label = round(score), colour = score > 74, fontface = ifelse(lab == "Overall", "bold", "plain")), size = 3.1) +
   scale_colour_manual(values = c(`TRUE` = "white", `FALSE` = ink), guide = "none") + scale_fill_gradientn(colours = ramp, limits = c(0, 100), guide = "none") + facet_grid(ifelse(top, "a", ifelse(method == "zero", "c", "b")) ~ g, scales = "free", space = "free") + scale_x_discrete(position = "top", expand = c(0, 0)) + scale_y_discrete(expand = c(0, 0)) +
-  labs(x = NULL, y = NULL, caption = "100 = the true value in every data set. 0 = error as large as a typical true effect. Each method is judged by the quantity it aims at.\nMiddle block: methods that cannot give all three parts, so they have no overall score. CoDA gives no total; the all-cause model and APC-I give no split by cause.\nThe first six methods are close. H leads mainly because it does not depend on whether cause trends are period or cohort trends (columns 'Mixed + cohort trends').") +
+  labs(x = NULL, y = NULL, caption = "100 = the true value in every data set. 0 = error as large as a typical true effect. Each method is judged by the quantity it aims at.\nMiddle block: methods that cannot give all three parts, so they have no overall score. CoDA gives no total; the all-cause model and APC-I give no split by cause.\nThe first six methods are close. H differs mainly because it does not depend on whether cause trends are period or cohort trends (columns 'Mixed + cohort trends').") +
   theme_minimal(base_size = 10) + theme(panel.grid = element_blank(), strip.placement = "outside", strip.text.x = element_text(face = "bold", hjust = 0, size = 9, colour = ink), strip.text.y = element_blank(), strip.clip = "off", axis.text.x.top = element_text(angle = 40, hjust = 0, vjust = 0, size = 8.5, colour = ink), axis.text.y = element_text(size = 9.5, colour = ink),
     panel.spacing.x = unit(14, "pt"), panel.spacing.y = unit(10, "pt"), plot.margin = margin(8, 60, 6, 6), plot.caption = element_text(colour = ink2, size = 9, hjust = 0, margin = margin(t = 10)), plot.caption.position = "plot")
-ggsave("figures/report_method_scores.png", p, width = 13, height = 6.4, dpi = 170, bg = "white")
+ggsave(paste0("figures/report_method_scores", if (!h_sym) "_1946_64", ".png"), p, width = 13, height = 6.4, dpi = 170, bg = "white")

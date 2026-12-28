@@ -25,12 +25,13 @@
 #         env WHO_CAUSES=fine (00_setup.R; after 37): finer causes, all countries but Colombia,
 #         suffix "_fine". causes with no deaths in a sex (prostate...) are left out
 #         env WHO_CAUSES=mech (after 43): the same with three more causes split, suffix "_mech"
+#         env H_WEIGHTS=symmetric: the main version since 2026-12-26, suffix "_sym" after that of the causes (00_setup.R)
 #         data_inter/H_cov{,_fine,_mech}.rds: covariance of the contributions between causes and
 #         detrended cohort curve of each cause (main version), to group causes with their se (44)
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 rm(list = ls()); source("code/00_setup.R"); source("code/refine_functions.R")
 args <- commandArgs(TRUE); mode <- args[1]; nw <- if (length(args) > 1) as.integer(args[2]) else 7L; stopifnot(mode %in% c("real", "sim")); options(width = 230)
-cs <- setdiff(who_causes, "covid"); nsim <- 50; out_csv <- function(n) paste0("output/tables/refine_H_", n, who_cause_sfx, ".csv")
+cs <- setdiff(who_causes, "covid"); nsim <- 50; out_csv <- function(n) paste0("output/tables/refine_H_", n, who_cause_sfx, h_sfx, ".csv")
 icd10 <- fread("output/tables/who_coverage.csv")[grepl("^10", list), .(y0 = min(from)), by = country]
 # knots of 14, unpenalised, with the step
 old_fit <- function(y, d, y0, spec, eta0 = NULL) {
@@ -47,8 +48,8 @@ if (mode == "real") {
     fit_all <- function(y0) { ds <- index_design(d, grid, y0); lapply(seq_along(cs), function(j) { r <- reml_fit(Y[, j], d$pop, ds); index_fit(Y[, j], d, ds, r$sp, r$b) }) }
     M <- setNames(fit_all(y0), key); N <- setNames(fit_all(NULL), key); O <- setNames(lapply(seq_along(cs), function(j) old_fit(Y[, j], d, y0, fk[[j]]$spec, log(pmax(fk[[j]]$data$fitted, 1e-8)))), key)
     V <- lapply(list(M = M, N = N, O = O), joint_cohort_vcov, ctry = ct, sx = sx, cs = cs)
-    w <- list(boom = index_weights(Y, co %in% 1946:1964), all = index_weights(Y, rep(TRUE, nrow(d))), a30_59 = index_weights(Y, d$age >= 30 & d$age < 60))
-    v <- list(main = index_est(M, w$boom, con, V$M), no_step = index_est(N, w$boom, con, V$N), w_all = index_est(M, w$all, con, V$M), w_30_59 = index_est(M, w$a30_59, con, V$M), near = index_est(M, w$boom, near, V$M), old_knots = index_est(O, w$boom, con, V$O))
+    w <- list(boom = h_weights(Y, co), all = index_weights(Y, rep(TRUE, nrow(d))), a30_59 = index_weights(Y, d$age >= 30 & d$age < 60))
+    v <- list(main = index_est(M, w$boom, con, V$M), no_step = index_est(N, w$boom, con, V$N), w_all = index_est(M, w$all, con, V$M), w_30_59 = index_est(M, w$a30_59, con, V$M), near = index_est(M, h_weights(Y, co, list(lo = 1930:1943, mid = 1946:1964, hi = 1967:1980)), near, V$M), old_knots = index_est(O, w$boom, con, V$O))
     A <- detrend_matrix(xs); cu <- index_est(M, w$boom, A, V$M); id <- function(x) cbind(country = ct, sex = sx, x)
     # lines do not matter: add one to every cause and nothing changes
     L <- sapply(M, curv) + outer(xs - 1955, sapply(M, function(f) f$coef[f$block == "d"])) + rep(seq_along(cs), each = length(xs)); stopifnot(abs(sum(con * (L %*% w$boom)) - v$main$total) < 1e-8)
@@ -68,7 +69,7 @@ if (mode == "real") {
   out <- par_pops(CJ(country = only, sex = c("m", "f"), sorted = FALSE), one_pop, nw = nw, export = c("cs", "icd10", "old_fit"))
   b <- function(n) { x <- rbindlist(lapply(out, `[[`, n)); if (length(args) > 2) x <- rbind(fread(out_csv(c(main = "main", cau = "causes", cur = "curves", G = "G", gca = "G_causes")[[n]]))[!country %in% only], x, fill = TRUE); x[order(match(country, who_index_ctrys), sex == "f")] }
   mn <- b("main"); mn[, p := 2 * pnorm(-abs(est / se))][, p_holm := p.adjust(p, "holm"), by = version]; cau <- b("cau"); G <- b("G")
-  fwrite(mn, out_csv("main")); fwrite(cau, out_csv("causes")); fwrite(b("cur"), out_csv("curves")); fwrite(G, out_csv("G")); fwrite(b("gca"), out_csv("G_causes")); if (length(args) < 3) saveRDS(lapply(out, `[[`, "cov"), paste0("data_inter/H_cov", who_cause_sfx, ".rds"))
+  fwrite(mn, out_csv("main")); fwrite(cau, out_csv("causes")); fwrite(b("cur"), out_csv("curves")); fwrite(G, out_csv("G")); fwrite(b("gca"), out_csv("G_causes")); if (length(args) < 3) saveRDS(lapply(out, `[[`, "cov"), paste0("data_inter/H_cov", who_cause_sfx, h_sfx, ".rds"))
   say("fits not converged:", G[, sum(bad)]); say("H, contrast 1946-1964 against neighbours (log points x 100), SE; p of the main version adjusted for all the populations (Holm)")
   print(merge(dcast(mn[, .(country, sex, version = factor(version, unique(version)), l = sprintf("%.1f (%.1f)", 100 * est, 100 * se))], country + sex ~ version, value.var = "l"), mn[version == "main", .(country, sex, p_holm = signif(p_holm, 2))], by = c("country", "sex")))
   say("G on the same fits, by where the cause drifts go; all-cause model with the same design"); print(G[, lapply(.SD, function(z) if (is.numeric(z)) round(100 * z, 1) else z), .SDcols = 1:9])
@@ -83,10 +84,10 @@ if (mode == "real") {
     bump <- detrend(grid, exp(-(grid - 1956)^2 / 72))[match(co, grid)]; C <- 0 * base
     if (sc0 == "shared") C[] <- .1 * bump; if (sc0 == "single") C[, "lung_cancer"] <- .5 * bump; if (sc0 == "mixed") for (k in 1:4) C[, c("hiv", "overdose", "lung_cancer", "circulatory")[k]] <- c(.6, .5, .2, -.1)[k] * bump
     if (sc0 == "agevar") { for (k in c("hiv", "overdose", "other_external")) C[, k] <- .5 * bump * (d$age < 50); C[, "lung_cancer"] <- .3 * bump * (d$age >= 50) }
-    Mt <- base * exp(C); b <- co %in% 1946:1964; Ct <- log(cohort_sums(Mt, co, xs) / cohort_sums(base, co, xs)); A <- rbind(index_contrast(xs), colMeans(detrend_matrix(xs)[xs %in% 1948:1964, ])); truth <- as.vector(A %*% Ct %*% index_weights(Mt, b))
+    Mt <- base * exp(C); Ct <- log(cohort_sums(Mt, co, xs) / cohort_sums(base, co, xs)); A <- rbind(index_contrast(xs), colMeans(detrend_matrix(xs)[xs %in% 1948:1964, ])); truth <- as.vector(A %*% Ct %*% h_weights(Mt, co))
     E <- draw_errors(joint_cohort_vcov(fits, ct, sx, cs)$W, d$year, d$age, nsim); sp <- NULL; cp <- NULL; res <- list()
     for (i in seq_len(nsim)) {
-      Y <- pmax(round(Mt + sqrt(Mt) * E[, , i]), 0); w <- index_weights(Y, b)      # whole deaths: fractions of 1e-6 where HIV had none wreck the SEs
+      Y <- pmax(round(Mt + sqrt(Mt) * E[, , i]), 0); w <- h_weights(Y, co)      # whole deaths: fractions of 1e-6 where HIV had none wreck the SEs
       if (is.null(sp)) sp <- list(step = lapply(seq_along(cs), function(j) reml_fit(Y[, j], d$pop, ds)), none = lapply(seq_along(cs), function(j) reml_fit(Y[, j], d$pop, d0)))
       F <- setNames(lapply(seq_along(cs), function(j) index_fit(Y[, j], d, ds, sp$step[[j]]$sp, sp$step[[j]]$b)), key); N <- lapply(seq_along(cs), function(j) index_fit(Y[, j], d, d0, sp$none[[j]]$sp, sp$none[[j]]$b, light = TRUE))
       if (is.null(cp)) { cp <- comp_setup(F); U <- lapply(1:2, function(q) sapply(seq_along(cs), function(j) w[j] * as.vector((A[q, ] %*% F[[j]]$bases$C[match(xs, grid), ]) %*% cp$op[[j]]$B[cp$op[[j]]$ic, ]))); Q <- lapply(U, function(u) lapply(cp$Ts, function(Tc) crossprod(u, Tc %*% u))) }

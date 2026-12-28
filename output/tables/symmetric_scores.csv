@@ -1,0 +1,37 @@
+weights,world,method,score
+old,additive,H,67.1009882281492
+old,additive,zero,46.8275345985137
+old,improve,H,26.2818851848134
+old,improve,zero,43.2723078336649
+old,inter,H,33.2913433530125
+old,inter,zero,43.211534628515
+old,leecarter,H,2.43129846337994
+old,leecarter,zero,42.913653864088
+old,shares,H,40.3678971506045
+old,shares,zero,43.2838081565294
+old,spike,H,91.3488247332651
+old,spike,zero,19.024246911243
+new,additive,H,64.4903308410177
+new,additive,zero,47.214117909155
+new,improve,H,21.9454039676039
+new,improve,zero,43.7964324895093
+new,inter,H,28.5434904696435
+new,inter,zero,43.7658846310599
+new,leecarter,H,2.33260106768353
+new,leecarter,zero,43.7567303615476
+new,shares,H,35.6049396504025
+new,shares,zero,43.8062392929496
+new,spike,H,91.7254141780698
+new,spike,zero,19.5876823666602
+old,"own model, 13 situations",H,54.2987087068254
+old,"own model, 13 situations",zero,51.4429021363016
+new,"own model, 13 situations",H,51.9623737828965
+new,"own model, 13 situations",zero,50.1178292352003
+old,"own model, without mixed_trend",H,58.6339483533933
+old,"own model, without mixed_trend",zero,50.2115595116572
+old,"own model, without mixed_trend",G,57.4928893413408
+old,"own model, without mixed_trend",fixed_age,57.8727270498145
+new,"own model, without mixed_trend",H,56.1657901248591
+new,"own model, without mixed_trend",zero,49.2872615647785
+new,"own model, without mixed_trend",G,55.2313051020403
+new,"own model, without mixed_trend",fixed_age,55.5903937280666

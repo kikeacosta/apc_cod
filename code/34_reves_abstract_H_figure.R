@@ -1,5 +1,5 @@
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# 34. Figures of the REVES 2027 abstract, versions 3 and 4 (main measure H)
+# 34. Figures of the REVES 2027 abstract, versions 3 to 5 (main measure H)
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # bars   contribution of each cause group to H, cohorts 1946-1964 against
 #        1925-1943 and 1967-1985; causes that offset the penalty go left
@@ -9,8 +9,10 @@
 # v3     16 causes. v4: finer cause list (33 with WHO_CAUSES=fine), with cancers of
 #        the mouth, throat and oesophagus on their own; its order of causes passes
 #        the checks for colour-blind readers (v3 has pink next to green)
+# v5     as v4, with the symmetric weights of H (33 with H_WEIGHTS=symmetric)
 # run    Rscript code/34_reves_abstract_H_figure.R   (after 33 real)
-# output figures/reves_abstract_H_fig.png (v3), reves_abstract_H_fine_fig.png (v4)
+# output figures/reves_abstract_H_fig.png (v3), reves_abstract_H_fine_fig.png (v4),
+#        reves_abstract_H_fine_sym_fig.png (v5)
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 rm(list = ls()); source("code/00_setup.R")
 nm <- c(spain = "Spain", netherlands = "Netherlands", belgium = "Belgium", france = "France", italy = "Italy", usa = "United States", canada = "Canada", uk = "United Kingdom")
@@ -43,3 +45,4 @@ ggsave(file, p, width = 17, height = 8.6, units = "cm", dpi = 400, bg = "white")
 }
 draw("", setNames(to[cause_grp], names(cause_grp)), ord, pal, "figures/reves_abstract_H_fig.png")
 draw("_fine", gr4, ord4, c(pal, setNames("#9c2f86", ua))[ord4], "figures/reves_abstract_H_fine_fig.png")
+draw("_fine_sym", gr4, ord4, c(pal, setNames("#9c2f86", ua))[ord4], "figures/reves_abstract_H_fine_sym_fig.png")

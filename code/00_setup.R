@@ -131,6 +131,13 @@ fine_map <- rbindlist(lapply(names(fine_groups), function(p) rbindlist(lapply(na
 fine_ctrys <- setdiff(if (exists("who_index_ctrys")) who_index_ctrys else who_report_ctrys, "colombia")   # who_index_ctrys: 12 countries of 33, on the method-comparison branch
 # WHO_CAUSES=mech: the finer list with three more causes split, to group causes by mechanism (43); suffix "_mech"
 mech_groups <- list(respiratory = c("copd", "resp_rest"), infectious = c("hepatitis", "infect_rest"), circulatory = c("ihd", "stroke", "circ_rest"))
+# weights of H. main version since 2026-12-26 (user decision): H_WEIGHTS=symmetric, half the cause shares of the target cohorts and half those of
+# their neighbours; tables with suffix "_sym". without it, the shares of cohorts 1946-1964 alone: main version until then, now one of the versions of h_versions()
+h_sym <- Sys.getenv("H_WEIGHTS") == "symmetric"; h_sfx <- if (h_sym) "_sym" else ""; stopifnot(Sys.getenv("H_WEIGHTS") %in% c("", "target", "symmetric"))
+# H of 33 in every version, one choice changed at a time. with symmetric weights the former ones are one more version, "w_1946_64". causes: "", "_fine" or "_mech"
+h_versions <- function(causes = "") {
+  f <- function(s) data.table::fread(paste0("output/tables/refine_H_main", causes, s, ".csv")); if (h_sym) rbind(f(h_sfx), f("")[version == "main"][, version := "w_1946_64"]) else f("")
+}
 who_mech <- Sys.getenv("WHO_CAUSES") == "mech"; who_fine <- who_mech || Sys.getenv("WHO_CAUSES") == "fine"; who_cause_sfx <- if (who_mech) "_mech" else if (who_fine) "_fine" else ""
 if (who_fine) {
   script <- basename(sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE)))

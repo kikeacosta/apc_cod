@@ -1,0 +1,97 @@
+05:36:53 mirror: a curve that is flat but for one hump or dip 
+    shape centre half_width   max at_max   min at_min smaller_to_larger
+   <char>  <num>      <num> <num>  <int> <num>  <int>             <num>
+1:   hump   1955         10  0.69   1955 -0.34   1941              0.50
+2:    dip   1955         10  0.34   1941 -0.69   1955              0.50
+3:   hump   1955         15  0.71   1955 -0.35   1939              0.49
+4:    dip   1955         15  0.35   1939 -0.71   1955              0.49
+5:   hump   1960         15  0.71   1960 -0.35   1944              0.49
+6:    dip   1960         15  0.35   1944 -0.71   1960              0.49
+05:36:53 largest advantage around 1940 against the largest later penalty (mirror alone: 0.5) 
+        country    sex  high high_at   low low_at ratio
+         <char> <char> <num>   <int> <num>  <int> <num>
+ 1:     hungary      m  27.1    1959  -3.5   1939  0.13
+ 2:       spain      m  23.2    1963  -4.6   1940  0.20
+ 3:     hungary      f  23.3    1959  -4.7   1941  0.20
+ 4: netherlands      f  10.9    1957  -2.5   1940  0.23
+ 5:      canada      f   4.3    1958  -1.0   1945  0.24
+ 6:          uk      m  12.6    1971  -4.0   1943  0.32
+ 7:       italy      m  10.3    1964  -3.3   1943  0.32
+ 8:       italy      f   7.0    1963  -2.4   1941  0.35
+ 9:       japan      m   5.2    1954  -2.4   1942  0.46
+10:       spain      f  16.0    1963  -7.5   1944  0.47
+11:         usa      m  10.7    1957  -5.4   1942  0.50
+12:      france      f  10.4    1960  -5.2   1940  0.50
+13:     belgium      m  10.2    1954  -5.4   1937  0.53
+14: netherlands      m   4.4    1957  -2.4   1942  0.54
+15:      france      m  12.2    1958  -6.6   1940  0.54
+16:     belgium      f   9.2    1955  -5.3   1937  0.57
+17:   australia      m  13.7    1974  -7.9   1946  0.58
+18:      canada      m   5.2    1959  -3.2   1943  0.62
+19:   australia      f   6.8    1974  -4.5   1949  0.66
+20:          uk      f   4.7    1976  -3.4   1945  0.72
+21:         usa      f   7.2    1961  -5.9   1946  0.81
+22:       japan      f   4.1    1956  -3.3   1942  0.81
+23:    colombia      m   0.6    1976  -3.5   1948  6.15
+        country    sex  high high_at   low low_at ratio
+         <char> <char> <num>   <int> <num>  <int> <num>
+05:36:54 peak after 1950 by width of the groups 
+Key: <country, sex>
+        country    sex peak_9 peak_13 peak_17   H_9  H_13  H_17
+         <char> <char>  <int>   <int>   <int> <num> <num> <num>
+ 1:   australia      f   1976    1974    1970   4.0   6.8   9.3
+ 2:   australia      m   1975    1974    1970   8.6  13.7  18.3
+ 3:     belgium      f   1955    1955    1956   6.1   9.2  11.3
+ 4:     belgium      m   1955    1954    1955   7.1  10.2  11.6
+ 5:      canada      f   1959    1958    1957   4.0   4.3   3.3
+ 6:      canada      m   1958    1959    1959   4.2   5.2   4.0
+ 7:    colombia      f   1956    1976    1970   0.3  -0.3  -4.3
+ 8:    colombia      m   1976    1976    1950   1.8   0.6  -3.6
+ 9:      france      f   1960    1960    1960   6.9  10.4  12.1
+10:      france      m   1957    1958    1958   8.8  12.2  12.8
+11:     hungary      f   1959    1959    1959  15.5  23.3  28.3
+12:     hungary      m   1959    1959    1958  18.3  27.1  32.6
+13:       italy      f   1962    1963    1963   5.1   7.0   8.5
+14:       italy      m   1963    1964    1970   8.1  10.3  13.1
+15:       japan      f   1953    1956    1957   4.0   4.1   4.2
+16:       japan      m   1952    1954    1954   6.0   5.2   4.4
+17: netherlands      f   1956    1957    1957   7.5  10.9  13.3
+18: netherlands      m   1956    1957    1961   3.5   4.4   5.0
+19:       spain      f   1963    1963    1964  10.7  16.0  18.7
+20:       spain      m   1964    1963    1963  16.5  23.2  26.6
+21:          uk      f   1976    1976    1970   2.4   4.7   5.0
+22:          uk      m   1970    1971    1970   8.7  12.6  15.8
+23:         usa      f   1961    1961    1961   6.3   7.2   6.0
+24:         usa      m   1957    1957    1957   8.3  10.7  10.2
+        country    sex peak_9 peak_13 peak_17   H_9  H_13  H_17
+         <char> <char>  <int>   <int>   <int> <num> <num> <num>
+05:36:54 peak moves by two years or less in 16 of 24 populations 
+05:36:54 cohorts 1925-1945 against 1915-1924 and 1946-1955; pace per 10 cohorts below zero in 23 of 24 
+        country    sex               level                   pace                                             first_causes
+         <char> <char>              <char>                 <char>                                                   <char>
+ 1:         usa      m -1.9 (-2.9 to -0.9)  -10.5 (-12.2 to -8.8)               ihd -2.5, lung_cancer -1.4, circ_rest -1.3
+ 2:         usa      f    2.3 (1.7 to 3.0)   -9.9 (-11.0 to -8.7)               ihd -1.5, lung_cancer -1.2, circ_rest -1.1
+ 3:      france      m -3.9 (-4.7 to -3.2)  -10.8 (-12.1 to -9.5)             ihd -1.9, circ_rest -1.7, upper_aerodig -0.7
+ 4:      france      f -4.1 (-4.9 to -3.3)    -8.1 (-9.4 to -6.7)               ihd -1.4, circ_rest -1.4, lung_cancer -0.9
+ 5:          uk      m -0.9 (-1.7 to -0.0)   -9.7 (-11.0 to -8.3)                    ihd -5.4, circ_rest -1.0, stroke -1.0
+ 6:          uk      f    3.1 (2.1 to 4.1) -13.5 (-15.0 to -12.0)                    ihd -4.8, copd -2.1, lung_cancer -1.6
+ 7:       italy      m    3.2 (2.4 to 4.1) -12.4 (-13.7 to -11.0)               ihd -2.9, lung_cancer -2.0, circ_rest -0.9
+ 8:       italy      f  -0.4 (-1.4 to 0.7)    -7.2 (-8.8 to -5.5)                    ihd -1.8, stroke -1.2, circ_rest -0.7
+ 9:       spain      m -3.3 (-4.4 to -2.2)    -7.7 (-9.6 to -5.8)                  ihd -2.1, copd -0.7, liver_biliary -0.6
+10:       spain      f -2.6 (-3.5 to -1.7) -13.9 (-15.4 to -12.4)                    ihd -2.1, circ_rest -1.4, stroke -1.2
+11:      canada      m    1.7 (0.8 to 2.5)  -10.0 (-11.4 to -8.7)                      ihd -2.8, copd -1.2, circ_rest -0.8
+12:      canada      f    3.1 (2.2 to 4.0)    -6.9 (-8.3 to -5.6)                      ihd -1.8, circ_rest -0.8, copd -0.7
+13: netherlands      m   0.2 (-0.6 to 0.9)    -6.9 (-8.2 to -5.6)                      ihd -2.4, copd -2.3, circ_rest -1.0
+14: netherlands      f  -0.2 (-1.1 to 0.6)    -6.7 (-8.3 to -5.2)                      circ_rest -1.6, ihd -1.5, copd -1.5
+15:     belgium      m -4.5 (-5.5 to -3.5)    -3.3 (-4.9 to -1.7)                      resp_rest -1.3, copd -1.1, ihd -1.1
+16:     belgium      f -4.8 (-5.8 to -3.8)    -3.8 (-5.4 to -2.2)                      ihd -1.1, copd -1.0, circ_rest -0.8
+17:   australia      m    1.9 (1.0 to 2.8) -15.1 (-16.6 to -13.6)                    ihd -4.5, lung_cancer -1.5, copd -1.2
+18:   australia      f    4.5 (3.6 to 5.4)   -9.8 (-11.2 to -8.4)                    ihd -3.4, stroke -1.5, circ_rest -0.7
+19:       japan      m  -0.0 (-1.1 to 1.1)     -0.4 (-2.7 to 1.8)     liver_biliary -0.9, resp_rest -0.6, lung_cancer -0.6
+20:       japan      f -2.8 (-3.7 to -2.0)    -3.2 (-4.9 to -1.5)       liver_biliary -1.3, circ_rest -0.6, resp_rest -0.6
+21:     hungary      m -3.8 (-4.9 to -2.7)    -2.6 (-4.7 to -0.4)                    ihd -2.2, circ_rest -0.7, stroke -0.5
+22:     hungary      f -3.6 (-4.8 to -2.4)    -5.8 (-8.1 to -3.6)                    ihd -2.9, stroke -1.5, circ_rest -1.3
+23:    colombia      m    7.0 (5.6 to 8.4)   -9.4 (-11.8 to -7.0) circulatory -4.3, other_neoplasms -2.0, respiratory -1.8
+24:    colombia      f 13.8 (12.3 to 15.2)  -10.6 (-13.3 to -7.9) circulatory -4.4, other_neoplasms -2.2, respiratory -1.5
+        country    sex               level                   pace                                             first_causes
+         <char> <char>              <char>                 <char>                                                   <char>

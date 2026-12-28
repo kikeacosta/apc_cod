@@ -4,33 +4,33 @@ Kike Acosta · 24 December 2026, updated 26 December 2026
 
 **H measures how far the mortality of a group of birth cohorts lies above or below what their neighbours suggest, averaged over causes of death with the same weights for every cohort.** Because the weights are fixed, H splits exactly into causes. It also does not depend on whether each cause’s linear trend is called a period trend or a cohort trend, which no data can tell. A stricter version, **strict H**, goes beside it: it also leaves out the quadratic trend over cohorts, which can come from mortality changing faster at some ages than at others.
 
-For US men born in 1946–1964, H is +7.4 (95% interval 5.6 to 9.2). Averaged over the causes they died from, their mortality is about 7.7% above the line between the cohorts born before and after them. HIV/AIDS adds 3.0 of those points, and circulatory diseases take 2.9 away. Strict H is +8.5 (6.8 to 10.2). The most cautious test, strict H with different speeds by age, still gives +6.8 (5.7 to 7.9); it uses 16 causes, where H is +7.1 and strict H +8.3.
+For US men born in 1946–1964, H is +6.8 (95% interval 5.0 to 8.5). Averaged over causes of death, their mortality is about 7.0% above the line between the cohorts born before and after them. Drug overdose adds 2.4 of those points and HIV/AIDS 2.1, and circulatory diseases take 2.8 away. Strict H is +8.3 (6.7 to 10.0). The most cautious test, strict H with different speeds by age, still gives +6.6 (5.5 to 7.7); it uses 16 causes, where H is +6.7 and strict H +8.3.
 
 ## H in brief
 
 1. **Model each cause.** Fit an age-period-cohort (APC) model to the deaths from each cause.
 2. **Measure the bend.** For each cause, compare cohorts 1946–1964 with the straight line between 1925–1943 and 1967–1985. This gives the effect of the cause, Δ (delta).
-3. **Average with fixed weights.** Weight each effect by the cause’s share w of the deaths of cohorts 1946–1964.
-4. **Read the split.** The contribution of each cause is its share times its effect, and the contributions add up to H.
+3. **Average with fixed weights.** Weight each effect by w, the cause’s share of deaths in the cohorts compared: half from cohorts 1946–1964 and a quarter from each neighbouring group.
+4. **Read the split.** The contribution of each cause is its weight times its effect, and the contributions add up to H.
 5. **Put strict H beside it.** Repeat the comparison without the quadratic trend over cohorts.
 
 ```math
 H \;=\; \sum_k w_k\,\Delta_k ,\qquad \sum_k w_k = 1
 ```
 
-**A useful analogy is a price index.** A price index follows the cost of a fixed basket of goods, so it moves only when prices move, not when people buy different things. In H the goods are causes of death, the basket is their share of deaths, and the prices are the cohort effects. H changes only when cohort effects change, not when the mix of causes does.
+**A useful analogy is a price index.** A price index follows the cost of a fixed basket of goods, so it moves only when prices move, not when people buy different things. In H the goods are causes of death, the basket is their fixed weights, and the prices are the cohort effects. H changes only when cohort effects change, not when the mix of causes does.
 
 ### How to read a value
 
-| H for US men is +7.4 | Correct? | Why |
+| H for US men is +6.8 | Correct? | Why |
 | --- | --- | --- |
-| Averaged over causes, mortality is about 7.7% above the line between neighbouring cohorts | Yes | exp(0.074) = 1.077, a weighted geometric mean of the cause ratios |
-| HIV/AIDS contributes 3.0 of the 7.4 points | Yes | Contributions add up exactly |
-| These cohorts had 7.7% more deaths from all causes | No | That is a ratio of deaths, which G measures, not H |
-| HIV/AIDS explains 41% of the penalty | Avoid | Some causes are negative, so the positive shares add up to more than 100% |
+| Averaged over causes, mortality is about 7.0% above the line between neighbouring cohorts | Yes | exp(0.068) = 1.070, a weighted geometric mean of the cause ratios |
+| HIV/AIDS contributes 2.1 of the 6.8 points | Yes | Contributions add up exactly |
+| These cohorts had 7.0% more deaths from all causes | No | That is a ratio of deaths, which G measures, not H |
+| HIV/AIDS explains 32% of the penalty | Avoid | Some causes are negative, so the positive shares add up to more than 100% |
 | Every cohort born in 1946–1964 has this excess | No | H is the mean of 19 cohorts |
 
-Values are in log points × 100 throughout. They are close to percentages when small: +7.4 is a factor of 1.077, but +85 is a factor of 2.34.
+Values are in log points × 100 throughout. They are close to percentages when small: +6.8 is a factor of 1.070, but +85 is a factor of 2.34.
 
 ## Which cohorts are compared, and where they are observed
 
@@ -104,13 +104,15 @@ The first two parts go to age and period, and the third goes to the cohort curve
 
 ## Step 3. Average the causes with the same weights for every cohort
 
-**This is the step that makes H different.** The weight of a cause is its share of the deaths of cohorts 1946–1964, and every cohort gets that same weight:
+**This is the step that makes H different.** The weight of a cause is half its share of the deaths of cohorts 1946–1964 plus a quarter of its share in each neighbouring group, and every cohort gets that same weight:
 
 ```math
-H(c) \;=\; \sum_k w_k\, C_k(c), \qquad w_k \;=\; \frac{\text{deaths of cohorts 1946–1964 from cause } k}{\text{all deaths of cohorts 1946–1964}}
+H(c) \;=\; \sum_k w_k\, C_k(c), \qquad w_k \;=\; \tfrac12\, s_k(1946\text{–}1964) \;+\; \tfrac14\,\big[\, s_k(1925\text{–}1943) + s_k(1967\text{–}1985) \,\big]
 ```
 
-H(c) is a curve over cohorts. The single number H applies the comparison of step 2 to it, which is the same as averaging the effects Δ.
+Here sₖ is the share of cause k in all deaths of a group. H(c) is a curve over cohorts. The single number H applies the comparison of step 2 to it, which is the same as averaging the effects Δ.
+
+**Why the weights come from all three groups.** Both sides of the comparison count equally: half of the weight comes from the boom cohorts and half from their neighbours. If the two sides swap roles, H only changes its sign, so a penalty and an advantage are measured in the same way. With the weights of one side alone, its size would change too. A Törnqvist price index averages two baskets for the same reason. H is also the exact mean of two versions: one with the weights of cohorts 1946–1964 alone, which was the main version until 26 December 2026 (+7.4 for US men), and one with the weights of their neighbours alone (+6.2).
 
 **Why fixed weights matter.** The cohort curve of each cause hides its own unknown tilt. With fixed weights, the tilts add up to one straight line, which the comparison removes. With weights that change from cohort to cohort, they add up to a curve, and part of an unknowable quantity leaks into the result.
 
@@ -137,30 +139,30 @@ In the last row, 0 − ½(31.5 − 10.5) = −10.5: a deficit made of nothing. H
 
 ## Step 4. Split the total into causes
 
-**The contribution of a cause is its share of deaths times its effect,** and the contributions add up to H with nothing left over. For US men, with 35 causes:
+**The contribution of a cause is its weight times its effect,** and the contributions add up to H with nothing left over. For US men, with 35 causes (sums of rounded values can differ by 0.1):
 
-| Cause | Share of deaths, w | Effect, Δ | Contribution, w × Δ |
+| Cause | Weight, w | Effect, Δ | Contribution, w × Δ |
 | --- | --- | --- | --- |
-| HIV/AIDS | 3.6% | +85.1 | +3.0 |
-| Drug overdose | 2.5% | +60.4 | +1.5 |
-| Other infectious | 2.7% | +38.1 | +1.0 |
-| Lung cancer | 6.5% | +13.3 | +0.9 |
-| Circulatory diseases | 26.3% | −11.1 | −2.9 |
-| The other 30 causes | 58.5% | +6.6 | +3.9 |
-| **Total** | **100%** | **+7.4** | **+7.4** |
+| HIV/AIDS | 2.5% | +85.1 | +2.1 |
+| Drug overdose | 4.0% | +60.4 | +2.4 |
+| Other infectious | 2.1% | +38.1 | +0.8 |
+| Lung cancer | 6.3% | +13.3 | +0.8 |
+| Circulatory diseases | 25.7% | −11.1 | −2.8 |
+| The other 30 causes | 59.3% | +5.7 | +3.4 |
+| **Total** | **100%** | **+6.8** | **+6.8** |
 
-![Nine small panels with the weighted cohort curve of each cause group for US men, and below them their sum H(c), where cohorts 1946-1964 stand 7.4 points above the line between their neighbours](../figures/Hdoc_buildup.png)
+![Nine small panels with the weighted cohort curve of each cause group for US men, and below them their sum H(c), where cohorts 1946-1964 stand 6.8 points above the line between their neighbours](../figures/Hdoc_buildup.png)
 
 **Figure 4. From causes to H, US men.** Top: the cohort curve of each cause group times its weight, on one scale. Bottom: their sum, H(c). Dots are group means.
 
-![Bars for US and Spanish men whose width is the share of deaths of a cause and whose height is its effect; the area is the contribution to H](../figures/Hdoc_skyline.png)
+![Bars for US and Spanish men whose width is the weight of a cause and whose height is its effect; the area is the contribution to H](../figures/Hdoc_skyline.png)
 
-**Figure 5. A contribution is an area: share of deaths (width) times effect (height).** The areas add up to H, and H is also the mean height.
+**Figure 5. A contribution is an area: weight (width) times effect (height).** The areas add up to H, and H is also the mean height.
 
 The areas show why the two countries differ:
 
-- **US men: small causes with large effects.** HIV/AIDS caused 3.6% of deaths but contributes more than any other group. Circulatory diseases and diabetes, with 29% of deaths, pull the total down by 3.2.
-- **Spanish men (H = +24.9): a common cause with a large effect.** Lung cancer has 12.9% of deaths and an effect of +56.9, so it alone adds 7.3. No group lowers the total.
+- **US men: small causes with large effects.** Drug overdose has 4.0% of the weight and adds 2.4, and HIV/AIDS has 2.5% and adds 2.1. No other group adds as much, and the two are too close to say which is larger. Circulatory diseases and diabetes, with 28.5% of the weight, pull the total down by 3.1.
+- **Spanish men (H = +22.2): a common cause with a large effect.** Lung cancer has 10.1% of the weight and an effect of +56.9, so it alone adds 5.7. No group lowers the total.
 
 Report contributions in points, with the negative ones shown.
 
@@ -182,14 +184,14 @@ Here bₖ is the same coefficient for the curve C(c) of cause k. So strict H als
 | --- | --- | --- |
 | No cohort effect, change at different speeds by age (example above) | +11.0 | 0.0 |
 | Planted effect, a bump that is the same in every cause | +6.8 | +5.0 |
-| US men | +7.4 (5.6 to 9.2) | +8.5 (6.8 to 10.2) |
-| Spanish men | +24.9 (22.4 to 27.5) | +12.1 (9.7 to 14.4) |
+| US men | +6.8 (5.0 to 8.5) | +8.3 (6.7 to 10.0) |
+| Spanish men | +22.2 (19.7 to 24.8) | +10.2 (7.9 to 12.4) |
 
 **Strict H is a check, not the true value.** A real bump also looks partly quadratic, so a planted effect of 6.8 comes out as 5.0. H may count a part that is false, and strict H may drop a part that is real. H stays the main measure, and strict H goes beside it.
 
-For US men the quadratic trend lowers H, so strict H is larger. For Spanish men it makes up about half of H. The leading causes stay the same: HIV/AIDS in US men (+1.5) and lung cancer in Spanish men (+3.8).
+For US men the quadratic trend lowers H, so strict H is larger. For Spanish men it makes up about half of H. The leading causes stay the same: drug overdose in US men (+2.3) and lung cancer in Spanish men (+3.0).
 
-**For US men, too, H is the number to report first.** The result of the most cautious test goes beside it: strict H with different speeds by age, described below, gives +6.8 (5.7 to 7.9). That test uses 16 causes, where H is +7.1 and strict H +8.3. Two warnings go with H for US men: it is no larger than the largest false penalty in our tests (+7.1 against +10.7), and its size depends on the method.
+**For US men, too, H is the number to report first.** The result of the most cautious test goes beside it: strict H with different speeds by age, described below, gives +6.6 (5.5 to 7.7). That test uses 16 causes, where H is +6.7 and strict H +8.3. Two warnings go with H for US men: it is no larger than the largest false penalty in our tests (+6.7 against +10.6), and its size depends on the method.
 
 ## What can be proved about H
 
@@ -197,7 +199,7 @@ For US men the quadratic trend lowers H, so strict H is larger. For Spanish men 
 
 **2. The split is exact.** H is a sum over causes by definition, so there is no residual or interaction term. The same holds for strict H.
 
-**3. H is zero when no curve C(c) bends.** The reverse is not true: H can be zero because causes cancel out. US women have H = +0.3, with circulatory diseases at −3.0 and lung cancer at +1.5.
+**3. H is zero when no curve C(c) bends.** The reverse is not true: H can be zero because causes cancel out. US women have H = +0.4, with circulatory diseases at −3.1 and lung cancer at +1.4.
 
 **4. H is a geometric mean.** Each cause has a ratio, exp(Δ), of its mortality in the boom cohorts to the line between neighbours. H averages these ratios:
 
@@ -205,7 +207,7 @@ For US men the quadratic trend lowers H, so strict H is larger. For Spanish men 
 e^{H} \;=\; \prod_k \big(e^{\Delta_k}\big)^{w_k}
 ```
 
-**5. Splitting a cause into parts with equal effects changes nothing.** The weights of the parts add up to the weight of the whole. Joining causes with different trends can change H, because the joined rate may bend for the reason given in step 1. This is why the results here use a fine list of 38 causes. The project’s refinement report splits three of them further, into 42 in all, so its values of H differ by up to 1.5 points.
+**5. Splitting a cause into parts with equal effects changes nothing.** The weights of the parts add up to the weight of the whole. Joining causes with different trends can change H, because the joined rate may bend for the reason given in step 1. This is why the results here use a fine list of 38 causes. The project’s refinement report splits three of them further, into 42 in all, so its values of H differ by up to 1.4 points.
 
 **6. H and compositional analysis (CoDA) are two halves of the same picture.** The log ratio of two causes has cohort bend C(c) of one minus C(c) of the other, so CoDA can only see how causes differ. Measured against the average cause, what it sees is:
 
@@ -243,43 +245,43 @@ The interval takes the weights, the degree of smoothing and the additive model a
 
 ## How well H recovers a known effect
 
-**When deaths follow our own type of model, H is close to unbiased in six of eight situations; it understates a small effect shared by every cause.** We removed all cohort effects from the fitted deaths, planted a known one centred on cohort 1956, added realistic noise and estimated H again.
+**When deaths follow our own type of model, H is close to unbiased in five of eight situations; it understates a small effect shared by every cause, and a rise in overdose after 2000 gives it a small false deficit.** We removed all cohort effects from the fitted deaths, planted a known one centred on cohort 1956, added realistic noise and estimated H again.
 
 | What was planted | True H | Mean error | Typical error | 95% interval covers truth |
 | --- | --- | --- | --- | --- |
-| Nothing | 0.0 | 0.0 | 0.8 | 95% |
-| Nothing, plus coding jumps | 0.0 | +0.1 | 0.6 | 96% |
-| Nothing, but overdose and other external causes rise after 2000 below age 50 | 0.0 | −0.4 | 0.9 | 94% |
-| Lung cancer only | 2.5 | +0.1 | 0.9 | 96% |
-| Four causes that partly cancel | 0.2 | +0.2 | 1.0 | 96% |
-| Effects that differ by age | 2.2 | −0.4 | 0.9 | 95% |
-| The same effect in every cause | 6.8 | −0.5 | 1.4 | 91% |
-| The same effect in every cause, plus coding jumps | 6.8 | −0.9 | 1.7 | 72% |
+| Nothing | 0.0 | 0.0 | 0.8 | 94% |
+| Nothing, plus coding jumps | 0.0 | 0.0 | 0.6 | 96% |
+| Nothing, but overdose and other external causes rise after 2000 below age 50 | 0.0 | −0.6 | 1.1 | 92% |
+| Lung cancer only | 2.0 | +0.1 | 0.9 | 96% |
+| Four causes that partly cancel | 0.4 | +0.2 | 1.0 | 95% |
+| Effects that differ by age | 2.2 | −0.3 | 0.8 | 94% |
+| The same effect in every cause | 6.8 | −0.6 | 1.4 | 91% |
+| The same effect in every cause, plus coding jumps | 6.8 | −0.9 | 1.7 | 73% |
 
 Means over men and women in the United States and Spain, 50 data sets each, 38 causes. Typical error is the root mean squared error. Left out: 108 of 1,600 data sets, all for Spanish women, where a fit did not converge.
 
-The weak spot is Spain, not the United States. Smoothing flattens small effects in causes with few deaths: for Spanish women, H finds 4.3 of the 6.8 points in the last row, and the interval covers the truth in only 20% of data sets. So, when the model holds, H errs towards too small an effect in small populations.
+The weak spot is Spain, not the United States. Smoothing flattens small effects in causes with few deaths: for Spanish women, H finds 4.3 of the 6.8 points in the last row, and the interval covers the truth in only 26% of data sets. So, when the model holds, H errs towards too small an effect in small populations.
 
 These data were simulated from the same family of models that H uses, which favours it. The next tests do not start from that family.
 
 ### Tests on deaths that do not come from our model
 
-**No method passes every test, H included.** These tests use 16 causes. A score of 100 is an exact answer, and 0 is an error as large as a typical true effect. “Always zero” is a rule that reports no effect whatever the deaths. To pass, a method had to beat it in the first two tests, by a rule written before the first run.
+**No method passes every test, H included.** These tests use 16 causes. A score of 100 is an exact answer, and 0 is an error as large as a typical true effect. “Always zero” is a rule that reports no effect whatever the deaths. To pass, a method had to beat it in the first two tests, by a rule written before the first run. The weights of H were changed after that run; the rules and the data are the same. With the former weights the three results of H were 91, 2 and +3.6 to +8.2.
 
 | Test | H | Comparison |
 | --- | --- | --- |
-| Real deaths of 24 populations, with a known effect added | 91 of 100 | Always zero: 19 |
-| Lee-Carter deaths: each cause changes at its own speed at each age | 2 of 100 | Always zero: 43 |
-| Deaths from four models without any cohort effect, Lee-Carter among them | +3.6 to +8.2 on average | True value: 0 |
+| Real deaths of 24 populations, with a known effect added | 92 of 100 | Always zero: 20 |
+| Lee-Carter deaths: each cause changes at its own speed at each age | 2 of 100 | Always zero: 44 |
+| Deaths from four models without any cohort effect, Lee-Carter among them | +3.6 to +7.4 on average | True value: 0 |
 
-So H finds an effect that is there, but it can also report one that is not. US men are the clearest warning: their H on this list is +7.1, and one of the four models gives them a false +10.7. Real deaths fit our model better than Lee-Carter in all 24 populations, but they may mix both patterns.
+So H finds an effect that is there, but it can also report one that is not. US men are the clearest warning: their H on this list is +6.7, and one of the four models gives them a false +10.6. Real deaths fit our model better than Lee-Carter in all 24 populations, but they may mix both patterns.
 
-**Strict H holds in a direct test of this problem.** We let each cause also change at its own speed at each age, next to the cohort effect, and the data divided the change between the two. On deaths without a cohort effect, the average false penalty of strict H fell from 0.3–3.8 to 0.0–1.0. This was partly to be expected, because the model was chosen on such deaths. On real deaths:
+**Strict H holds in a direct test of this problem.** We let each cause also change at its own speed at each age, next to the cohort effect, and the data divided the change between the two. On deaths without a cohort effect, the average false penalty of strict H fell from 0.3–3.5 to 0.0–0.9. This was partly to be expected, because the model was chosen on such deaths. On real deaths:
 
-- **All 11 clear penalties hold.** These are the populations where every version of H is above zero on this list of 16 causes. Together they keep 94% of strict H. US men go from +8.3 to +6.8 (5.7 to 7.9).
-- **Only part of H can be tested.** Strict H is 58% of H in these 11 populations. The rest is the quadratic trend, which no model can tell apart from change at different speeds by age.
-- **Japanese men and Italian women are tentative.** Japanese men are a clear case only on the list of 38 causes, and they do not pass: +1.3 (−1.6 to 4.2). Italian women keep +2.0 (0.3 to 3.7), no more than some of the false penalties that remain.
-- **Canada and US women are not firm.** Strict H is above zero there (+3.6 for Canadian women, +3.1 for Canadian men, +1.9 for US women), but false penalties of about that size remain.
+- **All 11 clear penalties hold.** These are the populations where every version of H is above zero on this list of 16 causes. Together they keep 94% of strict H. US men go from +8.3 to +6.6 (5.5 to 7.7).
+- **Only part of H can be tested.** Strict H is 59% of H in these 11 populations. The rest is the quadratic trend, which no model can tell apart from change at different speeds by age.
+- **Japanese men and Italian women are tentative.** Japanese men are a clear case only on the list of 38 causes, and they do not pass: +0.8 (−1.9 to 3.6). Italian women keep +1.7 (0.0 to 3.4), barely above zero and no more than some of the false penalties that remain.
+- **Canada and US women are not firm.** Strict H is above zero there (+3.1 for Canadian women, +3.3 for Canadian men, +2.5 for US women), but false penalties of about that size remain.
 
 ## The other methods
 
@@ -299,12 +301,14 @@ So H finds an effect that is there, but it can also report one that is not. US m
 
 ### Attributes side by side
 
+**Given an additive age-period-cohort model for each cause, H is invariant to how linear trends are allocated between period and cohort, and it splits exactly into causes.** G is not invariant, and improvement-rate decompositions lose the quadratic part of the cohort effect.
+
 ● yes · ◐ partly · ○ no · – does not apply
 
 | Method | Gives a total | Splits exactly into causes | Same answer wherever linear trends are placed | Not misled by a changing cause mix | Effect may vary with age | On the scale of all-cause mortality | False penalty in the tests, points |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **H** | ● | ● | ● | ● | ○ | ○ | +3.6 to +8.2 |
-| **Strict H** | ● | ● | ● | ● | ○ | ○ | +0.3 to +3.8 |
+| **H** | ● | ● | ● | ● | ○ | ○ | +3.6 to +7.4 |
+| **Strict H** | ● | ● | ● | ● | ○ | ○ | +0.3 to +3.5 |
 | **G** | ● | ● | ○ | ◐ | ○ | ● | +3.5 to +6.7 |
 | Fixed-age G | ● | ● | ◐ | ◐ | ○ | ◐ | +3.6 to +7.3 |
 | Joint model | ● | ● | ○ | ◐ | ○ | ● | +3.5 to +6.8 |
@@ -321,7 +325,7 @@ Notes on the table:
 - **Improvement rates:** a cohort trend in improvement is not identified, so a quadratic part of the mortality effect is lost. Compare them with strict H.
 - **CoDA:** gives each cause relative to the average cause, not its contribution to a total.
 - **Cohort rates:** a gap between two chosen cohorts, which mixes cohort with period change.
-- **False penalty:** the average result on deaths from each of the four models without a cohort effect, where the true value is 0 (16 causes). Strict H was run on other data sets from the same models, where H gives +4.5 to +8.5. A small value is not enough on its own: on deaths from our type of model without a cohort effect, the all-cause model gives −3.8 and APC-I −2.3.
+- **False penalty:** the average result on deaths from each of the four models without a cohort effect, where the true value is 0 (16 causes). Strict H was run on other data sets from the same models, where H gives +4.4 to +7.7. A small value is not enough on its own: on deaths from our type of model without a cohort effect, the all-cause model gives −3.8 and APC-I −2.3.
 
 ### Why keep G next to H
 
@@ -337,47 +341,47 @@ So G differs from H in two ways. Its weights change with the cohort, and it subt
 
 | Version | US men | Spanish men |
 | --- | --- | --- |
-| **H:** fixed weights | +7.4 | +24.9 |
+| **H:** fixed weights | +6.8 | +22.2 |
 | Each cohort’s own weights | +5.4 | +22.4 |
 | **G:** own weights and ratio of deaths, trends in period | +3.8 | +19.5 |
 | G, half of each trend in cohorts | −1.2 | +19.3 |
 | G, all of each trend in cohorts | −2.5 | +22.2 |
-| H, half or all of each trend in cohorts | +7.4 | +24.9 |
+| H, half or all of each trend in cohorts | +6.8 | +22.2 |
 
 In the G rows the deaths fit equally well. For Spanish men the assumption matters little and G is a useful second number. For US men it decides the sign: if each cause may move none or all of its deviation from the all-cause trend into cohorts, G runs from −7.1 to +8.0. **Report H first, strict H beside it, and G with that range.**
 
 ## The same deaths under each method
 
-**Most methods agree on which causes matter; they differ more on the size of the total.** This comparison uses 16 causes, because the other methods were run only on that list. H therefore differs slightly from the values above (US men +7.1 instead of +7.4).
+**Most methods agree on which causes matter; they differ more on the size of the total.** This comparison uses 16 causes, because the other methods were run only on that list. H therefore differs slightly from the values above (US men +6.7 instead of +6.8).
 
 ![Stacked bars of cause contributions under eight methods for US men, Spanish men and French women, with the total of each method as a dot](../figures/Hdoc_methods.png)
 
 **Figure 6. Cohorts 1946–1964 against their neighbours, eight methods.** Black dot: total. APC-I and the all-cause model have no split. \*Improvement rates are on another scale, because they lose the quadratic part of the cohort effect.
 
-- **Where the effect is large, every method finds it.** In the nine populations where H is above 10, all eight totals are positive. Their size still varies: +15.0 to +23.8 for Spanish men, leaving aside improvement rates.
-- **Where it is modest, the method decides.** US men go from +7.1 (H) to −4.8 (all-cause model). HIV/AIDS and overdose raise the total and circulatory diseases lower it in all the cause-based splits except improvement rates.
-- **Lung cancer is the part that changes most.** It is smaller under G and the joint model than under H.
+- **Where the effect is large, every method finds it.** In the nine populations where H is above 10, all eight totals are positive. Their size still varies: +15.0 to +21.5 for Spanish men, leaving aside improvement rates.
+- **Where it is modest, the method decides.** US men go from +6.7 (H) to −4.8 (all-cause model). HIV/AIDS and overdose raise the total and circulatory diseases lower it in all the cause-based splits except improvement rates.
+- **Circulatory diseases, lung cancer and overdose change most.** Lung cancer and overdose are smaller under G than under H in most populations (19 and 21 of 24).
 
 Over all 24 populations (12 countries, men and women):
 
 | Method | Total minus H, mean | Opposite sign to H | Points moved between causes | Same cause stands out most |
 | --- | --- | --- | --- | --- |
-| G | −2.4 | 3 | 1.7 of 5.5 | 20 of 24 |
-| Fixed-age G | −2.2 | 4 | 1.8 of 5.3 | 18 of 23 |
-| Joint model | −2.4 | 3 | 1.7 of 5.5 | 20 of 24 |
-| Age × cohort | −2.8 | 3 | 1.9 of 5.5 | 19 of 24 |
-| CoDA | no total | – | 0.3 of 5.5 | 24 of 24 |
-| Improvement rates | −1.5 | 2 | 2.6 of 2.6 | 15 of 24 |
-| APC-I | −5.8 | 7 | no split | – |
-| All-cause APC model | −5.3 | 9 | no split | – |
+| G | −1.3 | 3 | 1.1 of 5.2 | 18 of 24 |
+| Fixed-age G | −1.2 | 4 | 1.3 of 5.1 | 18 of 23 |
+| Joint model | −1.2 | 3 | 1.2 of 5.2 | 18 of 24 |
+| Age × cohort | −1.7 | 3 | 1.3 of 5.2 | 18 of 24 |
+| CoDA | no total | – | 0.3 of 5.2 | 24 of 24 |
+| Improvement rates | −1.0 | 2 | 2.7 of 2.5 | 14 of 24 |
+| APC-I | −4.6 | 7 | no split | – |
+| All-cause APC model | −4.2 | 9 | no split | – |
 
 “Points moved” is how much would have to move between causes to turn a method’s split into that of H, out of the points that set the causes apart under H. Improvement rates are compared with strict H. Fixed-age G leaves out Hungarian women, where it cannot be estimated.
 
 CoDA agrees with H by construction (property 6), so it is a check of the cause models, not independent evidence.
 
-**On data simulated from our own type of model, H scores highest, but narrowly:** 54 of 100, against 52 for fixed-age G and for G, 50 for the joint model and 10 for improvement rates. The lead over G comes mainly from one situation, where cause trends really are cohort trends. Without it the scores are 59 and 57, a tie in practice. This test favours the methods built on that model, H included.
+**On data simulated from our own type of model, H, fixed-age G and G tie at 52 of 100.** The joint model scores 50 and improvement rates 10. With the former weights H was slightly ahead, at 54. Always zero scores 50, because the true effect is small or absent in many of these situations. Without the one situation where cause trends really are cohort trends, H and fixed-age G score 56 and G 55. This test favours the methods built on that model, H included.
 
-**Five artificial causes give the same ranking.** These deaths come from formulas, not from our fits, but they still follow an additive model for each cause. If all linear trends are period trends, H, fixed-age G, G and the joint model all score 93. If part of them are cohort trends, H stays at 93, fixed-age G falls to 81, and G and the joint model to 53. On deaths from other kinds of model no method is robust, as the tests above show.
+**Five artificial causes show where H gains.** These deaths come from formulas, not from our fits, but they still follow an additive model for each cause. If all linear trends are period trends, H, fixed-age G, G and the joint model all score 93. If part of them are cohort trends, H stays at 93, fixed-age G falls to 81, and G and the joint model to 53. On deaths from other kinds of model no method is robust, as the tests above show.
 
 ## Limits, and choices open to discussion
 
@@ -385,22 +389,23 @@ CoDA agrees with H by construction (property 6), so it is a check of the cause m
 
 | Choice | Main version | Alternative | US men | Spanish men |
 | --- | --- | --- | --- | --- |
-| Main version |  |  | **+7.4** | **+24.9** |
-| Weights | Deaths of cohorts 1946–1964 | All deaths at ages 20–79 | +2.6 | +20.1 |
+| Main version |  |  | **+6.8** | **+22.2** |
+| Weights | Half from cohorts 1946–1964, half from their neighbours | All deaths at ages 20–79 | +2.6 | +20.1 |
 | Weights |  | All deaths at ages 30–59 | +7.4 | +24.2 |
-| Neighbours | 1925–1943 and 1967–1985 | 1930–1943 and 1967–1980 | +9.0 | +21.7 |
-| Coding change | Step at ICD-10 | No step | +8.0 | +27.0 |
-| Smoothing | Even knots with penalty | Original knots, no penalty | +7.9 | +25.4 |
-| Cause list | 38 causes | 16 causes | +7.1 | +23.8 |
-| Quadratic trend over cohorts | Kept | Taken out: strict H | +8.5 | +12.1 |
+| Weights |  | Deaths of cohorts 1946–1964 alone | +7.4 | +24.9 |
+| Neighbours | 1925–1943 and 1967–1985 | 1930–1943 and 1967–1980 | +8.4 | +19.4 |
+| Coding change | Step at ICD-10 | No step | +7.2 | +24.3 |
+| Smoothing | Even knots with penalty | Original knots, no penalty | +7.2 | +22.5 |
+| Cause list | 38 causes | 16 causes | +6.7 | +21.5 |
+| Quadratic trend over cohorts | Kept | Taken out: strict H | +8.3 | +10.2 |
 
-![H and strict H with 95 percent intervals in 24 populations, and five alternative versions of H as grey marks](../figures/Hdoc_populations.png)
+![H and strict H with 95 percent intervals in 24 populations, and six alternative versions of H as grey marks](../figures/Hdoc_populations.png)
 
 **Figure 7. H and strict H in 24 populations.** Blue: H, main version. Orange: strict H. Bars are 95% intervals. Grey marks: H with one choice changed, as in the table. Colombia uses the list of 16 causes.
 
 For US men the weights matter most, and for Spanish men the quadratic trend. Weights from all deaths are dominated by older cohorts and circulatory diseases, which lower H almost everywhere.
 
-Strict H is above zero in 11 of the 12 populations where every version of H is. The exception is Japanese men (+2.8), whose interval reaches zero.
+Strict H is above zero in 11 of the 12 populations where every version of H is. The exception is Japanese men (+2.3), whose interval reaches zero.
 
 ### Limits of the method
 
@@ -413,7 +418,7 @@ Strict H is above zero in 11 of the 12 populations where every version of H is. 
 
 ### Questions for discussion
 
-1. Are the deaths of the boom cohorts the right weights? They answer “what did these cohorts die from”, but they include only the ages observed so far.
+1. Are weights from both sides of the comparison the right ones? They measure a penalty and an advantage in the same way, but they no longer answer “what did these cohorts die from”, and they include only the ages observed so far.
 2. Should every table show a second set of weights next to the main one?
 3. How should an age-varying effect be checked, given that H cannot show it?
 4. Is the ICD-10 step the right size? It could be tested against published comparability ratios.
@@ -427,13 +432,15 @@ Strict H is above zero in 11 of the 12 populations where every version of H is. 
 | k | Cause of death |
 | C(c) | Cohort bend of a cause: its cohort effect without the straight line |
 | Δ | Effect of a cause: boom cohorts minus the line between their neighbours |
-| w | Weight of a cause: its share of the deaths of cohorts 1946–1964 |
+| w | Weight of a cause: half its share of the deaths of cohorts 1946–1964 plus a quarter of its share in each neighbouring group |
 | H(c), H | Weighted average of the C(c); the same average of the Δ |
 | b | Coefficient of c² when a quadratic curve is fitted to H(c) over cohorts 1915–1995 |
 | Strict H | H + 441 b: H without its quadratic trend over cohorts |
 | s(c) | Cause shares of cohort c itself, used by G |
 
 **Code in the apc\_cod repository:** H is defined in `code/index_functions.R` and computed in `code/33_index_main.R`; strict H is computed in `code/45_strict_H.R`. The method comparison is in `code/35b_all_methods_contrast.R` and `code/35d_method_scorecard.R`, and the five artificial causes in `code/43_artificial_causes.R` and `code/43b_artificial_scores.R`. The tests on real deaths and on other kinds of model are in `code/35e_neutral_tests.R`, `code/35f_neutral_scores.R` and `code/35g_neutral_checks.R`, and the test with different speeds by age in `code/35h_age_speed.R`. The figures and worked examples here come from `code/42_H_method_figures.R`, which stops if H, strict H, the split, the tilt test of figure 2 or the example of different speeds by age fails to reproduce.
+
+**Weights in the code:** the scripts use the weights of step 3 when the environment variable `H_WEIGHTS` is `symmetric`, and the names of their tables then end in `_sym`. Without it they use the former weights, those of cohorts 1946–1964 alone. `code/46_general_H.R` computes H for any group of cohorts, and `code/47_symmetric_scores.R` repeats the scores with the weights of step 3.
 
 **Sources.** Descriptions of published methods follow the project’s method comparison (`docs/refinement_report.html`); check the papers before citing.
 

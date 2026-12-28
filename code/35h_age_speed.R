@@ -30,6 +30,7 @@
 #         to be read next to how much of a planted effect the model recovers,
 #         as extra terms also take away part of a real effect
 # run     Rscript code/35h_age_speed.R check | test [workers, 2] [sims, 4] | real [workers]
+#         env H_WEIGHTS=symmetric: weights of the main version since 2026-12-26, suffix "_sym" (00_setup.R)
 # output  output/tables/age_speed_{test,real,causes}.csv
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 rm(list = ls()); source("code/00_setup.R"); source("code/refine_functions.R"); options(width = 200)
@@ -75,7 +76,7 @@ ex <- c("cs", "icd10", "models", "nsim", "load_functions", "fs_fit", "flex_desig
 # ---- check: the fast fit against the fits of 33 (mgcv REML) -------------------------------
 if (mode == "check") {
   one <- function(ct, sx) {
-    load_functions(); xs <- index_xs; A <- contrasts(xs); fk <- fits[paste(ct, sx, cs, sep = "|")]; d <- fk[[1]]$data; ds <- index_design(d, fk[[1]]$spec$cohort_grid, icd10[country == ct, y0]); Y <- sapply(fk, function(f) f$data$deaths); w <- index_weights(Y, (d$year - d$age) %in% 1946:1964); cv <- function(b) as.vector(A %*% (ds$UC[match(xs, ds$grid), ] %*% b[ds$blk == "C"]))
+    load_functions(); xs <- index_xs; A <- contrasts(xs); fk <- fits[paste(ct, sx, cs, sep = "|")]; d <- fk[[1]]$data; ds <- index_design(d, fk[[1]]$spec$cohort_grid, icd10[country == ct, y0]); Y <- sapply(fk, function(f) f$data$deaths); w <- h_weights(Y, d$year - d$age); cv <- function(b) as.vector(A %*% (ds$UC[match(xs, ds$grid), ] %*% b[ds$blk == "C"]))
     rbindlist(lapply(seq_along(cs), function(j) { s1 <- system.time(r <- reml_fit(Y[, j], d$pop, ds))[[3]]; g <- index_fit(Y[, j], d, ds, r$sp, r$b, light = TRUE); s2 <- system.time(q <- fs_fit(Y[, j], d$pop, ds))[[3]]; data.table(country = ct, sex = sx, cause = cs[j], sec_mgcv = s1, sec_fast = s2, conv = q$conv, it = q$it, Hq_mgcv = 100 * w[j] * cv(g$coef)[1], Hq_fast = 100 * w[j] * cv(q$b)[1], H_mgcv = 100 * w[j] * cv(g$coef)[2], H_fast = 100 * w[j] * cv(q$b)[2], edf_mgcv = r$edf[["C"]], edf_fast = q$edf[["C"]]) }))
   }
   z <- rbindlist(par_pops(pops6[c(1, 5)], one, nw = nw, export = ex)); print(rd(z, 2)); print(rd(z[, .(Hq_mgcv = sum(Hq_mgcv), Hq_fast = sum(Hq_fast), H_mgcv = sum(H_mgcv), H_fast = sum(H_fast), sec_mgcv = sum(sec_mgcv), sec_fast = sum(sec_fast)), by = .(country, sex)], 2))
@@ -87,13 +88,13 @@ if (mode == "test") {
     load_functions(); sx <- sub("_.*", "", job); world <- sub("^._", "", job); set.seed(3580 + match(paste(ct, job), paste(jobs$country, jobs$sex))); xs <- index_xs; A <- contrasts(xs); fk <- fits[paste(ct, sx, cs, sep = "|")]; d <- fk[[1]]$data; grid <- fk[[1]]$spec$cohort_grid; ds <- index_design(d, grid, icd10[country == ct, y0]); co <- d$year - d$age; b <- co %in% 1946:1964
     base <- if (world == "own") plant(ct, sx, "none")$base else background(ct, sx, world)$base; W <- joint_cohort_vcov(fits, ct, sx, cs)$W
     rbindlist(lapply(c("none", "shared", "buildup"), function(s) {
-      M <- base * exp(if (s == "none") 0 * base else planted_effect(d, grid, s)); C <- detrend_matrix(xs) %*% log(cohort_sums(M, co, xs) / cohort_sums(base, co, xs)); tr <- 100 * rowSums(A %*% C %*% diag(index_weights(M, b))); E <- draw_errors(W, d$year, d$age, nsim)
-      rbindlist(lapply(seq_len(nsim), function(i) { Y <- pmax(round(M + sqrt(M) * E[, , i]), 0); F <- lapply(seq_along(cs), function(j) three_fits(Y[, j], d, ds)); e <- 100 * est_of(F, index_weights(Y, b), A, xs)
+      M <- base * exp(if (s == "none") 0 * base else planted_effect(d, grid, s)); C <- detrend_matrix(xs) %*% log(cohort_sums(M, co, xs) / cohort_sums(base, co, xs)); tr <- 100 * rowSums(A %*% C %*% diag(h_weights(M, co))); E <- draw_errors(W, d$year, d$age, nsim)
+      rbindlist(lapply(seq_len(nsim), function(i) { Y <- pmax(round(M + sqrt(M) * E[, , i]), 0); F <- lapply(seq_along(cs), function(j) three_fits(Y[, j], d, ds)); e <- 100 * est_of(F, h_weights(Y, co), A, xs)
         data.table(country = ct, sex = sx, world = world, effect = s, sim = i, model = models, Hq = e[1, ], H = e[2, ], truth_Hq = tr[1], truth_H = tr[2], bad = vapply(models, function(m) sum(!vapply(F, function(f) f[[m]]$r$conv, TRUE)), 1)) }))
     }))
   }
   jobs <- pops6[, .(world = c("own", "leecarter", "inter", "improve", "shares")), by = .(country, sex)][, .(country, sex = paste(sex, world, sep = "_"))]; if (few) jobs <- jobs[c(21, 30)]
-  z <- rbindlist(par_pops(jobs, one, nw = nw, export = c(ex, "jobs"))); if (!few) fwrite(z, "output/tables/age_speed_test.csv"); say("data sets", nrow(z) / 3, "| fits not converged by model:", paste(z[, sum(bad), by = model]$V1, collapse = ", "))
+  z <- rbindlist(par_pops(jobs, one, nw = nw, export = c(ex, "jobs"))); if (!few) fwrite(z, paste0("output/tables/age_speed_test", h_sfx, ".csv")); say("data sets", nrow(z) / 3, "| fits not converged by model:", paste(z[, sum(bad), by = model]$V1, collapse = ", "))
   q <- z[, .(truth = mean(truth_Hq), est = mean(Hq), rmse = sqrt(mean((Hq - truth_Hq)^2))), by = .(world, effect, model)]; for (v in c("est", "rmse")) { say("Hq:", v); print(rd(dcast(q, world + effect + truth ~ factor(model, models), value.var = v))) }
   say("all data sets"); print(rd(z[, .(rmse_Hq = sqrt(mean((Hq - truth_Hq)^2)), false_mean = mean(Hq[effect == "none"]), false_rmse = sqrt(mean(Hq[effect == "none"]^2)), rmse_H = sqrt(mean((H - truth_H)^2))), by = model], 2))
 }
@@ -101,12 +102,12 @@ if (mode == "test") {
 # ---- real data ---------------------------------------------------------------------------------------
 if (mode == "real") {
   one <- function(ct, sx) {
-    load_functions(); xs <- index_xs; A <- contrasts(xs); fk <- fits[paste(ct, sx, cs, sep = "|")]; d <- fk[[1]]$data; ds <- index_design(d, fk[[1]]$spec$cohort_grid, icd10[country == ct, y0]); Y <- sapply(fk, function(f) f$data$deaths); w <- index_weights(Y, (d$year - d$age) %in% 1946:1964); key <- paste(ct, sx, cs, sep = "|"); F <- lapply(seq_along(cs), function(j) three_fits(Y[, j], d, ds))
+    load_functions(); xs <- index_xs; A <- contrasts(xs); fk <- fits[paste(ct, sx, cs, sep = "|")]; d <- fk[[1]]$data; ds <- index_design(d, fk[[1]]$spec$cohort_grid, icd10[country == ct, y0]); Y <- sapply(fk, function(f) f$data$deaths); w <- h_weights(Y, d$year - d$age); key <- paste(ct, sx, cs, sep = "|"); F <- lapply(seq_along(cs), function(j) three_fits(Y[, j], d, ds))
     o <- lapply(models, function(m) { G <- setNames(lapply(seq_along(cs), function(j) index_fit(Y[, j], d, F[[j]][[m]]$ds, F[[j]][[m]]$r$sp, F[[j]][[m]]$r$b)), key); v <- index_est(G, w, A, joint_cohort_vcov(G, ct, sx, cs)); aic <- vapply(G, function(g) { y <- g$data$deaths; mu <- g$data$fitted; 2 * sum(ifelse(y > 0, y * log(y / mu), 0) - y + mu) }, 1)
       list(tot = data.table(country = ct, sex = sx, model = m, what = c("Hq", "H"), est = 100 * v$total, se = 100 * v$se, bad = sum(!vapply(F, function(f) f[[m]]$r$conv, TRUE), !vapply(G, `[[`, TRUE, "converged"))),
            cau = data.table(country = ct, sex = sx, model = m, cause = cs, deaths = colSums(Y), w = w, Hq = 100 * v$part[1, ], Hq_se = 100 * v$part_se[1, ], H = 100 * v$part[2, ], deviance = aic, edf = vapply(G, `[[`, 1, "edf"), phi = vapply(G, `[[`, 1, "phi"))) }); list(tot = rbindlist(lapply(o, `[[`, "tot")), cau = rbindlist(lapply(o, `[[`, "cau")))
   }
-  if (few) pops24 <- pops24[country == "hungary"]; out <- par_pops(pops24, one, nw = nw, export = ex); z <- rbindlist(lapply(out, `[[`, "tot")); u <- rbindlist(lapply(out, `[[`, "cau")); if (!few) { fwrite(z, "output/tables/age_speed_real.csv"); fwrite(u, "output/tables/age_speed_causes.csv") }; say("fits not converged:", z[what == "H", sum(bad)])
+  if (few) pops24 <- pops24[country == "hungary"]; out <- par_pops(pops24, one, nw = nw, export = ex); z <- rbindlist(lapply(out, `[[`, "tot")); u <- rbindlist(lapply(out, `[[`, "cau")); if (!few) { fwrite(z, paste0("output/tables/age_speed_real", h_sfx, ".csv")); fwrite(u, paste0("output/tables/age_speed_causes", h_sfx, ".csv")) }; say("fits not converged:", z[what == "H", sum(bad)])
   print(dcast(z[, .(country, sex, k = factor(paste(what, model), as.vector(outer(c("Hq", "H"), models, paste))), l = sprintf("%.1f (%.1f)", est, se))], country + sex ~ k, value.var = "l")); print(rd(dcast(u[, .(v = mean(Hq)), by = .(cause, model)], cause ~ factor(model, models), value.var = "v"), 2))
 }
 say("minutes:", round(as.numeric(difftime(Sys.time(), t0, units = "mins")), 1))

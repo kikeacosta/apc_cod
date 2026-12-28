@@ -1,17 +1,17 @@
 country,step,value
-usa,"H: fixed weights, average of log effects",7.39410820980476
+usa,"H: fixed weights, average of log effects",6.77497034963947
 usa,"own weights of each cohort, average of log effects",5.41197174451192
 usa,"G: own weights, log of the average ratio",3.82120492795724
 usa,"G, half of each trend in cohorts",-1.16348678283279
 usa,"G, all of each trend in cohorts",-2.47391328173499
-usa,"H, half of each trend in cohorts",7.39410820980477
-usa,"H, all of each trend in cohorts",7.39410820980477
-usa,"fixed weights, log of the average ratio",6.26694081324617
-spain,"H: fixed weights, average of log effects",24.9447558768749
+usa,"H, half of each trend in cohorts",6.77497034963947
+usa,"H, all of each trend in cohorts",6.77497034963947
+usa,"fixed weights, log of the average ratio",5.77806074316124
+spain,"H: fixed weights, average of log effects",22.2057632511277
 spain,"own weights of each cohort, average of log effects",22.4048311273824
 spain,"G: own weights, log of the average ratio",19.5335351877737
 spain,"G, half of each trend in cohorts",19.2643751254862
 spain,"G, all of each trend in cohorts",22.174392816995
-spain,"H, half of each trend in cohorts",24.9447558768748
-spain,"H, all of each trend in cohorts",24.9447558768749
-spain,"fixed weights, log of the average ratio",23.3212583836313
+spain,"H, half of each trend in cohorts",22.2057632511277
+spain,"H, all of each trend in cohorts",22.2057632511277
+spain,"fixed weights, log of the average ratio",20.6839334003711

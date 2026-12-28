@@ -12,12 +12,14 @@
 # se of a group from the joint covariance of the cause contributions (H_cov_mech.rds of 33)
 # tobacco and alcohol act on many causes, so they get two totals: narrow (causes
 # due mostly to them) and wide (adds the causes they share)
-# run     WHO_CAUSES=mech Rscript code/44_cause_groupings.R    (after 43 and 33 real; 5 s)
+# env H_WEIGHTS=symmetric (00_setup.R): the main version since 2026-12-26. tables with suffix "_sym", and the
+#              former weights count as one more version in the rule. without it the figures get the suffix "_1946_64"
+# run     H_WEIGHTS=symmetric WHO_CAUSES=mech Rscript code/44_cause_groupings.R    (after 43 and 33 real; 5 s)
 # output  output/tables/grouping_{map,causes,mechanisms,rule,ranges,coherence}.csv (map: ICD codes of every cause and both groupings)
 #         figures/boomer_main_causes.png, boomer_mechanisms.png
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 rm(list = ls()); source("code/00_setup.R"); stopifnot(who_mech); options(width = 200)
-o <- readRDS("data_inter/H_cov_mech.rds")
+o <- readRDS(paste0("data_inter/H_cov_mech", h_sfx, ".rds")); out <- function(n) paste0("output/tables/grouping_", n, h_sfx, ".csv"); png_of <- function(n) paste0("figures/boomer_", n, if (!h_sym) "_1946_64", ".png")
 r <- rbindlist(lapply(o, function(z) data.table(country = z$country, sex = z$sex, cause = z$cause, w = z$w, est = 100 * z$est)))
 
 # ---- mechanism of each cause ------------------------------------------------------------------
@@ -69,18 +71,18 @@ setnames(gr, c("cause", "label", "mechanism", "icd10", "icd9", "btl")); stopifno
 resid <- c("other_external", "other_digestive", "ill_defined", "circ_rest", "resp_rest", "infect_rest", "nervous_rest", "drugs_mental", "other_rest", "neopl_rest", "unknown_site", "benign_uncertain", "endocrine_nutr", "genitourinary", "musc_skin"); stopifnot(resid %in% gr$cause); gr[, residual := cause %in% resid]
 
 # ---- main causes ----------------------------------------------------------------------------
-m <- fread("output/tables/refine_H_main_mech.csv"); rob <- m[, .(all = all(est - 1.96 * se > 0)), by = .(country, sex)]; r <- rob[r, on = .(country, sex)]
+m <- h_versions("_mech"); rob <- m[, .(all = all(est - 1.96 * se > 0)), by = .(country, sex)]; r <- rob[r, on = .(country, sex)]
 rule <- r[all == TRUE, .(mean = sum(est) / rob[, sum(all)], max = max(est), n_over_1 = sum(est >= 1)), by = cause][order(-mean)]   # a cause with no deaths, or of the other sex, counts as 0
-rule[, share := 100 * cumsum(mean) / sum(mean)]; rule <- gr[, .(cause, label, residual)][rule, on = "cause"][, main := !residual & n_over_1 >= 2]; fwrite(rule, "output/tables/grouping_rule.csv"); print(rule[1:24], digits = 2)
-top <- rule[main == TRUE, cause]; stopifnot(length(top) <= 8); gr[, main := fcase(cause %in% top, label, mechanism %in% c("Other cancers", "Breast & reproductive cancers"), "Other cancers", default = "Other causes")]; fwrite(gr, "output/tables/grouping_map.csv")
+rule[, share := 100 * cumsum(mean) / sum(mean)]; rule <- gr[, .(cause, label, residual)][rule, on = "cause"][, main := !residual & n_over_1 >= 2]; fwrite(rule, out("rule")); print(rule[1:24], digits = 2)
+top <- rule[main == TRUE, cause]; stopifnot(length(top) <= 8); gr[, main := fcase(cause %in% top, label, mechanism %in% c("Other cancers", "Breast & reproductive cancers"), "Other cancers", default = "Other causes")]; fwrite(gr, out("map"))
 
 # ---- groups with their se; tobacco and alcohol, narrow and wide ----------------------------------
 add <- function(z, g) { L <- sapply(unique(g[z$cause]), function(k) as.numeric(g[z$cause] == k)); data.table(country = z$country, sex = z$sex, group = colnames(L), est = 100 * as.vector(z$est %*% L), se = 100 * sqrt(pmax(0, diag(t(L) %*% z$V %*% L)))) }
 by_main <- rbindlist(lapply(o, add, g = gr[, setNames(main, cause)])); by_mech <- rbindlist(lapply(o, add, g = gr[, setNames(mechanism, cause)]))
-fwrite(by_main, "output/tables/grouping_causes.csv"); fwrite(by_mech, "output/tables/grouping_mechanisms.csv")
+fwrite(by_main, out("causes")); fwrite(by_mech, out("mechanisms"))
 rg <- list(tobacco_narrow = c("lung_cancer", "copd"), tobacco_wide = c("lung_cancer", "copd", "upper_aerodig", "bladder_kidney", "pancreas"), alcohol_narrow = c("liver", "alcohol"), alcohol_wide = c("liver", "alcohol", "upper_aerodig", "liver_biliary"),
            either = c("lung_cancer", "copd", "upper_aerodig", "liver", "alcohol"))
-rr <- rbindlist(lapply(names(rg), function(n) rbindlist(lapply(o, function(z) { v <- as.numeric(z$cause %in% rg[[n]]); data.table(country = z$country, sex = z$sex, set = n, est = 100 * sum(v * z$est), se = 100 * sqrt(sum(v * (z$V %*% v))), H = 100 * sum(z$est)) })))); fwrite(rr, "output/tables/grouping_ranges.csv")
+rr <- rbindlist(lapply(names(rg), function(n) rbindlist(lapply(o, function(z) { v <- as.numeric(z$cause %in% rg[[n]]); data.table(country = z$country, sex = z$sex, set = n, est = 100 * sum(v * z$est), se = 100 * sqrt(sum(v * (z$V %*% v))), H = 100 * sum(z$est)) })))); fwrite(rr, out("ranges"))
 H <- r[, .(H = sum(est)), by = .(country, sex)]; for (b in list(by_main, by_mech)) stopifnot(max(abs(b[, .(s = sum(est)), by = .(country, sex)][H, on = .(country, sex), s - H])) < 1e-9)
 
 # ---- figures --------------------------------------------------------------------------------
@@ -100,18 +102,18 @@ draw <- function(b, pal, file) {
   ggsave(file, p, width = 18, height = 11, units = "cm", dpi = 300, bg = "white"); say(file, "written")
 }
 # orders of colours checked for colour-blind readers; a hue keeps its meaning in both figures (tobacco orange, tobacco & alcohol purple, alcohol violet, HIV pink, heart blue)
-pm <- c("Lung cancer" = "#f47230", "Mouth, throat & oesophageal cancer" = "#9c2f86", "Liver cirrhosis" = "#6a4ce2", "HIV/AIDS" = "#ee7fac", "Stroke" = "#26b5e8", "Ischaemic heart disease" = "#257de0", "Breast cancer" = "#00b894", "COPD, asthma" = "#ec4647", "Other cancers" = "#7d7d7d", "Other causes" = "#bdbdbd"); stopifnot(setequal(names(pm), gr$main))
+pm <- c("Lung cancer" = "#f47230", "Mouth, throat & oesophageal cancer" = "#9c2f86", "Liver cirrhosis" = "#6a4ce2", "HIV/AIDS" = "#ee7fac", "Stroke" = "#26b5e8", "Ischaemic heart disease" = "#257de0", "Breast cancer" = "#00b894", "COPD, asthma" = "#ec4647", "Other cancers" = "#7d7d7d", "Other causes" = "#bdbdbd"); pm <- pm[names(pm) %in% gr$main]; stopifnot(setequal(names(pm), gr$main))   # breast cancer does not meet the rule with symmetric weights
 pk <- c("Tobacco" = "#f47230", "Tobacco & alcohol" = "#9c2f86", "Alcohol" = "#6a4ce2", "Drugs" = "#ec4647", "Suicide, violence & accidents" = "#26b5e8", "HIV & viral hepatitis" = "#ee7fac", "Heart, stroke & diabetes" = "#257de0", "Breast & reproductive cancers" = "#00b894", "Other cancers" = "#7d7d7d", "Other causes" = "#bdbdbd"); stopifnot(setequal(names(pk), gr$mechanism))
-draw(by_main, pm, "figures/boomer_main_causes.png"); draw(by_mech, pk, "figures/boomer_mechanisms.png")
+draw(by_main, pm, png_of("main_causes")); draw(by_mech, pk, png_of("mechanisms"))
 pr <- function(b, pal) { d <- dcast(b, group ~ paste0(substr(country, 1, 3), "_", sex), value.var = "est", fun.aggregate = function(z) round(z[1], 1)); a <- b[rob, on = .(country, sex)][all == TRUE, .(mean = round(sum(est) / rob[, sum(all)], 1)), by = group]; k <- c("group", H[order(-H), paste0(substr(country, 1, 3), "_", sex)]); print(merge(a, d, by = "group")[match(names(pal), group)][, c("group", "mean", k[-1]), with = FALSE]) }
-say("main causes, by population (mean: 12 populations)"); pr(by_main, pm); say("mechanisms"); pr(by_mech, pk)
-say("tobacco and alcohol, narrow and wide: mean over the 12 populations and share of H"); print(rr[rob, on = .(country, sex)][all == TRUE, .(mean = round(mean(est), 1), share_of_H = round(100 * sum(est) / sum(H)), min = round(min(est), 1), max = round(max(est), 1)), by = set])
+say("main causes, by population (mean:", rob[, sum(all)], "populations)"); pr(by_main, pm); say("mechanisms"); pr(by_mech, pk)
+say("tobacco and alcohol, narrow and wide: mean over the", rob[, sum(all)], "populations and share of H"); print(rr[rob, on = .(country, sex)][all == TRUE, .(mean = round(mean(est), 1), share_of_H = round(100 * sum(est) / sum(H)), min = round(min(est), 1), max = round(max(est), 1)), by = set])
 
 # ---- do the causes of a mechanism move together? -------------------------------------------------
 # correlation of the detrended cohort curves (1915-1995) of two causes in the same population,
 # averaged over populations: pairs of the same mechanism against pairs of different ones
 kp <- gr[!mechanism %in% c("Other cancers", "Other causes")]; pp <- CJ(a = kp$cause, b = kp$cause)[a < b]
 cr <- rbindlist(lapply(o, function(z) { q <- suppressWarnings(cor(z$curves)); pp[a %in% z$cause & b %in% z$cause][, .(a, b, r = q[cbind(a, b)])] }))[is.finite(r)]
-cr <- cr[, .(r = mean(r), pops = .N), by = .(a, b)][gr, on = .(a = cause), ma := i.mechanism][gr, on = .(b = cause), mb := i.mechanism]; fwrite(cr, "output/tables/grouping_coherence.csv")
+cr <- cr[, .(r = mean(r), pops = .N), by = .(a, b)][gr, on = .(a = cause), ma := i.mechanism][gr, on = .(b = cause), mb := i.mechanism]; fwrite(cr, out("coherence"))
 say("mean correlation of cohort curves: same mechanism", cr[ma == mb, round(mean(r), 2)], "| different", cr[ma != mb, round(mean(r), 2)]); print(cr[ma == mb, .(pairs = .N, r = round(mean(r), 2), lowest = round(min(r), 2)), by = ma])
 v <- cr[a == "upper_aerodig" | b == "upper_aerodig"][, .(other = ifelse(a == "upper_aerodig", b, a), r = round(r, 2))][order(-r)]; say("mouth, throat & oesophageal cancer with"); print(head(v, 5))

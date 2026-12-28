@@ -1,0 +1,318 @@
+06:45:49 data sets by test 
+       world     n not_converged  pops
+      <fctr> <int>         <int> <int>
+1:     spike   144             0    24
+2: leecarter   300             0     6
+3:     inter   300            15     6
+4:   improve   300            27     6
+5:    shares   300            30     6
+6:  additive   600            69     6
+06:45:49 overall score, judged by: own 
+Key: <method>
+         method spike leecarter inter improve shares additive
+         <fctr> <num>     <num> <num>   <num>  <num>    <num>
+ 1:           H    92         2    29      22     36       64
+ 2:           G    93         4    29      21     36       63
+ 3:   fixed_age    86         3    28      20     34       65
+ 4:       joint    93         4    28      19     34       62
+ 5:    joint_ap    92         4    31      23     36       61
+ 6:  age_cohort    94         4    24      26     37       62
+ 7: improvement    89        13    10      41     44       27
+ 8:    allcause    NA        NA    NA      NA     NA       NA
+ 9:        apci    NA        NA    NA      NA     NA       NA
+10:        coda    NA        NA    NA      NA     NA       NA
+11:    coda_clr    NA        NA    NA      NA     NA       NA
+12:        zero    20        44    44      44     44       47
+06:45:49 overall score, judged by: H 
+Key: <method>
+         method spike leecarter inter improve shares additive
+         <fctr> <num>     <num> <num>   <num>  <num>    <num>
+ 1:           H    92         2    29      22     36       64
+ 2:           G    90         3    26      20     32       63
+ 3:   fixed_age    82         3    26      20     34       64
+ 4:       joint    90         3    25      18     31       62
+ 5:    joint_ap    89         4    28      23     33       61
+ 6:  age_cohort    90         3    20      25     33       62
+ 7: improvement    77        20    26      47     50       39
+ 8:    allcause    NA        NA    NA      NA     NA       NA
+ 9:        apci    NA        NA    NA      NA     NA       NA
+10:        coda    NA        NA    NA      NA     NA       NA
+11:    coda_clr    NA        NA    NA      NA     NA       NA
+12:        zero    20        44    44      44     44       47
+06:45:49 overall score, judged by: G 
+Key: <method>
+         method spike leecarter inter improve shares additive
+         <fctr> <num>     <num> <num>   <num>  <num>    <num>
+ 1:           H    86         3    30      21     36       64
+ 2:           G    93         4    29      21     36       63
+ 3:   fixed_age    77         4    28      20     35       63
+ 4:       joint    93         4    28      19     34       62
+ 5:    joint_ap    92         4    31      23     36       61
+ 6:  age_cohort    94         4    24      26     37       62
+ 7: improvement    78        22    29      48     51       38
+ 8:    allcause    NA        NA    NA      NA     NA       NA
+ 9:        apci    NA        NA    NA      NA     NA       NA
+10:        coda    NA        NA    NA      NA     NA       NA
+11:    coda_clr    NA        NA    NA      NA     NA       NA
+12:        zero    18        43    43      43     43       47
+06:45:49 own target: size 
+Key: <method>
+         method spike leecarter inter improve shares additive
+         <fctr> <num>     <num> <num>   <num>  <num>    <num>
+ 1:           H    93         2    15       5     23       64
+ 2:           G    94         5    16       5     24       63
+ 3:   fixed_age    87         4    14       5     21       64
+ 4:       joint    94         4    15       5     22       62
+ 5:    joint_ap    93         7    19       9     25       60
+ 6:  age_cohort    95         6    11      11     26       61
+ 7: improvement    91        21    10      59     60       35
+ 8:    allcause    92        11     8      13     73       22
+ 9:        apci    80        14    67       2     70       29
+10:        coda    NA        NA    NA      NA     NA       NA
+11:    coda_clr    NA        NA    NA      NA     NA       NA
+12:        zero    29        24    24      24     24       31
+06:45:49 own target: false 
+Key: <method>
+         method spike leecarter inter improve shares additive
+         <fctr> <num>     <num> <num>   <num>  <num>    <num>
+ 1:           H    NA         5    16       5     19       70
+ 2:           G    NA         7    18       6     20       69
+ 3:   fixed_age    NA         6    16       5     18       70
+ 4:       joint    NA         6    17       4     18       67
+ 5:    joint_ap    NA         6    17       7     20       67
+ 6:  age_cohort    NA         6     8      10     22       67
+ 7: improvement    NA        19    15      57     64       42
+ 8:    allcause    NA        12     9      14     82       23
+ 9:        apci    NA        15    81       1     80       33
+10:        coda    NA        NA    NA      NA     NA       NA
+11:    coda_clr    NA        NA    NA      NA     NA       NA
+12:        zero    NA       100   100     100    100      100
+06:45:49 own target: split 
+Key: <method>
+         method spike leecarter inter improve shares additive
+         <fctr> <num>     <num> <num>   <num>  <num>    <num>
+ 1:           H    91         0    55      56     65       60
+ 2:           G    92         0    54      51     63       58
+ 3:   fixed_age    84         0    55      52     62       62
+ 4:       joint    92         0    52      48     62       58
+ 5:    joint_ap    91         0    56      53     63       56
+ 6:  age_cohort    93         0    54      56     63       57
+ 7: improvement    87         0     5       7      8        3
+ 8:    allcause    NA        NA    NA      NA     NA       NA
+ 9:        apci    NA        NA    NA      NA     NA       NA
+10:        coda    91         0    64      65     67       60
+11:    coda_clr    88         0    46      44     46       33
+12:        zero    10         8     8       8      8       11
+06:45:49 home and away 
+Key: <truth, method>
+     truth      method home_false home_size home_split home_overall away_false away_size away_split away_overall
+    <char>      <fctr>      <num>     <num>      <num>        <num>      <num>     <num>      <num>        <num>
+ 1:      G           H         70        64         59           64         12        13         43           23
+ 2:      G           G         69        63         58           63         12        12         42           22
+ 3:      G   fixed_age         69        63         57           63         13        14         39           22
+ 4:      G       joint         67        62         58           62         11        12         41           21
+ 5:      G    joint_ap         67        60         56           61         13        15         43           24
+ 6:      G  age_cohort         67        61         57           62         12        14         43           23
+ 7:      G improvement         67        59         17           48         46        47         11           35
+ 8:      G    allcause         82        73         NA           NA         15        13         NA           NA
+ 9:      G        apci         80        69         NA           NA         16        15         NA           NA
+10:      G        coda         NA        NA         64           NA         NA        NA         29           NA
+11:      G    coda_clr         NA        NA         45           NA         NA        NA         15           NA
+12:      G        zero        NaN       NaN        NaN          NaN        100        24          8           44
+13:      H           H         70        64         60           64         11        11         44           22
+14:      H           G         69        62         58           63         11        11         39           20
+15:      H   fixed_age         69        63         59           64         11        12         40           21
+16:      H       joint         67        62         58           62         10        10         37           19
+17:      H    joint_ap         67        60         56           61         12        13         40           22
+18:      H  age_cohort         67        61         57           62         11        12         39           20
+19:      H improvement         66        59         17           47         45        45         11           34
+20:      H    allcause         81        73         NA           NA         14        12         NA           NA
+21:      H        apci         80        69         NA           NA         16        14         NA           NA
+22:      H        coda         NA        NA         65           NA         NA        NA         30           NA
+23:      H    coda_clr         NA        NA         45           NA         NA        NA         17           NA
+24:      H        zero        NaN       NaN        NaN          NaN        100        25          8           44
+25:    own           H         70        64         60           64         11        11         44           22
+26:    own           G         69        63         58           63         12        12         42           22
+27:    own   fixed_age         70        64         62           65         11        11         42           21
+28:    own       joint         67        62         58           62         11        12         41           21
+29:    own    joint_ap         67        60         56           61         13        15         43           24
+30:    own  age_cohort         67        61         57           62         12        14         43           23
+31:    own improvement         57        59          7           41         35        32          4           24
+32:    own    allcause         82        73         NA           NA         15        13         NA           NA
+33:    own        apci         80        69         NA           NA         16        15         NA           NA
+34:    own        coda         NA        NA         65           NA         NA        NA         30           NA
+35:    own    coda_clr         NA        NA         45           NA         NA        NA         17           NA
+36:    own        zero        NaN       NaN        NaN          NaN        100        25          8           44
+     truth      method home_false home_size home_split home_overall away_false away_size away_split away_overall
+    <char>      <fctr>      <num>     <num>      <num>        <num>      <num>     <num>      <num>        <num>
+06:45:49 none: mean estimate 
+Key: <method>
+         method leecarter inter improve shares additive
+         <fctr>     <num> <num>   <num>  <num>    <num>
+ 1:           H       7.4   4.8     5.5    3.6     -0.1
+ 2:           G       6.7   4.6     5.5    3.5     -0.2
+ 3:   fixed_age       7.3   4.8     5.4    3.6     -0.2
+ 4:       joint       6.8   4.7     5.6    3.5     -0.2
+ 5:    joint_ap       7.2   4.0     6.7    3.6     -0.2
+ 6:  age_cohort       6.9   5.1     6.7    3.8     -0.2
+ 7: improvement       2.8   2.7    -0.2    0.2      0.5
+ 8:    allcause       5.1   1.2     2.1   -0.1     -3.8
+ 9:        apci       5.5   0.2     4.5    0.0     -2.3
+10:        zero       0.0   0.0     0.0    0.0      0.0
+06:45:49 size: error 
+Key: <method>
+         method spike_ages spike_buildup spike_lung spike_mixed spike_shared spike_sharp leecarter_buildup leecarter_lung leecarter_mixed leecarter_shared inter_buildup inter_lung inter_mixed inter_shared improve_buildup
+         <fctr>      <num>         <num>      <num>       <num>        <num>       <num>             <num>          <num>           <num>            <num>         <num>      <num>       <num>        <num>           <num>
+ 1:           H        0.5           0.6        0.1         0.0          0.1         0.1               9.2            9.4             9.3              9.1           4.8        5.3         5.3          5.3             5.6
+ 2:           G        0.3           0.5        0.0         0.0          0.1         0.1               8.8            8.7             8.8              8.8           4.6        5.0         5.2          5.2             5.6
+ 3:   fixed_age        5.1           0.7        0.2         1.2          0.2         0.7               9.2            9.2             9.4              9.2           4.9        5.3         5.3          5.4             5.6
+ 4:       joint        0.3           0.6        0.0         0.0          0.1         0.1               8.8            8.7             8.8              8.8           4.7        5.1         5.2          5.2             5.7
+ 5:    joint_ap       33.7           0.6        0.0         0.0          0.1         0.1               8.8            8.4             8.8              8.5           3.7        4.2         4.2          4.4             6.9
+ 6:  age_cohort        0.3           0.3        0.0         0.0          0.1         0.1               8.8            8.3             8.7              8.4           4.9        5.2         5.2          5.3             7.2
+ 7: improvement        0.3           0.2        0.1         0.2          0.3         0.2               3.4            3.8             3.9              3.6           2.8        3.1         3.3          3.1             1.3
+ 8:    allcause        0.4           0.4        0.3         0.1          0.1         0.2              10.7           10.7            10.7             10.8           5.6        5.4         5.5          5.5             6.3
+ 9:        apci        0.4           1.4        1.0         0.1          0.7         0.2               7.1            7.4             7.8              7.6           1.8        1.6         1.0          1.0             6.9
+10:        zero        2.4           4.4        2.7         0.8          6.8         1.2               4.9            3.0             1.2              6.8           4.9        3.0         1.2          6.8             4.9
+    improve_lung improve_mixed improve_shared shares_buildup shares_lung shares_mixed shares_shared additive_buildup additive_lung additive_mixed additive_shared
+           <num>         <num>          <num>          <num>       <num>        <num>         <num>            <num>         <num>          <num>           <num>
+ 1:          5.8           6.3            6.0            4.9         4.8          4.7           4.9              1.2           1.0            1.3             1.4
+ 2:          5.8           6.2            6.0            4.8         4.8          4.6           4.8              1.3           1.0            1.4             1.4
+ 3:          5.8           6.2            6.0            4.9         4.8          4.7           4.9              1.3           1.0            1.4             1.4
+ 4:          6.0           6.3            6.1            4.8         4.8          4.7           4.9              1.4           1.1            1.4             1.3
+ 5:          7.3           7.7            7.1            5.0         5.1          4.8           4.9              1.5           1.2            1.4             1.4
+ 6:          7.3           7.6            7.1            5.3         5.2          4.9           5.0              1.3           1.1            1.5             1.4
+ 7:          1.2           1.3            1.3            1.3         1.2          1.2           1.4              1.7           1.5            1.8             1.7
+ 8:          6.1           6.2            6.4            1.2         1.0          1.2           1.1              4.7           4.6            4.6             4.6
+ 9:          6.9           7.4            7.2            1.6         1.4          1.0           0.9              3.8           3.3            2.8             3.3
+10:          3.0           1.2            6.8            4.9         3.0          1.2           6.8              4.2           2.1            0.5             6.8
+06:45:50 size: estimate 
+Key: <method>
+         method spike_ages spike_buildup spike_lung spike_mixed spike_shared spike_sharp leecarter_buildup leecarter_lung leecarter_mixed leecarter_shared inter_buildup inter_lung inter_mixed inter_shared improve_buildup
+         <fctr>      <num>         <num>      <num>       <num>        <num>       <num>             <num>          <num>           <num>            <num>         <num>      <num>       <num>        <num>           <num>
+ 1:           H        1.9           3.8        2.7         0.4          6.7         0.8              12.6           10.8             8.9             14.5           9.1        7.9         5.9         11.7            10.4
+ 2:           G        2.4           4.0        2.8         0.7          6.7         1.0              12.0           10.1             8.4             13.8           8.9        7.7         5.9         11.5            10.5
+ 3:   fixed_age        6.6           4.1        2.5        -0.9          6.6         0.6              12.8           10.5             8.7             14.4           9.4        7.7         5.6         11.8            10.7
+ 4:       joint        2.4           4.0        2.8         0.7          6.7         1.0              12.1           10.2             8.5             14.0           9.0        7.8         6.0         11.6            10.6
+ 5:    joint_ap       35.8           4.0        2.9         0.7          6.7         1.0              12.3           10.2             8.8             13.9           8.2        7.0         5.0         10.7            11.7
+ 6:  age_cohort        2.5           4.2        2.8         0.7          6.7         1.0              12.5           10.0             8.7             13.8           9.8        8.1         6.2         11.8            12.0
+ 7: improvement        2.4           3.4        2.2         0.6          5.2         0.8               6.4            5.7             4.2              8.0           5.9        4.8         3.6          7.6             3.8
+ 8:    allcause        3.1           4.2        2.5         0.7          6.7         0.9              10.3            8.2             6.7             12.1           5.8        4.2         2.3          8.1             7.3
+ 9:        apci        3.1           3.1        1.9         0.7          6.1         1.0               9.1            7.8             6.9             11.8           3.5        2.0         1.1          6.2             8.2
+10:        zero        0.0           0.0        0.0         0.0          0.0         0.0               0.0            0.0             0.0              0.0           0.0        0.0         0.0          0.0             0.0
+    improve_lung improve_mixed improve_shared shares_buildup shares_lung shares_mixed shares_shared additive_buildup additive_lung additive_mixed additive_shared
+           <num>         <num>          <num>          <num>       <num>        <num>         <num>            <num>         <num>          <num>           <num>
+ 1:          8.8           7.1           12.6            8.2         6.9          4.3          10.3              3.7           2.2            0.1             6.1
+ 2:          8.9           7.2           12.6            8.2         7.1          4.4          10.2              3.6           2.1            0.1             6.1
+ 3:          8.6           6.8           12.6            8.5         6.7          4.0          10.3              4.1           2.2           -0.1             6.1
+ 4:          9.1           7.3           12.7            8.3         7.1          4.4          10.3              3.6           2.1            0.1             6.4
+ 5:         10.5           8.7           13.7            8.5         7.2          4.6          10.4              3.5           2.1            0.1             6.2
+ 6:         10.4           8.6           13.7            8.9         7.4          4.8          10.7              3.8           2.1            0.0             6.3
+ 7:          2.4           1.0            5.0            3.9         2.2          1.0           5.3              3.6           2.4            0.9             5.9
+ 8:          5.3           3.8            9.2            4.7         2.9          0.8           6.7              0.2          -1.7           -3.7             2.9
+ 9:          6.8           5.8           10.7            3.6         2.2          1.1           6.2              0.7          -0.9           -2.1             3.8
+10:          0.0           0.0            0.0            0.0         0.0          0.0           0.0              0.0           0.0            0.0             0.0
+06:45:50 size: truth 
+Key: <method>
+         method spike_ages spike_buildup spike_lung spike_mixed spike_shared spike_sharp leecarter_buildup leecarter_lung leecarter_mixed leecarter_shared inter_buildup inter_lung inter_mixed inter_shared improve_buildup
+         <fctr>      <num>         <num>      <num>       <num>        <num>       <num>             <num>          <num>           <num>            <num>         <num>      <num>       <num>        <num>           <num>
+ 1:           H        2.4           4.4        2.7         0.4          6.8         0.8               4.9            3.0             0.9              6.8           4.9        3.0         0.9          6.8             4.9
+ 2:           G        2.7           4.6        2.9         0.7          6.8         1.0               5.1            3.2             1.2              6.8           5.1        3.3         1.2          6.8             5.0
+ 3:   fixed_age        2.4           4.9        2.7         0.2          6.8         0.4               5.2            3.0             0.8              6.8           5.2        2.9         0.7          6.8             5.2
+ 4:       joint        2.7           4.6        2.9         0.7          6.8         1.0               5.1            3.2             1.2              6.8           5.1        3.3         1.2          6.8             5.0
+ 5:    joint_ap        2.7           4.6        2.9         0.7          6.8         1.0               5.1            3.2             1.2              6.8           5.1        3.3         1.2          6.8             5.0
+ 6:  age_cohort        2.7           4.6        2.9         0.7          6.8         1.0               5.1            3.2             1.2              6.8           5.1        3.3         1.2          6.8             5.0
+ 7: improvement        2.1           3.6        2.2         0.5          5.0         0.8               4.0            2.5             0.9              5.0           4.0        2.5         0.9          5.0             4.0
+ 8:    allcause        2.7           4.6        2.9         0.7          6.8         1.0               5.1            3.2             1.2              6.8           5.1        3.3         1.2          6.8             5.0
+ 9:        apci        2.7           4.6        2.9         0.7          6.8         1.0               5.1            3.2             1.2              6.8           5.1        3.3         1.2          6.8             5.0
+10:        zero        2.4           4.4        2.7         0.4          6.8         0.8               4.9            3.0             0.9              6.8           4.9        3.0         0.9          6.8             4.9
+    improve_lung improve_mixed improve_shared shares_buildup shares_lung shares_mixed shares_shared additive_buildup additive_lung additive_mixed additive_shared
+           <num>         <num>          <num>          <num>       <num>        <num>         <num>            <num>         <num>          <num>           <num>
+ 1:          3.0           0.9            6.8            4.9         3.0          0.9           6.8              4.2           2.1           -0.1             6.8
+ 2:          3.2           1.1            6.8            5.0         3.2          1.1           6.8              4.2           2.1            0.0             6.8
+ 3:          2.9           0.7            6.8            5.2         2.9          0.7           6.8              4.7           2.2           -0.2             6.8
+ 4:          3.2           1.1            6.8            5.0         3.2          1.1           6.8              4.2           2.1            0.0             6.8
+ 5:          3.2           1.1            6.8            5.0         3.2          1.1           6.8              4.2           2.1            0.0             6.8
+ 6:          3.2           1.1            6.8            5.0         3.2          1.1           6.8              4.2           2.1            0.0             6.8
+ 7:          2.5           0.9            5.0            3.9         2.5          0.9           5.0              3.3           1.6            0.0             5.0
+ 8:          3.2           1.1            6.8            5.0         3.2          1.1           6.8              4.2           2.1            0.0             6.8
+ 9:          3.2           1.1            6.8            5.0         3.2          1.1           6.8              4.2           2.1            0.0             6.8
+10:          3.0           0.9            6.8            4.9         3.0          0.9           6.8              4.2           2.1           -0.1             6.8
+06:45:50 split: error 
+Key: <method>
+         method spike_ages spike_buildup spike_lung spike_mixed spike_sharp leecarter_buildup leecarter_lung leecarter_mixed inter_buildup inter_lung inter_mixed improve_buildup improve_lung improve_mixed shares_buildup
+         <fctr>      <num>         <num>      <num>       <num>       <num>             <num>          <num>           <num>         <num>      <num>       <num>           <num>        <num>         <num>          <num>
+ 1:           H        0.5           0.4        0.1         0.1         0.1               4.5            4.7             4.6           1.2        1.2         1.2             1.2          1.1           1.2            1.0
+ 2:           G        0.4           0.3        0.1         0.1         0.1               3.9            4.0             4.1           1.3        1.2         1.2             1.4          1.3           1.3            1.0
+ 3:   fixed_age        5.6           0.5        0.2         1.4         0.8               4.2            4.3             4.4           1.2        1.2         1.1             1.3          1.2           1.2            1.0
+ 4:       joint        0.4           0.3        0.1         0.1         0.1               3.9            4.0             4.0           1.4        1.3         1.3             1.5          1.4           1.4            1.0
+ 5:    joint_ap       33.8           0.3        0.1         0.1         0.2               3.8            4.0             3.9           1.2        1.1         1.2             1.3          1.2           1.3            1.0
+ 6:  age_cohort        0.3           0.2        0.1         0.1         0.2               4.0            4.1             4.1           1.3        1.2         1.3             1.2          1.2           1.2            1.0
+ 7: improvement        0.5           0.2        0.1         0.2         0.3               3.4            3.2             3.4           2.4        2.2         2.4             2.2          2.2           2.3            2.1
+ 8:        coda        0.5           0.4        0.1         0.1         0.1               4.5            4.7             4.6           1.0        0.9         1.0             1.0          0.9           1.0            0.9
+ 9:    coda_clr        0.6           0.5        0.1         0.1         0.2               4.6            4.8             4.9           1.5        1.3         1.6             1.5          1.6           1.5            1.5
+10:        zero        2.1           3.0        2.5         1.9         2.8               3.1            2.7             2.4           3.1        2.7         2.3             3.1          2.8           2.3            3.1
+    shares_lung shares_mixed additive_buildup additive_lung additive_mixed
+          <num>        <num>            <num>         <num>          <num>
+ 1:         0.9          0.9              0.9           0.7            0.9
+ 2:         0.9          1.0              0.9           0.7            0.9
+ 3:         0.9          1.0              0.9           0.7            0.9
+ 4:         1.0          1.1              0.9           0.7            1.0
+ 5:         1.0          1.0              1.0           0.8            1.0
+ 6:         1.0          1.1              0.9           0.8            1.0
+ 7:         2.1          2.2              2.1           2.1            2.1
+ 8:         0.9          0.9              0.9           0.7            0.9
+ 9:         1.4          1.5              1.4           1.3            1.5
+10:         2.7          2.3              2.7           1.9            1.8
+06:45:50 populations drawn again 
+        world      method    lo    hi first beats_zero
+       <char>      <char> <num> <num> <num>      <num>
+ 1:     spike           H 91.07 92.32  0.00       1.00
+ 2:     spike           G 92.45 93.72  0.00       1.00
+ 3:     spike   fixed_age 79.20 89.81  0.00       1.00
+ 4:     spike       joint 92.42 93.71  0.00       1.00
+ 5:     spike    joint_ap 90.46 93.48  0.00       1.00
+ 6:     spike  age_cohort 93.70 94.81  1.00       1.00
+ 7:     spike improvement 87.23 90.51  0.00       1.00
+ 8:     spike        zero 17.89 21.22    NA       0.00
+ 9: leecarter           H  0.00  6.52  0.01       0.00
+10: leecarter           G  0.00  7.78  0.00       0.00
+11: leecarter   fixed_age  0.00  6.77  0.00       0.00
+12: leecarter       joint  0.00  7.37  0.00       0.00
+13: leecarter    joint_ap  0.53  8.74  0.12       0.00
+14: leecarter  age_cohort  0.52  7.82  0.00       0.00
+15: leecarter improvement  2.03 26.54  0.87       0.00
+16: leecarter        zero 42.06 45.28    NA       0.00
+17:     inter           H 17.13 43.80  0.19       0.02
+18:     inter           G 17.84 43.63  0.10       0.02
+19:     inter   fixed_age 17.24 42.44  0.07       0.01
+20:     inter       joint 16.58 42.84  0.00       0.01
+21:     inter    joint_ap 18.40 42.84  0.64       0.03
+22:     inter  age_cohort 17.48 32.45  0.00       0.00
+23:     inter improvement  3.61 17.39  0.00       0.00
+24:     inter        zero 41.97 45.32    NA       0.00
+25:   improve           H 16.57 29.65  0.00       0.00
+26:   improve           G 15.05 28.46  0.00       0.00
+27:   improve   fixed_age 14.87 28.43  0.00       0.00
+28:   improve       joint 13.26 26.08  0.00       0.00
+29:   improve    joint_ap 15.13 36.13  0.00       0.00
+30:   improve  age_cohort 16.62 41.99  0.00       0.01
+31:   improve improvement 29.26 52.17  1.00       0.34
+32:   improve        zero 42.07 45.35    NA       0.00
+33:    shares           H 24.85 50.41  0.07       0.13
+34:    shares           G 25.71 49.88  0.01       0.13
+35:    shares   fixed_age 22.06 49.93  0.01       0.11
+36:    shares       joint 24.10 48.31  0.00       0.08
+37:    shares    joint_ap 25.34 49.25  0.00       0.12
+38:    shares  age_cohort 25.88 50.86  0.18       0.16
+39:    shares improvement 36.37 52.30  0.73       0.45
+40:    shares        zero 42.10 45.29    NA       0.00
+41:  additive           H 57.41 71.24  0.00       1.00
+42:  additive           G 55.80 69.58  0.04       1.00
+43:  additive   fixed_age 58.03 72.37  0.96       1.00
+44:  additive       joint 54.47 69.10  0.00       1.00
+45:  additive    joint_ap 53.57 67.55  0.00       1.00
+46:  additive  age_cohort 54.51 68.44  0.00       1.00
+47:  additive improvement 17.84 39.05  0.00       0.00
+48:  additive        zero 46.51 48.04    NA       0.00
+        world      method    lo    hi first beats_zero
+       <char>      <char> <num> <num> <num>      <num>

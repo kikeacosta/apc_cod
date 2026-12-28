@@ -19,6 +19,7 @@
 # refit   Lee-Carter of 35e had not converged for a few causes (deviance over 5%
 #         above that of Gauss-Newton). does H on that background change?
 # run     Rscript code/35g_neutral_checks.R <mode> [workers, 2] [trial]
+#         env H_WEIGHTS=symmetric (copy): weights of the main version since 2026-12-26, suffix "_sym"
 # output  output/tables/methods_neutral_copy.csv, methods_neutral_fit.csv; refit prints
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 rm(list = ls()); source("code/00_setup.R"); source("code/refine_functions.R"); options(width = 200)
@@ -45,13 +46,13 @@ ex <- c("cs", "icd10", "load_functions", "dev", "lee_carter_gn"); t0 <- Sys.time
 if (mode == "copy") {
   one <- function(ct, sx) {
     load_functions(); xs <- index_xs; con <- index_contrast(xs); L <- cbind(1, xs - 1955, (xs - 1955)^2); conq <- as.vector(con %*% (diag(length(xs)) - L %*% solve(crossprod(L), t(L)))); fk <- fits[paste(ct, sx, cs, sep = "|")]; d <- fk[[1]]$data; grid <- fk[[1]]$spec$cohort_grid; ds <- index_design(d, grid, icd10[country == ct, y0])
-    h <- function(Y) { w <- index_weights(Y, (d$year - d$age) %in% 1946:1964); C <- sapply(seq_along(cs), function(j) { r <- reml_fit(Y[, j], d$pop, ds); curv(index_fit(Y[, j], d, ds, r$sp, r$b, light = TRUE)) }); 100 * c(H = sum(w * (con %*% C)), H_quad = sum(w * (conq %*% C))) }
+    h <- function(Y) { w <- h_weights(Y, d$year - d$age); C <- sapply(seq_along(cs), function(j) { r <- reml_fit(Y[, j], d$pop, ds); curv(index_fit(Y[, j], d, ds, r$sp, r$b, light = TRUE)) }); 100 * c(H = sum(w * (con %*% C)), H_quad = sum(w * (conq %*% C))) }
     lc <- function(Y) sapply(seq_along(cs), function(j) lee_carter(Y[, j], d$pop, d$age, d$year)$mu); Y <- sapply(fk, function(f) f$data$deaths); s <- share_model(Y, d, grid); r <- list(); add <- function(group, n, truth, Y) { v <- h(Y); r[[length(r) + 1]] <<- data.table(country = ct, sex = sx, group = group, deaths = n, truth = truth, H = v[["H"]], H_quad = v[["H_quad"]]) }
     add("real", "real", NA, Y); add("background", "leecarter", 0, lc(Y)); for (v in c("inter", "improve", "shares")) add("background", v, 0, total_model(rowSums(Y), d, v) * s)
-    for (e in c("none", "shared", "mixed", "buildup")) { p <- plant(ct, sx, e); t <- 100 * sum(truth_of(p)$H); add("planted", e, t, p$M); add("Lee-Carter of planted", e, t, lc(p$M)) }
+    for (e in c("none", "shared", "mixed", "buildup")) { p <- plant(ct, sx, e); tt <- truth_of(p); t <- 100 * sum(ifelse(tt$w > 0, tt$H / tt$w, 0) * h_weights(p$M, p$co)); add("planted", e, t, p$M); add("Lee-Carter of planted", e, t, lc(p$M)) }
     M <- sapply(fk, function(f) f$data$fitted); add("model of real", "model of real", NA, M); add("Lee-Carter of model of real", "model of real", NA, lc(M)); rbindlist(r)
   }
-  z <- rbindlist(par_pops(pops6, one, nw = nw, export = ex)); if (!few) fwrite(z, "output/tables/methods_neutral_copy.csv")
+  z <- rbindlist(par_pops(pops6, one, nw = nw, export = ex)); if (!few) fwrite(z, paste0("output/tables/methods_neutral_copy", h_sfx, ".csv"))
   for (v in c("H", "H_quad")) { say(v); print(rd(dcast(z, factor(paste(group, deaths, sep = ": "), unique(paste(group, deaths, sep = ": "))) ~ paste(country, sex), value.var = v))) }
 }
 if (mode == "fit") {

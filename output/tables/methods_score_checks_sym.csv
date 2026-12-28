@@ -1,0 +1,43 @@
+check,first,second,lead,H,rank_H,share
+truth: own,fixed_age,H,0.0536835792508086,51.9623737828965,2,
+truth: H,H,G,1.39314235686448,51.9623737828965,1,
+truth: G,H,G,0.578543395817682,52.1309233415346,1,
+without shared,fixed_age,G,0.294854025951288,40.0390031917906,4,
+without lung,H,fixed_age,0.0426804181728357,51.0657904719522,1,
+without mixed,H,fixed_age,0.138778611365886,56.1657901248591,1,
+without ages,fixed_age,H,0.346870573053742,52.1636374130289,2,
+without buildup,G,H,0.652926119378833,46.4228142552678,2,
+without sharp,fixed_age,H,0.0494256795183716,53.6724047627686,2,
+without mixed_icd,H,fixed_age,0.118662567478289,55.7210362213803,1,
+without mixed_trend,fixed_age,H,0.00279334940979936,56.1657901248591,2,
+without none,fixed_age,H,0.105030281071933,51.9736884499767,2,
+without none_icd,fixed_age,H,0.106080576963393,50.3363647666572,2,
+without shock,H,fixed_age,0.172040871280522,52.0123926217464,1,
+without crisis,fixed_age,H,0.175664330248395,53.5270492932057,2,
+without hungary_m,H,fixed_age,0.336741290760628,54.9046634451571,1,
+without netherlands_f,H,fixed_age,0.358197528713419,55.0106365694315,1,
+without spain_f,H,fixed_age,0.0460012632756843,50.8472285521086,1,
+without spain_m,fixed_age,H,0.45919461834719,52.8554507550532,2,
+without usa_f,fixed_age,G,0.00859423431113982,48.9886329222376,3,
+without usa_m,fixed_age,H,0.542036812057582,49.167630453391,2,
+without data sets with a fit not converged,H,fixed_age,0.095707355569921,51.4939863397568,1,
+one yardstick: typical size of H for all,H,fixed_age,2.95046983099804,51.9623737828965,1,
+"one yardstick, without mixed_trend",H,fixed_age,0.575396396792534,56.1657901248591,1,
+only hungary_m,fixed_age,H,2.00580792930795,37.2509254715936,2,
+only netherlands_f,G,joint_ap,0.109910080169463,36.7210598502214,6,
+only spain_f,age_cohort,joint_ap,0.175845160314644,57.538099936836,5,
+only spain_m,H,G,1.32069459071178,47.4969889221133,1,
+only usa_f,fixed_age,H,0.0130508362561557,66.8310780861908,2,
+only usa_m,H,fixed_age,2.38808258478313,65.9360904304239,1,
+only size,H,fixed_age,1.28682551783771,45.9809004086308,1,
+only false,G,fixed_age,0.0108860037547913,52.894071124799,5,
+only split,H,fixed_age,0.894365561253693,57.0121498152597,1,
+random weights,fixed_age,,,,,0.2294
+random weights,G,,,,,0.405
+random weights,H,,,,,0.3444
+random weights,joint_ap,,,,,0.0128
+random weights,joint,,,,,0.0054
+random weights,age_cohort,,,,,0.003
+data sets drawn again,H,,,,,0.343333333333333
+data sets drawn again,fixed_age,,,,,0.646666666666667
+data sets drawn again,G,,,,,0.01

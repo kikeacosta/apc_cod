@@ -1,0 +1,68 @@
+06:23:48 largest new weight of a cause without deaths in cohorts 1946-1964 (its effect is lost): 0 
+        world method again   was
+       <char> <char> <num> <num>
+ 1:  additive      H  67.1  67.1
+ 2:  additive   zero  46.8  46.8
+ 3:   improve      H  26.3  26.3
+ 4:   improve   zero  43.3  43.3
+ 5:     inter      H  33.3  33.3
+ 6:     inter   zero  43.2  43.2
+ 7: leecarter      H   2.4   2.4
+ 8: leecarter   zero  42.9  42.9
+ 9:    shares      H  40.4  40.4
+10:    shares   zero  43.3  43.3
+11:     spike      H  91.3  91.3
+12:     spike   zero  19.0  19.0
+06:23:49 35d, score of H again: 54.3 without mixed_trend 58.6 | was: 
+                                      truth method     size    false    split  overall
+                                     <char> <char>    <num>    <num>    <num>    <num>
+1:                                      own      H 47.17685 56.27475 59.51450 54.32203
+2:                                        H      H 47.17685 56.27475 59.51450 54.32203
+3:                                        G      H 42.23125 57.02949 54.74572 51.33549
+4: own, yardstick of H, without mixed_trend      H 53.67139 60.90045 61.38937 58.65374
+06:23:49 without mixed_trend, yardstick of H, against those of 35d: 
+      method again   was   new
+      <char> <num> <num> <num>
+1: fixed_age  57.9  57.9  55.6
+2:         G  57.5  57.5  55.2
+06:23:49 scores 
+Key: <world, method>
+                             world    method   old   new
+                            <char>    <char> <num> <num>
+ 1:                       additive         H  67.1  64.5
+ 2:                       additive      zero  46.8  47.2
+ 3:                        improve         H  26.3  21.9
+ 4:                        improve      zero  43.3  43.8
+ 5:                          inter         H  33.3  28.5
+ 6:                          inter      zero  43.2  43.8
+ 7:                      leecarter         H   2.4   2.3
+ 8:                      leecarter      zero  42.9  43.8
+ 9:       own model, 13 situations         H  54.3  52.0
+10:       own model, 13 situations      zero  51.4  50.1
+11: own model, without mixed_trend         G  57.5  55.2
+12: own model, without mixed_trend         H  58.6  56.2
+13: own model, without mixed_trend fixed_age  57.9  55.6
+14: own model, without mixed_trend      zero  50.2  49.3
+15:                         shares         H  40.4  35.6
+16:                         shares      zero  43.3  43.8
+17:                          spike         H  91.3  91.7
+18:                          spike      zero  19.0  19.6
+06:23:49 mean estimate of H on deaths without a cohort effect 
+Key: <world>
+       world   old   new
+      <char> <num> <num>
+1:  additive  -0.1  -0.1
+2:   improve   5.4   5.5
+3:     inter   4.9   4.8
+4: leecarter   8.2   7.4
+5:    shares   3.6   3.6
+06:23:49 agreement with the old weights, largest difference from 35: 2.3e-14 
+        method     n moved    of top_partition
+        <char> <int> <num> <num>         <int>
+1:           G    24   1.1   5.2            18
+2:   fixed_age    23   1.3   5.1            18
+3:       joint    24   1.2   5.2            18
+4:    joint_ap    24   1.3   5.2            18
+5:  age_cohort    24   1.3   5.2            18
+6: improvement    24   2.7   2.5            14
+7:        coda    24   0.3   5.2            24
