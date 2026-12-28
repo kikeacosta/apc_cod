@@ -245,7 +245,7 @@ How to read these results:
 - **Strict H stays above zero in all 21,** with its own 95% interval, and keeps 86% of H overall. The all-cause model is also clearly above zero in all of them.
 - **Do not compare these values with those for 1946–1964.** They use nine cohorts instead of 19, closer neighbours and other causes. In Spanish men, lung cancer leads in the worked example and HIV/AIDS leads here.
 - **Closer neighbours reduce one known problem.** For groups of nine, the comparison of c² is −81 instead of −441. The example with mortality falling at different speeds by age would then give a false +2.0, not +11.0.
-- **The smallest penalties are the least certain.** The tests in the next sections use the fixed cohorts 1946–1964. For selected cohorts only false penalties were tested, as follows.
+- **The smallest penalties are the least certain.** The tests in the next sections use the fixed cohorts 1946–1964. For selected cohorts we tested false penalties and the split into causes, as follows.
 - **The selected cohorts are not where the worsening began.** H compares cohorts with those on both sides, so a lasting turn for the worse shows as an advantage at the turning point. In the United States, all-cause mortality bends upwards at cohort 1946 for men and 1949 for women (Reynolds 2019). H is lowest close to there, at 1945 and 1948, and peaks later, at 1957 and 1961.
 - **Choosing cohorts from the data is not new.** Acosta et al. (2020) and Blanpain (2020) did so with other rules. Here one rule serves all populations, and its band allows for the search.
 - **Overdose in the United States is an open question.** It leads in US men and comes second in US women, but studies disagree on whether this is a cohort effect. Masters et al. (2018) find that drug deaths follow the period, with little cohort effect; they cover only Whites aged 25–54. Zang et al. (2019) do find a cohort part, noticeable in men but minor in women.
@@ -262,6 +262,29 @@ We simulated deaths without any cohort effect in the 24 populations and ran the 
 - **Part of a large penalty could still be false.** Lee-Carter gives about 8 in Hungarian and Spanish men, half of their penalties, though it may copy part of a real cohort effect.
 - **The bands were too narrow, so we widened them.** In simulated deaths that contain the estimated effects, the original band held the whole true curve in only 85% of data sets. With standard errors 1.25 times as large it does so in 96%. This removes one penalty, that of UK women. We do not know yet why the original errors were too small.
 - **The search finds the right cohorts.** In the same data it finds all the penalties, and 98% of these peak within two cohorts of the true one.
+
+### Is the split into causes right for the selected cohorts?
+
+We planted known cohort effects by cause in simulated deaths of the 21 populations with a post-war penalty, and ran the whole method on them: eight situations, 840 data sets. In the first four the deaths come from our own type of model. In the last four they come from rival models, with our estimated cohort effects added.
+
+We wrote the rules before the first run. The split is reliable in a situation if at most 20% of H goes to the wrong cause in the median data set, the leading cause is right in at least 80% of data sets, and the 95% intervals hold the true value for at least 90% of causes.
+
+| Simulated deaths | H given to the wrong cause | Leading cause right | Intervals that hold the true value | Estimated / true H | Meets the rules |
+| --- | --- | --- | --- | --- | --- |
+| Our own models, as estimated | 11% | 98% | 90.6% | 0.94 | Yes |
+| An effect in one cause only | 18% | 100% | 98.7% | 0.97 | Yes |
+| The same small effect in every cause | 27% | Not asked | 40.8% | 0.55 | No |
+| Causes that partly cancel | 9% | 93% | 97.8% | 0.97 | Yes |
+| All causes: a trend for each age | 12% | 91% | 91.7% | 1.10 | Yes |
+| All causes: age + period | 12% | 91% | 89.8% | 1.06 | No |
+| All causes: age × period surface | 17% | 92% | 86.4% | 1.18 | No |
+| Lee-Carter by cause | 21% | 87% | 87.9% | 1.27 | No |
+
+- **The split meets the rules in 4 of the 8 situations.** The first row is the most favourable test, because the deaths come from our own model. The leading cause is usually right.
+- **A small effect shared by every cause is badly understated.** H finds only 55% of it. The model pulls weak effects towards zero, mostly in small causes. A broad, mild penalty would look smaller than it is, and concentrated in a few causes.
+- **With deaths from rival models, H comes out 6 to 27% too high.** Those models were fitted to the real deaths, so they may already contain some of the real cohort effect.
+- **In 10 of the 21 populations the two largest causes are too close to rank:** men in Hungary, Australia, the UK, Belgium, Japan, the United States, Canada and the Netherlands, and women in Japan and Australia. There, name both causes together.
+- **Australian women need the most care.** Even with deaths from our own models, 35% of their H goes to the wrong cause. There are only five data sets per population in each situation, so results for one population are rough.
 
 ## What can be proved about H
 
@@ -483,7 +506,7 @@ Strict H is above zero in 11 of the 12 populations where every version of H is. 
 - **One effect for all ages.** H assumes that a cohort’s excess is the same at 25 and at 70. The three groups are seen at different ages, so this assumption carries the comparison.
 - **Steady trends are invisible.** A penalty that grows evenly from cohort to cohort gives H = 0. This is the price of using only what the data can tell.
 - **A smooth arch counts as an excess.** H is positive whenever the cohorts studied lie above the line, even without a clear peak there. Look at the curve H(c) and at strict H, not only at the number.
-- **Small shared effects are understated** where deaths are few.
+- **Small shared effects are understated** where deaths are few. In the selected cohorts, H finds only about half of a small effect shared by every cause.
 - **H is not a count of excess deaths,** and its contributions cannot be read as deaths or years of life.
 - **The selection sees only part of the cohorts.** It cannot place a peak outside groups centred on 1930 to 1969, and its size depends on the width of nine cohorts.
 - **Sudden waves in causes other than HIV/AIDS were not tested.** A rise in overdose at certain ages and years could also be read as a cohort effect, which matters most in the United States, the UK and Australia.
@@ -515,7 +538,7 @@ Strict H is above zero in 11 of the 12 populations where every version of H is. 
 
 **Weights in the code:** the scripts use the weights of step 3 when the environment variable `H_WEIGHTS` is `symmetric`, and the names of their tables then end in `_sym`. Without it they use the former weights, those of cohorts 1946–1964 alone. `code/46_general_H.R` computes H for any group of cohorts, and `code/47_symmetric_scores.R` repeats the scores with the weights of step 3.
 
-**Selection in the code:** `code/49_dynamic_cohorts.R` fits the models with the HIV/AIDS term, selects the cohorts and splits their H into causes. The script `code/50_dynamic_false_alarms.R` tests the selection on simulated deaths. Their results are the tables `output/tables/dynamic_*.csv`.
+**Selection in the code:** `code/49_dynamic_cohorts.R` fits the models with the HIV/AIDS term, selects the cohorts and splits their H into causes. The script `code/50_dynamic_false_alarms.R` tests the selection on simulated deaths, and `code/51_dynamic_split_test.R` tests the split into causes. Their results are the tables `output/tables/dynamic_*.csv`.
 
 **Sources.** Descriptions of published methods follow the project’s method comparison (`docs/refinement_report.html`); check the papers before citing.
 

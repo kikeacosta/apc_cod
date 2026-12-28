@@ -1,0 +1,121 @@
+19:27:57 data sets: 840 | stopped: 0 | not converged: 0 | no penalty found: 41 
+         sit  sets     found
+      <char> <int>     <num>
+1:    fitted   105 0.9904762
+2:   improve   105 1.0000000
+3:     inter   105 1.0000000
+4: leecarter   105 0.8761905
+5:     mixed   105 0.9047619
+6:    shared   105 1.0000000
+7:    shares   105 1.0000000
+8:    single   105 0.8380952
+          sit    where     level  sets misplaced misplaced_q90 first_right  top3 H_true H_est cover  rmse       z cover_big slope n_big reliable
+       <char>   <char>    <char> <int>     <num>         <num>       <num> <num>  <num> <num> <num> <num>   <num>     <num> <num> <int>   <lgcl>
+ 1:    fitted     true     cause   105     0.114          0.21        0.98  0.93    7.8   7.3  0.91 0.078 1.5e+03      0.98  0.98   455     TRUE
+ 2:    single     true     cause   105     0.176          0.51        1.00  0.38    1.8   1.7  0.99 0.046 1.0e+00      0.98  0.96   100     TRUE
+ 3:    shared     true     cause   105     0.266          0.35        0.65  0.72    7.3   4.0  0.41 0.133 4.1e+04      0.72  0.73   320    FALSE
+ 4:     mixed     true     cause   105     0.090          0.16        0.93  1.00    3.0   2.9  0.98 0.074 1.5e+00      0.91  0.94   380     TRUE
+ 5: leecarter     true     cause   105     0.211          0.32        0.87  0.88    9.2  11.7  0.88 0.279 1.2e+03      0.69  1.32   460    FALSE
+ 6:   improve     true     cause   105     0.117          0.22        0.91  0.90    8.7   9.6  0.92 0.197 1.4e+03      0.98  1.06   455     TRUE
+ 7:     inter     true     cause   105     0.166          0.31        0.92  0.90    8.8  10.4  0.86 0.227 1.4e+03      0.79  1.11   455    FALSE
+ 8:    shares     true     cause   105     0.124          0.27        0.91  0.91    8.8   9.3  0.90 0.271 1.8e+03      0.94  1.03   455    FALSE
+ 9:    fitted selected     cause   104     0.117          0.22        0.95  0.93    7.7   7.4  0.91 0.121 1.6e+03      0.99  0.99   446     TRUE
+10:    single selected     cause    88     0.140          0.35        0.99  0.38    1.9   1.9  0.99 0.046 9.7e-01      0.98  0.97    85     TRUE
+11:    shared selected     cause   105     0.260          0.35        0.66  0.71    7.2   4.0  0.42 0.129 4.1e+04      0.76  0.75   306    FALSE
+12:     mixed selected     cause    95     0.091          0.15        0.95  1.00    3.2   3.2  0.98 0.072 1.5e+00      0.92  0.94   346     TRUE
+13: leecarter selected     cause    92     0.225          0.33        0.93  0.84   14.8  16.9  0.88 0.341 1.4e+03      0.66  0.97   345    FALSE
+14:   improve selected     cause   105     0.113          0.23        0.95  0.91   10.0  10.7  0.92 0.088 1.4e+03      0.97  1.00   414     TRUE
+15:     inter selected     cause   105     0.163          0.29        0.94  0.88   10.0  11.3  0.87 0.141 1.4e+03      0.80  1.00   411    FALSE
+16:    shares selected     cause   105     0.119          0.27        0.93  0.91   10.0  10.5  0.90 0.148 1.9e+03      0.94  1.04   427    FALSE
+17:    fitted     true mechanism   105     0.075          0.14        0.94  0.87    7.8   7.3    NA    NA      NA        NA    NA    NA       NA
+18:    single     true mechanism   105     0.132          0.39        1.00  0.45    1.8   1.7    NA    NA      NA        NA    NA    NA       NA
+19:    shared     true mechanism   105     0.241          0.35        0.59  0.70    7.3   4.0    NA    NA      NA        NA    NA    NA       NA
+20:     mixed     true mechanism   105     0.077          0.15        0.89  0.91    3.0   2.9    NA    NA      NA        NA    NA    NA       NA
+21: leecarter     true mechanism   105     0.170          0.23        0.87  0.87    9.2  11.7    NA    NA      NA        NA    NA    NA       NA
+22:   improve     true mechanism   105     0.084          0.17        0.94  0.87    8.7   9.6    NA    NA      NA        NA    NA    NA       NA
+23:     inter     true mechanism   105     0.133          0.26        0.89  0.85    8.8  10.4    NA    NA      NA        NA    NA    NA       NA
+24:    shares     true mechanism   105     0.090          0.19        0.87  0.89    8.8   9.3    NA    NA      NA        NA    NA    NA       NA
+25:    fitted selected mechanism   104     0.075          0.15        0.93  0.85    7.7   7.4    NA    NA      NA        NA    NA    NA       NA
+26:    single selected mechanism    88     0.110          0.31        0.99  0.45    1.9   1.9    NA    NA      NA        NA    NA    NA       NA
+27:    shared selected mechanism   105     0.230          0.34        0.57  0.69    7.2   4.0    NA    NA      NA        NA    NA    NA       NA
+28:     mixed selected mechanism    95     0.081          0.14        0.92  0.90    3.2   3.2    NA    NA      NA        NA    NA    NA       NA
+29: leecarter selected mechanism    92     0.192          0.26        0.90  0.89   14.8  16.9    NA    NA      NA        NA    NA    NA       NA
+30:   improve selected mechanism   105     0.080          0.18        0.98  0.87   10.0  10.7    NA    NA      NA        NA    NA    NA       NA
+31:     inter selected mechanism   105     0.130          0.24        0.93  0.85   10.0  11.3    NA    NA      NA        NA    NA    NA       NA
+32:    shares selected mechanism   105     0.086          0.21        0.93  0.90   10.0  10.5    NA    NA      NA        NA    NA    NA       NA
+          sit    where     level  sets misplaced misplaced_q90 first_right  top3 H_true H_est cover  rmse       z cover_big slope n_big reliable
+       <char>   <char>    <char> <int>     <num>         <num>       <num> <num>  <num> <num> <num> <num>   <num>     <num> <num> <int>   <lgcl>
+19:27:57 misplaced by population 
+Key: <country, sex>
+        country    sex fitted single shared mixed leecarter improve inter shares
+         <char> <char>  <num>  <num>  <num> <num>     <num>   <num> <num>  <num>
+ 1:   australia      f  0.354  0.219  0.391 0.142      0.44   0.352 0.356  0.439
+ 2:   australia      m  0.195  0.094  0.342 0.074      0.32   0.225 0.218  0.238
+ 3:     belgium      f  0.167  0.152  0.343 0.121      0.19   0.128 0.168  0.132
+ 4:     belgium      m  0.100  0.127  0.248 0.095      0.19   0.118 0.257  0.124
+ 5:      canada      f  0.182  0.114  0.319 0.077      0.15   0.119 0.141  0.133
+ 6:      canada      m  0.139  0.112  0.199 0.052      0.28   0.165 0.175  0.205
+ 7:      france      f  0.118  0.127  0.240 0.076      0.16   0.096 0.129  0.117
+ 8:      france      m  0.065  0.089  0.139 0.049      0.18   0.070 0.137  0.072
+ 9:     hungary      f  0.094  0.228  0.343 0.125      0.15   0.172 0.265  0.274
+10:     hungary      m  0.046  0.190  0.229 0.071      0.22   0.057 0.147  0.054
+11:       italy      f  0.181  0.638  0.300 0.125      0.23   0.152 0.173  0.126
+12:       italy      m  0.107  0.563  0.229 0.134      0.24   0.113 0.142  0.105
+13:       japan      f  0.123  0.101  0.188 0.039      0.30   0.137 0.119  0.138
+14:       japan      m  0.101  0.177  0.093 0.045      0.24   0.111 0.194  0.098
+15: netherlands      f  0.114  0.124  0.307 0.120      0.14   0.117 0.181  0.109
+16: netherlands      m  0.235  0.122  0.274 0.076      0.26   0.223 0.345  0.268
+17:       spain      f  0.092  0.456  0.327 0.120      0.20   0.079 0.087  0.078
+18:       spain      m  0.055  0.217  0.231 0.217      0.22   0.046 0.068  0.078
+19:          uk      m  0.153  0.163  0.297 0.085      0.21   0.162 0.163  0.153
+20:         usa      f  0.077  0.191  0.079 0.079      0.19   0.087 0.186  0.129
+21:         usa      m  0.045  0.393  0.080 0.084      0.19   0.079 0.118  0.103
+        country    sex fitted single shared mixed leecarter improve inter shares
+         <char> <char>  <num>  <num>  <num> <num>     <num>   <num> <num>  <num>
+19:27:57 first cause right 
+Key: <country, sex>
+        country    sex fitted single shared mixed leecarter improve inter shares
+         <char> <char>  <num>  <num>  <num> <num>     <num>   <num> <num>  <num>
+ 1:   australia      f    0.6      1    0.4   1.0       0.0     0.4   0.6    0.6
+ 2:   australia      m    1.0      1    0.4   1.0       1.0     1.0   1.0    1.0
+ 3:     belgium      f    1.0      1    0.6   1.0       1.0     1.0   1.0    1.0
+ 4:     belgium      m    1.0      1    0.4   1.0       0.2     0.6   1.0    1.0
+ 5:      canada      f    1.0      1    0.6   1.0       1.0     1.0   1.0    1.0
+ 6:      canada      m    1.0      1    1.0   1.0       1.0     1.0   1.0    1.0
+ 7:      france      f    1.0      1    0.8   1.0       1.0     1.0   1.0    1.0
+ 8:      france      m    1.0      1    0.0   0.6       1.0     1.0   1.0    1.0
+ 9:     hungary      f    1.0      1    0.0   1.0       1.0     0.2   0.4    0.0
+10:     hungary      m    1.0      1    0.8   1.0       1.0     1.0   0.6    1.0
+11:       italy      f    1.0      1    1.0   1.0       1.0     1.0   1.0    1.0
+12:       italy      m    1.0      1    0.8   0.4       1.0     1.0   1.0    1.0
+13:       japan      f    1.0      1    0.4   1.0       1.0     1.0   1.0    1.0
+14:       japan      m    1.0      1    0.4   1.0       1.0     1.0   1.0    1.0
+15: netherlands      f    1.0      1    0.8   1.0       1.0     1.0   1.0    1.0
+16: netherlands      m    1.0      1    1.0   1.0       0.2     1.0   0.8    0.8
+17:       spain      f    1.0      1    1.0   1.0       1.0     1.0   1.0    1.0
+18:       spain      m    1.0      1    0.8   0.8       1.0     1.0   1.0    1.0
+19:          uk      m    1.0      1    0.6   0.8       1.0     1.0   1.0    0.8
+20:         usa      f    1.0      1    0.8   1.0       0.8     1.0   1.0    1.0
+21:         usa      m    1.0      1    1.0   1.0       1.0     1.0   1.0    1.0
+        country    sex fitted single shared mixed leecarter improve inter shares
+         <char> <char>  <num>  <num>  <num> <num>     <num>   <num> <num>  <num>
+19:27:57 causes with the largest mean error 
+          sit         cause  true   est    sd  bias
+       <char>        <char> <num> <num> <num> <num>
+ 1: leecarter           hiv  1.70  2.29  1.05  0.59
+ 2: leecarter   lung_cancer  1.79  2.24  0.59  0.45
+ 3:    shares           hiv  1.30  1.64  1.60  0.33
+ 4:     inter   lung_cancer  1.79  2.11  0.34  0.32
+ 5: leecarter         liver  0.71  0.96  0.55  0.25
+ 6:     inter           hiv  1.36  1.60  1.13  0.24
+ 7:   improve           hiv  1.28  1.51  1.12  0.22
+ 8:     inter           ihd  0.36  0.57  0.32  0.21
+ 9:    shared     circ_rest  0.51  0.30  0.18 -0.21
+10:    shared           ihd  0.55  0.35  0.22 -0.20
+11:    shared        breast  0.79  0.60  0.21 -0.20
+12: leecarter        breast  0.17  0.35  0.21  0.18
+13:     inter        breast  0.17  0.34  0.20  0.18
+14:    shared       suicide  0.54  0.38  0.21 -0.16
+15:    shared   lung_cancer  0.47  0.31  0.16 -0.16
+16: leecarter upper_aerodig  0.48  0.63  0.34  0.15
+19:28:00 tables and figure written 

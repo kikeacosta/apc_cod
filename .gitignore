@@ -21,6 +21,8 @@ data_inter/H_models.rds
 data_inter/H_models_min4.rds
 # simulated deaths without a cohort effect and their fits (50)
 data_inter/dynamic_null/
+# simulated deaths with known effects and their splits (51)
+data_inter/dynamic_split/
 
 # Records of the literature searches (abstracts are copyrighted)
 data_inter/lit_cache/
