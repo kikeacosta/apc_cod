@@ -15,3 +15,9 @@ Thumbs.db
 # Models of code/46 (146 MB, over the GitHub limit): made again in 3 minutes by
 # Rscript code/46_general_H.R fit
 data_inter/H_models.rds
+
+# Models of code/49: made again in 5 minutes by
+# H_WEIGHTS=symmetric Rscript code/49_dynamic_cohorts.R fit
+data_inter/H_models_min4.rds
+# simulated deaths without a cohort effect and their fits (50)
+data_inter/dynamic_null/

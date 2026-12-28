@@ -38,8 +38,9 @@ error_components <- function(year, age) {
 
 # everything of the moment equations that depends on the design and not on the
 # residuals: masks of the moments, and per pair of causes the matrix
-# (moments x components) of their expectations
-comp_setup <- function(fk) {
+# (moments x components) of their expectations. sol: these matrices from an
+# earlier fit of the same design and causes, to save time in simulations (50)
+comp_setup <- function(fk, sol = NULL) {
   d <- fk[[1]]$data; n <- nrow(d); Ts <- error_components(d$year, d$age)
   dy <- abs(outer(d$year, d$year, "-")); same <- outer(d$age, d$age, "==")
   Ms <- c(lapply(0:5, function(h) same & dy == h), lapply(0:2, function(h) !same & dy == h))
@@ -49,11 +50,12 @@ comp_setup <- function(fk) {
     A <- f$vcov / f$phi; A[is.na(A)] <- 0
     X <- sqrt(f$data$fitted) * (if (is.null(f$X)) unclass(apc_matrix(f$data$age, f$data$year, f$spec, "APC")) else f$X)   # f$X: design with extra columns (index_functions.R); attributes(X) <- list(dim = dim(X))
     B <- A %*% t(X)                                         # Pearson errors -> coefficients; hat matrix = X B
-    list(X = X, B = B, TB = lapply(Ts, function(Tc) Tc %*% t(B)), MX = lapply(Ms, function(m) as.matrix(m %*% X)), ic = which(f$block == "C"))
+    list(X = X, B = B, TB = lapply(Ts, function(Tc) Tc %*% t(B)), MX = if (is.null(sol)) lapply(Ms, function(m) as.matrix(m %*% X)), ic = which(f$block == "C"))
   })
+  K <- length(fk); prs <- which(upper.tri(diag(K), TRUE), arr.ind = TRUE)
+  if (!is.null(sol)) { stopifnot(length(sol) == nrow(prs)); return(list(op = op, Ts = Ts, Ms = Ms, np = np, prs = prs, sol = sol, K = K)) }
   MT <- sapply(Ts, function(Tc) vapply(Ms, function(m) sum(m * Tc), 1))
   one <- lapply(op, function(o) sapply(seq_along(Ts), function(c) vapply(seq_along(Ms), function(h) sum(o$MX[[h]] * o$TB[[c]]), 1)))
-  K <- length(fk); prs <- which(upper.tri(diag(K), TRUE), arr.ind = TRUE)
   sol <- lapply(seq_len(nrow(prs)), function(q) {
     k <- prs[q, 1]; l <- prs[q, 2]
     XMX <- lapply(seq_along(Ms), function(h) crossprod(op[[k]]$X, op[[l]]$MX[[h]]))
@@ -77,7 +79,7 @@ comp_weights <- function(cp, r) {
   W
 }
 
-joint_cohort_vcov <- function(fits, ctry, sx, cs, type = c("comp", "indep")) {
+joint_cohort_vcov <- function(fits, ctry, sx, cs, type = c("comp", "indep"), sol = NULL) {
   type <- match.arg(type)
   fk <- lapply(cs, function(k) fits[[paste(ctry, sx, k, sep = "|")]]); live <- which(vapply(fk, is_live, logical(1))); fk <- fk[live]
   idx <- rep(live, vapply(fk, function(f) sum(f$block == "C"), 1)); V <- matrix(0, length(idx), length(idx))
@@ -85,12 +87,12 @@ joint_cohort_vcov <- function(fits, ctry, sx, cs, type = c("comp", "indep")) {
     for (j in seq_along(fk)) { ic <- which(fk[[j]]$block == "C"); v <- fk[[j]]$vcov[ic, ic]; v[is.na(v)] <- 0; V[idx == live[j], idx == live[j]] <- v }
     return(list(V = V, idx = idx))
   }
-  cp <- comp_setup(fk)
+  cp <- comp_setup(fk, sol)
   W <- comp_weights(cp, sapply(fk, function(f) (f$data$deaths - f$data$fitted) / sqrt(f$data$fitted)))
   for (k in seq_along(fk)) for (l in seq_along(fk)) for (c in seq_along(cp$Ts))
     V[idx == live[k], idx == live[l]] <- V[idx == live[k], idx == live[l]] +
       W[k, l, c] * (cp$op[[k]]$B[cp$op[[k]]$ic, , drop = FALSE] %*% cp$op[[l]]$TB[[c]][, cp$op[[l]]$ic, drop = FALSE])
-  list(V = V, idx = idx, W = W)
+  list(V = V, idx = idx, W = W, sol = cp$sol)
 }
 
 # run f over the rows of pops on nw processes (each reads the fits itself)

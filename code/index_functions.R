@@ -36,7 +36,8 @@ index_design <- function(d, grid, y0 = NULL) {
   ds$Xm <- unname(do.call(cbind, ds$X)); ds$blk <- rep(names(ds$X), vapply(ds$X, ncol, 1)); ds$grid <- grid; ds
 }
 # penalised IRLS with the smoothing parameters sp held fixed. returns what
-# joint_cohort_vcov needs: vcov / phi = (X'WX + P)^-1 maps errors to coefficients
+# joint_cohort_vcov needs: vcov / phi = (X'WX + P)^-1 maps errors to coefficients. fitted deaths have
+# a floor of 1e-300: 0 has no Pearson error (rare causes in simulations, 50)
 index_fit <- function(y, d, ds, sp, b0, light = FALSE) {
   X <- ds$Xm; P <- matrix(0, ncol(X), ncol(X)); for (n in names(ds$pen)) P[ds$blk == n, ds$blk == n] <- sp[[n]] * ds$pen[[n]]
   rid <- 1e-8; b <- b0; eta <- as.vector(X %*% b); conv <- FALSE
@@ -48,7 +49,7 @@ index_fit <- function(y, d, ds, sp, b0, light = FALSE) {
     if (a < 1e-8) { conv <- max(abs(st)) < 1e-4; break }
     done <- abs(f1 - f0) < 1e-10 * (abs(f0) + 1); b <- b1; eta <- eta1; f0 <- f1; if (done) { conv <- TRUE; break }
   }
-  mu <- d$pop * exp(eta); o <- list(coef = b, block = ds$blk, bases = list(C = ds$UC), spec = list(cohort_grid = ds$grid), converged = conv, X = X)
+  mu <- pmax(d$pop * exp(eta), 1e-300); o <- list(coef = b, block = ds$blk, bases = list(C = ds$UC), spec = list(cohort_grid = ds$grid), converged = conv, X = X)
   o$data <- data.table(age = d$age, year = d$year, deaths = y, pop = d$pop, fitted = mu); if (light) return(o)
   H <- crossprod(X, mu * X); A <- chol2inv(chol(H + P + diag(rid * diag(H + P) + 1e-10, ncol(X)))); o$edf <- sum(A * H); o$phi <- max(1, sum((y - mu)^2 / mu) / (length(y) - o$edf)); o$vcov <- o$phi * A; o
 }

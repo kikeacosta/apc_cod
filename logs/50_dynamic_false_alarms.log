@@ -1,0 +1,122 @@
+14:54:10 data sets: 1440 | stopped: 5 | with a fit not converged: 0 
+   country    sex  world                       note     N
+    <char> <char> <char>                     <char> <int>
+1: hungary      f  inter reached elapsed time limit     2
+2: hungary      f shares reached elapsed time limit     3
+        world  noise     N
+       <char> <lgcl> <int>
+ 1:  additive   TRUE   240
+ 2:    fitted   TRUE   144
+ 3:   improve  FALSE    24
+ 4:   improve   TRUE   240
+ 5:     inter  FALSE    24
+ 6:     inter   TRUE   240
+ 7: leecarter  FALSE    24
+ 8: leecarter   TRUE   240
+ 9:    shares  FALSE    24
+10:    shares   TRUE   240
+14:54:10 bands against the truth 
+      world band_covers_all widened_covers_all needed  sets ratio     bias cover95
+     <char>           <num>              <num>  <num> <int> <num>    <num>   <num>
+1: additive           0.762              0.896   1.34   240  1.33  0.00602   0.866
+2:   fitted           0.847              0.958   1.24   144  1.15 -0.03944   0.907
+14:54:10 penalties of 49 found again in simulated deaths that contain them 
+    sets found same_peak within2 H_bias H_rmse
+   <int> <num>     <num>   <num>  <num>  <num>
+1:   126     1     0.651   0.984  -0.38  0.776
+14:54:10 false penalties by world 
+       world  sets any_group post_war mean_H q95_H max_H     lo     hi
+      <char> <int>     <num>    <num>  <num> <num> <num>  <num>  <num>
+1:  additive   240     0.104   0.0375  0.708  0.00  1.67 0.0199 0.0697
+2:    shares   237     0.797   0.5190  1.625  2.55  4.01 0.4556 0.5818
+3:   improve   240     0.512   0.3167  1.471  2.13  3.43 0.2611 0.3780
+4:     inter   238     0.639   0.4286  2.571  4.39  6.89 0.3673 0.4921
+5: leecarter   240     0.667   0.4875  3.360  7.00  8.58 0.4250 0.5504
+14:54:10 without noise: H of the largest false post-war penalty 
+Key: <country, sex>
+        country    sex improve inter leecarter shares
+         <char> <char>   <num> <num>     <num>  <num>
+ 1:   australia      f     0.0   0.0       0.0    1.7
+ 2:   australia      m     0.0   0.0       2.4    2.0
+ 3:     belgium      f     0.0   0.0       1.3    0.0
+ 4:     belgium      m     1.7   4.5       2.1    1.7
+ 5:      canada      f     0.0   1.6       0.0    2.1
+ 6:      canada      m     3.1   0.0       0.0    3.4
+ 7:    colombia      f     0.0   0.0       0.0    0.8
+ 8:    colombia      m     0.0   0.0       0.0    0.0
+ 9:      france      f     0.0   0.0       1.9    0.0
+10:      france      m     0.0   2.8       0.0    0.0
+11:     hungary      f     0.0   5.9       5.1    0.0
+12:     hungary      m     0.0   6.6       7.8    0.0
+13:       italy      f     0.0   0.0       2.5    0.0
+14:       italy      m     0.0   0.0       3.5    0.0
+15:       japan      f     0.0   0.0       0.0    1.3
+16:       japan      m     0.0   0.0       1.3    0.0
+17: netherlands      f     1.4   3.7       1.0    0.0
+18: netherlands      m     2.3   2.7       0.0    2.6
+19:       spain      f     0.0   0.0       4.5    0.0
+20:       spain      m     0.0   3.6       7.5    0.0
+21:          uk      f     0.0   0.0       0.0    0.8
+22:          uk      m     0.0   0.0       2.6    2.4
+23:         usa      f     1.9   0.0       0.0    2.0
+24:         usa      m     0.0   0.0       0.0    3.4
+        country    sex improve inter leecarter shares
+         <char> <char>   <num> <num>     <num>  <num>
+14:54:10 share of noisy data sets with a false post-war penalty 
+Key: <country, sex>
+        country    sex additive improve inter leecarter shares
+         <char> <char>    <num>   <num> <num>     <num>  <num>
+ 1:   australia      f      0.1     0.1   0.1       0.3   0.60
+ 2:   australia      m      0.0     0.0   0.6       0.4   1.00
+ 3:     belgium      f      0.1     0.3   0.3       0.6   0.20
+ 4:     belgium      m      0.0     0.7   1.0       1.0   1.00
+ 5:      canada      f      0.0     0.8   0.8       0.0   0.90
+ 6:      canada      m      0.0     0.9   0.4       0.7   1.00
+ 7:    colombia      f      0.0     0.0   0.0       0.0   0.50
+ 8:    colombia      m      0.0     0.0   0.0       0.0   0.00
+ 9:      france      f      0.0     0.0   0.0       0.7   0.30
+10:      france      m      0.0     0.3   1.0       0.9   0.60
+11:     hungary      f      0.1     0.9   1.0       1.0   0.29
+12:     hungary      m      0.0     0.1   1.0       1.0   0.00
+13:       italy      f      0.1     0.1   0.0       0.9   0.20
+14:       italy      m      0.1     0.0   0.1       0.9   0.20
+15:       japan      f      0.1     0.0   0.0       0.0   0.50
+16:       japan      m      0.0     0.0   0.2       0.3   0.00
+17: netherlands      f      0.0     0.9   1.0       0.3   0.30
+18: netherlands      m      0.0     0.9   1.0       0.1   1.00
+19:       spain      f      0.1     0.0   0.0       1.0   0.40
+20:       spain      m      0.0     0.1   1.0       1.0   0.00
+21:          uk      f      0.0     0.1   0.2       0.0   0.60
+22:          uk      m      0.1     0.1   0.4       0.4   1.00
+23:         usa      f      0.1     0.8   0.3       0.0   1.00
+24:         usa      m      0.0     0.5   0.0       0.2   0.80
+        country    sex additive improve inter leecarter shares
+         <char> <char>    <num>   <num> <num>     <num>  <num>
+14:54:10 real penalties against the 95% quantile of false ones, worst world 
+        country    sex first  last     H strict false_H   world_H false_strict false_mean   firm firm_strict q95_additive q95_improve q95_inter q95_leecarter q95_shares
+         <char> <char> <int> <int> <num>  <num>   <num>    <char>        <num>      <num> <lgcl>      <lgcl>        <num>       <num>     <num>         <num>      <num>
+ 1:     hungary      m  1955  1963  18.0   13.5     8.6 leecarter          5.5        7.6   TRUE        TRUE          0.0         1.9       5.8           8.6        0.0
+ 2:       spain      m  1960  1968  16.5   13.6     8.2 leecarter          6.8        7.1   TRUE        TRUE          0.0         1.3       3.2           8.2        0.0
+ 3:     hungary      f  1955  1963  15.4   11.6     6.3     inter          5.2        4.5   TRUE        TRUE          0.5         2.5       6.3           4.9        1.6
+ 4:       spain      f  1959  1967  10.4    9.0     4.5 leecarter          4.2        4.0   TRUE        TRUE          0.2         0.0       0.0           4.5        2.0
+ 5:          uk      m  1965  1973   9.1   10.2     3.8 leecarter          4.3        2.7   TRUE        TRUE          0.3         1.4       2.6           3.8        3.0
+ 6:      france      m  1953  1961   8.8    7.6     2.9 leecarter          2.3        2.4   TRUE        TRUE          0.0         1.0       2.3           2.9        0.9
+ 7:         usa      m  1953  1961   8.3    7.7     3.9    shares          2.7        2.3   TRUE        TRUE          0.0         3.3       0.0           2.3        3.9
+ 8: netherlands      f  1952  1960   7.7    5.6     3.0     inter          1.9        2.4   TRUE        TRUE          0.0         1.3       3.0           1.3        1.8
+ 9:       italy      m  1959  1967   7.3    6.5     3.6 leecarter          3.4        2.8   TRUE        TRUE          0.3         0.0       0.8           3.6        1.1
+10:     belgium      m  1951  1959   7.2    6.1     3.7     inter          2.5        3.1   TRUE        TRUE          0.0         1.3       3.7           2.0        1.6
+11:      france      f  1956  1964   6.8    5.7     2.3 leecarter          1.9        1.3   TRUE        TRUE          0.0         0.0       0.0           2.3        0.9
+12:         usa      f  1957  1965   6.3    6.4     2.5    shares          2.0        2.0   TRUE        TRUE          0.5         2.1       2.5           0.0        2.5
+13:     belgium      f  1951  1959   6.1    4.8     1.5 leecarter          1.3        0.8   TRUE        TRUE          0.3         0.9       1.4           1.5        0.9
+14:   australia      m  1965  1973   6.0    6.5     2.9 leecarter          2.7        1.9   TRUE        TRUE          0.0         0.0       2.1           2.9        2.2
+15:       japan      m  1948  1956   5.9    5.0     2.4     inter          1.9        0.7   TRUE        TRUE          0.0         0.0       2.4           2.3        0.0
+16:       italy      f  1958  1966   4.9    3.9     3.0 leecarter          2.4        2.0   TRUE        TRUE          0.2         0.6       0.0           3.0        1.3
+17:      canada      m  1953  1961   4.1    3.9     2.3    shares          1.5        1.9   TRUE        TRUE          0.0         2.0       1.3           1.4        2.3
+18:      canada      f  1955  1963   4.0    3.5     1.4     inter          0.8        0.8   TRUE        TRUE          0.0         1.0       1.4           0.0        1.1
+19:       japan      f  1949  1957   3.8    3.4     1.5    shares          0.9        0.7   TRUE        TRUE          0.9         0.0       0.0           0.0        1.5
+20: netherlands      m  1951  1959   3.5    3.1     2.7     inter          1.5        2.2   TRUE        TRUE          0.0         1.4       2.7           0.6        1.9
+21:   australia      f  1961  1969   2.8    3.0     1.8 leecarter          1.6        0.7   TRUE        TRUE          0.2         0.5       0.5           1.8        1.6
+        country    sex first  last     H strict false_H   world_H false_strict false_mean   firm firm_strict q95_additive q95_improve q95_inter q95_leecarter q95_shares
+         <char> <char> <int> <int> <num>  <num>   <num>    <char>        <num>      <num> <lgcl>      <lgcl>        <num>       <num>     <num>         <num>      <num>
+14:54:10 firm: 21 of 21 
+14:54:11 tables and figure written 

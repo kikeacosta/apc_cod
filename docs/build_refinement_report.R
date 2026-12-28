@@ -1,11 +1,13 @@
 # Builds docs/refinement_report.html (self-contained): methods compared on
 # real and simulated data. Numbers come from output/tables, written by
-# code/18, 24-33, 35, 35b, 35d-35h, 36-45, 43b and 47. H has symmetric weights since
+# code/18, 24-33, 35, 35b, 35d-35h, 36-45, 43b, 47 and 49. The main results are the
+# penalised cohorts selected in each population (49: dynamic_*); the tests and the other
+# versions of H use cohorts 1946-1964. H has symmetric weights since
 # 2026-12-26 (tables "_sym", from those scripts with H_WEIGHTS=symmetric). The former
 # weights, of cohorts 1946-1964 alone, are one more version. Causes: the main results of H
 # use 42 (tables "_mech", 43_mechanism_prepare; Colombia 16), the simulations of H
 # 38 ("_fine"), the comparison and the tests of all methods 16, 43b five artificial
-# ones. The diagram of the strategy comes from 48, Figures 11 and 12 from 44, strict H from 45 (42 causes) and 35h (16).
+# ones. The diagram of the strategy comes from 48, Figures 9 and 10 from 49, Figures 13 and 14 from 44, strict H from 45 (42 causes) and 35h (16).
 # Text: docs/refinement_report_body.html, where {{expr}} is R code evaluated here.
 # run from the project root: Rscript docs/build_refinement_report.R
 Sys.setenv(H_WEIGHTS = "symmetric"); source("code/00_setup.R"); source("code/refine_functions.R"); source("code/method_functions.R")
@@ -91,7 +93,7 @@ p4 <- ggplot(pt, aes(100 * est, y)) + geom_vline(xintercept = 0, colour = "#9999
   scale_y_continuous(breaks = seq_along(rl) - .15, labels = rl, expand = expansion(add = c(.5, .4))) + guides(colour = guide_legend(order = 1), shape = guide_legend(order = 2)) +
   labs(x = "Cohorts 1946-1964 against 1925-1943 and 1967-1985 (log points x 100), 95% intervals", y = NULL) + ref_theme + theme(axis.text.y = element_text(colour = "#191919"), panel.grid.major.y = element_blank(), legend.box = "vertical", legend.box.just = "left", legend.margin = margin(0, 0, 0, 0), legend.spacing.y = unit(2, "pt"))
 ggsave("figures/report_H_main_mech.png", p4, width = 10, height = 8.4, dpi = 160, bg = "white")
-# rows of Figure 10: contributions of the finer causes added up (H is additive)
+# rows of Figure 13: contributions of the finer causes added up (H is additive)
 fg <- c(cause_grp[c("circulatory", "diabetes", "lung_cancer", "liver", "overdose", "suicide", "homicide", "transport", "other_external", "hiv", "infectious", "respiratory")], upper_aerodig = "Cancer: mouth, throat, oesophagus", stomach = "Cancer: stomach", colorectal = "Cancer: colon, rectum",
   liver_biliary = "Cancer: liver, bile ducts, pancreas", pancreas = "Cancer: liver, bile ducts, pancreas", breast = "Cancer: breast", uterus = "Cancer: uterus, ovary, prostate", ovary = "Cancer: uterus, ovary, prostate", prostate = "Cancer: uterus, ovary, prostate",
   neurodegen = "Dementia & nervous system", nervous_rest = "Dementia & nervous system", alcohol = "Alcohol & mental disorders", drugs_mental = "Alcohol & mental disorders",
@@ -136,7 +138,7 @@ HF <- function(ct, sx, p) n1(100 * ff[country == ct & sex == sx & parent == p, s
 HS <- function(p, sc, v = "bias") { q <- hsim[what == "contrast" & method == "H" & pop == p & scen == sc]; if (v == "bias") n1(100 * mean(q$truth - q$est)) else if (v == "truth") n1(100 * mean(q$truth)) else pc(mean(abs(q$est - q$truth) < 1.96 * q$se)) }; two_w <- ff[, .(w = sum(w)), by = .(country, sex)][, sprintf("%.0f-%.0f%%", 100 * min(w), 100 * max(w))]
 # the two groupings of causes (44): shares of H over the populations with a robust penalty, ICD codes
 gm <- rs("grouping_map"); gk <- rs("grouping_mechanisms")[rob_H, on = .(country, sex)]; gc1 <- rs("grouping_causes")[rob_H, on = .(country, sex)]; gg <- rs("grouping_ranges")[rob_H, on = .(country, sex)]; grule <- rs("grouping_rule"); gcoh <- rs("grouping_coherence"); mechs <- c("Tobacco", "Tobacco & alcohol", "Alcohol", "Drugs", "HIV & viral hepatitis", "Suicide, violence & accidents", "Heart, stroke & diabetes", "Breast & reproductive cancers", "Other cancers", "Other causes"); stopifnot(setequal(mechs, gm$mechanism))
-hx <- hm[version == "main"][rob_H, on = .(country, sex)]; stopifnot(abs(gk[, sum(est)] - 100 * hx[, sum(est)]) < 1e-6, abs(gc1[, sum(est)] - 100 * hx[, sum(est)]) < 1e-6)   # both groupings add up to the H of Figure 4
+hx <- hm[version == "main"][rob_H, on = .(country, sex)]; stopifnot(abs(gk[, sum(est)] - 100 * hx[, sum(est)]) < 1e-6, abs(gc1[, sum(est)] - 100 * hx[, sum(est)]) < 1e-6)   # both groupings add up to the H of Figure 11
 sx2 <- function(s) if (is.null(s)) c("m", "f") else s; GP <- function(k, s = NULL, no = "") sprintf("%.0f%%", 100 * gk[group %in% k & sex %in% sx2(s) & country != no, sum(est)] / gk[sex %in% sx2(s) & country != no, sum(est)]); GR <- function(k, s = NULL) sprintf("%.0f%%", 100 * gg[set == k & sex %in% sx2(s), sum(est)] / gg[set == k & sex %in% sx2(s), sum(H)])
 gmain <- setdiff(unique(gm$main), c("Other cancers", "Other causes")); GA <- function(k) sprintf("%.0f%%", 100 * gc1[group %in% k, sum(est)] / gc1[, sum(est)]); GM <- function(ct, sx, k) n1(rs("grouping_mechanisms")[country == ct & sex == sx & group == k, est]); GC1 <- function(ct, sx, k) n1(rs("grouping_causes")[country == ct & sex == sx & group == k, est])
 CO <- function(same) sprintf("%.2f", gcoh[(ma == mb) == same, mean(r)]); CM <- function(k) sprintf("%.2f", gcoh[ma == k & mb == k, mean(r)])
@@ -148,6 +150,22 @@ t_main <- { k <- c(rs("grouping_rule")[main == TRUE, label], "Other cancers", "O
 icdc <- function(v) gsub("-", "&ndash;", gsub("([0-9]) (?=[A-Z0-9])", "\\1, ", v, perl = TRUE), fixed = TRUE); gm[, o := match(mechanism, mechs)]; hd <- c("ICD-10", "ICD-9, three digits", "ICD-9, items in the data")
 t_icd1 <- { w <- gm[main %in% gmain, .(main, icd10, icd9, btl)][match(gmain, main)]; w <- rbind(w, data.table(main = c("Other cancers", "Other causes"), icd10 = c("rest of C00-D48", "all other codes"), icd9 = c("rest of 140-239", "all other codes"), btl = c("rest of B08-B17", "all other items"))); w <- w[, .(amp(main), icdc(icd10), icdc(icd9), icdc(btl))]; setnames(w, c("Group", hd)); tab(w, integer()) }
 t_icd2 <- { w <- gm[order(o)][, .(o, mechanism = amp(mechanism), label = amp(label), icd10 = icdc(icd10), icd9 = icdc(icd9), btl = icdc(btl))]; w[, mechanism := fifelse(seq_len(.N) == 1, paste0("<b>", mechanism, "</b>"), ""), by = o]; w <- w[, !"o"]; setnames(w, c("Mechanism", "Cause", hd)); tab(w, integer()) }
+# ---- the penalised cohorts selected in each population (49) ----------------------------------
+# dyn: one post-war penalty per population; DC, DH, DK, DP, DM, DMK: cohorts, H, causes, shares, mechanisms
+sel0 <- rt("dynamic_selected"); dyn <- sel0[peak > 1940][order(-H)]; stopifnot(!anyDuplicated(dyn[, .(country, sex)])); dcu <- rt("dynamic_causes")[dyn[, .(country, sex, peak, tot = H)], on = .(country, sex, peak)]; dme <- rt("dynamic_mechanisms")[dyn[, .(country, sex, peak, tot = H)], on = .(country, sex, peak)]
+stopifnot(dcu[, abs(sum(H) - tot[1]), by = .(country, sex)][, max(V1)] < 1e-6, dme[, abs(sum(H) - tot[1]), by = .(country, sex)][, max(V1)] < 1e-6, setequal(dme$mechanism, mechs))
+DC <- function(ct, sx) dyn[country == ct & sex == sx, paste0(first, "-", last)]; band <- function(e, d) sprintf("%s (%s to %s)", n1(100 * e), n1(100 * (e - d)), n1(100 * (e + d))); DH <- function(ct, sx, ci = TRUE) { q <- dyn[country == ct & sex == sx]; if (ci) band(q$H, q$crit * q$H_se) else n1(100 * q$H) }
+DK <- function(ct, sx, k) n1(100 * dcu[country == ct & sex == sx & cause == k, H]); DP <- function(ct, sx, k) pc(dcu[country == ct & sex == sx & cause == k, H / tot]); DM <- function(k, s = NULL) pc(dme[mechanism %in% k & sex %in% sx2(s), sum(H)] / dyn[sex %in% sx2(s), sum(H)]); DMK <- function(ct, sx, k) n1(100 * dme[country == ct & sex == sx & mechanism == k, H])
+dtop <- dcu[order(-H), .(cause = cause[1]), by = .(country, sex)]; dlab <- gm[, setNames(label, cause)]
+t_dyn <- { w <- dcu[order(-H), .(t = paste(amp(dlab[cause[1:3]]), n1(100 * H[1:3]), collapse = "; ")), by = .(country, sex)][dyn, on = .(country, sex)]; tab(w[, .(Population = paste0(pn(country, sex), ifelse(complete, "", "*")), Cohorts = paste0(first, "-", last), H = band(H, crit * H_se), `Strict H` = band(strict, 1.96 * strict_se), `All-cause model` = band(allcause, 1.96 * allcause_se), `Three largest causes` = t)], 3:5) }
+# false penalties of the search (50): rates by model, real against false, bands, cohorts found again
+fst <- rt("dynamic_false_rates"); fse <- rt("dynamic_false_sets")[sim > 0]; ffi <- rt("dynamic_false_firm"); fba <- rt("dynamic_false_bands"); frc <- rt("dynamic_false_recovery"); fmx <- fse[, .(mx = max(H)), by = .(country, sex)][ffi, on = .(country, sex)]
+stopifnot(nrow(ffi) == nrow(dyn), fmx[, all(H > mx)], ffi[, all(firm & firm_strict)], ffi[dyn, on = .(country, sex)][, max(abs(H - i.H))] < 1e-9, fba[, all(ratio > 1)], dyn[, all(H - crit * H_se > 0 & allcause > 1.96 * allcause_se)], CJ(country = c(unique(dyn$country), "colombia"), sex = c("m", "f"))[!dyn, on = .(country, sex)][, setequal(paste(country, sex), c("uk f", "colombia m", "colombia f"))], fba[world == "fitted", widened_covers_all] >= .95)
+ukf <- rt("dynamic_scan")[country == "uk" & sex == "f" & centre > 1940][which.max(H)]
+t_fal <- { w <- c(additive = "Our own models, without cohorts", shares = "All causes: age + period", improve = "All causes: a trend for each age", inter = "All causes: age x period surface", leecarter = "Lee-Carter by cause"); tab(fst[, .(`Simulated deaths` = w[world], `With a false penalty` = pc(post_war), `Average size, if any` = n1(mean_H), Largest = n1(max_H))]) }
+# said in words in the text
+stopifnot(dyn[complete == FALSE, setequal(paste(country, sex), c("uk m", "australia m"))], dyn[, all(strict > 1.96 * strict_se)], !"colombia" %in% dyn$country, setequal(dtop[cause == "hiv", paste(country, sex)], c("spain m", "spain f", "italy m", "italy f")), all(c(outer(c("france", "belgium", "netherlands", "canada"), c("m", "f"), paste)) %in% dtop[cause == "lung_cancer", paste(country, sex)]),
+  setequal(dtop[cause == "suicide", paste(country, sex)], c("uk m", "australia m")), dtop[country == "usa" & sex == "m", cause] == "overdose", dcu[country == "usa" & sex == "m"][order(-H), cause[1:3]] == c("overdose", "hiv", "lung_cancer"), dme[sex == "m", sum(H), by = mechanism][order(-V1), mechanism[1:2]] == c("Suicide, violence & accidents", "HIV & viral hepatitis"), abs(441 / 81 - 5) < .5)
 # ---- every method on the comparison of H (code/35b and 35) -------------------------------
 mt <- rs("methods_contrast"); mne <- mt[se > .1]; mt <- mt[!mne, on = .(country, sex, method)]; mp <- rs("methods_partition"); mg <- rs("methods_agreement")
 mnm <- c(H = "H", G = "G", fixed_age = "Fixed-age G", joint = "Joint model (Camarda)", joint_ap = "Joint, age x period", age_cohort = "Age x cohort spline", coda = "CoDA", allcause = "All-cause APC model", apci = "APC-I", H_quad = "Strict H", improvement = "Improvement rates (Villegas)")
@@ -230,7 +248,7 @@ for (m in c("cur", "flex")) { nu <- position_nudge(y = if (m == "cur") .19 else 
 p8 <- p8 + facet_wrap(~pl, ncol = 1, scales = "free_y", space = "free_y") + scale_colour_manual(values = c(cur = "#777777", flex = blue), labels = mo, breaks = names(mo), name = NULL) + scale_shape_manual(values = c(cur = 21, flex = 16), labels = mo, breaks = names(mo), name = NULL) +
   labs(x = "Strict H: cohorts 1946-1964 against 1925-1943 and 1967-1985 (log points x 100)", y = NULL) + ref_theme + theme(axis.text.y = element_text(colour = "#191919"), strip.text = element_text(face = "bold", hjust = 0, size = 9, colour = "#191919"), panel.spacing.y = unit(12, "pt"))
 ggsave("figures/report_age_speed.png", p8, width = 10, height = 9, dpi = 160, bg = "white")
-# Figures 9 and 10 are the ones written above (42 causes), not the older 38-cause pictures
+# Figures 11 and 12 are the ones written above (42 causes), not the older 38-cause pictures
 body <- paste(readLines("docs/refinement_report_body.html", encoding = "UTF-8"), collapse = "\n")
 stopifnot(!grepl("report_H_(main|causes)(_fine)?[.]png", body))
 k <- gregexpr("\\{\\{.*?\\}\\}", body, perl = TRUE); ex <- regmatches(body, k)[[1]]
