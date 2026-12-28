@@ -1,6 +1,6 @@
 # The H method: cohort effects split by cause of death
 
-Kike Acosta · 24 December 2026, updated 28 December 2026
+Kike Acosta · 24 December 2026, updated 29 December 2026
 
 **H measures how far the mortality of a group of birth cohorts lies above or below what their neighbours suggest, averaged over causes of death with the same weights for every cohort.** Because the weights are fixed, H splits exactly into causes. It also does not depend on whether each cause’s linear trend is called a period trend or a cohort trend, which no data can tell. A stricter version, **strict H**, goes beside it: it also leaves out the quadratic trend over cohorts, which can come from mortality changing faster at some ages than at others.
 
@@ -415,7 +415,7 @@ So H finds an effect that is there, but it can also report one that is not. US m
 Notes on the table:
 
 - **Cause mix, G family:** not misled if the trends of the causes are period trends.
-- **Improvement rates:** the row describes the model we ran, which has age, period and cohort terms (APCi). In it a cohort trend in improvement is not identified, so a quadratic part of the mortality effect is lost. Compare it with strict H. Another model of the same authors has no age term (PCi). It keeps the quadratic part, but we have not tested it.
+- **Improvement rates:** the row describes the model we ran, which has age, period and cohort terms (APCi). In it a cohort trend in improvement is not identified, so a quadratic part of the mortality effect is lost. Compare it with strict H. Another model of the same authors has no age term (PCi). It keeps the quadratic part, and the next section compares it with H.
 - **CoDA:** gives each cause relative to the average cause, not its contribution to a total.
 - **Cohort rates:** a gap between two chosen cohorts, which mixes cohort with period change.
 - **False penalty:** the average result on deaths from each of the four models without a cohort effect, where the true value is 0 (16 causes). Strict H was run on other data sets from the same models, where H gives +4.4 to +7.7. A small value is not enough on its own: on deaths from our type of model without a cohort effect, the all-cause model gives −3.8 and APC-I −2.3.
@@ -475,6 +475,28 @@ CoDA agrees with H by construction (property 6), so it is a check of the cause m
 **On data simulated from our own type of model, H, fixed-age G and G tie at 52 of 100.** The joint model scores 50 and improvement rates 10. With the former weights H was slightly ahead, at 54. Always zero scores 50, because the true effect is small or absent in many of these situations. Without the one situation where cause trends really are cohort trends, H and fixed-age G score 56 and G 55. This test favours the methods built on that model, H included.
 
 **Five artificial causes show where H gains.** These deaths come from formulas, not from our fits, but they still follow an additive model for each cause. If all linear trends are period trends, H, fixed-age G, G and the joint model all score 93. If part of them are cohort trends, H stays at 93, fixed-age G falls to 81, and G and the joint model to 53. On deaths from other kinds of model no method is robust, as the tests above show.
+
+### H against PCi, its closest published rival
+
+**H splits the cohort effect into causes better than PCi, but neither is clearly better for the size of the total.** PCi is the model of Villegas et al. (2023) without an age term. Its cohort effect also splits exactly into causes, and does not depend on where linear trends are placed. It answers a close but different question: how much each cause adds to the cohort effect of a model of all deaths.
+
+We ran PCi on the same simulated deaths as the two tests for selected cohorts above, with rules written before the run. It was judged by the truth of H and also by its own aim, the effect in all deaths together. The count of wins is the same.
+
+| Test | H better | PCi better | Tie |
+| --- | --- | --- | --- |
+| Split into causes, 8 situations | 8 | 0 | 0 |
+| Size of the total, 8 situations | 3 | 1 | 4 |
+| False penalties, 5 kinds of deaths without a cohort effect | 4 | 0 | 1 |
+
+A method is better when the 95% interval of the mean difference in error, over populations, leaves out zero. PCi without smoothing.
+
+- **The split of PCi is off even without noise.** It gives 22–33% of the effect to the wrong cause in seven situations, and 83% when only one cause has an effect. With noise the figures are 33–44% and 129%, against 9–27% for H.
+- **The reason is the cause mix.** What a cause adds to total improvement also changes when its share of deaths changes. And when causes have different trends, the total does not follow the additive model. We checked this with an effect in one cause only: with fixed shares and an additive total, the error falls from 1.8 points to almost zero.
+- **This is not an error in their method.** It splits the all-cause model exactly, as they prove. The problem comes from reading its parts as the cohort effects of the causes.
+- **PCi is better for a small effect shared by every cause.** It finds 88% of it, and H only 55%.
+- **Smoothing PCi does not help it.** Our rules named a version with the penalty of H as the main one. It gives fewer false penalties than H in 4 of 5 kinds of deaths, but finds only about half of the effect in deaths simulated from our estimates, and loses 6 of 8 situations for the total. The table shows the version that suits PCi better.
+- **In real deaths both find the 21 post-war penalties.** Their totals have a correlation of 0.97, and PCi is 1.0 point lower on average. The leading cause is the same in 13 of 21. In US men it changes from overdose to HIV/AIDS.
+- **Limits.** PCi is adapted to five-year ages, 1979–2019 and a smooth cohort curve; the authors use single ages, 1959–2019 and one parameter per cohort. Four of the eight situations come from our own type of model, and the cohorts were selected with H.
 
 ## Limits, and choices open to discussion
 
@@ -539,6 +561,8 @@ Strict H is above zero in 11 of the 12 populations where every version of H is. 
 **Weights in the code:** the scripts use the weights of step 3 when the environment variable `H_WEIGHTS` is `symmetric`, and the names of their tables then end in `_sym`. Without it they use the former weights, those of cohorts 1946–1964 alone. `code/46_general_H.R` computes H for any group of cohorts, and `code/47_symmetric_scores.R` repeats the scores with the weights of step 3.
 
 **Selection in the code:** `code/49_dynamic_cohorts.R` fits the models with the HIV/AIDS term, selects the cohorts and splits their H into causes. The script `code/50_dynamic_false_alarms.R` tests the selection on simulated deaths, and `code/51_dynamic_split_test.R` tests the split into causes. Their results are the tables `output/tables/dynamic_*.csv`.
+
+**PCi in the code:** `code/52_pci_comparison.R` runs PCi on the real deaths and on the simulated deaths of the two scripts above. Its results are the tables `output/tables/pci_*.csv`.
 
 **Sources.** Descriptions of published methods follow the project’s method comparison (`docs/refinement_report.html`); check the papers before citing.
 

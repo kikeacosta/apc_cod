@@ -1,0 +1,438 @@
+00:35:40 pci_free cannot be computed for (cohorts too few cells): usa f, france f, uk m, italy m, italy f, spain m, spain f, australia m, australia f 
+00:35:59 known effects 
+          sit   method     truth  sets truth_mean est_mean  rmse wrong misplaced first_right  rules
+       <char>   <char>    <char> <int>      <num>    <num> <num> <num>     <num>       <num> <lgcl>
+ 1:    fitted        H         H   105       7.76     7.31  0.75  0.85      0.11        0.98   TRUE
+ 2:    fitted      pci         H   105       7.76     6.43  1.91  2.74      0.35        0.64  FALSE
+ 3:    fitted  pci_pen         H   105       7.76     4.00  3.93  2.82      0.39        0.63  FALSE
+ 4:    fitted  pci_hiv         H   105       7.76     3.46  4.59  2.92      0.43        0.58  FALSE
+ 5:    fitted pci_free         H    60       7.74     6.50  1.77  2.60      0.34        0.62  FALSE
+ 6:    fitted      pci all-cause   105       7.30     6.43  1.87  2.62      0.38        0.69  FALSE
+ 7:    fitted  pci_pen all-cause   105       7.30     4.00  3.56  2.80      0.43        0.68  FALSE
+ 8:    fitted  pci_hiv all-cause   105       7.30     3.46  4.14  2.94      0.44        0.63  FALSE
+ 9:    fitted pci_free all-cause    60       7.21     6.50  1.35  2.46      0.39        0.70  FALSE
+10:    single        H         H   105       1.76     1.71  0.33  0.30      0.18        1.00   TRUE
+11:    single      pci         H   105       1.76     0.90  1.60  2.57      1.33        0.92  FALSE
+12:    single  pci_pen         H   105       1.76    -0.27  2.25  1.24      0.58        0.16  FALSE
+13:    single  pci_hiv         H   105       1.76    -0.30  2.29  1.24      0.50        0.11  FALSE
+14:    single pci_free         H    60       1.95     1.11  1.44  2.31      1.07        0.92  FALSE
+15:    single      pci all-cause   105       1.80     0.90  1.62  2.55      1.29        0.92  FALSE
+16:    single  pci_pen all-cause   105       1.80    -0.27  2.29  1.26      0.58        0.16  FALSE
+17:    single  pci_hiv all-cause   105       1.80    -0.30  2.33  1.26      0.50        0.11  FALSE
+18:    single pci_free all-cause    60       1.97     1.11  1.43  2.30      1.06        0.92  FALSE
+19:    shared        H         H   105       7.30     4.00  3.59  1.83      0.27        0.65  FALSE
+20:    shared      pci         H   105       7.30     6.44  1.56  2.53      0.33        0.35  FALSE
+21:    shared  pci_pen         H   105       7.30     1.07  6.43  3.31      0.49        0.26  FALSE
+22:    shared  pci_hiv         H   105       7.30     0.95  6.53  3.32      0.50        0.23  FALSE
+23:    shared pci_free         H    60       7.30     6.46  1.38  2.32      0.32        0.28  FALSE
+24:    shared      pci all-cause   105       7.30     6.44  1.56  2.50      0.33        0.34  FALSE
+25:    shared  pci_pen all-cause   105       7.30     1.07  6.43  3.31      0.49        0.26  FALSE
+26:    shared  pci_hiv all-cause   105       7.30     0.95  6.53  3.32      0.50        0.23  FALSE
+27:    shared pci_free all-cause    60       7.30     6.46  1.38  2.30      0.31        0.27  FALSE
+28:     mixed        H         H   105       3.03     2.95  0.51  0.50      0.09        0.93   TRUE
+29:     mixed      pci         H   105       3.03     2.17  1.67  2.53      0.44        0.81  FALSE
+30:     mixed  pci_pen         H   105       3.03    -0.23  3.68  2.75      0.51        0.12  FALSE
+31:     mixed  pci_hiv         H   105       3.03    -0.29  3.74  2.74      0.50        0.11  FALSE
+32:     mixed pci_free         H    60       3.29     2.44  1.26  2.30      0.41        0.80  FALSE
+33:     mixed      pci all-cause   105       3.07     2.17  1.70  2.52      0.44        0.76  FALSE
+34:     mixed  pci_pen all-cause   105       3.07    -0.23  3.74  2.75      0.51        0.12  FALSE
+35:     mixed  pci_hiv all-cause   105       3.07    -0.29  3.79  2.74      0.50        0.10  FALSE
+36:     mixed pci_free all-cause    60       3.31     2.44  1.25  2.29      0.41        0.72  FALSE
+37: leecarter        H         H   105       9.20    11.66  3.46  1.94      0.21        0.87  FALSE
+38: leecarter      pci         H   105       9.20     9.55  3.16  3.53      0.37        0.69  FALSE
+39: leecarter  pci_pen         H   105       9.20     6.64  3.69  2.98      0.35        0.67  FALSE
+40: leecarter  pci_hiv         H   105       9.20     6.23  4.16  2.79      0.37        0.69  FALSE
+41: leecarter pci_free         H    60       8.93     8.87  2.70  3.17      0.34        0.67  FALSE
+42: leecarter      pci all-cause   105       8.19     9.55  3.39  3.17      0.37        0.81  FALSE
+43: leecarter  pci_pen all-cause   105       8.19     6.64  3.07  2.75      0.39        0.77  FALSE
+44: leecarter  pci_hiv all-cause   105       8.19     6.23  4.32  3.12      0.42        0.73  FALSE
+45: leecarter pci_free all-cause    60       7.74     8.87  2.67  2.78      0.36        0.83  FALSE
+46:   improve        H         H   105       8.74     9.63  1.72  1.03      0.12        0.91   TRUE
+47:   improve      pci         H   105       8.74     7.97  1.73  2.84      0.32        0.68  FALSE
+48:   improve  pci_pen         H   105       8.74     5.62  3.46  2.78      0.36        0.67  FALSE
+49:   improve  pci_hiv         H   105       8.74     5.43  4.00  2.79      0.38        0.70  FALSE
+50:   improve pci_free         H    60       8.76     7.94  1.79  2.68      0.32        0.67  FALSE
+51:   improve      pci all-cause   105       8.07     7.97  1.69  2.65      0.37        0.72  FALSE
+52:   improve  pci_pen all-cause   105       8.07     5.62  2.95  2.68      0.41        0.70  FALSE
+53:   improve  pci_hiv all-cause   105       8.07     5.43  3.76  2.97      0.41        0.74  FALSE
+54:   improve pci_free all-cause    60       8.05     7.94  1.48  2.41      0.36        0.75  FALSE
+55:     inter        H         H   105       8.82    10.37  2.91  1.48      0.17        0.92   TRUE
+56:     inter      pci         H   105       8.82     9.59  2.53  3.02      0.34        0.71  FALSE
+57:     inter  pci_pen         H   105       8.82     7.18  2.96  2.65      0.31        0.66  FALSE
+58:     inter  pci_hiv         H   105       8.82     7.28  4.30  2.73      0.29        0.70  FALSE
+59:     inter pci_free         H    60       8.76    10.34  2.66  2.82      0.34        0.68  FALSE
+60:     inter      pci all-cause   105       8.19     9.59  3.03  2.74      0.34        0.76  FALSE
+61:     inter  pci_pen all-cause   105       8.19     7.18  2.86  2.53      0.33        0.70  FALSE
+62:     inter  pci_hiv all-cause   105       8.19     7.28  4.38  2.90      0.37        0.74  FALSE
+63:     inter pci_free all-cause    60       8.09    10.34  3.22  2.47      0.33        0.73  FALSE
+64:    shares        H         H   105       8.75     9.28  1.78  1.14      0.12        0.91   TRUE
+65:    shares      pci         H   105       8.75     8.23  1.53  2.85      0.30        0.70  FALSE
+66:    shares  pci_pen         H   105       8.75     5.49  3.60  2.79      0.35        0.68  FALSE
+67:    shares  pci_hiv         H   105       8.75     5.21  4.12  2.81      0.35        0.70  FALSE
+68:    shares pci_free         H    60       8.75     7.97  1.92  2.64      0.29        0.67  FALSE
+69:    shares      pci all-cause   105       8.10     8.23  1.05  2.61      0.33        0.74  FALSE
+70:    shares  pci_pen all-cause   105       8.10     5.49  2.91  2.69      0.37        0.71  FALSE
+71:    shares  pci_hiv all-cause   105       8.10     5.21  3.73  2.98      0.41        0.73  FALSE
+72:    shares pci_free all-cause    60       8.04     7.97  0.92  2.31      0.32        0.75  FALSE
+          sit   method     truth  sets truth_mean est_mean  rmse wrong misplaced first_right  rules
+       <char>   <char>    <char> <int>      <num>    <num> <num> <num>     <num>       <num> <lgcl>
+00:35:59 PCi minus H, error in points; > 0: H is better 
+          sit version     truth  diff    lo    hi better   what
+       <char>  <char>    <char> <num> <num> <num> <char> <char>
+ 1:    fitted     pci         H  1.89  1.61  2.19      H  split
+ 2:    single     pci         H  2.26  1.99  2.57      H  split
+ 3:    shared     pci         H  0.70  0.44  0.98      H  split
+ 4:     mixed     pci         H  2.03  1.81  2.28      H  split
+ 5: leecarter     pci         H  1.60  1.14  2.05      H  split
+ 6:   improve     pci         H  1.81  1.53  2.11      H  split
+ 7:     inter     pci         H  1.54  1.18  1.93      H  split
+ 8:    shares     pci         H  1.71  1.40  2.02      H  split
+ 9:    fitted pci_pen         H  1.97  1.73  2.23      H  split
+10:    single pci_pen         H  0.94  0.71  1.19      H  split
+11:    shared pci_pen         H  1.48  1.34  1.62      H  split
+12:     mixed pci_pen         H  2.25  1.90  2.62      H  split
+13: leecarter pci_pen         H  1.04  0.55  1.52      H  split
+14:   improve pci_pen         H  1.75  1.52  1.98      H  split
+15:     inter pci_pen         H  1.17  0.84  1.51      H  split
+16:    shares pci_pen         H  1.65  1.38  1.90      H  split
+17:    fitted pci_hiv         H  2.08  1.81  2.39      H  split
+18:    single pci_hiv         H  0.94  0.68  1.21      H  split
+19:    shared pci_hiv         H  1.49  1.34  1.63      H  split
+20:     mixed pci_hiv         H  2.24  1.90  2.61      H  split
+21: leecarter pci_hiv         H  0.85  0.37  1.33      H  split
+22:   improve pci_hiv         H  1.76  1.34  2.19      H  split
+23:     inter pci_hiv         H  1.26  0.79  1.76      H  split
+24:    shares pci_hiv         H  1.67  1.15  2.12      H  split
+25:    fitted     pci all-cause  1.77  1.56  1.97      H  split
+26:    single     pci all-cause  2.25  1.98  2.55      H  split
+27:    shared     pci all-cause  0.67  0.41  0.95      H  split
+28:     mixed     pci all-cause  2.02  1.81  2.27      H  split
+29: leecarter     pci all-cause  1.23  0.90  1.54      H  split
+30:   improve     pci all-cause  1.62  1.30  1.89      H  split
+31:     inter     pci all-cause  1.27  0.87  1.64      H  split
+32:    shares     pci all-cause  1.46  1.01  1.82      H  split
+33:    fitted pci_pen all-cause  1.95  1.71  2.18      H  split
+34:    single pci_pen all-cause  0.96  0.72  1.21      H  split
+35:    shared pci_pen all-cause  1.48  1.34  1.62      H  split
+36:     mixed pci_pen all-cause  2.25  1.89  2.63      H  split
+37: leecarter pci_pen all-cause  0.81  0.37  1.18      H  split
+38:   improve pci_pen all-cause  1.65  1.33  1.95      H  split
+39:     inter pci_pen all-cause  1.05  0.61  1.44      H  split
+40:    shares pci_pen all-cause  1.54  1.11  1.89      H  split
+41:    fitted pci_hiv all-cause  2.09  1.77  2.44      H  split
+42:    single pci_hiv all-cause  0.96  0.70  1.23      H  split
+43:    shared pci_hiv all-cause  1.49  1.34  1.63      H  split
+44:     mixed pci_hiv all-cause  2.25  1.89  2.62      H  split
+45: leecarter pci_hiv all-cause  1.18  0.59  1.80      H  split
+46:   improve pci_hiv all-cause  1.94  1.59  2.35      H  split
+47:     inter pci_hiv all-cause  1.43  1.01  1.92      H  split
+48:    shares pci_hiv all-cause  1.84  1.51  2.25      H  split
+49:    fitted     pci         H  0.95  0.62  1.30      H  total
+50:    single     pci         H  1.01  0.71  1.36      H  total
+51:    shared     pci         H -2.10 -2.75 -1.42    PCi  total
+52:     mixed     pci         H  0.96  0.66  1.29      H  total
+53: leecarter     pci         H -0.14 -0.76  0.45    tie  total
+54:   improve     pci         H  0.32 -0.03  0.63    tie  total
+55:     inter     pci         H  0.08 -0.89  0.85    tie  total
+56:    shares     pci         H -0.20 -0.47  0.08    tie  total
+57:    fitted pci_pen         H  3.14  2.75  3.53      H  total
+58:    single pci_pen         H  1.78  1.40  2.17      H  total
+59:    shared pci_pen         H  2.93  2.62  3.25      H  total
+60:     mixed pci_pen         H  2.89  2.21  3.61      H  total
+61: leecarter pci_pen         H  0.61 -0.74  1.80    tie  total
+62:   improve pci_pen         H  2.04  1.34  2.73      H  total
+63:     inter pci_pen         H  0.44 -0.86  1.64    tie  total
+64:    shares pci_pen         H  2.03  1.43  2.65      H  total
+65:    fitted pci_hiv         H  3.69  3.12  4.33      H  total
+66:    single pci_hiv         H  1.81  1.42  2.22      H  total
+67:    shared pci_hiv         H  3.05  2.73  3.38      H  total
+68:     mixed pci_hiv         H  2.94  2.28  3.67      H  total
+69: leecarter pci_hiv         H  0.86 -0.62  2.27    tie  total
+70:   improve pci_hiv         H  2.40  1.34  3.41      H  total
+71:     inter pci_hiv         H  1.51  0.35  2.71      H  total
+72:    shares pci_hiv         H  2.41  1.36  3.37      H  total
+73:    fitted     pci all-cause  0.83  0.45  1.26      H  total
+74:    single     pci all-cause  1.02  0.71  1.38      H  total
+75:    shared     pci all-cause -2.10 -2.75 -1.42    PCi  total
+76:     mixed     pci all-cause  0.98  0.67  1.31      H  total
+77: leecarter     pci all-cause -0.12 -0.60  0.34    tie  total
+78:   improve     pci all-cause  0.29 -0.33  0.77    tie  total
+79:     inter     pci all-cause  0.38 -0.23  1.00    tie  total
+80:    shares     pci all-cause -0.42 -0.99  0.05    tie  total
+81:    fitted pci_pen all-cause  2.68  2.20  3.18      H  total
+82:    single pci_pen all-cause  1.82  1.42  2.22      H  total
+83:    shared pci_pen all-cause  2.93  2.62  3.25      H  total
+84:     mixed pci_pen all-cause  2.93  2.24  3.67      H  total
+85: leecarter pci_pen all-cause  0.23 -0.84  1.21    tie  total
+86:   improve pci_pen all-cause  1.50  0.59  2.25      H  total
+87:     inter pci_pen all-cause  0.44 -0.45  1.33    tie  total
+88:    shares pci_pen all-cause  1.38  0.55  2.09      H  total
+89:    fitted pci_hiv all-cause  3.22  2.66  3.85      H  total
+90:    single pci_hiv all-cause  1.85  1.45  2.26      H  total
+91:    shared pci_hiv all-cause  3.05  2.73  3.38      H  total
+92:     mixed pci_hiv all-cause  2.98  2.31  3.73      H  total
+93: leecarter pci_hiv all-cause  0.92 -0.56  2.25    tie  total
+94:   improve pci_hiv all-cause  2.19  1.49  2.92      H  total
+95:     inter pci_hiv all-cause  1.49  0.58  2.40      H  total
+96:    shares pci_hiv all-cause  2.13  1.46  2.86      H  total
+          sit version     truth  diff    lo    hi better   what
+       <char>  <char>    <char> <num> <num> <num> <char> <char>
+00:35:59 wins, versions and truths 
+Key: <what, truth, version>
+      what     truth  version     H   PCi   tie
+    <char>    <char>   <char> <int> <int> <int>
+ 1:  split         H      pci     8     0     0
+ 2:  split         H pci_free     8     0     0
+ 3:  split         H  pci_hiv     8     0     0
+ 4:  split         H  pci_pen     8     0     0
+ 5:  split all-cause      pci     8     0     0
+ 6:  split all-cause pci_free     8     0     0
+ 7:  split all-cause  pci_hiv     8     0     0
+ 8:  split all-cause  pci_pen     8     0     0
+ 9:  total         H      pci     3     1     4
+10:  total         H pci_free     3     1     4
+11:  total         H  pci_hiv     7     0     1
+12:  total         H  pci_pen     6     0     2
+13:  total all-cause      pci     3     1     4
+14:  total all-cause pci_free     3     1     4
+15:  total all-cause  pci_hiv     7     0     1
+16:  total all-cause  pci_pen     6     0     2
+00:36:02 no cohort effect: size of the false curve 
+        world   method  sets   rms   top top95
+       <char>   <char> <int> <num> <num> <num>
+ 1:  additive        H   240  0.22  0.27  0.68
+ 2:  additive      pci   240  1.33  0.76  3.31
+ 3:  additive  pci_pen   240  0.36 -0.09  0.00
+ 4:  additive  pci_hiv   240  0.35 -0.10  0.00
+ 5:  additive pci_free   240  0.95  0.31  1.61
+ 6: leecarter        H   240  1.41  2.36  7.00
+ 7: leecarter      pci   240  1.75  1.99  6.91
+ 8: leecarter  pci_pen   240  0.48  0.23  2.89
+ 9: leecarter  pci_hiv   240  0.42  0.11  1.63
+10: leecarter pci_free   240  1.27  1.35  4.71
+11:   improve        H   240  0.84  1.28  3.11
+12:   improve      pci   240  1.29  1.22  4.01
+13:   improve  pci_pen   240  0.31 -0.03  0.72
+14:   improve  pci_hiv   240  0.32 -0.02  0.79
+15:   improve pci_free   240  1.05  0.69  2.79
+16:     inter        H   238  1.10  1.73  4.39
+17:     inter      pci   238  1.78  2.34  6.73
+18:     inter  pci_pen   238  0.12  0.13  0.50
+19:     inter  pci_hiv   238  0.23  0.26  2.02
+20:     inter pci_free   238  1.72  2.12  6.66
+21:    shares        H   237  0.94  1.25  2.78
+22:    shares      pci   237  0.72  1.09  2.44
+23:    shares  pci_pen   237  0.00  0.00  0.00
+24:    shares  pci_hiv   237  0.00  0.00  0.00
+25:    shares pci_free   237  0.58  0.85  1.65
+        world   method  sets   rms   top top95
+       <char>   <char> <int> <num> <num> <num>
+        world  version  diff    lo    hi better
+       <char>   <char> <num> <num> <num> <char>
+ 1:  additive      pci  1.11  0.92  1.31      H
+ 2:  additive  pci_pen  0.14 -0.05  0.36    tie
+ 3:  additive  pci_hiv  0.13 -0.08  0.37    tie
+ 4:  additive pci_free  0.73  0.62  0.85      H
+ 5:   improve      pci  0.45  0.24  0.64      H
+ 6:   improve  pci_pen -0.53 -0.75 -0.30    PCi
+ 7:   improve  pci_hiv -0.52 -0.75 -0.28    PCi
+ 8:   improve pci_free  0.21  0.00  0.42      H
+ 9:     inter      pci  0.69  0.40  0.99      H
+10:     inter  pci_pen -0.99 -1.20 -0.79    PCi
+11:     inter  pci_hiv -0.88 -1.08 -0.70    PCi
+12:     inter pci_free  0.63  0.31  0.96      H
+13: leecarter      pci  0.33  0.11  0.55      H
+14: leecarter  pci_pen -0.93 -1.25 -0.62    PCi
+15: leecarter  pci_hiv -0.99 -1.36 -0.64    PCi
+16: leecarter pci_free -0.15 -0.45  0.12    tie
+17:    shares      pci -0.21 -0.45  0.01    tie
+18:    shares  pci_pen -0.93 -1.12 -0.75    PCi
+19:    shares  pci_hiv -0.93 -1.12 -0.75    PCi
+20:    shares pci_free -0.35 -0.57 -0.15    PCi
+        world  version  diff    lo    hi better
+       <char>   <char> <num> <num> <num> <char>
+00:36:02 no cohort effect, no noise. additive: only the cause mix changes, H is 0 there 
+        world   method   rms   top worst
+       <char>   <char> <num> <num> <num>
+ 1:  additive      pci  1.04  0.14  4.46
+ 2:  additive  pci_pen  0.96 -0.01  3.19
+ 3:  additive  pci_hiv  0.99  0.07  2.51
+ 4:  additive pci_free  0.74 -0.22  0.83
+ 5:   improve        H  1.10  1.81  3.73
+ 6:   improve      pci  1.02  0.58  3.54
+ 7:   improve  pci_pen  0.93  0.40  3.00
+ 8:   improve  pci_hiv  1.09  0.73  3.57
+ 9:   improve pci_free  0.85  0.32  2.55
+10:     inter        H  1.50  2.36  6.61
+11:     inter      pci  1.61  2.12  7.30
+12:     inter  pci_pen  1.22  1.50  6.22
+13:     inter  pci_hiv  1.63  2.12  7.11
+14:     inter pci_free  1.64  1.90  7.37
+15: leecarter        H  1.49  2.53  7.76
+16: leecarter      pci  1.55  1.57  7.84
+17: leecarter  pci_pen  1.08  0.77  5.61
+18: leecarter  pci_hiv  1.05  0.73  5.30
+19: leecarter pci_free  1.10  1.00  6.53
+20:    shares        H  1.08  1.47  3.40
+21:    shares      pci  0.00  0.00  0.01
+22:    shares  pci_pen  0.00  0.00  0.01
+23:    shares  pci_hiv  0.00  0.00  0.01
+24:    shares pci_free  0.10  0.14  0.60
+        world   method   rms   top worst
+       <char>   <char> <num> <num> <num>
+00:36:02 real deaths, selected cohorts 
+00:36:02 pci 
+        country    sex allcause H_apc strict peak_PCi top_PCi  peak   PCi     H moved apart     first_H      first_PCi     r
+         <char> <char>    <num> <num>  <num>    <int>   <num> <int> <num> <num> <num> <num>      <char>         <char> <num>
+ 1:     hungary      m     18.6  18.0   13.5     1959    17.0  1959  17.0  18.0   3.3   3.6       liver          liver   0.9
+ 2:       spain      m     13.7  16.5   13.6     1964    15.2  1964  15.2  16.5   4.9   7.0         hiv            hiv   0.9
+ 3:     hungary      f     16.6  15.4   11.6     1959    15.7  1959  15.7  15.4   2.7   5.1 lung_cancer    lung_cancer   1.0
+ 4:       spain      f      9.3  10.6    9.0     1965    11.5  1963  11.1  10.4   2.7   5.3         hiv            hiv   1.0
+ 5:          uk      m      8.3   9.1   10.2     1969     6.5  1969   6.5   9.1   3.3   3.2     suicide other_external   0.6
+ 6:      france      m      6.4   8.8    7.6     1956     7.8  1957   7.6   8.8   2.5   2.8 lung_cancer            hiv   0.7
+ 7:         usa      m      6.1   8.3    7.7     1957     5.9  1957   5.9   8.3   2.5   3.3    overdose            hiv   0.5
+ 8: netherlands      f      7.8   7.7    5.6     1956     8.2  1956   8.2   7.7   1.5   3.5 lung_cancer    lung_cancer   1.0
+ 9:       italy      m      3.6   8.1    6.5     1963     5.7  1963   5.7   7.3   3.2   5.6         hiv            hiv   1.0
+10:     belgium      m      5.0   7.2    6.1     1954     6.0  1955   5.9   7.2   2.2   2.8 lung_cancer  upper_aerodig   0.7
+11:      france      f      6.8   6.9    5.7     1960     7.0  1960   7.0   6.8   1.8   3.1 lung_cancer    lung_cancer   0.9
+12:         usa      f      4.7   6.3    6.4     1961     5.0  1961   5.0   6.3   1.8   3.3 lung_cancer            hiv   0.7
+13:     belgium      f      6.6   6.1    4.8     1954     6.7  1955   6.6   6.1   2.1   2.8 lung_cancer    lung_cancer   1.0
+14:   australia      m      5.9   6.1    6.5     1969     2.7  1969   2.7   6.0   2.8   2.6     suicide        suicide   0.8
+15:       japan      m      5.1   5.9    5.0     1952     5.2  1952   5.2   5.9   1.7   2.7 lung_cancer    lung_cancer   0.7
+16:       italy      f      3.6   5.3    3.9     1963     5.1  1962   5.1   4.9   2.1   3.3         hiv            hiv   1.0
+17:      canada      m      1.5   4.1    3.9     1956     2.2  1957   2.1   4.1   2.9   2.4 lung_cancer            hiv   0.3
+18:      canada      f      1.8   4.0    3.5     1958     1.9  1959   1.8   4.0   2.6   3.3 lung_cancer    lung_cancer   0.9
+19:       japan      f      3.4   3.8    3.4     1952     3.2  1953   3.1   3.8   1.2   2.9      breast         breast   0.9
+20: netherlands      m      2.1   3.5    3.1     1954     2.8  1955   2.7   3.5   2.3   2.2 lung_cancer          liver   0.6
+21:   australia      f      1.6   2.8    3.0     1962     1.8  1965   1.3   2.8   3.2   1.5 lung_cancer      transport   0.3
+        country    sex allcause H_apc strict peak_PCi top_PCi  peak   PCi     H moved apart     first_H      first_PCi     r
+         <char> <char>    <num> <num>  <num>    <int>   <num> <int> <num> <num> <num> <num>      <char>         <char> <num>
+00:36:02 pci_pen 
+        country    sex allcause H_apc strict peak_PCi top_PCi  peak   PCi     H moved apart     first_H      first_PCi     r
+         <char> <char>    <num> <num>  <num>    <int>   <num> <int> <num> <num> <num> <num>      <char>         <char> <num>
+ 1:     hungary      m     18.6  18.0   13.5     1958    14.2  1959  14.1  18.0   3.2   3.6       liver          liver   0.9
+ 2:       spain      m     13.7  16.5   13.6     1964    11.4  1964  11.4  16.5   4.1   7.0         hiv            hiv   0.9
+ 3:     hungary      f     16.6  15.4   11.6     1959    10.8  1959  10.8  15.4   3.2   5.1 lung_cancer    lung_cancer   0.9
+ 4:       spain      f      9.3  10.6    9.0     1964     8.0  1963   8.0  10.4   2.2   5.3         hiv            hiv   1.0
+ 5:          uk      m      8.3   9.1   10.2     1969     4.9  1969   4.9   9.1   2.9   3.2     suicide other_external   0.6
+ 6:      france      m      6.4   8.8    7.6     1956     7.0  1957   7.0   8.8   2.6   2.8 lung_cancer            hiv   0.7
+ 7:         usa      m      6.1   8.3    7.7     1957     5.5  1957   5.5   8.3   2.5   3.3    overdose            hiv   0.5
+ 8: netherlands      f      7.8   7.7    5.6     1956     5.4  1956   5.4   7.7   1.9   3.5 lung_cancer    lung_cancer   1.0
+ 9:       italy      m      3.6   8.1    6.5     1964     3.2  1963   3.2   7.3   2.8   5.6         hiv            hiv   0.9
+10:     belgium      m      5.0   7.2    6.1     1954     3.8  1955   3.7   7.2   2.3   2.8 lung_cancer  upper_aerodig   0.6
+11:      france      f      6.8   6.9    5.7     1960     5.3  1960   5.3   6.8   1.6   3.1 lung_cancer    lung_cancer   0.9
+12:         usa      f      4.7   6.3    6.4     1961     3.9  1961   3.9   6.3   2.1   3.3 lung_cancer            hiv   0.6
+13:     belgium      f      6.6   6.1    4.8     1955     2.9  1955   2.9   6.1   1.9   2.8 lung_cancer    lung_cancer   0.9
+14:   australia      m      5.9   6.1    6.5     1969     1.8  1969   1.8   6.0   2.2   2.6     suicide      transport   0.7
+15:       japan      m      5.1   5.9    5.0     1952     4.8  1952   4.8   5.9   1.8   2.7 lung_cancer    lung_cancer   0.7
+16:       italy      f      3.6   5.3    3.9     1963     1.9  1962   1.9   4.9   2.2   3.3         hiv            hiv   0.9
+17:      canada      m      1.5   4.1    3.9     1957     0.5  1957   0.5   4.1   2.7   2.4 lung_cancer      transport   0.1
+18:      canada      f      1.8   4.0    3.5     1960     0.0  1959   0.0   4.0   3.3   3.3 lung_cancer    lung_cancer   0.5
+19:       japan      f      3.4   3.8    3.4     1954     2.2  1953   2.2   3.8   1.4   2.9      breast         breast   0.9
+20: netherlands      m      2.1   3.5    3.1     1957     0.0  1955   0.0   3.5   2.2   2.2 lung_cancer      transport   0.1
+21:   australia      f      1.6   2.8    3.0     1969    -0.1  1965  -0.2   2.8   1.6   1.5 lung_cancer      transport   0.2
+        country    sex allcause H_apc strict peak_PCi top_PCi  peak   PCi     H moved apart     first_H      first_PCi     r
+         <char> <char>    <num> <num>  <num>    <int>   <num> <int> <num> <num> <num> <num>      <char>         <char> <num>
+00:36:02 pci_hiv 
+        country    sex allcause H_apc strict peak_PCi top_PCi  peak   PCi     H moved apart     first_H     first_PCi     r
+         <char> <char>    <num> <num>  <num>    <int>   <num> <int> <num> <num> <num> <num>      <char>        <char> <num>
+ 1:     hungary      m     18.6  18.0   13.5     1958    13.9  1959  13.9  18.0   3.1   3.6       liver         liver   0.9
+ 2:       spain      m     13.7  16.5   13.6     1963     8.4  1964   8.3  16.5   4.4   7.0         hiv           hiv   0.9
+ 3:     hungary      f     16.6  15.4   11.6     1958    10.4  1959  10.4  15.4   3.1   5.1 lung_cancer   lung_cancer   0.9
+ 4:       spain      f      9.3  10.6    9.0     1963     6.9  1963   6.9  10.4   2.6   5.3         hiv           hiv   0.9
+ 5:          uk      m      8.3   9.1   10.2     1969     4.2  1969   4.2   9.1   3.3   3.2     suicide     transport   0.5
+ 6:      france      m      6.4   8.8    7.6     1956     6.0  1957   6.0   8.8   2.3   2.8 lung_cancer   lung_cancer   0.8
+ 7:         usa      m      6.1   8.3    7.7     1957     4.8  1957   4.8   8.3   2.3   3.3    overdose           hiv   0.4
+ 8: netherlands      f      7.8   7.7    5.6     1955     5.4  1956   5.4   7.7   1.9   3.5 lung_cancer   lung_cancer   1.0
+ 9:       italy      m      3.6   8.1    6.5     1964     0.4  1963   0.4   7.3   4.7   5.6         hiv           hiv   0.7
+10:     belgium      m      5.0   7.2    6.1     1953     4.0  1955   3.8   7.2   2.3   2.8 lung_cancer upper_aerodig   0.6
+11:      france      f      6.8   6.9    5.7     1960     4.7  1960   4.7   6.8   1.7   3.1 lung_cancer   lung_cancer   0.9
+12:         usa      f      4.7   6.3    6.4     1961     3.8  1961   3.8   6.3   1.9   3.3 lung_cancer           hiv   0.7
+13:     belgium      f      6.6   6.1    4.8     1956     2.2  1955   2.2   6.1   2.0   2.8 lung_cancer   lung_cancer   0.8
+14:   australia      m      5.9   6.1    6.5     1969     0.5  1969   0.5   6.0   2.9   2.6     suicide     transport   0.3
+15:       japan      m      5.1   5.9    5.0     1952     5.9  1952   5.9   5.9   2.0   2.7 lung_cancer   lung_cancer   0.6
+16:       italy      f      3.6   5.3    3.9     1963     0.8  1962   0.8   4.9   2.9   3.3         hiv   lung_cancer   0.7
+17:      canada      m      1.5   4.1    3.9     1957    -0.4  1957  -0.4   4.1   2.5   2.4 lung_cancer     transport   0.1
+18:      canada      f      1.8   4.0    3.5     1959     0.0  1959   0.0   4.0   3.3   3.3 lung_cancer   lung_cancer   0.5
+19:       japan      f      3.4   3.8    3.4     1954     2.4  1953   2.3   3.8   1.6   2.9      breast        breast   0.9
+20: netherlands      m      2.1   3.5    3.1     1957     0.0  1955  -0.1   3.5   2.2   2.2 lung_cancer     transport   0.0
+21:   australia      f      1.6   2.8    3.0     1969    -0.2  1965  -0.2   2.8   1.6   1.5 lung_cancer     transport   0.1
+        country    sex allcause H_apc strict peak_PCi top_PCi  peak   PCi     H moved apart     first_H     first_PCi     r
+         <char> <char>    <num> <num>  <num>    <int>   <num> <int> <num> <num> <num> <num>      <char>        <char> <num>
+00:36:02 pci_free 
+        country    sex allcause H_apc strict peak_PCi top_PCi  peak   PCi     H moved apart     first_H     first_PCi     r
+         <char> <char>    <num> <num>  <num>    <int>   <num> <int> <num> <num> <num> <num>      <char>        <char> <num>
+ 1:     hungary      m     18.6  18.0   13.5     1959    16.7  1959  16.7  18.0   3.3   3.6       liver         liver   0.9
+ 2:       spain      m     13.7  16.5   13.6     1959     9.1  1964    NA  16.5    NA   7.0         hiv          <NA>    NA
+ 3:     hungary      f     16.6  15.4   11.6     1959    15.8  1959  15.8  15.4   2.2   5.1 lung_cancer   lung_cancer   1.0
+ 4:       spain      f      9.3  10.6    9.0     1959     7.2  1963    NA  10.4    NA   5.3         hiv          <NA>    NA
+ 5:          uk      m      8.3   9.1   10.2     1941    -3.1  1969    NA   9.1    NA   3.2     suicide          <NA>    NA
+ 6:      france      m      6.4   8.8    7.6     1956     7.9  1957   7.8   8.8   2.6   2.8 lung_cancer           hiv   0.7
+ 7:         usa      m      6.1   8.3    7.7     1957     6.0  1957   6.0   8.3   2.5   3.3    overdose           hiv   0.5
+ 8: netherlands      f      7.8   7.7    5.6     1955     8.2  1956   7.9   7.7   1.7   3.5 lung_cancer   lung_cancer   1.0
+ 9:       italy      m      3.6   8.1    6.5     1959     3.1  1963    NA   7.3    NA   5.6         hiv          <NA>    NA
+10:     belgium      m      5.0   7.2    6.1     1954     5.8  1955   5.8   7.2   2.2   2.8 lung_cancer upper_aerodig   0.7
+11:      france      f      6.8   6.9    5.7     1959     7.4  1960    NA   6.8    NA   3.1 lung_cancer          <NA>    NA
+12:         usa      f      4.7   6.3    6.4     1959     4.3  1961    NA   6.3    NA   3.3 lung_cancer          <NA>    NA
+13:     belgium      f      6.6   6.1    4.8     1954     6.7  1955   6.6   6.1   2.0   2.8 lung_cancer   lung_cancer   1.0
+14:   australia      m      5.9   6.1    6.5     1954    -2.4  1969    NA   6.0    NA   2.6     suicide          <NA>    NA
+15:       japan      m      5.1   5.9    5.0     1953     5.5  1952   5.3   5.9   1.7   2.7 lung_cancer   lung_cancer   0.7
+16:       italy      f      3.6   5.3    3.9     1959     3.2  1962    NA   4.9    NA   3.3         hiv          <NA>    NA
+17:      canada      m      1.5   4.1    3.9     1955     2.0  1957   1.9   4.1   2.9   2.4 lung_cancer           hiv   0.2
+18:      canada      f      1.8   4.0    3.5     1958     2.0  1959   1.6   4.0   2.8   3.3 lung_cancer   lung_cancer   0.8
+19:       japan      f      3.4   3.8    3.4     1953     3.9  1953   3.9   3.8   1.1   2.9      breast        breast   0.9
+20: netherlands      m      2.1   3.5    3.1     1955     2.8  1955   2.8   3.5   2.3   2.2 lung_cancer       suicide   0.5
+21:   australia      f      1.6   2.8    3.0     1942    -0.6  1965    NA   2.8    NA   1.5 lung_cancer          <NA>    NA
+        country    sex allcause H_apc strict peak_PCi top_PCi  peak   PCi     H moved apart     first_H     first_PCi     r
+         <char> <char>    <num> <num>  <num>    <int>   <num> <int> <num> <num> <num> <num>      <char>        <char> <num>
+    version PCi_minus_H largest opposite moved apart same_first peak_within2 r_total
+     <char>       <num>   <num>    <int> <num> <num>      <int>        <int>   <num>
+1:      pci       -1.04    3.38        0  2.54  3.45         13           20    0.97
+2:  pci_pen       -3.15    5.09        3  2.41  3.45         12           20    0.97
+3:  pci_hiv       -3.79    8.21        4  2.60  3.45         12           20    0.91
+4: pci_free          NA      NA       NA    NA  3.45         NA           14      NA
+00:36:02 causes that change most, pci_pen 
+             cause     H   PCi abs_diff
+            <char> <num> <num>    <num>
+ 1:    lung_cancer  1.42  0.53     0.89
+ 2:       overdose  0.34 -0.08     0.42
+ 3:            ihd  0.36 -0.04     0.40
+ 4:      transport  0.15  0.49     0.36
+ 5:        suicide  0.48  0.41     0.34
+ 6:            hiv  0.88  0.82     0.31
+ 7:          liver  0.64  0.34     0.31
+ 8:  upper_aerodig  0.38  0.15     0.23
+ 9:         stroke  0.21  0.04     0.17
+10:         breast  0.15  0.08     0.17
+11: other_external  0.39  0.41     0.14
+12:      circ_rest  0.27  0.15     0.13
+00:36:03 expected deaths without noise, truth of the all-cause effect 
+          sit version truth   est wrong misplaced first_right
+       <char>  <char> <num> <num> <num>     <num>       <num>
+ 1:    fitted     pci  7.30  6.48  1.95      0.29        0.71
+ 2:    fitted pci_pen  7.30  6.22  1.92      0.30        0.71
+ 3:    single     pci  1.80  0.91  1.79      0.83        0.95
+ 4:    single pci_pen  1.80  0.56  1.67      0.93        0.90
+ 5:    shared     pci  7.30  6.41  1.80      0.22        0.43
+ 6:    shared pci_pen  7.30  6.27  1.82      0.22        0.43
+ 7:     mixed     pci  3.07  2.19  1.79      0.33        0.76
+ 8:     mixed pci_pen  3.07  1.84  1.74      0.33        0.71
+ 9: leecarter     pci  8.19  9.46  2.65      0.32        0.76
+10: leecarter pci_pen  8.19  8.35  2.37      0.31        0.76
+11:   improve     pci  8.07  7.96  1.99      0.29        0.71
+12:   improve pci_pen  8.07  7.77  1.97      0.29        0.71
+13:     inter     pci  8.19  9.73  2.25      0.28        0.76
+14:     inter pci_pen  8.19  9.19  2.12      0.27        0.76
+15:    shares     pci  8.10  8.16  1.97      0.26        0.76
+16:    shares pci_pen  8.10  8.01  1.95      0.26        0.76
+00:36:03 one cause only, no noise: causes that get a false part 
+         cause  bias   abs
+        <char> <num> <num>
+1:         ihd -0.49  0.49
+2:   transport  0.43  0.45
+3:    overdose -0.34  0.34
+4: lung_cancer -0.27  0.31
+5:         hiv  0.29  0.30
+6:     suicide  0.16  0.24
+7:      stroke -0.14  0.14
+8:      breast -0.03  0.12

@@ -1,0 +1,21 @@
+00:48:12 pci sum of causes 5.9184 | all causes together 5.9184 | largest gap over all centres 4.2e-17 
+00:48:13 pci_pen sum of causes 5.4578 | all causes together 5.4578 | largest gap over all centres 7e-17 
+00:48:13 pci_hiv sum of causes 4.7688 | all causes together 4.7688 | largest gap over all centres 1.6e-16 
+00:48:13 pci_free sum of causes 5.9846 | all causes together 5.9846 | largest gap over all centres NA 
+00:48:13 pci planted 7.58 found 7.57 
+00:48:13 pci_pen planted 7.58 found 7.57 
+00:48:13 pci_hiv planted 7.58 found 7.58 
+00:48:13 pci_free planted 7.58 found 7.65 
+00:48:17 one cause only, no noise, points given to the wrong cause by PCi: 
+              mix truth   wrong misplaced largest
+           <char> <num>   <num>     <num>   <num>
+1:            own  1.80 1.79108   0.83245  3.8408
+2:      fixed_mix  1.46 0.50268   0.30668  4.0830
+3: additive_total  2.16 1.90293   0.72005  3.1006
+4:           both  1.46 0.00317   0.00285  0.0109
+00:48:18 51: largest gap in the stored truth 0 
+00:48:39 51: H again 1.598 stored 1.598 
+00:49:00 50: largest gap in H over the scan 0.027 
+Warning messages:
+1: In min(centre) : no non-missing arguments to min; returning Inf
+2: In max(centre) : no non-missing arguments to max; returning -Inf

@@ -26,3 +26,6 @@ data_inter/dynamic_split/
 
 # Records of the literature searches (abstracts are copyrighted)
 data_inter/lit_cache/
+
+# simulated results of code/52 (rebuilt with its sim mode)
+data_inter/pci_sim.rds
