@@ -1,0 +1,1001 @@
+country,sex,what,from,to,mechanism,H
+usa,m,penalised,1930,1930,HIV & viral hepatitis,0.000177697407825643
+usa,m,penalised,1930,1930,Tobacco,0.0107037383952372
+usa,m,penalised,1930,1930,"Heart, stroke & diabetes",0.00116795754128273
+usa,m,penalised,1930,1930,Alcohol,0.00091793086161368
+usa,m,penalised,1930,1930,Other causes,0.00106183816511576
+usa,m,penalised,1930,1930,"Suicide, violence & accidents",0.000109888628039255
+usa,m,penalised,1930,1930,Drugs,-0.000145336333021079
+usa,m,penalised,1930,1930,Other cancers,0.00267306950353322
+usa,m,penalised,1930,1930,Tobacco & alcohol,0.00078642708391271
+usa,m,penalised,1930,1930,Breast & reproductive cancers,-0.000290016544540188
+usa,m,advantaged,1945,1945,HIV & viral hepatitis,0.000579776271137476
+usa,m,advantaged,1945,1945,Tobacco,-0.00456782824824595
+usa,m,advantaged,1945,1945,"Heart, stroke & diabetes",-0.0176369677351871
+usa,m,advantaged,1945,1945,Alcohol,-0.00279260361690275
+usa,m,advantaged,1945,1945,Other causes,-0.0053222309970751
+usa,m,advantaged,1945,1945,"Suicide, violence & accidents",-0.00440817571394883
+usa,m,advantaged,1945,1945,Drugs,-0.000977260067639612
+usa,m,advantaged,1945,1945,Other cancers,-0.00335241456641309
+usa,m,advantaged,1945,1945,Tobacco & alcohol,-3.40841575763702e-05
+usa,m,advantaged,1945,1945,Breast & reproductive cancers,-0.00105402618125929
+usa,m,penalised,1957,1957,HIV & viral hepatitis,0.013781312936898
+usa,m,penalised,1957,1957,Tobacco,0.00946195241700095
+usa,m,penalised,1957,1957,"Heart, stroke & diabetes",0.00626550957624846
+usa,m,penalised,1957,1957,Alcohol,0.007500745488946
+usa,m,penalised,1957,1957,Other causes,0.0115184814255594
+usa,m,penalised,1957,1957,"Suicide, violence & accidents",0.0126870243541539
+usa,m,penalised,1957,1957,Drugs,0.012604893429923
+usa,m,penalised,1957,1957,Other cancers,0.00765560973437154
+usa,m,penalised,1957,1957,Tobacco & alcohol,0.00134031974059979
+usa,m,penalised,1957,1957,Breast & reproductive cancers,0.000252924414573498
+usa,m,advantaged,1969,1969,HIV & viral hepatitis,0.00229788357269232
+usa,m,advantaged,1969,1969,Tobacco,-0.00400996297293087
+usa,m,advantaged,1969,1969,"Heart, stroke & diabetes",-0.00608576239897303
+usa,m,advantaged,1969,1969,Alcohol,-0.00561741336777787
+usa,m,advantaged,1969,1969,Other causes,-0.00558801071030507
+usa,m,advantaged,1969,1969,"Suicide, violence & accidents",-0.0064116813493124
+usa,m,advantaged,1969,1969,Drugs,-0.0143642044519117
+usa,m,advantaged,1969,1969,Other cancers,-0.00430697353061537
+usa,m,advantaged,1969,1969,Tobacco & alcohol,-0.000943328576277424
+usa,m,advantaged,1969,1969,Breast & reproductive cancers,7.32925717137633e-05
+usa,m,fall,1930,1945,HIV & viral hepatitis,0.000410401031751867
+usa,m,fall,1930,1945,Tobacco,0.0147576694971161
+usa,m,fall,1930,1945,"Heart, stroke & diabetes",0.0205397959027057
+usa,m,fall,1930,1945,Alcohol,0.00344839583145327
+usa,m,fall,1930,1945,Other causes,0.00617152363570439
+usa,m,fall,1930,1945,"Suicide, violence & accidents",0.00335785220696138
+usa,m,fall,1930,1945,Drugs,-0.000669185478963521
+usa,m,fall,1930,1945,Other cancers,0.00596563492517751
+usa,m,fall,1930,1945,Tobacco & alcohol,0.000852848463091038
+usa,m,fall,1930,1945,Breast & reproductive cancers,0.00112591140171022
+usa,m,rise,1945,1957,HIV & viral hepatitis,0.00905961811357165
+usa,m,rise,1945,1957,Tobacco,0.0163172051337132
+usa,m,rise,1945,1957,"Heart, stroke & diabetes",0.0231121990149761
+usa,m,rise,1945,1957,Alcohol,0.00978035586251928
+usa,m,rise,1945,1957,Other causes,0.0170765148906882
+usa,m,rise,1945,1957,"Suicide, violence & accidents",0.0164724682061775
+usa,m,rise,1945,1957,Drugs,0.0102831645820051
+usa,m,rise,1945,1957,Other cancers,0.0112064572590724
+usa,m,rise,1945,1957,Tobacco & alcohol,0.00153053987780651
+usa,m,rise,1945,1957,Breast & reproductive cancers,0.00117137175076552
+usa,m,fall,1957,1969,HIV & viral hepatitis,0.0102367198808612
+usa,m,fall,1957,1969,Tobacco,0.0136654420353158
+usa,m,fall,1957,1969,"Heart, stroke & diabetes",0.0132194054153061
+usa,m,fall,1957,1969,Alcohol,0.0130962003216778
+usa,m,fall,1957,1969,Other causes,0.0170506698167344
+usa,m,fall,1957,1969,"Suicide, violence & accidents",0.0211702101880986
+usa,m,fall,1957,1969,Drugs,0.0309324048739513
+usa,m,fall,1957,1969,Other cancers,0.0116429107372123
+usa,m,fall,1957,1969,Tobacco & alcohol,0.00238634147988307
+usa,m,fall,1957,1969,Breast & reproductive cancers,-1.05907153722012e-05
+usa,f,penalised,1930,1930,HIV & viral hepatitis,0.000167862776820753
+usa,f,penalised,1930,1930,Tobacco,0.0151229885124187
+usa,f,penalised,1930,1930,"Heart, stroke & diabetes",0.00474099799352724
+usa,f,penalised,1930,1930,Alcohol,0.00164675928110417
+usa,f,penalised,1930,1930,Other causes,0.00483731189830324
+usa,f,penalised,1930,1930,"Suicide, violence & accidents",0.000469658912423253
+usa,f,penalised,1930,1930,Drugs,3.21423289079572e-05
+usa,f,penalised,1930,1930,Other cancers,0.00450917263792406
+usa,f,penalised,1930,1930,Breast & reproductive cancers,0.000952162746862478
+usa,f,penalised,1930,1930,Tobacco & alcohol,0.000737615857626644
+usa,f,advantaged,1948,1948,HIV & viral hepatitis,0.000111277503445612
+usa,f,advantaged,1948,1948,Tobacco,-0.0145333348115922
+usa,f,advantaged,1948,1948,"Heart, stroke & diabetes",-0.0184221904449852
+usa,f,advantaged,1948,1948,Alcohol,-0.00305083011126282
+usa,f,advantaged,1948,1948,Other causes,-0.00200683633622853
+usa,f,advantaged,1948,1948,"Suicide, violence & accidents",-0.00276560730848912
+usa,f,advantaged,1948,1948,Drugs,-0.00092249680303269
+usa,f,advantaged,1948,1948,Other cancers,-0.00417785122016786
+usa,f,advantaged,1948,1948,Breast & reproductive cancers,0.0028202857926393
+usa,f,advantaged,1948,1948,Tobacco & alcohol,-0.000776364168296428
+usa,f,penalised,1961,1961,HIV & viral hepatitis,0.00709558763077852
+usa,f,penalised,1961,1961,Tobacco,0.0184313511019697
+usa,f,penalised,1961,1961,"Heart, stroke & diabetes",0.004211267920222
+usa,f,penalised,1961,1961,Alcohol,0.00582395067299183
+usa,f,penalised,1961,1961,Other causes,0.00531561113066558
+usa,f,penalised,1961,1961,"Suicide, violence & accidents",0.0112433906740853
+usa,f,penalised,1961,1961,Drugs,0.0103921420834461
+usa,f,penalised,1961,1961,Other cancers,0.00125726656213408
+usa,f,penalised,1961,1961,Breast & reproductive cancers,-0.00091574918287773
+usa,f,penalised,1961,1961,Tobacco & alcohol,0.000644880341246616
+usa,f,fall,1930,1948,HIV & viral hepatitis,-2.26998181819217e-05
+usa,f,fall,1930,1948,Tobacco,0.0298467039487534
+usa,f,fall,1930,1948,"Heart, stroke & diabetes",0.0263356501674413
+usa,f,fall,1930,1948,Alcohol,0.00461402562814718
+usa,f,fall,1930,1948,Other causes,0.00669032419921154
+usa,f,fall,1930,1948,"Suicide, violence & accidents",0.00261130323360401
+usa,f,fall,1930,1948,Drugs,6.61643118288766e-07
+usa,f,fall,1930,1948,Other cancers,0.00885882821588386
+usa,f,fall,1930,1948,Breast & reproductive cancers,-0.00154704339760816
+usa,f,fall,1930,1948,Tobacco & alcohol,0.00151772666470034
+usa,f,rise,1948,1961,HIV & viral hepatitis,0.00469302931570559
+usa,f,rise,1948,1961,Tobacco,0.0356380514462649
+usa,f,rise,1948,1961,"Heart, stroke & diabetes",0.0213242349637129
+usa,f,rise,1948,1961,Alcohol,0.00861685213744369
+usa,f,rise,1948,1961,Other causes,0.00771200242173872
+usa,f,rise,1948,1961,"Suicide, violence & accidents",0.012694756520678
+usa,f,rise,1948,1961,Drugs,0.00878432720509736
+usa,f,rise,1948,1961,Other cancers,0.00541234234063894
+usa,f,rise,1948,1961,Breast & reproductive cancers,-0.00377120593592615
+usa,f,rise,1948,1961,Tobacco & alcohol,0.00142141123027666
+france,m,penalised,1930,1930,HIV & viral hepatitis,-3.22074150513314e-05
+france,m,penalised,1930,1930,Tobacco,0.00460917527048546
+france,m,penalised,1930,1930,"Heart, stroke & diabetes",0.00618350310470088
+france,m,penalised,1930,1930,Alcohol,0.00154507498310913
+france,m,penalised,1930,1930,Other causes,0.00232004897563283
+france,m,penalised,1930,1930,"Suicide, violence & accidents",0.000572015097574228
+france,m,penalised,1930,1930,Drugs,0.000308294693444534
+france,m,penalised,1930,1930,Other cancers,0.00578413046033627
+france,m,penalised,1930,1930,Tobacco & alcohol,0.00454157803953415
+france,m,penalised,1930,1930,Breast & reproductive cancers,-0.000317015719242688
+france,m,advantaged,1941,1941,HIV & viral hepatitis,0.000624924667053357
+france,m,advantaged,1941,1941,Tobacco,-0.00691040463725009
+france,m,advantaged,1941,1941,"Heart, stroke & diabetes",-0.0194191546572862
+france,m,advantaged,1941,1941,Alcohol,-0.00544247956530657
+france,m,advantaged,1941,1941,Other causes,-0.0104472543295544
+france,m,advantaged,1941,1941,"Suicide, violence & accidents",-0.00414614761396597
+france,m,advantaged,1941,1941,Drugs,-0.000478378322600263
+france,m,advantaged,1941,1941,Other cancers,-0.00433889726908879
+france,m,advantaged,1941,1941,Tobacco & alcohol,-0.00433960634291971
+france,m,advantaged,1941,1941,Breast & reproductive cancers,-0.000673700101807034
+france,m,penalised,1957,1957,HIV & viral hepatitis,0.00498192412288873
+france,m,penalised,1957,1957,Tobacco,0.019485315742261
+france,m,penalised,1957,1957,"Heart, stroke & diabetes",0.0080445043219893
+france,m,penalised,1957,1957,Alcohol,0.00904229366416772
+france,m,penalised,1957,1957,Other causes,0.0119724378740323
+france,m,penalised,1957,1957,"Suicide, violence & accidents",0.0109079766959871
+france,m,penalised,1957,1957,Drugs,-0.000291779722879359
+france,m,penalised,1957,1957,Other cancers,0.0117697095590878
+france,m,penalised,1957,1957,Tobacco & alcohol,0.0116773113363329
+france,m,penalised,1957,1957,Breast & reproductive cancers,8.5934642852713e-05
+france,m,fall,1930,1941,HIV & viral hepatitis,-0.000468875710786723
+france,m,fall,1930,1941,Tobacco,0.0114461967752008
+france,m,fall,1930,1941,"Heart, stroke & diabetes",0.0274249410637404
+france,m,fall,1930,1941,Alcohol,0.00667451689554992
+france,m,fall,1930,1941,Other causes,0.0120772696669825
+france,m,fall,1930,1941,"Suicide, violence & accidents",0.00399462095608522
+france,m,fall,1930,1941,Drugs,0.000782405650475719
+france,m,fall,1930,1941,Other cancers,0.0103000333772657
+france,m,fall,1930,1941,Tobacco & alcohol,0.00888004027766303
+france,m,fall,1930,1941,Breast & reproductive cancers,0.00051633345344495
+france,m,rise,1941,1957,HIV & viral hepatitis,0.00120169915530441
+france,m,rise,1941,1957,Tobacco,0.0275193938011901
+france,m,rise,1941,1957,"Heart, stroke & diabetes",0.0262679611782803
+france,m,rise,1941,1957,Alcohol,0.0143726771933851
+france,m,rise,1941,1957,Other causes,0.0221564934249231
+france,m,rise,1941,1957,"Suicide, violence & accidents",0.0150953137018893
+france,m,rise,1941,1957,Drugs,0.000527351996029977
+france,m,rise,1941,1957,Other cancers,0.0173188548608602
+france,m,rise,1941,1957,Tobacco & alcohol,0.0171899495157488
+france,m,rise,1941,1957,Breast & reproductive cancers,0.00062126312879216
+france,f,advantaged,1941,1941,HIV & viral hepatitis,-4.55335566857672e-05
+france,f,advantaged,1941,1941,Tobacco,-0.00775546580601884
+france,f,advantaged,1941,1941,"Heart, stroke & diabetes",-0.0159567549727737
+france,f,advantaged,1941,1941,Alcohol,-0.000497088000005265
+france,f,advantaged,1941,1941,Other causes,-0.0117143024867418
+france,f,advantaged,1941,1941,"Suicide, violence & accidents",-0.000411814043747724
+france,f,advantaged,1941,1941,Drugs,-0.00059011440896232
+france,f,advantaged,1941,1941,Other cancers,-0.000603063018604792
+france,f,advantaged,1941,1941,Breast & reproductive cancers,0.0069730394954906
+france,f,advantaged,1941,1941,Tobacco & alcohol,-0.000804411842623825
+france,f,penalised,1960,1960,HIV & viral hepatitis,0.00611740768438478
+france,f,penalised,1960,1960,Tobacco,0.0234050058425357
+france,f,penalised,1960,1960,"Heart, stroke & diabetes",0.00657440801522884
+france,f,penalised,1960,1960,Alcohol,0.00648010916482051
+france,f,penalised,1960,1960,Other causes,0.0130839002084464
+france,f,penalised,1960,1960,"Suicide, violence & accidents",0.00629602620767952
+france,f,penalised,1960,1960,Drugs,0.000659491442400279
+france,f,penalised,1960,1960,Other cancers,0.00275987530491136
+france,f,penalised,1960,1960,Breast & reproductive cancers,-0.000811233120869853
+france,f,penalised,1960,1960,Tobacco & alcohol,0.00324086723445143
+france,f,rise,1941,1960,HIV & viral hepatitis,0.00384414644458873
+france,f,rise,1941,1960,Tobacco,0.0289512555841535
+france,f,rise,1941,1960,"Heart, stroke & diabetes",0.0215670806850885
+france,f,rise,1941,1960,Alcohol,0.00681572086660798
+france,f,rise,1941,1960,Other causes,0.0243804319818481
+france,f,rise,1941,1960,"Suicide, violence & accidents",0.00530483952231458
+france,f,rise,1941,1960,Drugs,0.00131603338985936
+france,f,rise,1941,1960,Other cancers,0.00374297000262693
+france,f,rise,1941,1960,Breast & reproductive cancers,-0.00770254448270213
+france,f,rise,1941,1960,Tobacco & alcohol,0.00397466760660614
+uk,m,penalised,1930,1930,HIV & viral hepatitis,6.1134666315518e-05
+uk,m,penalised,1930,1930,Tobacco,0.00214815140468368
+uk,m,penalised,1930,1930,"Heart, stroke & diabetes",0.0180464949979121
+uk,m,penalised,1930,1930,Alcohol,-0.00143720253445295
+uk,m,penalised,1930,1930,Other causes,-0.00412616144874756
+uk,m,penalised,1930,1930,"Suicide, violence & accidents",-0.00164179057332511
+uk,m,penalised,1930,1930,Drugs,-0.00019460000090179
+uk,m,penalised,1930,1930,Other cancers,0.0042307710479863
+uk,m,penalised,1930,1930,Tobacco & alcohol,-0.000791263001507964
+uk,m,penalised,1930,1930,Breast & reproductive cancers,-0.00017045473231791
+uk,m,advantaged,1947,1947,HIV & viral hepatitis,-0.000174881969827653
+uk,m,advantaged,1947,1947,Tobacco,0.00229234906316868
+uk,m,advantaged,1947,1947,"Heart, stroke & diabetes",-0.0236986666361782
+uk,m,advantaged,1947,1947,Alcohol,0.00067477653599552
+uk,m,advantaged,1947,1947,Other causes,-0.00242502626177832
+uk,m,advantaged,1947,1947,"Suicide, violence & accidents",-0.00226466973619775
+uk,m,advantaged,1947,1947,Drugs,-0.000834800810380416
+uk,m,advantaged,1947,1947,Other cancers,0.0028711837636065
+uk,m,advantaged,1947,1947,Tobacco & alcohol,0.00232399006945578
+uk,m,advantaged,1947,1947,Breast & reproductive cancers,-2.2862702028291e-06
+uk,m,penalised,1969,1969,HIV & viral hepatitis,0.00151926148295474
+uk,m,penalised,1969,1969,Tobacco,0.00298387014644687
+uk,m,penalised,1969,1969,"Heart, stroke & diabetes",0.00750556813925141
+uk,m,penalised,1969,1969,Alcohol,0.00519185072553698
+uk,m,penalised,1969,1969,Other causes,0.0111704883663906
+uk,m,penalised,1969,1969,"Suicide, violence & accidents",0.0415982162148224
+uk,m,penalised,1969,1969,Drugs,0.0212822807467677
+uk,m,penalised,1969,1969,Other cancers,-0.00109305066074645
+uk,m,penalised,1969,1969,Tobacco & alcohol,0.00054818661028202
+uk,m,penalised,1969,1969,Breast & reproductive cancers,2.14907625609713e-06
+uk,m,fall,1930,1947,HIV & viral hepatitis,0.000402107895603965
+uk,m,fall,1930,1947,Tobacco,-0.000479633111856712
+uk,m,fall,1930,1947,"Heart, stroke & diabetes",0.0434905232528236
+uk,m,fall,1930,1947,Alcohol,-0.00366796247421698
+uk,m,fall,1930,1947,Other causes,-0.00244291252625223
+uk,m,fall,1930,1947,"Suicide, violence & accidents",-0.00199302727475341
+uk,m,fall,1930,1947,Drugs,7.49876801422117e-05
+uk,m,fall,1930,1947,Other cancers,0.00226848909245294
+uk,m,fall,1930,1947,Tobacco & alcohol,-0.0029222966537667
+uk,m,fall,1930,1947,Breast & reproductive cancers,-0.000149057734491162
+uk,m,rise,1947,1969,HIV & viral hepatitis,0.00128706251756037
+uk,m,rise,1947,1969,Tobacco,0.00486184512113401
+uk,m,rise,1947,1969,"Heart, stroke & diabetes",0.0277793845851453
+uk,m,rise,1947,1969,Alcohol,0.0030759597226261
+uk,m,rise,1947,1969,Other causes,0.0134212641284511
+uk,m,rise,1947,1969,"Suicide, violence & accidents",0.0322202080110866
+uk,m,rise,1947,1969,Drugs,0.0178654995562109
+uk,m,rise,1947,1969,Other cancers,-0.00543299516053957
+uk,m,rise,1947,1969,Tobacco & alcohol,-0.000955687252343419
+uk,m,rise,1947,1969,Breast & reproductive cancers,1.13017617005723e-05
+uk,f,penalised,1930,1930,HIV & viral hepatitis,6.70870298208647e-05
+uk,f,penalised,1930,1930,Tobacco,0.0166036757767105
+uk,f,penalised,1930,1930,"Heart, stroke & diabetes",0.0178103759485601
+uk,f,penalised,1930,1930,Alcohol,-0.00059630857398041
+uk,f,penalised,1930,1930,Other causes,0.00270273556490693
+uk,f,penalised,1930,1930,"Suicide, violence & accidents",-0.000599999446070517
+uk,f,penalised,1930,1930,Drugs,-0.000144652786520623
+uk,f,penalised,1930,1930,Other cancers,0.00673716600228284
+uk,f,penalised,1930,1930,Breast & reproductive cancers,0.00251629923242501
+uk,f,penalised,1930,1930,Tobacco & alcohol,0.000535728919532885
+uk,f,advantaged,1943,1943,HIV & viral hepatitis,-7.30183572775245e-05
+uk,f,advantaged,1943,1943,Tobacco,0.00198311663072994
+uk,f,advantaged,1943,1943,"Heart, stroke & diabetes",-0.0226709657324158
+uk,f,advantaged,1943,1943,Alcohol,-0.00132916089690528
+uk,f,advantaged,1943,1943,Other causes,-0.00446077436492247
+uk,f,advantaged,1943,1943,"Suicide, violence & accidents",-0.00141703661051167
+uk,f,advantaged,1943,1943,Drugs,-0.000424006959638469
+uk,f,advantaged,1943,1943,Other cancers,0.00216314653938606
+uk,f,advantaged,1943,1943,Breast & reproductive cancers,0.00596165403075719
+uk,f,advantaged,1943,1943,Tobacco & alcohol,-0.000501029570475753
+uk,f,fall,1930,1943,HIV & viral hepatitis,0.000165132234742234
+uk,f,fall,1930,1943,Tobacco,0.0154201608462247
+uk,f,fall,1930,1943,"Heart, stroke & diabetes",0.0433199393825247
+uk,f,fall,1930,1943,Alcohol,5.56788063494964e-06
+uk,f,fall,1930,1943,Other causes,0.00723616307618815
+uk,f,fall,1930,1943,"Suicide, violence & accidents",0.000337287017158123
+uk,f,fall,1930,1943,Drugs,0.000185126524431423
+uk,f,fall,1930,1943,Other cancers,0.00552314317693735
+uk,f,fall,1930,1943,Breast & reproductive cancers,-0.00245488351410426
+uk,f,fall,1930,1943,Tobacco & alcohol,0.00104717259257175
+italy,m,penalised,1930,1930,HIV & viral hepatitis,0.000773522677760773
+italy,m,penalised,1930,1930,Tobacco,0.0218165497547092
+italy,m,penalised,1930,1930,"Heart, stroke & diabetes",0.0160232430782959
+italy,m,penalised,1930,1930,Alcohol,0.00318501971251561
+italy,m,penalised,1930,1930,Other causes,0.00346125745036327
+italy,m,penalised,1930,1930,"Suicide, violence & accidents",0.00086645742290196
+italy,m,penalised,1930,1930,Drugs,-2.03206069517944e-05
+italy,m,penalised,1930,1930,Other cancers,0.0112330824257711
+italy,m,penalised,1930,1930,Tobacco & alcohol,0.00210482080109753
+italy,m,penalised,1930,1930,Breast & reproductive cancers,0.000203812014753142
+italy,m,advantaged,1940,1940,HIV & viral hepatitis,0.000780139206490371
+italy,m,advantaged,1940,1940,Tobacco,-0.00350967127706435
+italy,m,advantaged,1940,1940,"Heart, stroke & diabetes",-0.020366124355195
+italy,m,advantaged,1940,1940,Alcohol,-0.000312219558240874
+italy,m,advantaged,1940,1940,Other causes,-0.00448123287285917
+italy,m,advantaged,1940,1940,"Suicide, violence & accidents",-0.00162774646794993
+italy,m,advantaged,1940,1940,Drugs,-0.000287029999318705
+italy,m,advantaged,1940,1940,Other cancers,0.00412228848876854
+italy,m,advantaged,1940,1940,Tobacco & alcohol,-0.000938184477693343
+italy,m,advantaged,1940,1940,Breast & reproductive cancers,-0.000498774910418446
+italy,m,penalised,1963,1963,HIV & viral hepatitis,0.0397120011382946
+italy,m,penalised,1963,1963,Tobacco,-0.00341486058319757
+italy,m,penalised,1963,1963,"Heart, stroke & diabetes",0.00143505168246183
+italy,m,penalised,1963,1963,Alcohol,0.00771044351461193
+italy,m,penalised,1963,1963,Other causes,0.00727323355535035
+italy,m,penalised,1963,1963,"Suicide, violence & accidents",0.00333403577157257
+italy,m,penalised,1963,1963,Drugs,0.0140695360974519
+italy,m,penalised,1963,1963,Other cancers,0.00240946014227222
+italy,m,penalised,1963,1963,Tobacco & alcohol,0.000178307323683298
+italy,m,penalised,1963,1963,Breast & reproductive cancers,4.58042475319238e-05
+italy,m,fall,1930,1940,HIV & viral hepatitis,0.000820574430583622
+italy,m,fall,1930,1940,Tobacco,0.0253353584732033
+italy,m,fall,1930,1940,"Heart, stroke & diabetes",0.0367833517119568
+italy,m,fall,1930,1940,Alcohol,0.00339320973718571
+italy,m,fall,1930,1940,Other causes,0.00774510242677717
+italy,m,fall,1930,1940,"Suicide, violence & accidents",0.00237048296108097
+italy,m,fall,1930,1940,Drugs,0.000205033719777159
+italy,m,fall,1930,1940,Other cancers,0.00797973383063052
+italy,m,fall,1930,1940,Tobacco & alcohol,0.00307961131267121
+italy,m,fall,1930,1940,Breast & reproductive cancers,0.000726756299579713
+italy,m,rise,1940,1963,HIV & viral hepatitis,0.0168207395527125
+italy,m,rise,1940,1963,Tobacco,-0.00334511102348957
+italy,m,rise,1940,1963,"Heart, stroke & diabetes",0.0188867942195831
+italy,m,rise,1940,1963,Alcohol,0.00826069345022119
+italy,m,rise,1940,1963,Other causes,0.0126904636584914
+italy,m,rise,1940,1963,"Suicide, violence & accidents",0.00799604667959427
+italy,m,rise,1940,1963,Drugs,0.00955207779402252
+italy,m,rise,1940,1963,Other cancers,-0.000718063607543932
+italy,m,rise,1940,1963,Tobacco & alcohol,0.00103035360337601
+italy,m,rise,1940,1963,Breast & reproductive cancers,0.000434693748870297
+italy,f,penalised,1930,1930,HIV & viral hepatitis,0.00132961520994772
+italy,f,penalised,1930,1930,Tobacco,0.00181583109181637
+italy,f,penalised,1930,1930,"Heart, stroke & diabetes",0.00524616805757306
+italy,f,penalised,1930,1930,Alcohol,0.00342179259942982
+italy,f,penalised,1930,1930,Other causes,0.00479658837386799
+italy,f,penalised,1930,1930,"Suicide, violence & accidents",-0.000207743062806199
+italy,f,penalised,1930,1930,Drugs,0.000200794849187214
+italy,f,penalised,1930,1930,Other cancers,0.00507169891966017
+italy,f,penalised,1930,1930,Breast & reproductive cancers,0.00125439767314082
+italy,f,penalised,1930,1930,Tobacco & alcohol,-0.000188174168832602
+italy,f,advantaged,1939,1939,HIV & viral hepatitis,0.0010197277993514
+italy,f,advantaged,1939,1939,Tobacco,-0.00605408086491801
+italy,f,advantaged,1939,1939,"Heart, stroke & diabetes",-0.0167541952391784
+italy,f,advantaged,1939,1939,Alcohol,0.000487299090562875
+italy,f,advantaged,1939,1939,Other causes,-0.00260204176204873
+italy,f,advantaged,1939,1939,"Suicide, violence & accidents",-0.000456292111354401
+italy,f,advantaged,1939,1939,Drugs,-0.000187174497830502
+italy,f,advantaged,1939,1939,Other cancers,0.00166862701820492
+italy,f,advantaged,1939,1939,Breast & reproductive cancers,0.00281244944697725
+italy,f,advantaged,1939,1939,Tobacco & alcohol,-0.000289464655346618
+italy,f,penalised,1962,1962,HIV & viral hepatitis,0.0242800963078438
+italy,f,penalised,1962,1962,Tobacco,0.00943084391039079
+italy,f,penalised,1962,1962,"Heart, stroke & diabetes",0.00332988941374421
+italy,f,penalised,1962,1962,Alcohol,0.0030395811881268
+italy,f,penalised,1962,1962,Other causes,0.00429987416642112
+italy,f,penalised,1962,1962,"Suicide, violence & accidents",-0.000295515117101353
+italy,f,penalised,1962,1962,Drugs,0.00227911880245259
+italy,f,penalised,1962,1962,Other cancers,0.00300230475931473
+italy,f,penalised,1962,1962,Breast & reproductive cancers,-8.6588585398754e-05
+italy,f,penalised,1962,1962,Tobacco & alcohol,7.6744476044189e-05
+italy,f,fall,1930,1939,HIV & viral hepatitis,0.000698225883927264
+italy,f,fall,1930,1939,Tobacco,0.00749730279057534
+italy,f,fall,1930,1939,"Heart, stroke & diabetes",0.0238161594516362
+italy,f,fall,1930,1939,Alcohol,0.00262692571980817
+italy,f,fall,1930,1939,Other causes,0.00746187909944535
+italy,f,fall,1930,1939,"Suicide, violence & accidents",0.000173423190202841
+italy,f,fall,1930,1939,Drugs,0.000394693899966916
+italy,f,fall,1930,1939,Other cancers,0.0037793168411459
+italy,f,fall,1930,1939,Breast & reproductive cancers,-0.0009995504886142
+italy,f,fall,1930,1939,Tobacco & alcohol,4.95655579701084e-05
+italy,f,rise,1939,1962,HIV & viral hepatitis,0.0112776437394761
+italy,f,rise,1939,1962,Tobacco,0.0149580193859809
+italy,f,rise,1939,1962,"Heart, stroke & diabetes",0.017861541636109
+italy,f,rise,1939,1962,Alcohol,0.00319629612432061
+italy,f,rise,1939,1962,Other causes,0.00691132556679304
+italy,f,rise,1939,1962,"Suicide, violence & accidents",0.000957085075925906
+italy,f,rise,1939,1962,Drugs,0.00188400310791201
+italy,f,rise,1939,1962,Other cancers,0.00156238994079927
+italy,f,rise,1939,1962,Breast & reproductive cancers,-0.00354645998315336
+italy,f,rise,1939,1962,Tobacco & alcohol,0.000394912685758227
+spain,m,advantaged,1943,1943,HIV & viral hepatitis,-0.00108891416469708
+spain,m,advantaged,1943,1943,Tobacco,-0.00392305268128012
+spain,m,advantaged,1943,1943,"Heart, stroke & diabetes",-0.0162617502531097
+spain,m,advantaged,1943,1943,Alcohol,-0.00237177179239526
+spain,m,advantaged,1943,1943,Other causes,-0.00780712527114972
+spain,m,advantaged,1943,1943,"Suicide, violence & accidents",-0.00136281703127283
+spain,m,advantaged,1943,1943,Drugs,-0.000178569681869888
+spain,m,advantaged,1943,1943,Other cancers,-0.0028717516040517
+spain,m,advantaged,1943,1943,Tobacco & alcohol,0.000884538660444448
+spain,m,advantaged,1943,1943,Breast & reproductive cancers,-0.000492988574416211
+spain,m,penalised,1964,1964,HIV & viral hepatitis,0.0605432217321828
+spain,m,penalised,1964,1964,Tobacco,0.0102473681114166
+spain,m,penalised,1964,1964,"Heart, stroke & diabetes",0.0138810160098838
+spain,m,penalised,1964,1964,Alcohol,0.0136344440179827
+spain,m,penalised,1964,1964,Other causes,0.0211818247723838
+spain,m,penalised,1964,1964,"Suicide, violence & accidents",0.0185097294950876
+spain,m,penalised,1964,1964,Drugs,0.0174481229198314
+spain,m,penalised,1964,1964,Other cancers,0.00740630793244545
+spain,m,penalised,1964,1964,Tobacco & alcohol,0.00217541985360971
+spain,m,penalised,1964,1964,Breast & reproductive cancers,0.000127981666216258
+spain,m,rise,1943,1964,HIV & viral hepatitis,0.0383166068962344
+spain,m,rise,1943,1964,Tobacco,0.017059900111577
+spain,m,rise,1943,1964,"Heart, stroke & diabetes",0.0307264915289298
+spain,m,rise,1943,1964,Alcohol,0.0159530671947402
+spain,m,rise,1943,1964,Other causes,0.028911473157053
+spain,m,rise,1943,1964,"Suicide, violence & accidents",0.016018322844204
+spain,m,rise,1943,1964,Drugs,0.0117883098028869
+spain,m,rise,1943,1964,Other cancers,0.0111449598619977
+spain,m,rise,1943,1964,Tobacco & alcohol,0.00205487708309723
+spain,m,rise,1943,1964,Breast & reproductive cancers,0.000698712481053652
+spain,f,penalised,1931,1931,HIV & viral hepatitis,0.00164894805177845
+spain,f,penalised,1931,1931,Tobacco,-0.000964302724239293
+spain,f,penalised,1931,1931,"Heart, stroke & diabetes",0.00313039963533786
+spain,f,penalised,1931,1931,Alcohol,0.00131581039477891
+spain,f,penalised,1931,1931,Other causes,0.00277070106094804
+spain,f,penalised,1931,1931,"Suicide, violence & accidents",8.51504445923761e-05
+spain,f,penalised,1931,1931,Drugs,9.02957816608836e-05
+spain,f,penalised,1931,1931,Other cancers,0.00408407877443375
+spain,f,penalised,1931,1931,Breast & reproductive cancers,0.00332039517454013
+spain,f,penalised,1931,1931,Tobacco & alcohol,-0.000375121422706016
+spain,f,advantaged,1944,1944,HIV & viral hepatitis,-0.00110193456472205
+spain,f,advantaged,1944,1944,Tobacco,-0.0100788624760332
+spain,f,advantaged,1944,1944,"Heart, stroke & diabetes",-0.0227678422493057
+spain,f,advantaged,1944,1944,Alcohol,-0.00166614837960694
+spain,f,advantaged,1944,1944,Other causes,-0.0109403051704835
+spain,f,advantaged,1944,1944,"Suicide, violence & accidents",-0.00127296006482003
+spain,f,advantaged,1944,1944,Drugs,-0.000199117265503533
+spain,f,advantaged,1944,1944,Other cancers,-0.00741850684054649
+spain,f,advantaged,1944,1944,Breast & reproductive cancers,-0.000707228371058327
+spain,f,advantaged,1944,1944,Tobacco & alcohol,-0.000462813559717343
+spain,f,penalised,1963,1963,HIV & viral hepatitis,0.0337855422387738
+spain,f,penalised,1963,1963,Tobacco,0.0223016250249077
+spain,f,penalised,1963,1963,"Heart, stroke & diabetes",0.00759777528778977
+spain,f,penalised,1963,1963,Alcohol,0.00575622013294626
+spain,f,penalised,1963,1963,Other causes,0.0116364698657369
+spain,f,penalised,1963,1963,"Suicide, violence & accidents",0.00366499108374159
+spain,f,penalised,1963,1963,Drugs,0.00538905746480049
+spain,f,penalised,1963,1963,Other cancers,0.00797865251207027
+spain,f,penalised,1963,1963,Breast & reproductive cancers,0.00334731002310704
+spain,f,penalised,1963,1963,Tobacco & alcohol,0.00269324060381344
+spain,f,fall,1931,1944,HIV & viral hepatitis,0.00267029985858551
+spain,f,fall,1931,1944,Tobacco,0.0066402587564151
+spain,f,fall,1931,1944,"Heart, stroke & diabetes",0.0309094547287722
+spain,f,fall,1931,1944,Alcohol,0.00299087349621086
+spain,f,fall,1931,1944,Other causes,0.0138205058730619
+spain,f,fall,1931,1944,"Suicide, violence & accidents",0.00104385596753648
+spain,f,fall,1931,1944,Drugs,0.000290425248585964
+spain,f,fall,1931,1944,Other cancers,0.0113466794291962
+spain,f,fall,1931,1944,Breast & reproductive cancers,0.00474083134105629
+spain,f,fall,1931,1944,Tobacco & alcohol,-0.000128728008002052
+spain,f,rise,1944,1963,HIV & viral hepatitis,0.0255627449764922
+spain,f,rise,1944,1963,Tobacco,0.0300434580212119
+spain,f,rise,1944,1963,"Heart, stroke & diabetes",0.0285438994339346
+spain,f,rise,1944,1963,Alcohol,0.00738479008593077
+spain,f,rise,1944,1963,Other causes,0.0225405658727762
+spain,f,rise,1944,1963,"Suicide, violence & accidents",0.00522898481616162
+spain,f,rise,1944,1963,Drugs,0.00396247655430985
+spain,f,rise,1944,1963,Other cancers,0.0154979322313092
+spain,f,rise,1944,1963,Breast & reproductive cancers,0.00398408063815761
+spain,f,rise,1944,1963,Tobacco & alcohol,0.00302267033926684
+canada,m,penalised,1930,1930,HIV & viral hepatitis,0.000107568308447735
+canada,m,penalised,1930,1930,Tobacco,0.0110382819925286
+canada,m,penalised,1930,1930,"Heart, stroke & diabetes",0.0113307112359663
+canada,m,penalised,1930,1930,Alcohol,0.00279529564310273
+canada,m,penalised,1930,1930,Other causes,0.00274082601470891
+canada,m,penalised,1930,1930,"Suicide, violence & accidents",0.000207807428114578
+canada,m,penalised,1930,1930,Drugs,0.000265383472524735
+canada,m,penalised,1930,1930,Other cancers,0.00458249493520888
+canada,m,penalised,1930,1930,Tobacco & alcohol,0.00187865252007825
+canada,m,penalised,1930,1930,Breast & reproductive cancers,0.000678203746139782
+canada,m,advantaged,1944,1944,HIV & viral hepatitis,4.57956368936661e-05
+canada,m,advantaged,1944,1944,Tobacco,0.000293830828208234
+canada,m,advantaged,1944,1944,"Heart, stroke & diabetes",-0.0131585276440567
+canada,m,advantaged,1944,1944,Alcohol,-0.00233103184861374
+canada,m,advantaged,1944,1944,Other causes,-0.00348317645011159
+canada,m,advantaged,1944,1944,"Suicide, violence & accidents",-0.00414702967793095
+canada,m,advantaged,1944,1944,Drugs,-0.00194663294720261
+canada,m,advantaged,1944,1944,Other cancers,-1.97353736436079e-05
+canada,m,advantaged,1944,1944,Tobacco & alcohol,-0.000261702689934878
+canada,m,advantaged,1944,1944,Breast & reproductive cancers,-0.00057008014489812
+canada,m,penalised,1957,1957,HIV & viral hepatitis,0.004928607182319
+canada,m,penalised,1957,1957,Tobacco,0.0102631612133247
+canada,m,penalised,1957,1957,"Heart, stroke & diabetes",-0.00224954085394521
+canada,m,penalised,1957,1957,Alcohol,0.00287473226431169
+canada,m,penalised,1957,1957,Other causes,0.00331971051958863
+canada,m,penalised,1957,1957,"Suicide, violence & accidents",0.0137123670438698
+canada,m,penalised,1957,1957,Drugs,0.0055713496159617
+canada,m,penalised,1957,1957,Other cancers,0.00154949854559401
+canada,m,penalised,1957,1957,Tobacco & alcohol,0.00105233378090165
+canada,m,penalised,1957,1957,Breast & reproductive cancers,-6.30314251781846e-05
+canada,m,fall,1930,1944,HIV & viral hepatitis,0.00034187751086287
+canada,m,fall,1930,1944,Tobacco,0.0104374831195879
+canada,m,fall,1930,1944,"Heart, stroke & diabetes",0.0251245884651599
+canada,m,fall,1930,1944,Alcohol,0.00527166986371083
+canada,m,fall,1930,1944,Other causes,0.00597386226688655
+canada,m,fall,1930,1944,"Suicide, violence & accidents",0.00321618266293046
+canada,m,fall,1930,1944,Drugs,0.00145021444305168
+canada,m,fall,1930,1944,Other cancers,0.00486846259887676
+canada,m,fall,1930,1944,Tobacco & alcohol,0.00227919165787907
+canada,m,fall,1930,1944,Breast & reproductive cancers,0.00126692520911789
+canada,m,rise,1944,1957,HIV & viral hepatitis,0.00310879841328188
+canada,m,rise,1944,1957,Tobacco,0.013196175677827
+canada,m,rise,1944,1957,"Heart, stroke & diabetes",0.00926147760838239
+canada,m,rise,1944,1957,Alcohol,0.00518086668955645
+canada,m,rise,1944,1957,Other causes,0.00727021662093207
+canada,m,rise,1944,1957,"Suicide, violence & accidents",0.0170403615934195
+canada,m,rise,1944,1957,Drugs,0.00864106444896387
+canada,m,rise,1944,1957,Other cancers,0.00150564995972169
+canada,m,rise,1944,1957,Tobacco & alcohol,0.00136906089197151
+canada,m,rise,1944,1957,Breast & reproductive cancers,0.000303288039976224
+canada,f,penalised,1930,1930,HIV & viral hepatitis,0.000235243326735137
+canada,f,penalised,1930,1930,Tobacco,0.0115054785785626
+canada,f,penalised,1930,1930,"Heart, stroke & diabetes",0.00627798642167925
+canada,f,penalised,1930,1930,Alcohol,0.00154849415598455
+canada,f,penalised,1930,1930,Other causes,0.00126155244749023
+canada,f,penalised,1930,1930,"Suicide, violence & accidents",0.000148678625539226
+canada,f,penalised,1930,1930,Drugs,0.000151676917910212
+canada,f,penalised,1930,1930,Other cancers,0.00382976935687816
+canada,f,penalised,1930,1930,Breast & reproductive cancers,-0.000244411815124041
+canada,f,penalised,1930,1930,Tobacco & alcohol,0.000732358631390005
+canada,f,advantaged,1948,1948,HIV & viral hepatitis,-0.000727095842030323
+canada,f,advantaged,1948,1948,Tobacco,-0.00186797894499873
+canada,f,advantaged,1948,1948,"Heart, stroke & diabetes",-0.0107751848023552
+canada,f,advantaged,1948,1948,Alcohol,-0.00151146768988868
+canada,f,advantaged,1948,1948,Other causes,-0.000678671821286685
+canada,f,advantaged,1948,1948,"Suicide, violence & accidents",-0.00022967044234199
+canada,f,advantaged,1948,1948,Drugs,-0.0011463913718434
+canada,f,advantaged,1948,1948,Other cancers,0.000755251912587015
+canada,f,advantaged,1948,1948,Breast & reproductive cancers,0.00348598899004778
+canada,f,advantaged,1948,1948,Tobacco & alcohol,-0.000597026942529485
+canada,f,penalised,1959,1959,HIV & viral hepatitis,0.00181668603840456
+canada,f,penalised,1959,1959,Tobacco,0.0338987335582749
+canada,f,penalised,1959,1959,"Heart, stroke & diabetes",-0.00158818609130109
+canada,f,penalised,1959,1959,Alcohol,0.000942939741632766
+canada,f,penalised,1959,1959,Other causes,0.00119329108087691
+canada,f,penalised,1959,1959,"Suicide, violence & accidents",0.00368733491364853
+canada,f,penalised,1959,1959,Drugs,0.00223351901120949
+canada,f,penalised,1959,1959,Other cancers,-0.0010052913933308
+canada,f,penalised,1959,1959,Breast & reproductive cancers,-0.00162694294316277
+canada,f,penalised,1959,1959,Tobacco & alcohol,0.000637875632825796
+canada,f,fall,1930,1948,HIV & viral hepatitis,0.000864469658751955
+canada,f,fall,1930,1948,Tobacco,0.0138627915801646
+canada,f,fall,1930,1948,"Heart, stroke & diabetes",0.0192792543422706
+canada,f,fall,1930,1948,Alcohol,0.00315146946324534
+canada,f,fall,1930,1948,Other causes,0.00176516533256567
+canada,f,fall,1930,1948,"Suicide, violence & accidents",-0.000148278367546372
+canada,f,fall,1930,1948,Drugs,0.000756658780631368
+canada,f,fall,1930,1948,Other cancers,0.00329502788425744
+canada,f,fall,1930,1948,Breast & reproductive cancers,-0.00350898402347408
+canada,f,fall,1930,1948,Tobacco & alcohol,0.0013346479716059
+canada,f,rise,1948,1959,HIV & viral hepatitis,0.0024241632164052
+canada,f,rise,1948,1959,Tobacco,0.0404027144434166
+canada,f,rise,1948,1959,"Heart, stroke & diabetes",0.00783238488122576
+canada,f,rise,1948,1959,Alcohol,0.00257659527354847
+canada,f,rise,1948,1959,Other causes,0.00189375348385965
+canada,f,rise,1948,1959,"Suicide, violence & accidents",0.00311787242421354
+canada,f,rise,1948,1959,Drugs,0.00370247740771486
+canada,f,rise,1948,1959,Other cancers,-0.00184361925429979
+canada,f,rise,1948,1959,Breast & reproductive cancers,-0.00521789065699124
+canada,f,rise,1948,1959,Tobacco & alcohol,0.00124109471482769
+netherlands,m,penalised,1930,1930,HIV & viral hepatitis,0.000110161114602965
+netherlands,m,penalised,1930,1930,Tobacco,0.012391316116602
+netherlands,m,penalised,1930,1930,"Heart, stroke & diabetes",0.0171932107318542
+netherlands,m,penalised,1930,1930,Alcohol,0.000176455672339861
+netherlands,m,penalised,1930,1930,Other causes,-0.000448386169222701
+netherlands,m,penalised,1930,1930,"Suicide, violence & accidents",-0.00119261465114262
+netherlands,m,penalised,1930,1930,Drugs,-2.96709150450858e-05
+netherlands,m,penalised,1930,1930,Other cancers,0.00227026733345605
+netherlands,m,penalised,1930,1930,Tobacco & alcohol,-9.65182523173589e-05
+netherlands,m,penalised,1930,1930,Breast & reproductive cancers,-0.000775098987144027
+netherlands,m,advantaged,1941,1941,HIV & viral hepatitis,0.0003381376719449
+netherlands,m,advantaged,1941,1941,Tobacco,-0.0118610054569603
+netherlands,m,advantaged,1941,1941,"Heart, stroke & diabetes",-0.0124323739810358
+netherlands,m,advantaged,1941,1941,Alcohol,-0.000374501983483803
+netherlands,m,advantaged,1941,1941,Other causes,-0.00390431340854413
+netherlands,m,advantaged,1941,1941,"Suicide, violence & accidents",-0.000531579910547982
+netherlands,m,advantaged,1941,1941,Drugs,-0.000216140575846371
+netherlands,m,advantaged,1941,1941,Other cancers,0.00509449793442888
+netherlands,m,advantaged,1941,1941,Tobacco & alcohol,-0.000609099132006539
+netherlands,m,advantaged,1941,1941,Breast & reproductive cancers,0.00040673883010936
+netherlands,m,penalised,1955,1955,HIV & viral hepatitis,0.00178463527981656
+netherlands,m,penalised,1955,1955,Tobacco,0.00845262506922562
+netherlands,m,penalised,1955,1955,"Heart, stroke & diabetes",0.00243793221806012
+netherlands,m,penalised,1955,1955,Alcohol,0.0060394121946619
+netherlands,m,penalised,1955,1955,Other causes,0.00367971868674523
+netherlands,m,penalised,1955,1955,"Suicide, violence & accidents",0.00660803190369098
+netherlands,m,penalised,1955,1955,Drugs,0.00129563877109387
+netherlands,m,penalised,1955,1955,Other cancers,-0.000147687401607597
+netherlands,m,penalised,1955,1955,Tobacco & alcohol,0.00520313825678972
+netherlands,m,penalised,1955,1955,Breast & reproductive cancers,-0.000179742810944222
+netherlands,m,fall,1930,1941,HIV & viral hepatitis,9.6097210975967e-05
+netherlands,m,fall,1930,1941,Tobacco,0.0246909731727881
+netherlands,m,fall,1930,1941,"Heart, stroke & diabetes",0.0294585339638079
+netherlands,m,fall,1930,1941,Alcohol,0.000583499128414937
+netherlands,m,fall,1930,1941,Other causes,0.00348886733294551
+netherlands,m,fall,1930,1941,"Suicide, violence & accidents",-0.00138582873927531
+netherlands,m,fall,1930,1941,Drugs,9.14113607106408e-05
+netherlands,m,fall,1930,1941,Other cancers,-0.00238844607094966
+netherlands,m,fall,1930,1941,Tobacco & alcohol,0.000386161800955887
+netherlands,m,fall,1930,1941,Breast & reproductive cancers,-0.00117200830270089
+netherlands,m,rise,1941,1955,HIV & viral hepatitis,0.000374662336104414
+netherlands,m,rise,1941,1955,Tobacco,0.0198758065666487
+netherlands,m,rise,1941,1955,"Heart, stroke & diabetes",0.0136844106967551
+netherlands,m,rise,1941,1955,Alcohol,0.0051981793150551
+netherlands,m,rise,1941,1955,Other causes,0.00780714396866852
+netherlands,m,rise,1941,1955,"Suicide, violence & accidents",0.00665628913058541
+netherlands,m,rise,1941,1955,Drugs,0.00129661486421511
+netherlands,m,rise,1941,1955,Other cancers,-0.00576207396959151
+netherlands,m,rise,1941,1955,Tobacco & alcohol,0.00545257924508661
+netherlands,m,rise,1941,1955,Breast & reproductive cancers,-0.000573432179163436
+netherlands,f,penalised,1930,1930,HIV & viral hepatitis,-3.17019714494104e-06
+netherlands,f,penalised,1930,1930,Tobacco,0.014677895488075
+netherlands,f,penalised,1930,1930,"Heart, stroke & diabetes",0.0149916583904455
+netherlands,f,penalised,1930,1930,Alcohol,0.000136445737907291
+netherlands,f,penalised,1930,1930,Other causes,0.00173292399573915
+netherlands,f,penalised,1930,1930,"Suicide, violence & accidents",-0.000755502032427208
+netherlands,f,penalised,1930,1930,Drugs,1.6199060863918e-06
+netherlands,f,penalised,1930,1930,Other cancers,0.0027598104817123
+netherlands,f,penalised,1930,1930,Breast & reproductive cancers,-0.00257884537928293
+netherlands,f,penalised,1930,1930,Tobacco & alcohol,-0.000705211469590359
+netherlands,f,advantaged,1940,1940,HIV & viral hepatitis,-7.41176830701698e-05
+netherlands,f,advantaged,1940,1940,Tobacco,-0.0086090741939197
+netherlands,f,advantaged,1940,1940,"Heart, stroke & diabetes",-0.0152165400161971
+netherlands,f,advantaged,1940,1940,Alcohol,-0.000367745578641525
+netherlands,f,advantaged,1940,1940,Other causes,-0.00806017769327937
+netherlands,f,advantaged,1940,1940,"Suicide, violence & accidents",-0.000468727456993903
+netherlands,f,advantaged,1940,1940,Drugs,-1.30805234806749e-06
+netherlands,f,advantaged,1940,1940,Other cancers,0.00109186390453146
+netherlands,f,advantaged,1940,1940,Breast & reproductive cancers,0.00274760423749193
+netherlands,f,advantaged,1940,1940,Tobacco & alcohol,7.65983922595565e-05
+netherlands,f,penalised,1956,1956,HIV & viral hepatitis,0.0010280917768661
+netherlands,f,penalised,1956,1956,Tobacco,0.0380931213772398
+netherlands,f,penalised,1956,1956,"Heart, stroke & diabetes",0.0125011246750711
+netherlands,f,penalised,1956,1956,Alcohol,0.00336154123552936
+netherlands,f,penalised,1956,1956,Other causes,0.00765602253439809
+netherlands,f,penalised,1956,1956,"Suicide, violence & accidents",0.00647642299162571
+netherlands,f,penalised,1956,1956,Drugs,0.000146592907104668
+netherlands,f,penalised,1956,1956,Other cancers,0.000741674629569694
+netherlands,f,penalised,1956,1956,Breast & reproductive cancers,0.00326717006068351
+netherlands,f,penalised,1956,1956,Tobacco & alcohol,0.00325479428889297
+netherlands,f,fall,1930,1940,HIV & viral hepatitis,5.47806228072504e-05
+netherlands,f,fall,1930,1940,Tobacco,0.0253258414079381
+netherlands,f,fall,1930,1940,"Heart, stroke & diabetes",0.0311169515719997
+netherlands,f,fall,1930,1940,Alcohol,0.000523975574726127
+netherlands,f,fall,1930,1940,Other causes,0.0101128243322639
+netherlands,f,fall,1930,1940,"Suicide, violence & accidents",-0.000585971102993896
+netherlands,f,fall,1930,1940,Drugs,3.74507776155781e-06
+netherlands,f,fall,1930,1940,Other cancers,0.0018388164197758
+netherlands,f,fall,1930,1940,Breast & reproductive cancers,-0.00539392119806191
+netherlands,f,fall,1930,1940,Tobacco & alcohol,-0.000911669056331396
+netherlands,f,rise,1940,1956,HIV & viral hepatitis,0.000874001956350109
+netherlands,f,rise,1940,1956,Tobacco,0.0441541543320677
+netherlands,f,rise,1940,1956,"Heart, stroke & diabetes",0.028044531423648
+netherlands,f,rise,1940,1956,Alcohol,0.00317484431257126
+netherlands,f,rise,1940,1956,Other causes,0.0156794059838851
+netherlands,f,rise,1940,1956,"Suicide, violence & accidents",0.00608941875549483
+netherlands,f,rise,1940,1956,Drugs,9.06203976855414e-05
+netherlands,f,rise,1940,1956,Other cancers,-0.000534231828411443
+netherlands,f,rise,1940,1956,Breast & reproductive cancers,0.000102272402968759
+netherlands,f,rise,1940,1956,Tobacco & alcohol,0.00308487694959722
+belgium,m,advantaged,1937,1937,HIV & viral hepatitis,-6.83003377003334e-05
+belgium,m,advantaged,1937,1937,Tobacco,-0.00730745067752662
+belgium,m,advantaged,1937,1937,"Heart, stroke & diabetes",-0.0185723054940192
+belgium,m,advantaged,1937,1937,Alcohol,-0.00337866794072752
+belgium,m,advantaged,1937,1937,Other causes,-0.0107341655568177
+belgium,m,advantaged,1937,1937,"Suicide, violence & accidents",-0.00284885797530085
+belgium,m,advantaged,1937,1937,Drugs,-0.000225323401641973
+belgium,m,advantaged,1937,1937,Other cancers,-0.00144644853808201
+belgium,m,advantaged,1937,1937,Tobacco & alcohol,-0.00254225817035909
+belgium,m,advantaged,1937,1937,Breast & reproductive cancers,-2.55996747559448e-08
+belgium,m,penalised,1955,1955,HIV & viral hepatitis,0.000345658643264159
+belgium,m,penalised,1955,1955,Tobacco,0.0189168753371697
+belgium,m,penalised,1955,1955,"Heart, stroke & diabetes",0.00987076996081053
+belgium,m,penalised,1955,1955,Alcohol,0.0120753528088901
+belgium,m,penalised,1955,1955,Other causes,0.00937452851068275
+belgium,m,penalised,1955,1955,"Suicide, violence & accidents",0.00615146328894902
+belgium,m,penalised,1955,1955,Drugs,-0.00112426908429121
+belgium,m,penalised,1955,1955,Other cancers,0.00524498861297497
+belgium,m,penalised,1955,1955,Tobacco & alcohol,0.0115423738011408
+belgium,m,penalised,1955,1955,Breast & reproductive cancers,1.95312666370016e-08
+belgium,m,rise,1937,1955,HIV & viral hepatitis,0.000210719279386858
+belgium,m,rise,1937,1955,Tobacco,0.029315755182767
+belgium,m,rise,1937,1955,"Heart, stroke & diabetes",0.027756953101152
+belgium,m,rise,1937,1955,Alcohol,0.01390399103458
+belgium,m,rise,1937,1955,Other causes,0.0195988876708777
+belgium,m,rise,1937,1955,"Suicide, violence & accidents",0.0101141213107083
+belgium,m,rise,1937,1955,Drugs,-0.000117626028435771
+belgium,m,rise,1937,1955,Other cancers,0.00694305523156342
+belgium,m,rise,1937,1955,Tobacco & alcohol,0.0131669318047401
+belgium,m,rise,1937,1955,Breast & reproductive cancers,5.22576979324188e-08
+belgium,f,advantaged,1937,1937,HIV & viral hepatitis,-2.45538542150039e-05
+belgium,f,advantaged,1937,1937,Tobacco,-0.00871591145471125
+belgium,f,advantaged,1937,1937,"Heart, stroke & diabetes",-0.0195895284487145
+belgium,f,advantaged,1937,1937,Alcohol,-0.00211810315788434
+belgium,f,advantaged,1937,1937,Other causes,-0.0102456905151864
+belgium,f,advantaged,1937,1937,"Suicide, violence & accidents",-0.00257071288341009
+belgium,f,advantaged,1937,1937,Drugs,-0.000412631959251411
+belgium,f,advantaged,1937,1937,Other cancers,-4.95285532221322e-05
+belgium,f,advantaged,1937,1937,Breast & reproductive cancers,0.00370199043899506
+belgium,f,advantaged,1937,1937,Tobacco & alcohol,-0.00106224025832822
+belgium,f,penalised,1955,1955,HIV & viral hepatitis,0.000103342575787968
+belgium,f,penalised,1955,1955,Tobacco,0.0261415239499882
+belgium,f,penalised,1955,1955,"Heart, stroke & diabetes",0.00765085839594385
+belgium,f,penalised,1955,1955,Alcohol,0.00673906467190611
+belgium,f,penalised,1955,1955,Other causes,0.0100556526055571
+belgium,f,penalised,1955,1955,"Suicide, violence & accidents",0.00306356244178903
+belgium,f,penalised,1955,1955,Drugs,0.000451421106873176
+belgium,f,penalised,1955,1955,Other cancers,0.00110537921405087
+belgium,f,penalised,1955,1955,Breast & reproductive cancers,0.00263490437681524
+belgium,f,penalised,1955,1955,Tobacco & alcohol,0.00310160128787176
+belgium,f,rise,1937,1955,HIV & viral hepatitis,0.000121468545437075
+belgium,f,rise,1937,1955,Tobacco,0.0329037745041862
+belgium,f,rise,1937,1955,"Heart, stroke & diabetes",0.0257114263744206
+belgium,f,rise,1937,1955,Alcohol,0.00813874162571693
+belgium,f,rise,1937,1955,Other causes,0.020496717961118
+belgium,f,rise,1937,1955,"Suicide, violence & accidents",0.00591102792291919
+belgium,f,rise,1937,1955,Drugs,0.00105025721885167
+belgium,f,rise,1937,1955,Other cancers,0.00121552748332793
+belgium,f,rise,1937,1955,Breast & reproductive cancers,-0.00129023922561731
+belgium,f,rise,1937,1955,Tobacco & alcohol,0.00394609940168329
+australia,m,penalised,1930,1930,HIV & viral hepatitis,0.000198696756623893
+australia,m,penalised,1930,1930,Tobacco,0.0150417069998737
+australia,m,penalised,1930,1930,"Heart, stroke & diabetes",0.0167262700166833
+australia,m,penalised,1930,1930,Alcohol,0.00170752207387387
+australia,m,penalised,1930,1930,Other causes,0.00334552247495413
+australia,m,penalised,1930,1930,"Suicide, violence & accidents",0.000267900316906884
+australia,m,penalised,1930,1930,Drugs,0.000104143321877596
+australia,m,penalised,1930,1930,Other cancers,0.00889894011104556
+australia,m,penalised,1930,1930,Tobacco & alcohol,0.00204322678548764
+australia,m,penalised,1930,1930,Breast & reproductive cancers,0.00016238885068293
+australia,m,advantaged,1947,1947,HIV & viral hepatitis,-0.000124259469020855
+australia,m,advantaged,1947,1947,Tobacco,-0.00626373269110204
+australia,m,advantaged,1947,1947,"Heart, stroke & diabetes",-0.022650696907318
+australia,m,advantaged,1947,1947,Alcohol,-0.00285783733669999
+australia,m,advantaged,1947,1947,Other causes,-0.00563994900561057
+australia,m,advantaged,1947,1947,"Suicide, violence & accidents",-0.00639098225870042
+australia,m,advantaged,1947,1947,Drugs,-0.00242460374595283
+australia,m,advantaged,1947,1947,Other cancers,-0.00414872492094135
+australia,m,advantaged,1947,1947,Tobacco & alcohol,-0.000703943986842507
+australia,m,advantaged,1947,1947,Breast & reproductive cancers,0.000124959231012646
+australia,m,penalised,1969,1969,HIV & viral hepatitis,0.00290380782653211
+australia,m,penalised,1969,1969,Tobacco,7.79767578954805e-05
+australia,m,penalised,1969,1969,"Heart, stroke & diabetes",0.00300601013103338
+australia,m,penalised,1969,1969,Alcohol,0.00194113609455704
+australia,m,penalised,1969,1969,Other causes,0.00305456569590179
+australia,m,penalised,1969,1969,"Suicide, violence & accidents",0.0383522845714806
+australia,m,penalised,1969,1969,Drugs,0.0131971736728284
+australia,m,penalised,1969,1969,Other cancers,-0.00229961524302545
+australia,m,penalised,1969,1969,Tobacco & alcohol,0.000252033066609458
+australia,m,penalised,1969,1969,Breast & reproductive cancers,6.10178020424942e-06
+australia,m,fall,1930,1947,HIV & viral hepatitis,0.000789662250688193
+australia,m,fall,1930,1947,Tobacco,0.0208299326160412
+australia,m,fall,1930,1947,"Heart, stroke & diabetes",0.0421146120861057
+australia,m,fall,1930,1947,Alcohol,0.00454838511517893
+australia,m,fall,1930,1947,Other causes,0.00881602523370614
+australia,m,fall,1930,1947,"Suicide, violence & accidents",0.00473695249731585
+australia,m,fall,1930,1947,Drugs,0.00147601188499752
+australia,m,fall,1930,1947,Other cancers,0.013289019249332
+australia,m,fall,1930,1947,Tobacco & alcohol,0.00291172731151136
+australia,m,fall,1930,1947,Breast & reproductive cancers,-1.32954464021226e-05
+australia,m,rise,1947,1969,HIV & viral hepatitis,0.00274769404636378
+australia,m,rise,1947,1969,Tobacco,0.00401601696688444
+australia,m,rise,1947,1969,"Heart, stroke & diabetes",0.0214641044569387
+australia,m,rise,1947,1969,Alcohol,0.00477249378487436
+australia,m,rise,1947,1969,Other causes,0.00757477098650669
+australia,m,rise,1947,1969,"Suicide, violence & accidents",0.0401790213818666
+australia,m,rise,1947,1969,Drugs,0.0180542012162378
+australia,m,rise,1947,1969,Other cancers,-0.000631664941088207
+australia,m,rise,1947,1969,Tobacco & alcohol,0.000915064892332619
+australia,m,rise,1947,1969,Breast & reproductive cancers,-3.47565251913916e-05
+australia,f,penalised,1930,1930,HIV & viral hepatitis,0.000298513056704087
+australia,f,penalised,1930,1930,Tobacco,0.0111278386906013
+australia,f,penalised,1930,1930,"Heart, stroke & diabetes",0.0138598986393635
+australia,f,penalised,1930,1930,Alcohol,0.000758823095863948
+australia,f,penalised,1930,1930,Other causes,0.00370652899800254
+australia,f,penalised,1930,1930,"Suicide, violence & accidents",-0.000326372119434642
+australia,f,penalised,1930,1930,Drugs,0.000206920481949585
+australia,f,penalised,1930,1930,Other cancers,0.00609115431094974
+australia,f,penalised,1930,1930,Breast & reproductive cancers,-0.000777812326983983
+australia,f,penalised,1930,1930,Tobacco & alcohol,0.000257951764477553
+australia,f,advantaged,1950,1950,HIV & viral hepatitis,-0.000586205120811597
+australia,f,advantaged,1950,1950,Tobacco,-0.0014781839541025
+australia,f,advantaged,1950,1950,"Heart, stroke & diabetes",-0.0221604870322779
+australia,f,advantaged,1950,1950,Alcohol,-0.00179396715590175
+australia,f,advantaged,1950,1950,Other causes,-0.00207758469251136
+australia,f,advantaged,1950,1950,"Suicide, violence & accidents",-0.00347087761260787
+australia,f,advantaged,1950,1950,Drugs,-0.00113786960989142
+australia,f,advantaged,1950,1950,Other cancers,-0.00365839240598521
+australia,f,advantaged,1950,1950,Breast & reproductive cancers,0.0045532250325371
+australia,f,advantaged,1950,1950,Tobacco & alcohol,-4.01221558006377e-05
+australia,f,penalised,1965,1965,HIV & viral hepatitis,0.00110554585489997
+australia,f,penalised,1965,1965,Tobacco,0.00551018597578987
+australia,f,penalised,1965,1965,"Heart, stroke & diabetes",0.00437993952592542
+australia,f,penalised,1965,1965,Alcohol,0.00175687994377062
+australia,f,penalised,1965,1965,Other causes,0.002036806814152
+australia,f,penalised,1965,1965,"Suicide, violence & accidents",0.00921266154179136
+australia,f,penalised,1965,1965,Drugs,0.00539322210236353
+australia,f,penalised,1965,1965,Other cancers,-0.00183069833343787
+australia,f,penalised,1965,1965,Breast & reproductive cancers,2.39219979717197e-05
+australia,f,penalised,1965,1965,Tobacco & alcohol,4.13452972213972e-05
+australia,f,fall,1930,1950,HIV & viral hepatitis,0.000903040096794767
+australia,f,fall,1930,1950,Tobacco,0.0124172821442104
+australia,f,fall,1930,1950,"Heart, stroke & diabetes",0.0434394081209372
+australia,f,fall,1930,1950,Alcohol,0.00245523071696142
+australia,f,fall,1930,1950,Other causes,0.00579371504091423
+australia,f,fall,1930,1950,"Suicide, violence & accidents",0.0019348802411311
+australia,f,fall,1930,1950,Drugs,0.000977596082456474
+australia,f,fall,1930,1950,Other cancers,0.0100706315098481
+australia,f,fall,1930,1950,Breast & reproductive cancers,-0.0048173025148384
+australia,f,fall,1930,1950,Tobacco & alcohol,0.000298108673357267
+australia,f,rise,1950,1965,HIV & viral hepatitis,0.00170994363527328
+australia,f,rise,1950,1965,Tobacco,0.00862507990330659
+australia,f,rise,1950,1965,"Heart, stroke & diabetes",0.0244786486888434
+australia,f,rise,1950,1965,Alcohol,0.00369058876162581
+australia,f,rise,1950,1965,Other causes,0.00389150939119903
+australia,f,rise,1950,1965,"Suicide, violence & accidents",0.0126238348554342
+australia,f,rise,1950,1965,Drugs,0.00623553033049603
+australia,f,rise,1950,1965,Other cancers,0.00104258003795384
+australia,f,rise,1950,1965,Breast & reproductive cancers,-0.00454066949338152
+australia,f,rise,1950,1965,Tobacco & alcohol,8.41003213885672e-05
+japan,m,penalised,1932,1932,HIV & viral hepatitis,0.00157646325796707
+japan,m,penalised,1932,1932,Tobacco,0.00407885861616629
+japan,m,penalised,1932,1932,"Heart, stroke & diabetes",0.00694140422952355
+japan,m,penalised,1932,1932,Alcohol,0.00619162680912565
+japan,m,penalised,1932,1932,Other causes,0.00895743375892827
+japan,m,penalised,1932,1932,"Suicide, violence & accidents",0.0036305787074961
+japan,m,penalised,1932,1932,Drugs,6.5208505527601e-05
+japan,m,penalised,1932,1932,Other cancers,0.038126563212099
+japan,m,penalised,1932,1932,Tobacco & alcohol,0.00100345767767542
+japan,m,penalised,1932,1932,Breast & reproductive cancers,0.00109497023150515
+japan,m,advantaged,1942,1942,HIV & viral hepatitis,-0.000896750640788193
+japan,m,advantaged,1942,1942,Tobacco,-0.0079440100478005
+japan,m,advantaged,1942,1942,"Heart, stroke & diabetes",-0.0229021066984074
+japan,m,advantaged,1942,1942,Alcohol,-0.000326026079560012
+japan,m,advantaged,1942,1942,Other causes,-0.0112515575470717
+japan,m,advantaged,1942,1942,"Suicide, violence & accidents",0.00230165243965515
+japan,m,advantaged,1942,1942,Drugs,-7.04751039197332e-05
+japan,m,advantaged,1942,1942,Other cancers,-0.0160819190760927
+japan,m,advantaged,1942,1942,Tobacco & alcohol,0.00197930951234567
+japan,m,advantaged,1942,1942,Breast & reproductive cancers,-0.000743955097357119
+japan,m,penalised,1952,1952,HIV & viral hepatitis,0.000678359888853457
+japan,m,penalised,1952,1952,Tobacco,0.0104651977715491
+japan,m,penalised,1952,1952,"Heart, stroke & diabetes",0.00551677411439135
+japan,m,penalised,1952,1952,Alcohol,-0.000449546739538818
+japan,m,penalised,1952,1952,Other causes,0.0128546678761941
+japan,m,penalised,1952,1952,"Suicide, violence & accidents",-0.00302521346350763
+japan,m,penalised,1952,1952,Drugs,0.000136386397741416
+japan,m,penalised,1952,1952,Other cancers,0.0293459150963788
+japan,m,penalised,1952,1952,Tobacco & alcohol,0.00337112031359606
+japan,m,penalised,1952,1952,Breast & reproductive cancers,0.000292929880962575
+japan,m,fall,1932,1942,HIV & viral hepatitis,0.00255342559814833
+japan,m,fall,1932,1942,Tobacco,0.012140438285605
+japan,m,fall,1932,1942,"Heart, stroke & diabetes",0.0305924747636501
+japan,m,fall,1932,1942,Alcohol,0.00688886451818496
+japan,m,fall,1932,1942,Other causes,0.0196764780158891
+japan,m,fall,1932,1942,"Suicide, violence & accidents",0.00255689401259779
+japan,m,fall,1932,1942,Drugs,0.000137860389989603
+japan,m,fall,1932,1942,Other cancers,0.0532796459445273
+japan,m,fall,1932,1942,Tobacco & alcohol,-0.000784188873574226
+japan,m,fall,1932,1942,Breast & reproductive cancers,0.00182288965773587
+japan,m,rise,1942,1952,HIV & viral hepatitis,0.00157161901972432
+japan,m,rise,1942,1952,Tobacco,0.01863529222696
+japan,m,rise,1942,1952,"Heart, stroke & diabetes",0.0280974019646842
+japan,m,rise,1942,1952,Alcohol,-8.82502063417297e-05
+japan,m,rise,1942,1952,Other causes,0.0241476379912043
+japan,m,rise,1942,1952,"Suicide, violence & accidents",-0.00542190737620383
+japan,m,rise,1942,1952,Drugs,0.000238770172433521
+japan,m,rise,1942,1952,Other cancers,0.0465114011427145
+japan,m,rise,1942,1952,Tobacco & alcohol,0.00157898313209319
+japan,m,rise,1942,1952,Breast & reproductive cancers,0.000986259179803077
+japan,f,penalised,1933,1933,HIV & viral hepatitis,0.00275861238036291
+japan,f,penalised,1933,1933,Tobacco,-0.000891014774222388
+japan,f,penalised,1933,1933,"Heart, stroke & diabetes",0.000634714630806719
+japan,f,penalised,1933,1933,Alcohol,0.00238431521736696
+japan,f,penalised,1933,1933,Other causes,0.00679066326018977
+japan,f,penalised,1933,1933,"Suicide, violence & accidents",3.17420384118202e-05
+japan,f,penalised,1933,1933,Drugs,4.96354391320648e-05
+japan,f,penalised,1933,1933,Other cancers,0.0147467117452372
+japan,f,penalised,1933,1933,Breast & reproductive cancers,-0.000733659208111426
+japan,f,penalised,1933,1933,Tobacco & alcohol,-0.000506321211264076
+japan,f,advantaged,1943,1943,HIV & viral hepatitis,-0.000298089635647838
+japan,f,advantaged,1943,1943,Tobacco,0.000158277055054717
+japan,f,advantaged,1943,1943,"Heart, stroke & diabetes",-0.0172461178718127
+japan,f,advantaged,1943,1943,Alcohol,-0.00228101729707545
+japan,f,advantaged,1943,1943,Other causes,-0.00746667437838747
+japan,f,advantaged,1943,1943,"Suicide, violence & accidents",0.00188831874808045
+japan,f,advantaged,1943,1943,Drugs,-4.01443580558283e-05
+japan,f,advantaged,1943,1943,Other cancers,-0.0123279209716388
+japan,f,advantaged,1943,1943,Breast & reproductive cancers,-0.00272180869075885
+japan,f,advantaged,1943,1943,Tobacco & alcohol,-0.000181253031653657
+japan,f,penalised,1953,1953,HIV & viral hepatitis,0.000598725162818481
+japan,f,penalised,1953,1953,Tobacco,0.00653017161790706
+japan,f,penalised,1953,1953,"Heart, stroke & diabetes",-0.00316853122796022
+japan,f,penalised,1953,1953,Alcohol,-0.00105563856332057
+japan,f,penalised,1953,1953,Other causes,0.00535248188070542
+japan,f,penalised,1953,1953,"Suicide, violence & accidents",-0.00681906614578297
+japan,f,penalised,1953,1953,Drugs,-0.000240007679255055
+japan,f,penalised,1953,1953,Other cancers,0.0223363287029261
+japan,f,penalised,1953,1953,Breast & reproductive cancers,0.0145874562925598
+japan,f,penalised,1953,1953,Tobacco & alcohol,0.000277085064427982
+japan,f,fall,1933,1943,HIV & viral hepatitis,0.00295147731919706
+japan,f,fall,1933,1943,Tobacco,-0.000974080047745669
+japan,f,fall,1933,1943,"Heart, stroke & diabetes",0.0200659508275673
+japan,f,fall,1933,1943,Alcohol,0.00467994451593724
+japan,f,fall,1933,1943,Other causes,0.0143733172139077
+japan,f,fall,1933,1943,"Suicide, violence & accidents",-0.00176077872379013
+japan,f,fall,1933,1943,Drugs,9.04951886437098e-05
+japan,f,fall,1933,1943,Other cancers,0.0265531941827992
+japan,f,fall,1933,1943,Breast & reproductive cancers,0.00155122288596851
+japan,f,fall,1933,1943,Tobacco & alcohol,-0.000385843562307477
+japan,f,rise,1943,1953,HIV & viral hepatitis,0.000966172547647507
+japan,f,rise,1943,1953,Tobacco,0.00670220664855318
+japan,f,rise,1943,1953,"Heart, stroke & diabetes",0.0120563386531692
+japan,f,rise,1943,1953,Alcohol,0.0012239036590128
+japan,f,rise,1943,1953,Other causes,0.0127967602306571
+japan,f,rise,1943,1953,"Suicide, violence & accidents",-0.00784862245453333
+japan,f,rise,1943,1953,Drugs,-0.000110475801855373
+japan,f,rise,1943,1953,Other cancers,0.0341678494522517
+japan,f,rise,1943,1953,Breast & reproductive cancers,0.0153998565117611
+japan,f,rise,1943,1953,Tobacco & alcohol,0.000455527070285415
+hungary,m,advantaged,1943,1943,HIV & viral hepatitis,-0.000103504472450845
+hungary,m,advantaged,1943,1943,Tobacco,-0.00634649298081765
+hungary,m,advantaged,1943,1943,"Heart, stroke & diabetes",-0.0174506647181939
+hungary,m,advantaged,1943,1943,Alcohol,0.00141304003637217
+hungary,m,advantaged,1943,1943,Other causes,-0.00078560136220316
+hungary,m,advantaged,1943,1943,"Suicide, violence & accidents",0.000182995551033711
+hungary,m,advantaged,1943,1943,Drugs,-3.98979259696768e-05
+hungary,m,advantaged,1943,1943,Other cancers,-0.00253370899652398
+hungary,m,advantaged,1943,1943,Tobacco & alcohol,-0.000361358234655988
+hungary,m,advantaged,1943,1943,Breast & reproductive cancers,0.000320055797086729
+hungary,m,penalised,1959,1959,HIV & viral hepatitis,0.000546035854074476
+hungary,m,penalised,1959,1959,Tobacco,0.028585941100173
+hungary,m,penalised,1959,1959,"Heart, stroke & diabetes",0.0454877121138213
+hungary,m,penalised,1959,1959,Alcohol,0.035738163379906
+hungary,m,penalised,1959,1959,Other causes,0.0116759985641747
+hungary,m,penalised,1959,1959,"Suicide, violence & accidents",0.024419613208663
+hungary,m,penalised,1959,1959,Drugs,-0.00022018736156502
+hungary,m,penalised,1959,1959,Other cancers,0.0119977061607177
+hungary,m,penalised,1959,1959,Tobacco & alcohol,0.0213822194534378
+hungary,m,penalised,1959,1959,Breast & reproductive cancers,0.00048029953384918
+hungary,m,rise,1943,1959,HIV & viral hepatitis,0.000567878311285673
+hungary,m,rise,1943,1959,Tobacco,0.0376289057053941
+hungary,m,rise,1943,1959,"Heart, stroke & diabetes",0.0687337518240974
+hungary,m,rise,1943,1959,Alcohol,0.029593743526119
+hungary,m,rise,1943,1959,Other causes,0.0120473814987874
+hungary,m,rise,1943,1959,"Suicide, violence & accidents",0.0185939146493924
+hungary,m,rise,1943,1959,Drugs,-9.02637029263085e-05
+hungary,m,rise,1943,1959,Other cancers,0.0155277314542871
+hungary,m,rise,1943,1959,Tobacco & alcohol,0.0199372842965545
+hungary,m,rise,1943,1959,Breast & reproductive cancers,0.000696525419438983
+hungary,f,penalised,1930,1930,HIV & viral hepatitis,-5.09663272390543e-05
+hungary,f,penalised,1930,1930,Tobacco,-0.00235246560964792
+hungary,f,penalised,1930,1930,"Heart, stroke & diabetes",0.0246415636561289
+hungary,f,penalised,1930,1930,Alcohol,-0.00196872918403372
+hungary,f,penalised,1930,1930,Other causes,0.000917219653757874
+hungary,f,penalised,1930,1930,"Suicide, violence & accidents",-0.00208514296365197
+hungary,f,penalised,1930,1930,Drugs,1.72704454698398e-05
+hungary,f,penalised,1930,1930,Other cancers,-0.000166745367571109
+hungary,f,penalised,1930,1930,Breast & reproductive cancers,-0.000681980158917074
+hungary,f,penalised,1930,1930,Tobacco & alcohol,-0.000705394025908684
+hungary,f,advantaged,1943,1943,HIV & viral hepatitis,-0.000174579880431626
+hungary,f,advantaged,1943,1943,Tobacco,-0.00759512739076984
+hungary,f,advantaged,1943,1943,"Heart, stroke & diabetes",-0.024689059284691
+hungary,f,advantaged,1943,1943,Alcohol,0.00122726843635454
+hungary,f,advantaged,1943,1943,Other causes,-0.00112349022545626
+hungary,f,advantaged,1943,1943,"Suicide, violence & accidents",-0.00269624531027453
+hungary,f,advantaged,1943,1943,Drugs,-0.000163021724541593
+hungary,f,advantaged,1943,1943,Other cancers,-0.00247719573817548
+hungary,f,advantaged,1943,1943,Breast & reproductive cancers,0.00105299207209606
+hungary,f,advantaged,1943,1943,Tobacco & alcohol,-0.000123191104817765
+hungary,f,penalised,1959,1959,HIV & viral hepatitis,0.0017803071036811
+hungary,f,penalised,1959,1959,Tobacco,0.0475682275930071
+hungary,f,penalised,1959,1959,"Heart, stroke & diabetes",0.037619891713231
+hungary,f,penalised,1959,1959,Alcohol,0.0250710918464443
+hungary,f,penalised,1959,1959,Other causes,0.01038793772889
+hungary,f,penalised,1959,1959,"Suicide, violence & accidents",0.0104499503303578
+hungary,f,penalised,1959,1959,Drugs,-0.000226296277490596
+hungary,f,penalised,1959,1959,Other cancers,0.00556722308060364
+hungary,f,penalised,1959,1959,Breast & reproductive cancers,0.00844516505012325
+hungary,f,penalised,1959,1959,Tobacco & alcohol,0.00751964042452399
+hungary,f,fall,1930,1943,HIV & viral hepatitis,3.97068593289189e-05
+hungary,f,fall,1930,1943,Tobacco,0.00303710566595873
+hungary,f,fall,1930,1943,"Heart, stroke & diabetes",0.0505681501232368
+hungary,f,fall,1930,1943,Alcohol,-0.00364019945729177
+hungary,f,fall,1930,1943,Other causes,0.00232764624566921
+hungary,f,fall,1930,1943,"Suicide, violence & accidents",0.000234183421442515
+hungary,f,fall,1930,1943,Drugs,0.000152298984532018
+hungary,f,fall,1930,1943,Other cancers,0.00245616034525097
+hungary,f,fall,1930,1943,Breast & reproductive cancers,-0.00163586207020488
+hungary,f,fall,1930,1943,Tobacco & alcohol,-0.00104964241203344
+hungary,f,rise,1943,1959,HIV & viral hepatitis,0.00157880415112499
+hungary,f,rise,1943,1959,Tobacco,0.0506780315695341
+hungary,f,rise,1943,1959,"Heart, stroke & diabetes",0.0695977736858252
+hungary,f,rise,1943,1959,Alcohol,0.0201113468936715
+hungary,f,rise,1943,1959,Other causes,0.0115608966716161
+hungary,f,rise,1943,1959,"Suicide, violence & accidents",0.0117255704508585
+hungary,f,rise,1943,1959,Drugs,0.000108776286971517
+hungary,f,rise,1943,1959,Other cancers,0.00815306238693892
+hungary,f,rise,1943,1959,Breast & reproductive cancers,0.00651913039569257
+hungary,f,rise,1943,1959,Tobacco & alcohol,0.0064435472166751

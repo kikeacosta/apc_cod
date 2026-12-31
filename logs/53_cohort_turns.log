@@ -1,0 +1,266 @@
+11:48:29 shadows of known shapes 
+                 low high ratio
+hump           -0.36 0.73  0.49
+dip            -0.73 0.36  2.05
+two_humps      -0.64 0.68  0.93
+new_level      -0.50 0.50  1.00
+new_level_slow -0.32 0.32  1.00
+11:48:30 advantaged groups 
+        country    sex centre     H    lo    hi strict strict_hi  bias  centre95 complete shadow1 shadow2
+         <char> <char>  <int> <num> <num> <num>  <num>     <num> <num>    <char>   <lgcl>  <lgcl>  <lgcl>
+ 1:         usa      m   1945  -4.0  -5.4  -2.6   -4.2      -3.2  -0.1 1944-1946     TRUE    TRUE    TRUE
+ 2:         usa      m   1969  -4.5  -7.4  -1.6   -4.9      -3.1   0.0 1969-1969    FALSE    TRUE    TRUE
+ 3:         usa      f   1948  -4.4  -5.3  -3.4   -4.4      -3.7   0.0 1947-1949     TRUE   FALSE    TRUE
+ 4:      france      m   1941  -5.6  -6.5  -4.6   -6.6      -5.9   0.0 1940-1942     TRUE   FALSE    TRUE
+ 5:      france      f   1941  -3.1  -4.1  -2.2   -3.8      -3.1  -0.1 1939-1943     TRUE    TRUE    TRUE
+ 6:          uk      m   1947  -2.1  -3.4  -0.9   -1.6      -0.7  -0.3 1936-1951     TRUE    TRUE    TRUE
+ 7:          uk      f   1943  -2.1  -3.3  -0.8   -2.0      -1.0  -0.2 1941-1948     TRUE    TRUE    TRUE
+ 8:       italy      m   1940  -2.7  -3.7  -1.7   -3.2      -2.4   0.0 1939-1941     TRUE    TRUE    TRUE
+ 9:       italy      f   1939  -2.0  -3.4  -0.7   -2.8      -1.7  -0.1 1937-1942     TRUE   FALSE    TRUE
+10:       spain      m   1943  -3.5  -4.9  -2.2   -6.1      -5.1  -0.1 1941-1944     TRUE    TRUE    TRUE
+11:       spain      f   1944  -5.7  -6.8  -4.5   -6.4      -5.5   0.0 1944-1945     TRUE    TRUE    TRUE
+12:      canada      m   1944  -2.6  -3.5  -1.6   -2.7      -1.9  -0.1 1943-1945     TRUE   FALSE    TRUE
+13:      canada      f   1948  -1.3  -2.3  -0.4   -2.1      -1.4   0.0 1946-1949     TRUE    TRUE    TRUE
+14: netherlands      m   1941  -2.4  -3.3  -1.5   -2.5      -1.9   0.0 1941-1942     TRUE   FALSE    TRUE
+15: netherlands      f   1940  -2.9  -4.0  -1.8   -4.7      -3.9  -0.1 1939-1941     TRUE    TRUE    TRUE
+16:     belgium      m   1937  -4.7  -5.9  -3.6   -5.9      -5.0   0.0 1936-1938     TRUE   FALSE   FALSE
+17:     belgium      f   1937  -4.1  -5.2  -3.0   -5.1      -4.3   0.0 1936-1938     TRUE   FALSE   FALSE
+18:   australia      m   1947  -5.1  -6.3  -3.9   -4.4      -3.6  -0.1 1946-1948     TRUE   FALSE    TRUE
+19:   australia      f   1950  -3.2  -4.3  -2.1   -3.1      -2.4  -0.1 1949-1951     TRUE   FALSE    TRUE
+20:       japan      m   1942  -5.6  -7.3  -3.9   -6.7      -5.4  -0.1 1941-1942     TRUE   FALSE    TRUE
+21:       japan      f   1943  -4.1  -5.3  -2.8   -4.4      -3.5   0.0 1942-1943     TRUE   FALSE   FALSE
+22:     hungary      m   1943  -2.6  -4.1  -1.0   -7.3      -6.1  -0.1 1941-1945     TRUE    TRUE    TRUE
+23:     hungary      f   1943  -3.7  -5.2  -2.2   -7.4      -6.2  -0.1 1941-1944     TRUE    TRUE    TRUE
+24:    colombia      m   1946  -4.2  -5.8  -2.7   -3.4      -2.4   0.0 1945-1947     TRUE   FALSE   FALSE
+25:    colombia      m   1966  -4.4  -6.5  -2.3   -3.2      -1.6  -0.1 1964-1967     TRUE   FALSE   FALSE
+26:    colombia      f   1947  -5.4  -7.2  -3.6   -4.8      -3.6  -0.1 1946-1948     TRUE    TRUE    TRUE
+27:    colombia      f   1969  -3.0  -5.8  -0.1   -2.5      -0.6  -0.4 1964-1969    FALSE   FALSE   FALSE
+        country    sex centre     H    lo    hi strict strict_hi  bias  centre95 complete shadow1 shadow2
+         <char> <char>  <int> <num> <num> <num>  <num>     <num> <num>    <char>   <lgcl>  <lgcl>  <lgcl>
+11:48:30 groups 
+    sign     n populations complete shadow1 shadow2
+   <num> <int>       <int>    <int>   <int>   <int>
+1:     1    40          24       21       4       4
+2:    -1    27          24       25      13      21
+11:48:30 stretches 
+        country    sex   type  from    to swing    lo    hi   own complete   main
+         <char> <char> <char> <int> <int> <num> <num> <num> <num>   <lgcl> <lgcl>
+ 1:         usa      m   fall  1930  1945   5.6   4.0   7.2   5.7    FALSE  FALSE
+ 2:         usa      m   rise  1945  1957  11.6   9.7  13.6  12.3     TRUE   TRUE
+ 3:         usa      m   fall  1957  1969  13.3  10.5  16.2  12.8    FALSE  FALSE
+ 4:         usa      f   fall  1930  1948   7.9   6.9   8.9   7.7    FALSE  FALSE
+ 5:         usa      f   rise  1948  1961  10.3   8.9  11.6  10.7     TRUE   TRUE
+ 6:      france      m   fall  1930  1941   8.2   7.0   9.3   8.1    FALSE  FALSE
+ 7:      france      m   rise  1941  1957  14.2  12.9  15.5  14.3     TRUE   TRUE
+ 8:      france      f   rise  1941  1960   9.2   7.9  10.5   9.9     TRUE   TRUE
+ 9:          uk      m   fall  1930  1947   3.5   2.2   4.7   3.7    FALSE  FALSE
+10:          uk      m   rise  1947  1969   9.4   7.1  11.7  11.2    FALSE   TRUE
+11:          uk      f   fall  1930  1943   7.1   5.6   8.5   6.6    FALSE  FALSE
+12:       italy      m   fall  1930  1940   8.8   7.7  10.0   8.7    FALSE  FALSE
+13:       italy      m   rise  1940  1963   7.2   5.5   8.8  10.0     TRUE   TRUE
+14:       italy      f   fall  1930  1939   4.5   3.0   6.1   4.3    FALSE  FALSE
+15:       italy      f   rise  1939  1962   5.5   3.6   7.5   7.0     TRUE   TRUE
+16:       spain      m   rise  1943  1964  17.3  15.1  19.4  20.1     TRUE   TRUE
+17:       spain      f   fall  1931  1944   7.4   6.1   8.8   7.2    FALSE  FALSE
+18:       spain      f   rise  1944  1963  14.6  13.1  16.1  16.1     TRUE   TRUE
+19:      canada      m   fall  1930  1944   6.0   4.8   7.3   6.1    FALSE  FALSE
+20:      canada      m   rise  1944  1957   6.7   5.4   8.0   6.7     TRUE   TRUE
+21:      canada      f   fall  1930  1948   4.1   3.0   5.2   3.9    FALSE  FALSE
+22:      canada      f   rise  1948  1959   5.6   4.4   6.9   5.3     TRUE   TRUE
+23: netherlands      m   fall  1930  1941   5.4   4.3   6.5   5.4    FALSE  FALSE
+24: netherlands      m   rise  1941  1955   5.4   4.2   6.6   5.9     TRUE   TRUE
+25: netherlands      f   fall  1930  1940   6.2   4.8   7.6   5.9    FALSE  FALSE
+26: netherlands      f   rise  1940  1956  10.1   8.6  11.6  10.5     TRUE   TRUE
+27:     belgium      m   rise  1937  1955  12.1  10.6  13.5  12.0     TRUE   TRUE
+28:     belgium      f   rise  1937  1955   9.8   8.4  11.2  10.2     TRUE   TRUE
+29:   australia      m   fall  1930  1947   9.9   8.6  11.3  10.0    FALSE  FALSE
+30:   australia      m   rise  1947  1969   9.9   8.1  11.7  11.2    FALSE   TRUE
+31:   australia      f   fall  1930  1950   7.3   6.2   8.5   6.7    FALSE  FALSE
+32:   australia      f   rise  1950  1965   5.8   4.3   7.3   5.9     TRUE   TRUE
+33:       japan      m   fall  1932  1942  12.9  10.9  14.9  12.8     TRUE  FALSE
+34:       japan      m   rise  1942  1952  11.6   9.1  14.2  11.5     TRUE   TRUE
+35:       japan      f   fall  1933  1943   6.7   5.3   8.1   6.6     TRUE  FALSE
+36:       japan      f   rise  1943  1953   7.6   5.9   9.3   7.9     TRUE   TRUE
+37:     hungary      m   rise  1943  1959  20.3  18.1  22.6  20.6     TRUE   TRUE
+38:     hungary      f   fall  1930  1943   5.2   3.4   7.1   5.4    FALSE  FALSE
+39:     hungary      f   rise  1943  1959  18.6  16.4  20.9  19.1     TRUE   TRUE
+40:    colombia      m   fall  1935  1946  10.0   8.2  11.9  10.2    FALSE  FALSE
+41:    colombia      f   fall  1935  1947  17.0  14.9  19.1  17.2    FALSE  FALSE
+        country    sex   type  from    to swing    lo    hi   own complete   main
+         <char> <char> <char> <int> <int> <num> <num> <num> <num>   <lgcl> <lgcl>
+11:48:30 first causes of every group and stretch 
+         country    sex       what  from    to                                                                                                                           causes
+          <char> <char>     <char> <int> <int>                                                                                                                           <char>
+  1:         usa      m advantaged  1945  1945                                        Ischaemic heart disease 0.8, Other circulatory 0.7, COPD, asthma 0.3, Liver cirrhosis 0.2
+  2:         usa      m advantaged  1969  1969                                 Drug overdose, accidental 1.3, Ischaemic heart disease 0.5, Liver cirrhosis 0.5, Lung cancer 0.3
+  3:         usa      f advantaged  1948  1948                                            Ischaemic heart disease 0.8, Lung cancer 0.7, COPD, asthma 0.7, Other circulatory 0.6
+  4:      france      m advantaged  1941  1941                      Ischaemic heart disease 0.8, Other circulatory 0.7, Lung cancer 0.5, Mouth, throat & oesophageal cancer 0.4
+  5:      france      f advantaged  1941  1941                                                  Lung cancer 0.6, Other circulatory 0.6, Ischaemic heart disease 0.5, Stroke 0.3
+  6:          uk      m advantaged  1947  1947                                 Ischaemic heart disease 1.3, Other circulatory 0.5, Stroke 0.5, Pneumonia, other respiratory 0.2
+  7:          uk      f advantaged  1943  1943                                 Ischaemic heart disease 1.1, Stroke 0.6, Other circulatory 0.4, Pneumonia, other respiratory 0.3
+  8:       italy      m advantaged  1940  1940                                                 Ischaemic heart disease 0.8, Other circulatory 0.8, Stroke 0.4, COPD, asthma 0.2
+  9:       italy      f advantaged  1939  1939                                                  Ischaemic heart disease 0.6, Stroke 0.5, Lung cancer 0.5, Other circulatory 0.4
+ 10:       spain      m advantaged  1943  1943                                                  Ischaemic heart disease 0.7, Other circulatory 0.5, Lung cancer 0.3, Stroke 0.3
+ 11:       spain      f advantaged  1944  1944                                                  Ischaemic heart disease 0.7, Lung cancer 0.7, Other circulatory 0.7, Stroke 0.6
+ 12:      canada      m advantaged  1944  1944           Ischaemic heart disease 0.7, Other circulatory 0.3, COPD, asthma 0.3, Cancer of liver, bile ducts, other digestive 0.3
+ 13:      canada      f advantaged  1948  1948                                                     Ischaemic heart disease 0.4, Other circulatory 0.3, Diabetes 0.2, Stroke 0.2
+ 14: netherlands      m advantaged  1941  1941                                            Ischaemic heart disease 0.7, COPD, asthma 0.6, Lung cancer 0.6, Other circulatory 0.4
+ 15: netherlands      f advantaged  1940  1940                                                 Other circulatory 0.6, COPD, asthma 0.5, Ischaemic heart disease 0.5, Stroke 0.4
+ 16:     belgium      m advantaged  1937  1937                            Ischaemic heart disease 0.9, Other circulatory 0.6, Pneumonia, other respiratory 0.4, Lung cancer 0.4
+ 17:     belgium      f advantaged  1937  1937                                                  Other circulatory 0.8, Ischaemic heart disease 0.7, Lung cancer 0.5, Stroke 0.4
+ 18:   australia      m advantaged  1947  1947                 Ischaemic heart disease 1.3, Cancer of liver, bile ducts, other digestive 0.4, Other circulatory 0.4, Stroke 0.4
+ 19:   australia      f advantaged  1950  1950                                            Ischaemic heart disease 0.9, Other circulatory 0.5, Stroke 0.4, Colorectal cancer 0.3
+ 20:       japan      m advantaged  1942  1942                       Stroke 0.9, Lung cancer 0.7, Ischaemic heart disease 0.7, Cancer of liver, bile ducts, other digestive 0.7
+ 21:       japan      f advantaged  1943  1943                 Stroke 0.7, Other circulatory 0.6, Cancer of liver, bile ducts, other digestive 0.4, Ischaemic heart disease 0.4
+ 22:     hungary      m advantaged  1943  1943                                                  Ischaemic heart disease 0.8, Other circulatory 0.5, Stroke 0.4, Lung cancer 0.4
+ 23:     hungary      f advantaged  1943  1943                                                  Ischaemic heart disease 1.2, Stroke 0.6, Other circulatory 0.5, Lung cancer 0.4
+ 24:    colombia      m advantaged  1946  1946                                                              circulatory 1.4, other_neoplasms 0.8, respiratory 0.6, Homicide 0.6
+ 25:    colombia      m advantaged  1966  1966                                                      Homicide 3.1, circulatory 0.6, other_neoplasms 0.3, Transport accidents 0.2
+ 26:    colombia      f advantaged  1947  1947                                                              circulatory 1.7, other_neoplasms 1.5, respiratory 0.8, Diabetes 0.4
+ 27:    colombia      f advantaged  1969  1969                                                                other_neoplasms 1, circulatory 0.8, Homicide 0.7, respiratory 0.3
+ 28:         usa      m       fall  1930  1945                                              Ischaemic heart disease 1.1, Lung cancer 1, Other circulatory 0.6, COPD, asthma 0.5
+ 29:         usa      m       fall  1957  1969                                   Drug overdose, accidental 2.8, Lung cancer 1.2, Liver cirrhosis 1, Ischaemic heart disease 0.9
+ 30:         usa      f       fall  1930  1948                                            Lung cancer 1.8, COPD, asthma 1.2, Ischaemic heart disease 1.2, Other circulatory 0.9
+ 31:      france      m       fall  1930  1941                      Other circulatory 1.2, Ischaemic heart disease 1.1, Mouth, throat & oesophageal cancer 0.9, Lung cancer 0.8
+ 32:          uk      m       fall  1930  1947                                                     Ischaemic heart disease 2.9, Stroke 0.6, Other circulatory 0.6, Diabetes 0.3
+ 33:          uk      f       fall  1930  1943                                                 Ischaemic heart disease 2.5, COPD, asthma 1.2, Stroke 0.8, Other circulatory 0.7
+ 34:       italy      m       fall  1930  1940                                                    Lung cancer 2, Ischaemic heart disease 1.9, Other circulatory 0.9, Stroke 0.7
+ 35:       italy      f       fall  1930  1939                                                    Ischaemic heart disease 1, Stroke 0.6, Other circulatory 0.6, Lung cancer 0.5
+ 36:       spain      f       fall  1931  1944                 Other circulatory 1.1, Ischaemic heart disease 1.1, Cancer of liver, bile ducts, other digestive 0.5, Stroke 0.5
+ 37:      canada      m       fall  1930  1944                                        Ischaemic heart disease 1.5, COPD, asthma 0.6, Other circulatory 0.5, Liver cirrhosis 0.4
+ 38:      canada      f       fall  1930  1948                                            Lung cancer 0.9, Ischaemic heart disease 0.8, Other circulatory 0.6, COPD, asthma 0.5
+ 39: netherlands      m       fall  1930  1941                                            Ischaemic heart disease 1.7, Lung cancer 1.4, COPD, asthma 1.1, Other circulatory 0.8
+ 40: netherlands      f       fall  1930  1940                                              Lung cancer 1.5, Other circulatory 1.3, Ischaemic heart disease 1.1, COPD, asthma 1
+ 41:   australia      m       fall  1930  1947                                            Ischaemic heart disease 2.5, Lung cancer 1.2, COPD, asthma 0.9, Other circulatory 0.7
+ 42:   australia      f       fall  1930  1950                                                 Ischaemic heart disease 2.2, Stroke 0.9, COPD, asthma 0.8, Other circulatory 0.8
+ 43:       japan      m       fall  1932  1942                      Cancer of liver, bile ducts, other digestive 2.9, Stroke 1.2, Pneumonia, other respiratory 1, Lung cancer 1
+ 44:       japan      f       fall  1933  1943            Cancer of liver, bile ducts, other digestive 1.5, Other circulatory 0.9, Stroke 0.6, Pneumonia, other respiratory 0.5
+ 45:     hungary      f       fall  1930  1943                                                     Ischaemic heart disease 2.9, Stroke 1.1, Other circulatory 0.8, Diabetes 0.3
+ 46:    colombia      m       fall  1935  1946                                                         circulatory 4, other_neoplasms 1.8, respiratory 1.4, Other digestive 0.5
+ 47:    colombia      f       fall  1935  1947                                                              circulatory 6.2, other_neoplasms 3.7, respiratory 2.4, Diabetes 1.2
+ 48:         usa      m  penalised  1930  1930                               Lung cancer 0.9, Ischaemic heart disease 0.3, COPD, asthma 0.1, Cancer, site unknown or pleura 0.1
+ 49:         usa      m  penalised  1957  1957                                            Drug overdose, accidental 1.1, HIV/AIDS 1, Lung cancer 0.8, Other external causes 0.6
+ 50:         usa      f  penalised  1930  1930                                 Lung cancer 1.1, COPD, asthma 0.4, Other circulatory 0.2, Dementia, Parkinson, motor neurone 0.2
+ 51:         usa      f  penalised  1961  1961                                                     Lung cancer 1.3, Drug overdose, accidental 1, HIV/AIDS 0.5, COPD, asthma 0.5
+ 52:      france      m  penalised  1930  1930 Mouth, throat & oesophageal cancer 0.5, Other circulatory 0.4, Lung cancer 0.3, Cancer of liver, bile ducts, other digestive 0.2
+ 53:      france      m  penalised  1957  1957                         Lung cancer 1.9, Mouth, throat & oesophageal cancer 1.2, Suicide 0.7, Cancer, site unknown or pleura 0.7
+ 54:      france      f  penalised  1960  1960                                                              Lung cancer 2.2, Ill-defined 0.7, HIV/AIDS 0.6, Liver cirrhosis 0.5
+ 55:          uk      m  penalised  1930  1930                                               Ischaemic heart disease 1.6, Colorectal cancer 0.2, COPD, asthma 0.1, Diabetes 0.1
+ 56:          uk      m  penalised  1969  1969                                   Suicide 1.8, Other external causes 1.3, Drug overdose, accidental 1.1, Transport accidents 1.1
+ 57:          uk      f  penalised  1930  1930                                            Ischaemic heart disease 1.3, COPD, asthma 1.1, Lung cancer 0.6, Other circulatory 0.3
+ 58:       italy      m  penalised  1930  1930                 Lung cancer 1.9, Ischaemic heart disease 1.2, Cancer of liver, bile ducts, other digestive 0.3, COPD, asthma 0.3
+ 59:       italy      m  penalised  1963  1963        HIV/AIDS 3.6, Drug use, other mental disorders 1.3, Liver cirrhosis 0.8, Cancer of liver, bile ducts, other digestive 0.4
+ 60:       italy      f  penalised  1930  1930                Ischaemic heart disease 0.4, Liver cirrhosis 0.3, Dementia, Parkinson, motor neurone 0.3, Lymphoma, leukaemia 0.2
+ 61:       italy      f  penalised  1962  1962                                         HIV/AIDS 2.3, Lung cancer 0.9, Liver cirrhosis 0.3, Drug use, other mental disorders 0.2
+ 62:       spain      m  penalised  1964  1964                                                  HIV/AIDS 5.6, Drug overdose, accidental 1.6, Liver cirrhosis 1.3, Lung cancer 1
+ 63:       spain      f  penalised  1931  1931                         Other circulatory 0.4, Cancer of liver, bile ducts, other digestive 0.3, Breast cancer 0.3, Diabetes 0.2
+ 64:       spain      f  penalised  1963  1963                                                HIV/AIDS 3.2, Lung cancer 2.2, Liver cirrhosis 0.6, Drug overdose, accidental 0.5
+ 65:      canada      m  penalised  1930  1930                                              Lung cancer 0.8, Ischaemic heart disease 0.7, COPD, asthma 0.3, Liver cirrhosis 0.2
+ 66:      canada      m  penalised  1957  1957                                           Lung cancer 0.9, Suicide 0.7, Drug overdose, accidental 0.5, Other external causes 0.5
+ 67:      canada      f  penalised  1930  1930                                                    Lung cancer 0.7, COPD, asthma 0.5, Other circulatory 0.3, Liver cirrhosis 0.2
+ 68:      canada      f  penalised  1959  1959                                           Lung cancer 3.4, Suicide 0.2, Drug overdose, accidental 0.2, Other external causes 0.1
+ 69: netherlands      m  penalised  1930  1930                                            Ischaemic heart disease 1.1, Lung cancer 0.8, COPD, asthma 0.5, Other circulatory 0.4
+ 70: netherlands      m  penalised  1955  1955                                        Lung cancer 0.7, Suicide 0.6, Mouth, throat & oesophageal cancer 0.5, Liver cirrhosis 0.4
+ 71: netherlands      f  penalised  1930  1930                                              Lung cancer 1, Other circulatory 0.8, Ischaemic heart disease 0.6, COPD, asthma 0.5
+ 72: netherlands      f  penalised  1956  1956                                                                       Lung cancer 3.1, COPD, asthma 0.7, Stroke 0.6, Suicide 0.5
+ 73:     belgium      m  penalised  1955  1955                                        Lung cancer 1.5, Mouth, throat & oesophageal cancer 1.2, Liver cirrhosis 0.9, Suicide 0.4
+ 74:     belgium      f  penalised  1955  1955                                                                 Lung cancer 2, COPD, asthma 0.7, Liver cirrhosis 0.5, Stroke 0.4
+ 75:   australia      m  penalised  1930  1930                                              Ischaemic heart disease 1, Lung cancer 0.9, COPD, asthma 0.6, Colorectal cancer 0.3
+ 76:   australia      m  penalised  1969  1969                                     Suicide 2, Transport accidents 0.9, Other external causes 0.8, Drug overdose, accidental 0.8
+ 77:   australia      f  penalised  1930  1930                                                       COPD, asthma 0.7, Ischaemic heart disease 0.7, Lung cancer 0.4, Stroke 0.3
+ 78:   australia      f  penalised  1965  1965                                      Lung cancer 0.4, Suicide 0.4, Drug use, other mental disorders 0.4, Transport accidents 0.2
+ 79:       japan      m  penalised  1932  1932      Cancer of liver, bile ducts, other digestive 2.3, Stomach cancer 0.6, Liver cirrhosis 0.6, Pneumonia, other respiratory 0.5
+ 80:       japan      m  penalised  1952  1952                       Lung cancer 1, Stomach cancer 0.9, Cancer of liver, bile ducts, other digestive 0.7, Colorectal cancer 0.5
+ 81:       japan      f  penalised  1933  1933                Cancer of liver, bile ducts, other digestive 1.1, Other circulatory 0.3, Viral hepatitis 0.3, Liver cirrhosis 0.2
+ 82:       japan      f  penalised  1953  1953                                                      Breast cancer 1.2, Stomach cancer 1, Lung cancer 0.7, Colorectal cancer 0.4
+ 83:     hungary      m  penalised  1959  1959                        Liver cirrhosis 3.2, Ischaemic heart disease 2.6, Lung cancer 2.4, Mouth, throat & oesophageal cancer 2.1
+ 84:     hungary      f  penalised  1930  1930                                                     Ischaemic heart disease 1.7, Stroke 0.4, Diabetes 0.2, Other circulatory 0.2
+ 85:     hungary      f  penalised  1959  1959                                              Lung cancer 3.7, Liver cirrhosis 2.4, Ischaemic heart disease 2.1, COPD, asthma 1.1
+ 86:    colombia      m  penalised  1935  1935                                                              circulatory 2.7, other_neoplasms 0.9, respiratory 0.8, Diabetes 0.4
+ 87:    colombia      f  penalised  1935  1935                                                              circulatory 4.8, other_neoplasms 2.1, respiratory 1.7, Diabetes 0.8
+ 88:         usa      m       rise  1945  1957                                 Lung cancer 1.2, Ischaemic heart disease 1, Other circulatory 0.9, Drug overdose, accidental 0.9
+ 89:         usa      f       rise  1948  1961                                            Lung cancer 2.3, COPD, asthma 1.3, Other circulatory 0.9, Ischaemic heart disease 0.9
+ 90:      france      m       rise  1941  1957                                  Lung cancer 2.5, Mouth, throat & oesophageal cancer 1.7, Ischaemic heart disease 1.1, Suicide 1
+ 91:      france      f       rise  1941  1960                                               Lung cancer 2.6, Ill-defined 1, Other circulatory 0.8, Ischaemic heart disease 0.7
+ 92:          uk      m       rise  1947  1969                                       Suicide 1.4, Other circulatory 1.1, Ischaemic heart disease 1, Drug overdose, accidental 1
+ 93:       italy      m       rise  1940  1963                                   HIV/AIDS 1.5, Drug use, other mental disorders 0.9, Liver cirrhosis 0.8, Other circulatory 0.7
+ 94:       italy      f       rise  1939  1962                                                           Lung cancer 1.3, HIV/AIDS 1.1, Stroke 0.7, Ischaemic heart disease 0.6
+ 95:       spain      m       rise  1943  1964                                                  HIV/AIDS 3.5, Lung cancer 1.7, Liver cirrhosis 1.5, Ischaemic heart disease 1.2
+ 96:       spain      f       rise  1944  1963                                                               Lung cancer 2.7, HIV/AIDS 2.4, Stroke 1, Ischaemic heart disease 1
+ 97:      canada      m       rise  1944  1957                                         Lung cancer 0.9, Suicide 0.9, Drug overdose, accidental 0.8, Ischaemic heart disease 0.8
+ 98:      canada      f       rise  1948  1959                                 Lung cancer 3.9, Drug overdose, accidental 0.4, Ischaemic heart disease 0.3, Liver cirrhosis 0.2
+ 99: netherlands      m       rise  1941  1955                                                      Lung cancer 1.3, Suicide 0.8, COPD, asthma 0.6, Ischaemic heart disease 0.6
+100: netherlands      f       rise  1940  1956                                                                 Lung cancer 3.2, COPD, asthma 1.3, Stroke 1, Other circulatory 1
+101:     belgium      m       rise  1937  1955                        Lung cancer 2.2, Mouth, throat & oesophageal cancer 1.3, Ischaemic heart disease 1.2, Liver cirrhosis 1.1
+102:     belgium      f       rise  1937  1955                                                             Lung cancer 2.2, COPD, asthma 1.1, Other circulatory 0.9, Stroke 0.8
+103:   australia      m       rise  1947  1969                                 Suicide 2.2, Drug overdose, accidental 1.1, Transport accidents 1.1, Ischaemic heart disease 1.1
+104:   australia      f       rise  1950  1965                                                  Ischaemic heart disease 0.9, Other circulatory 0.6, Lung cancer 0.6, Stroke 0.6
+105:       japan      m       rise  1942  1952                       Lung cancer 1.7, Cancer of liver, bile ducts, other digestive 1.4, Stomach cancer 1.2, Other circulatory 1
+106:       japan      f       rise  1943  1953                                                    Stomach cancer 1.3, Breast cancer 0.9, Lung cancer 0.6, Colorectal cancer 0.6
+107:     hungary      m       rise  1943  1959                            Ischaemic heart disease 3.7, Lung cancer 3, Liver cirrhosis 2.6, Mouth, throat & oesophageal cancer 2
+108:     hungary      f       rise  1943  1959                                                    Ischaemic heart disease 3.8, Lung cancer 3.7, Liver cirrhosis 1.9, Stroke 1.5
+         country    sex       what  from    to                                                                                                                           causes
+          <char> <char>     <char> <int> <int>                                                                                                                           <char>
+11:48:30 heart causes: part of H, and is one of them first? early: groups centred before 1940, stretches that start there 
+          what  early colombia     n first median_share
+        <char> <lgcl>   <lgcl> <int> <int>        <num>
+ 1: advantaged  FALSE    FALSE    20    18   0.47867231
+ 2: advantaged   TRUE    FALSE     3     3   0.46612277
+ 3:       fall  FALSE    FALSE     1     0   0.10229009
+ 4:       fall   TRUE    FALSE    17    11   0.39450625
+ 5:  penalised  FALSE    FALSE    21     0   0.08240155
+ 6:  penalised   TRUE    FALSE    17     7   0.25847453
+ 7:       rise  FALSE    FALSE    18     3   0.21139035
+ 8:       rise   TRUE    FALSE     3     0   0.25016983
+ 9: advantaged  FALSE     TRUE     4     2   0.28333449
+10:       fall   TRUE     TRUE     2     2   0.38327940
+11:  penalised   TRUE     TRUE     2     2   0.42883564
+11:48:31 the same weights at both ends of the main rise 
+        country    sex heart_adv total_adv heart_pen total_pen   first_adv   first_pen
+         <char> <char>     <num>     <num>     <num>     <num>      <char>      <char>
+ 1:         usa      m       1.5       4.0       0.8       7.6         ihd lung_cancer
+ 2:         usa      f       1.5       4.2       0.6       6.0         ihd lung_cancer
+ 3:      france      m       1.6       5.3       0.9       8.9         ihd lung_cancer
+ 4:      france      f       1.2       3.0       0.8       6.2 lung_cancer lung_cancer
+ 5:          uk      m       1.8       2.7       0.8       6.7         ihd     suicide
+ 6:       italy      m       1.6       2.6       0.1       4.6   circ_rest         hiv
+ 7:       italy      f       1.2       1.6       0.4       3.9 lung_cancer         hiv
+ 8:       spain      m       1.3       4.0       1.7      13.3         ihd         hiv
+ 9:       spain      f       1.6       5.9       0.9       8.6 lung_cancer lung_cancer
+10:      canada      m       1.1       3.1      -0.1       3.6         ihd lung_cancer
+11:      canada      f       0.8       1.4      -0.1       4.3         ihd lung_cancer
+12: netherlands      m       1.1       2.2       0.3       3.2         ihd lung_cancer
+13: netherlands      f       1.2       2.7       1.5       7.4   circ_rest lung_cancer
+14:     belgium      m       1.5       4.8       1.1       7.3         ihd lung_cancer
+15:     belgium      f       1.5       4.1       0.9       5.7   circ_rest lung_cancer
+16:   australia      m       1.6       5.9       0.3       4.0         ihd     suicide
+17:   australia      f       1.7       3.4       0.4       2.4         ihd lung_cancer
+18:       japan      m       2.2       5.2       0.5       6.4      stroke lung_cancer
+19:       japan      f       1.5       3.8      -0.4       3.8      stroke      breast
+20:     hungary      m       1.5       2.3       5.1      18.0         ihd         ihd
+21:     hungary      f       1.9       3.5       4.9      15.2         ihd lung_cancer
+        country    sex heart_adv total_adv heart_pen total_pen   first_adv   first_pen
+         <char> <char>     <num>     <num>     <num>     <num>      <char>      <char>
+11:48:31 falls and the rises after them, one set of weights: share of the heart causes 
+        country    sex  fall  rise
+         <char> <char> <num> <num>
+ 1:         usa      m  0.34  0.23
+ 2:         usa      f  0.29  0.25
+ 3:      france      m  0.30  0.20
+ 4:          uk      m  1.54  0.37
+ 5:       italy      m  0.35  0.31
+ 6:       italy      f  0.41  0.36
+ 7:       spain      f  0.29  0.23
+ 8:      canada      m  0.34  0.20
+ 9:      canada      f  0.39  0.18
+10: netherlands      m  0.55  0.29
+11: netherlands      f  0.44  0.33
+12:   australia      m  0.33  0.29
+13:   australia      f  0.47  0.49
+14:       japan      m  0.22  0.23
+15:       japan      f  0.28  0.16
+16:     hungary      f  0.92  0.45
+       n  fall  rise
+   <int> <num> <num>
+1:    16  0.39  0.29
+11:48:40 tables and figures written 

@@ -29,3 +29,6 @@ data_inter/lit_cache/
 
 # simulated results of code/52 (rebuilt with its sim mode)
 data_inter/pci_sim.rds
+
+# simulated deaths with known effects for both signs (53)
+data_inter/turns_split/

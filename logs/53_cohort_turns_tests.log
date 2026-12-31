@@ -1,0 +1,328 @@
+12:36:13 false groups and stretches, complete groups, by world 
+       world  sets advantage penalty   rise   fall adv_q95 pen_q95 rise_q95 any_rise_q95 any_fall_q95
+      <char> <int>     <num>   <num>  <num>  <num>   <num>   <num>    <num>        <num>        <num>
+1:  additive   240     0.050   0.037 0.0000 0.0042     0.0     0.0      0.0          1.3          1.1
+2:   improve   240     0.092   0.325 0.0125 0.0417     1.2     2.9      0.0          3.5          5.6
+3:     inter   238     0.063   0.466 0.0546 0.0042     1.6     4.4      3.9          6.3          4.8
+4: leecarter   240     0.067   0.533 0.0583 0.0208     1.3     7.0      3.4          8.0          4.8
+5:    shares   237     0.038   0.675 0.0042 0.0127     0.0     2.4      0.0          2.5          2.9
+12:36:13 real sizes against false ones 
+        country    sex      what  from    to  size false95   firm firm_strict false_max
+         <char> <char>    <char> <int> <int> <num>   <num> <lgcl>      <lgcl>     <num>
+ 1:   australia      f advantage  1950  1950   3.2     0.0   TRUE        TRUE       0.0
+ 2:   australia      m advantage  1947  1947   5.1     0.9   TRUE        TRUE       1.0
+ 3:     belgium      f advantage  1937  1937   4.1     0.4   TRUE        TRUE       0.7
+ 4:     belgium      m advantage  1937  1937   4.7     0.8   TRUE        TRUE       0.9
+ 5:      canada      f advantage  1948  1948   1.3     0.6   TRUE        TRUE       0.7
+ 6:      canada      m advantage  1944  1944   2.6     0.0   TRUE        TRUE       0.0
+ 7:    colombia      f advantage  1947  1947   5.4     0.0   TRUE        TRUE       0.0
+ 8:    colombia      m advantage  1946  1946   4.2     3.1   TRUE        TRUE       4.4
+ 9:    colombia      m advantage  1966  1966   4.4     3.1   TRUE        TRUE       4.4
+10:      france      f advantage  1941  1941   3.1     0.5   TRUE        TRUE       0.9
+11:      france      m advantage  1941  1941   5.6     0.9   TRUE        TRUE       1.7
+12:     hungary      f advantage  1943  1943   3.7     1.8   TRUE        TRUE       2.1
+13:     hungary      m advantage  1943  1943   2.6     2.7  FALSE        TRUE       2.9
+14:       italy      f advantage  1939  1939   2.0     0.0   TRUE        TRUE       0.0
+15:       italy      m advantage  1940  1940   2.7     0.8   TRUE        TRUE       1.5
+16:       japan      f advantage  1943  1943   4.1     1.6   TRUE        TRUE       1.6
+17:       japan      m advantage  1942  1942   5.6     2.1   TRUE        TRUE       2.1
+18: netherlands      f advantage  1940  1940   2.9     0.2   TRUE        TRUE       0.4
+19: netherlands      m advantage  1941  1941   2.4     0.0   TRUE        TRUE       0.0
+20:       spain      f advantage  1944  1944   5.7     1.7   TRUE        TRUE       1.7
+21:       spain      m advantage  1943  1943   3.5     2.0   TRUE        TRUE       2.0
+22:          uk      f advantage  1943  1943   2.1     0.5   TRUE        TRUE       0.8
+23:          uk      m advantage  1947  1947   2.1     1.4   TRUE        TRUE       1.4
+24:         usa      f advantage  1948  1948   4.4     1.9   TRUE        TRUE       2.0
+25:         usa      m advantage  1945  1945   4.0     0.0   TRUE        TRUE       0.0
+26:   australia      f      fall  1930  1950   6.7     2.4   TRUE          NA       2.6
+27:   australia      m      fall  1930  1947  10.0     1.9   TRUE          NA       2.2
+28:      canada      f      fall  1930  1948   3.9     2.2   TRUE          NA       2.3
+29:      canada      m      fall  1930  1944   6.1     1.2   TRUE          NA       1.2
+30:    colombia      f      fall  1935  1947  17.2     7.5   TRUE          NA       7.6
+31:    colombia      m      fall  1935  1946  10.2     7.5   TRUE          NA       7.5
+32:      france      m      fall  1930  1941   8.1     2.8   TRUE          NA       2.9
+33:     hungary      f      fall  1930  1943   5.4     8.8  FALSE          NA       9.9
+34:       italy      f      fall  1930  1939   4.3     3.5   TRUE          NA       3.5
+35:       italy      m      fall  1930  1940   8.7     2.2   TRUE          NA       2.5
+36:       japan      f      fall  1933  1943   6.6     3.8   TRUE          NA       4.0
+37:       japan      m      fall  1932  1942  12.8     4.6   TRUE          NA       5.6
+38: netherlands      f      fall  1930  1940   5.9     3.3   TRUE          NA       3.3
+39: netherlands      m      fall  1930  1941   5.4     1.5   TRUE          NA       1.5
+40:       spain      f      fall  1931  1944   7.2     4.4   TRUE          NA       5.1
+41:          uk      f      fall  1930  1943   6.6     2.9   TRUE          NA       3.1
+42:          uk      m      fall  1930  1947   3.7     1.9   TRUE          NA       2.3
+43:         usa      f      fall  1930  1948   7.7     2.9   TRUE          NA       3.0
+44:         usa      m      fall  1930  1945   5.7     2.4   TRUE          NA       2.6
+45:         usa      m      fall  1957  1969  12.8     2.4   TRUE          NA       2.6
+46:   australia      f      rise  1950  1965   5.9     2.6   TRUE          NA       2.8
+47:   australia      m      rise  1947  1969  11.2     3.5   TRUE          NA       4.0
+48:     belgium      f      rise  1937  1955  10.2     2.2   TRUE          NA       2.2
+49:     belgium      m      rise  1937  1955  12.0     4.8   TRUE          NA       5.0
+50:      canada      f      rise  1948  1959   5.3     1.4   TRUE          NA       1.6
+51:      canada      m      rise  1944  1957   6.7     2.3   TRUE          NA       2.4
+52:      france      f      rise  1941  1960   9.9     3.3   TRUE          NA       3.3
+53:      france      m      rise  1941  1957  14.3     3.8   TRUE          NA       3.9
+54:     hungary      f      rise  1943  1959  19.1     8.0   TRUE          NA       8.5
+55:     hungary      m      rise  1943  1959  20.6    11.1   TRUE          NA      11.8
+56:       italy      f      rise  1939  1962   7.0     3.0   TRUE          NA       3.1
+57:       italy      m      rise  1940  1963  10.0     4.0   TRUE          NA       4.1
+58:       japan      f      rise  1943  1953   7.9     2.2   TRUE          NA       2.3
+59:       japan      m      rise  1942  1952  11.5     4.3   TRUE          NA       4.5
+60: netherlands      f      rise  1940  1956  10.5     3.4   TRUE          NA       3.7
+61: netherlands      m      rise  1941  1955   5.9     2.6   TRUE          NA       2.8
+62:       spain      f      rise  1944  1963  16.1     6.0   TRUE          NA       6.0
+63:       spain      m      rise  1943  1964  20.1     8.8   TRUE          NA       9.2
+64:          uk      m      rise  1947  1969  11.2     4.6   TRUE          NA       4.7
+65:         usa      f      rise  1948  1961  10.7     3.6   TRUE          NA       3.6
+66:         usa      m      rise  1945  1957  12.3     4.1   TRUE          NA       4.4
+        country    sex      what  from    to  size false95   firm firm_strict false_max
+         <char> <char>    <char> <int> <int> <num>   <num> <lgcl>      <lgcl>     <num>
+        what     n  firm firm_strict above_every_false
+      <char> <int> <int>       <int>             <int>
+1: advantage    25    24          25                22
+2:      fall    20    19          NA                19
+3:      rise    21    21          NA                21
+12:36:14 data sets: 1161 | stopped: 1 | not converged: 0 
+                sit  sets  low_found high_found rise_found fall_found
+             <char> <int>      <num>      <num>      <num>      <num>
+ 1:             dip   120 1.00000000  0.9916667 0.71666667 0.91666667
+ 2:   empty_improve    24 0.04166667  0.2083333 0.00000000 0.00000000
+ 3:     empty_inter    24 0.08333333  0.5000000 0.08333333 0.00000000
+ 4: empty_leecarter    24 0.16666667  0.7916667 0.12500000 0.04166667
+ 5:    empty_shares    24 0.04166667  0.7500000 0.00000000 0.04166667
+ 6:          fitted   120 0.98319328  1.0000000 0.86554622 0.74789916
+ 7:         improve   120 0.84166667  1.0000000 0.75833333 0.52500000
+ 8:           inter   120 0.85833333  1.0000000 0.75833333 0.62500000
+ 9:       leecarter   120 0.72500000  0.9416667 0.64166667 0.47500000
+10:           mixed   120 1.00000000  0.9750000 0.78333333 0.92500000
+11:          shared   120 1.00000000  0.9916667 0.92500000 0.90833333
+12:          shares   120 0.79166667  1.0000000 0.70833333 0.58333333
+13:            turn   105 1.00000000  1.0000000 0.93333333 0.88571429
+12:36:14 split into causes 
+       where       what       sit  sets misplaced first_right cover total_cover true_total est_total reliable
+      <char>     <char>    <char> <int>     <num>       <num> <num>       <num>      <num>     <num>   <lgcl>
+ 1:     true advantaged    fitted   134     0.158        0.81  0.92        0.95       -3.7      -3.5     TRUE
+ 2:     true advantaged leecarter   135     0.350        0.72  0.86        0.76       -4.8      -5.6    FALSE
+ 3:     true advantaged   improve   135     0.191        0.87  0.91        0.81       -4.1      -3.9     TRUE
+ 4:     true advantaged     inter   135     0.198        0.88  0.91        0.90       -4.1      -4.4     TRUE
+ 5:     true advantaged    shares   135     0.219        0.85  0.87        0.44       -4.1      -3.1    FALSE
+ 6:     true advantaged       dip   120     0.083        1.00  0.99        0.96       -2.8      -2.8     TRUE
+ 7:     true advantaged    shared   120     0.133        0.79  0.59        0.28       -7.3      -5.7    FALSE
+ 8:     true advantaged     mixed   120     0.043        0.94  0.98        0.97       -4.5      -4.4     TRUE
+ 9:     true advantaged      turn   105     0.085        1.00  0.99        0.96       -2.8      -2.7     TRUE
+10:     true       fall    fitted    99     0.120        0.90  0.91        0.96        7.9       7.5     TRUE
+11:     true       fall leecarter   100     0.178        0.88  0.92        0.85       22.8      23.3     TRUE
+12:     true       fall   improve   100     0.130        0.91  0.93        0.95       13.1      13.1     TRUE
+13:     true       fall     inter   100     0.143        0.97  0.91        0.94       13.2      13.5     TRUE
+14:     true       fall    shares   100     0.117        0.94  0.92        0.95       13.2      12.5     TRUE
+15:     true       fall       dip    95     0.074        1.00  0.99        0.94        4.0       3.9     TRUE
+16:     true       fall    shared    95     0.128        0.82  0.68        0.47        9.3       7.7    FALSE
+17:     true       fall     mixed    95     0.041        0.95  0.99        0.93        6.5       6.4     TRUE
+18:     true       fall      turn    85     0.085        1.00  0.99        0.98        4.1       4.1     TRUE
+19:     true  penalised    fitted   198     0.138        0.93  0.92        0.97        5.9       5.6     TRUE
+20:     true  penalised leecarter   200     0.226        0.83  0.87        0.72       12.0      13.0    FALSE
+21:     true  penalised   improve   200     0.149        0.91  0.91        0.84        8.1       8.8     TRUE
+22:     true  penalised     inter   200     0.168        0.94  0.89        0.73        8.1       9.1    FALSE
+23:     true  penalised    shares   200     0.140        0.93  0.91        0.79        8.1       8.6     TRUE
+24:     true  penalised       dip    60     0.152        1.00  0.99        0.92        1.6       1.5     TRUE
+25:     true  penalised    shared   125     0.218        0.55  0.77        0.83        2.7       2.4    FALSE
+26:     true  penalised     mixed   115     0.115        0.86  0.99        0.96        1.9       1.5     TRUE
+27:     true  penalised      turn   125     0.139        1.00  0.98        0.97        2.1       2.1     TRUE
+28:     true       rise    fitted   104     0.119        0.88  0.90        0.93       10.5       9.9    FALSE
+29:     true       rise leecarter   105     0.171        0.81  0.91        0.80       13.2      15.8     TRUE
+30:     true       rise   improve   105     0.115        0.87  0.92        0.92       11.8      14.3     TRUE
+31:     true       rise     inter   105     0.172        0.86  0.86        0.75       11.8      14.4    FALSE
+32:     true       rise    shares   105     0.127        0.90  0.90        0.77       11.8      12.1    FALSE
+33:     true       rise       dip   105     0.136        1.00  0.99        0.99        2.5       2.5     TRUE
+34:     true       rise    shared   105     0.171        0.70  0.69        0.52        8.7       7.0    FALSE
+35:     true       rise     mixed   105     0.082        0.86  0.99        0.93        4.0       3.7     TRUE
+36:     true       rise      turn   105     0.103        0.96  0.99        0.96        4.4       4.4     TRUE
+37: selected advantaged    fitted   131     0.163        0.80  0.93        0.96       -3.6      -3.5     TRUE
+38: selected advantaged leecarter    95     0.296        0.79  0.86        0.78       -7.5      -9.1    FALSE
+39: selected advantaged   improve   107     0.150        0.85  0.91        0.85       -5.1      -5.4     TRUE
+40: selected advantaged     inter   108     0.192        0.90  0.90        0.81       -5.2      -5.9    FALSE
+41: selected advantaged    shares   102     0.178        0.89  0.89        0.55       -5.3      -4.7    FALSE
+42: selected advantaged       dip   120     0.083        1.00  0.99        0.96       -2.8      -2.8     TRUE
+43: selected advantaged    shared   120     0.133        0.79  0.59        0.28       -7.3      -5.7    FALSE
+44: selected advantaged     mixed   120     0.043        0.94  0.98        0.97       -4.5      -4.5     TRUE
+45: selected advantaged      turn   108     0.086        1.00  0.99        0.96       -2.7      -2.7     TRUE
+46: selected       fall    fitted    92     0.118        0.95  0.92        0.99        8.0       7.7     TRUE
+47: selected       fall leecarter    60     0.155        0.97  0.90        0.73       53.5      58.3     TRUE
+48: selected       fall   improve    63     0.101        0.94  0.92        0.94       24.0      24.8     TRUE
+49: selected       fall     inter    75     0.137        0.97  0.90        0.84       21.5      22.5    FALSE
+50: selected       fall    shares    70     0.102        0.94  0.92        0.97       22.6      22.3     TRUE
+51: selected       fall       dip   110     0.065        1.00  0.99        0.98        4.7       4.6     TRUE
+52: selected       fall    shared   109     0.125        0.80  0.62        0.39       10.8       8.7    FALSE
+53: selected       fall     mixed   112     0.037        0.95  0.99        0.96        7.7       8.1     TRUE
+54: selected       fall      turn    98     0.076        1.00  0.99        0.97        4.5       4.5     TRUE
+55: selected  penalised    fitted   194     0.136        0.95  0.92        0.98        5.9       5.7     TRUE
+56: selected  penalised leecarter   175     0.235        0.85  0.87        0.65       20.7      22.9    FALSE
+57: selected  penalised   improve   183     0.131        0.93  0.91        0.85       12.1      13.0     TRUE
+58: selected  penalised     inter   199     0.164        0.92  0.89        0.71       11.4      12.5    FALSE
+59: selected  penalised    shares   203     0.137        0.94  0.91        0.79       11.2      11.7     TRUE
+60: selected  penalised       dip   139     0.141        1.00  0.99        0.99        1.7       1.7     TRUE
+61: selected  penalised    shared   219     0.195        0.70  0.72        0.72        3.4       2.8    FALSE
+62: selected  penalised     mixed   205     0.088        0.88  0.99        0.97        2.4       2.4     TRUE
+63: selected  penalised      turn   169     0.132        1.00  0.99        0.98        2.1       2.1     TRUE
+64: selected       rise    fitted   103     0.122        0.85  0.90        0.94       10.5      10.1     TRUE
+65: selected       rise leecarter    77     0.179        0.90  0.90        0.70       13.1      16.0     TRUE
+66: selected       rise   improve    91     0.111        0.90  0.92        0.90       12.8      14.5     TRUE
+67: selected       rise     inter    91     0.172        0.91  0.85        0.63       13.8      16.4    FALSE
+68: selected       rise    shares    85     0.107        0.87  0.90        0.82       14.2      13.7    FALSE
+69: selected       rise       dip    86     0.076        1.00  0.99        0.99        3.8       3.8     TRUE
+70: selected       rise    shared   111     0.150        0.73  0.63        0.42       10.6       8.5    FALSE
+71: selected       rise     mixed    94     0.050        0.90  0.99        0.97        6.3       6.3     TRUE
+72: selected       rise      turn    98     0.086        0.97  0.98        0.97        4.8       4.8     TRUE
+       where       what       sit  sets misplaced first_right cover total_cover true_total est_total reliable
+      <char>     <char>    <char> <int>     <num>       <num> <num>       <num>      <num>     <num>   <lgcl>
+      where       what situations reliable
+     <char>     <char>      <int>    <int>
+1:     true advantaged          9        6
+2:     true       fall          9        8
+3:     true  penalised          9        6
+4:     true       rise          9        5
+5: selected advantaged          9        5
+6: selected       fall          9        7
+7: selected  penalised          9        6
+8: selected       rise          9        6
+12:36:14 heart causes first, true against estimated 
+         what     n true_first est_first false_heart missed true_share est_share
+       <char> <int>      <num>     <num>       <num>  <num>      <num>     <num>
+1:  penalised   948      0.184      0.18       0.027  0.161       0.10      0.11
+2: advantaged   574      0.800      0.75       0.070  0.083       0.39      0.40
+3:       fall   449      0.566      0.58       0.082  0.039       0.20      0.21
+4:       rise   524      0.065      0.12       0.067  0.147       0.20      0.19
+12:36:15 heart causes at the real cohorts, against the worst empty world 
+       country    sex       what  from    to heart heart_se total empty_heart empty_total     worst beyond stands_out  left
+        <char> <char>     <char> <int> <int> <num>    <num> <num>       <num>       <num>    <char> <lgcl>     <lgcl> <num>
+  1: australia      f advantaged  1950  1950  -1.9      0.3  -3.2        -0.8        -1.0 leecarter   TRUE       TRUE   1.1
+  2: australia      m advantaged  1947  1947  -2.1      0.3  -5.1        -0.8        -0.8 leecarter   TRUE       TRUE   1.3
+  3:   belgium      f advantaged  1937  1937  -1.9      0.4  -4.1        -0.4        -1.0 leecarter   TRUE       TRUE   1.5
+  4:   belgium      m advantaged  1937  1937  -1.8      0.3  -4.7        -0.3        -1.0     inter   TRUE       TRUE   1.5
+  5:    canada      f advantaged  1948  1948  -0.9      0.2  -1.3        -0.3        -0.1 leecarter   TRUE       TRUE   0.6
+ ---                                                                                                                       
+104:     spain      f       rise  1944  1963   2.6      0.5  14.6         0.9         4.5 leecarter   TRUE       TRUE   1.6
+105:     spain      m       rise  1943  1964   3.0      0.6  17.3         1.3         6.4 leecarter   TRUE       TRUE   1.7
+106:        uk      m       rise  1947  1969   2.6      0.8   9.4         0.9         4.0   improve   TRUE       TRUE   1.7
+107:       usa      f       rise  1948  1961   2.2      0.4  10.3         0.8         3.6     inter   TRUE       TRUE   1.3
+108:       usa      m       rise  1945  1957   2.3      0.6  11.6         0.7         1.8     inter   TRUE       TRUE   1.6
+         what     n beyond stands_out
+       <char> <int>  <int>      <int>
+1: advantaged    27     27         24
+2:       fall    20     20         19
+3:  penalised    40     30         14
+4:       rise    21     21         18
+12:36:15 first cause net of the empty worlds 
+         country    sex       what  from    to         first   net       raw_first
+          <char> <char>     <char> <int> <int>        <char> <num>          <char>
+  1:   australia      m advantaged  1947  1947           ihd   0.9             ihd
+  2:   australia      f advantaged  1950  1950           ihd   0.5             ihd
+  3:     belgium      m advantaged  1937  1937           ihd   0.8             ihd
+  4:     belgium      f advantaged  1937  1937     circ_rest   0.6       circ_rest
+  5:      canada      m advantaged  1944  1944           ihd   0.7             ihd
+  6:      canada      f advantaged  1948  1948           ihd   0.2             ihd
+  7:    colombia      m advantaged  1946  1946   circulatory   1.1     circulatory
+  8:    colombia      m advantaged  1966  1966      homicide   1.5        homicide
+  9:    colombia      f advantaged  1947  1947   circulatory   1.6     circulatory
+ 10:    colombia      f advantaged  1969  1969   circulatory   0.7 other_neoplasms
+ 11:      france      m advantaged  1941  1941           ihd   0.7             ihd
+ 12:      france      f advantaged  1941  1941   lung_cancer   0.4     lung_cancer
+ 13:     hungary      m advantaged  1943  1943           ihd   0.2             ihd
+ 14:     hungary      f advantaged  1943  1943           ihd   0.8             ihd
+ 15:       italy      m advantaged  1940  1940           ihd   0.6             ihd
+ 16:       italy      f advantaged  1939  1939           ihd   0.5             ihd
+ 17:       japan      m advantaged  1942  1942        stroke   0.5          stroke
+ 18:       japan      f advantaged  1943  1943     circ_rest   0.4          stroke
+ 19: netherlands      m advantaged  1941  1941           ihd   0.7             ihd
+ 20: netherlands      f advantaged  1940  1940          copd   0.4       circ_rest
+ 21:       spain      m advantaged  1943  1943           ihd   0.6             ihd
+ 22:       spain      f advantaged  1944  1944     circ_rest   0.5             ihd
+ 23:          uk      m advantaged  1947  1947           ihd   1.1             ihd
+ 24:          uk      f advantaged  1943  1943           ihd   1.0             ihd
+ 25:         usa      m advantaged  1945  1945     circ_rest   0.5             ihd
+ 26:         usa      m advantaged  1969  1969      overdose   1.3        overdose
+ 27:         usa      f advantaged  1948  1948          copd   0.6             ihd
+ 28:   australia      m       fall  1930  1947           ihd   2.3             ihd
+ 29:   australia      f       fall  1930  1950           ihd   1.5             ihd
+ 30:      canada      m       fall  1930  1944           ihd   1.4             ihd
+ 31:      canada      f       fall  1930  1948           ihd   0.7     lung_cancer
+ 32:    colombia      m       fall  1935  1946   circulatory   3.3     circulatory
+ 33:    colombia      f       fall  1935  1947   circulatory   5.0     circulatory
+ 34:      france      m       fall  1930  1941     circ_rest   1.0       circ_rest
+ 35:     hungary      f       fall  1930  1943           ihd   1.9             ihd
+ 36:       italy      m       fall  1930  1940   lung_cancer   1.7     lung_cancer
+ 37:       italy      f       fall  1930  1939           ihd   0.8             ihd
+ 38:       japan      m       fall  1932  1942 liver_biliary   2.7   liver_biliary
+ 39:       japan      f       fall  1933  1943 liver_biliary   1.4   liver_biliary
+ 40: netherlands      m       fall  1930  1941           ihd   1.7             ihd
+ 41: netherlands      f       fall  1930  1940   lung_cancer   1.3     lung_cancer
+ 42:       spain      f       fall  1931  1944     circ_rest   0.6       circ_rest
+ 43:          uk      m       fall  1930  1947           ihd   2.8             ihd
+ 44:          uk      f       fall  1930  1943           ihd   2.5             ihd
+ 45:         usa      m       fall  1930  1945           ihd   0.8             ihd
+ 46:         usa      m       fall  1957  1969      overdose   2.4        overdose
+ 47:         usa      f       fall  1930  1948          copd   1.0     lung_cancer
+ 48:   australia      m  penalised  1930  1930           ihd   0.7             ihd
+ 49:   australia      m  penalised  1969  1969       suicide   1.0         suicide
+ 50:   australia      f  penalised  1930  1930          copd   0.5            copd
+ 51:   australia      f  penalised  1965  1965   lung_cancer   0.3     lung_cancer
+ 52:     belgium      m  penalised  1955  1955   lung_cancer   0.9     lung_cancer
+ 53:     belgium      f  penalised  1955  1955   lung_cancer   1.6     lung_cancer
+ 54:      canada      m  penalised  1930  1930   lung_cancer   0.6     lung_cancer
+ 55:      canada      m  penalised  1957  1957       suicide   0.5     lung_cancer
+ 56:      canada      f  penalised  1930  1930          copd   0.4     lung_cancer
+ 57:      canada      f  penalised  1959  1959   lung_cancer   3.0     lung_cancer
+ 58:    colombia      m  penalised  1935  1935   circulatory   1.6     circulatory
+ 59:    colombia      f  penalised  1935  1935   circulatory   2.9     circulatory
+ 60:      france      m  penalised  1930  1930     circ_rest   0.3   upper_aerodig
+ 61:      france      m  penalised  1957  1957 upper_aerodig   0.9     lung_cancer
+ 62:      france      f  penalised  1960  1960   lung_cancer   1.8     lung_cancer
+ 63:     hungary      m  penalised  1959  1959         liver   1.5           liver
+ 64:     hungary      f  penalised  1930  1930           ihd   1.0             ihd
+ 65:     hungary      f  penalised  1959  1959   lung_cancer   2.8     lung_cancer
+ 66:       italy      m  penalised  1930  1930   lung_cancer   1.4     lung_cancer
+ 67:       italy      m  penalised  1963  1963           hiv   2.1             hiv
+ 68:       italy      f  penalised  1930  1930         liver   0.3             ihd
+ 69:       italy      f  penalised  1962  1962           hiv   1.8             hiv
+ 70:       japan      m  penalised  1932  1932 liver_biliary   1.8   liver_biliary
+ 71:       japan      m  penalised  1952  1952   lung_cancer   0.7     lung_cancer
+ 72:       japan      f  penalised  1933  1933 liver_biliary   0.7   liver_biliary
+ 73:       japan      f  penalised  1953  1953        breast   0.9          breast
+ 74: netherlands      m  penalised  1930  1930           ihd   0.8             ihd
+ 75: netherlands      m  penalised  1955  1955       suicide   0.5     lung_cancer
+ 76: netherlands      f  penalised  1930  1930   lung_cancer   0.7     lung_cancer
+ 77: netherlands      f  penalised  1956  1956   lung_cancer   2.4     lung_cancer
+ 78:       spain      m  penalised  1964  1964           hiv   3.0             hiv
+ 79:       spain      f  penalised  1931  1931 liver_biliary   0.2       circ_rest
+ 80:       spain      f  penalised  1963  1963           hiv   2.2             hiv
+ 81:          uk      m  penalised  1930  1930           ihd   1.3             ihd
+ 82:          uk      m  penalised  1969  1969       suicide   1.2         suicide
+ 83:          uk      f  penalised  1930  1930           ihd   1.1             ihd
+ 84:         usa      m  penalised  1930  1930   lung_cancer   0.8     lung_cancer
+ 85:         usa      m  penalised  1957  1957      overdose   0.8        overdose
+ 86:         usa      f  penalised  1930  1930   lung_cancer   0.3     lung_cancer
+ 87:         usa      f  penalised  1961  1961   lung_cancer   1.1     lung_cancer
+ 88:   australia      m       rise  1947  1969       suicide   1.3         suicide
+ 89:   australia      f       rise  1950  1965           ihd   0.7             ihd
+ 90:     belgium      m       rise  1937  1955   lung_cancer   1.3     lung_cancer
+ 91:     belgium      f       rise  1937  1955   lung_cancer   1.8     lung_cancer
+ 92:      canada      m       rise  1944  1957       suicide   0.8     lung_cancer
+ 93:      canada      f       rise  1948  1959   lung_cancer   3.5     lung_cancer
+ 94:      france      m       rise  1941  1957 upper_aerodig   1.5     lung_cancer
+ 95:      france      f       rise  1941  1960   lung_cancer   2.0     lung_cancer
+ 96:     hungary      m       rise  1943  1959           ihd   1.8             ihd
+ 97:     hungary      f       rise  1943  1959   lung_cancer   2.7             ihd
+ 98:       italy      m       rise  1940  1963           hiv   0.9             hiv
+ 99:       italy      f       rise  1939  1962   lung_cancer   1.1     lung_cancer
+100:       japan      m       rise  1942  1952   lung_cancer   1.3     lung_cancer
+101:       japan      f       rise  1943  1953       stomach   1.2         stomach
+102: netherlands      m       rise  1941  1955   lung_cancer   0.9     lung_cancer
+103: netherlands      f       rise  1940  1956   lung_cancer   2.4     lung_cancer
+104:       spain      m       rise  1943  1964           hiv   2.2             hiv
+105:       spain      f       rise  1944  1963           hiv   1.9     lung_cancer
+106:          uk      m       rise  1947  1969       suicide   0.8         suicide
+107:         usa      m       rise  1945  1957   lung_cancer   0.8     lung_cancer
+108:         usa      f       rise  1948  1961   lung_cancer   1.8     lung_cancer
+         country    sex       what  from    to         first   net       raw_first
+          <char> <char>     <char> <int> <int>        <char> <num>          <char>
+12:36:15 tables written 
