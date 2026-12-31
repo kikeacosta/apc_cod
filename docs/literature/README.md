@@ -41,11 +41,10 @@ Neither turned up in the databases used here:
 - Villegas, Bajekal and Haberman (2023), On the decomposition of mortality models into causes of death, Living to 100 Symposium. Read for the refinement report.
 - Cairns (2023), [The common cohort effect model for cause of death data](https://www.macs.hw.ac.uk/~andrewc/papers/), working paper. Main text read.
 
-## Reading so far (28 December 2026)
+## Reading so far (30 December 2026)
 
-- **Main text read:** 20 of the 31 papers, and Cairns (2023). Figures and supplements were not seen. For Reynolds (2025) we read the 2019 job market version.
+- **Main text read:** 21 of the 31 papers, and Cairns (2023). Figures and supplements were not seen, except the supplement of Muszyńska-Spielauer (2026). For Reynolds (2025) we read the 2019 job market version.
 - **Read in an earlier session:** Graziani and Nigri (2026), and Villegas et al. (2023, symposium paper).
-- **Abstract only:** Muszyńska et al. (2026).
 - **Not read, no copy yet:** 9. Several are free, but the publishers block automatic downloads, so they have to be opened by hand.
 
 ## Google Scholar searches to run by hand

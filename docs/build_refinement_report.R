@@ -159,6 +159,8 @@ DK <- function(ct, sx, k) n1(100 * dcu[country == ct & sex == sx & cause == k, H
 # DL: lowest H of the scan between centres 1940 and 1955, or its cohort; DS: H at one centre; DZ: first centre with H below zero
 dsc <- rt("dynamic_scan"); DS <- function(ct, sx, y) n1(100 * dsc[country == ct & sex == sx & centre == y, H]); DZ <- function(ct, sx) dsc[country == ct & sex == sx & H < 0, min(centre)]
 DL <- function(ct, sx, year = FALSE) { q <- dsc[country == ct & sex == sx & centre %in% 1940:1955][which.min(H)]; if (year) q$centre else n1(100 * q$H) }
+# DT: cohort with the lowest H between centres 1935 and 1955, for the comparison with Muszynska-Spielauer (2026)
+DT <- function(ct, sx) dsc[country == ct & sex == sx & centre %in% 1935:1955][which.min(H), centre]
 dtop <- dcu[order(-H), .(cause = cause[1]), by = .(country, sex)]; dlab <- gm[, setNames(label, cause)]
 t_dyn <- { w <- dcu[order(-H), .(t = paste(amp(dlab[cause[1:3]]), n1(100 * H[1:3]), collapse = "; ")), by = .(country, sex)][dyn, on = .(country, sex)]; tab(w[, .(Population = paste0(pn(country, sex), ifelse(complete, "", "*")), Cohorts = paste0(first, "-", last), H = band(H, crit * H_se), `Strict H` = band(strict, 1.96 * strict_se), `All-cause model` = band(allcause, 1.96 * allcause_se), `Three largest causes` = t)], 3:5) }
 # false penalties of the search (50): rates by model, real against false, bands, cohorts found again
