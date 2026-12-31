@@ -32,3 +32,11 @@ data_inter/pci_sim.rds
 
 # simulated deaths with known effects for both signs (53)
 data_inter/turns_split/
+
+# Latin American cluster: models and simulated deaths (rebuilt by code/55 fit and null)
+data_inter/latam_models.rds
+data_inter/latam_null/
+
+# LAMBdA census files (registered access, not to be redistributed)
+/data/
+data_inter/gbd_pop_latam.rds

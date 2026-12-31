@@ -4,7 +4,7 @@ Kike Acosta · 24 December 2026, updated 31 December 2026
 
 **H measures how far the mortality of a group of birth cohorts lies above or below what their neighbours suggest, averaged over causes of death with the same weights for every cohort.** Because the weights are fixed, H splits exactly into causes. It also does not depend on whether each cause’s linear trend is called a period trend or a cohort trend, which no data can tell. A stricter version, **strict H**, goes beside it: it also leaves out the quadratic trend over cohorts, which can come from mortality changing faster at some ages than at others.
 
-**Advantaged and penalised cohorts are selected in each population with one rule, and both count equally.** H is computed for every group of nine consecutive cohorts. The groups where it is clearly lowest are advantaged, and those where it is clearly highest are penalised. The main result is the change between them: a **fall** when relative mortality improves from one group to the next, and a **rise** when it worsens. In US men H falls by 5.6 points (95% interval 4.0 to 7.2) to the cohorts of 1941–1949, and then rises by 11.6 (9.7 to 13.6) to those of 1953–1961. The 24 populations have 20 falls and 21 rises.
+**Advantaged and penalised cohorts are selected in each population with one rule, and both count equally.** H is computed for every group of nine consecutive cohorts. The groups where it is clearly lowest are advantaged, and those where it is clearly highest are penalised. The main result is the change between them: a **fall** when relative mortality improves from one group to the next, and a **rise** when it worsens. In US men H falls by 5.6 points (95% interval 2.1 to 9.1) to the cohorts of 1941–1949, and then rises by 11.6 (7.7 to 15.5) to those of 1953–1961. The 24 populations have 20 falls and 21 rises.
 
 The worked example of this document uses fixed cohorts, 1946–1964, because the tests of the method were run on them. For US men, H of these cohorts is +6.8 (95% interval 5.0 to 8.5). Averaged over causes of death, their mortality is about 7.0% above the line between the cohorts born before and after them. Drug overdose adds 2.4 of those points and HIV/AIDS 2.1, and circulatory diseases take 2.8 away. Strict H is +8.3 (6.7 to 10.0). The most cautious test, strict H with different speeds by age, still gives +6.6 (5.5 to 7.7); it uses 16 causes, where H is +6.7 and strict H +8.3.
 
@@ -207,6 +207,7 @@ For US men the quadratic trend lowers H, so strict H is larger. For Spanish men 
 3. **Allow for the search.** The 95% band around H holds for all the groups of a population at once, so it is wider than an interval for a single group. Standard errors here are multiplied by 1.25, because simulations showed that they were too small (see below).
 4. **Select the lows and the highs.** Where the band stays below zero over consecutive groups, the group with the lowest H is advantaged. Where it stays above zero, the group with the highest H is penalised. A population can have more than one of each, or none.
 5. **Mark incomplete groups.** If the low or the high is the first or last group that can be computed, the true one may lie outside the data.
+6. **Add the error in the population.** The band of rule 3 has only the noise of deaths. If the population of a cohort is estimated too small, its mortality looks too high in every cause, and H reads that as a cohort effect. We compare WPP with the population that each country reported to WHO (Colombia: its statistics office) and compute the H that the difference would produce alone. Two sources can agree and both be wrong, so the error is at least the median of the 11 countries, or of seven Latin American ones for Colombia. The bands and intervals reported below include it. It does not change which cohorts are selected.
 
 **HIV/AIDS gets one more term here.** The epidemic hit some ages in some years, and then ended. The model of HIV/AIDS therefore has an age-by-year interaction that is zero from 2002 on, next to a cohort effect that lasts. Without it, the model gives part of the epidemic to the cohorts that were young at the time. The term changes H by at most 0.9 points, in Italian men (+8.1 to +7.3).
 
@@ -226,106 +227,106 @@ A fall from P to A is the same expression, so both sizes are positive. The weigh
 
 **Relative mortality turns at similar cohorts almost everywhere.** All 24 populations have an advantaged group. Outside Colombia its centre lies between cohorts 1937 and 1950. In 21 populations a penalised post-war group follows, centred on cohorts 1952 to 1969.
 
-**Post-war penalties appear in 21 of 24 populations.** Colombia has none, and in UK women the band includes zero: +2.3 (−0.2 to 4.7) for cohorts 1962–1970. The complete peaks run from cohorts 1948–1956 to 1961–1969, and in UK and Australian men they reach the limit of the data.
+**Post-war penalties appear in 21 of 24 populations.** Colombia has none, and in UK women the band includes zero even with the noise of deaths only: +2.3 (−0.2 to 4.7) for cohorts 1962–1970. The complete peaks run from cohorts 1948–1956 to 1961–1969, and in UK and Australian men they reach the limit of the data.
 
 ![Curves of H by birth cohort in 24 populations; blue points mark the advantaged groups, mostly born around 1940-1950, and red points the penalised ones, mostly born around 1930 and in the 1950s and 1960s](../figures/turns_scan.png)
 
-**Figure 6. H of every group of nine cohorts, by population.** Grey: 95% band for the whole curve. Blue: advantaged groups. Red: penalised groups. Hollow: at the limit of the data. Dashed line: falls. Thick line: rises.
+**Figure 6. H of every group of nine cohorts, by population.** Dark grey: 95% band for the whole curve, with the noise of deaths only; it selects the groups. Light grey: with the error in the population too. † The light band includes zero. Blue: advantaged groups. Red: penalised groups. Hollow: at the limit of the data. Dashed line: falls. Thick line: rises.
 
 | Population | Fall starts at | Size of the fall | Advantaged cohorts | Size of the rise | Penalised post-war cohorts |
 | --- | --- | --- | --- | --- | --- |
-| Hungarian men | – | – | 1939–1947 | 20.3 (18.1 to 22.6) | 1955–1963 |
-| Hungarian women | 1926–1934\* | 5.2 (3.4 to 7.1) | 1939–1947 | 18.6 (16.4 to 20.9) | 1955–1963 |
-| Spanish men | – | – | 1939–1947 | 17.3 (15.1 to 19.4) | 1960–1968 |
-| Spanish women | 1927–1935\* | 7.4 (6.1 to 8.8) | 1940–1948 | 14.6 (13.1 to 16.1) | 1959–1967 |
-| French men | 1926–1934\* | 8.2 (7.0 to 9.3) | 1937–1945 | 14.2 (12.9 to 15.5) | 1953–1961 |
-| Belgian men | – | – | 1933–1941 | 12.1 (10.6 to 13.5) | 1951–1959 |
-| Japanese men | 1928–1936 | 12.9 (10.9 to 14.9) | 1938–1946 | 11.6 (9.1 to 14.2) | 1948–1956 |
-| US men | 1926–1934\* | 5.6 (4.0 to 7.2) | 1941–1949 | 11.6 (9.7 to 13.6) | 1953–1961 |
-| US women | 1926–1934\* | 7.9 (6.9 to 8.9) | 1944–1952 | 10.3 (8.9 to 11.6) | 1957–1965 |
-| Dutch women | 1926–1934\* | 6.2 (4.8 to 7.6) | 1936–1944 | 10.1 (8.6 to 11.6) | 1952–1960 |
-| Australian men | 1926–1934\* | 9.9 (8.6 to 11.3) | 1943–1951 | 9.9 (8.1 to 11.7) | 1965–1973\* |
-| Belgian women | – | – | 1933–1941 | 9.8 (8.4 to 11.2) | 1951–1959 |
-| UK men | 1926–1934\* | 3.5 (2.2 to 4.7) | 1943–1951 | 9.4 (7.1 to 11.7) | 1965–1973\* |
-| French women | – | – | 1937–1945 | 9.2 (7.9 to 10.5) | 1956–1964 |
-| Japanese women | 1929–1937 | 6.7 (5.3 to 8.1) | 1939–1947 | 7.6 (5.9 to 9.3) | 1949–1957 |
-| Italian men | 1926–1934\* | 8.8 (7.7 to 10.0) | 1936–1944 | 7.2 (5.5 to 8.8) | 1959–1967 |
-| Canadian men | 1926–1934\* | 6.0 (4.8 to 7.3) | 1940–1948 | 6.7 (5.4 to 8.0) | 1953–1961 |
-| Australian women | 1926–1934\* | 7.3 (6.2 to 8.5) | 1946–1954 | 5.8 (4.3 to 7.3) | 1961–1969 |
-| Canadian women | 1926–1934\* | 4.1 (3.0 to 5.2) | 1944–1952 | 5.6 (4.4 to 6.9) | 1955–1963 |
-| Italian women | 1926–1934\* | 4.5 (3.0 to 6.1) | 1935–1943 | 5.5 (3.6 to 7.5) | 1958–1966 |
-| Dutch men | 1926–1934\* | 5.4 (4.3 to 6.5) | 1937–1945 | 5.4 (4.2 to 6.6) | 1951–1959 |
-| Colombian women | 1931–1939\* | 17.0 (14.9 to 19.1) | 1943–1951 | – | – |
-| Colombian men | 1931–1939\* | 10.0 (8.2 to 11.9) | 1942–1950 | – | – |
-| UK women | 1926–1934\* | 7.1 (5.6 to 8.5) | 1939–1947 | – | – |
+| Hungarian men | – | – | 1939–1947 | 20.3 (17.3 to 23.3) | 1955–1963 |
+| Hungarian women | 1926–1934\* | 5.2 (2.4 to 8.1) | 1939–1947 | 18.6 (15.7 to 21.6) | 1955–1963 |
+| Spanish men | – | – | 1939–1947 | 17.3 (14.4 to 20.1) | 1960–1968 |
+| Spanish women | 1927–1935\* | 7.4 (4.4 to 10.4) | 1940–1948 | 14.6 (11.9 to 17.3) | 1959–1967 |
+| French men | 1926–1934\* | 8.2 (3.7 to 12.6) | 1937–1945 | 14.2 (10.2 to 18.2) | 1953–1961 |
+| Belgian men | – | – | 1933–1941 | 12.1 (9.7 to 14.5) | 1951–1959 |
+| Japanese men | 1928–1936 | 12.9 (7.9 to 17.8) | 1938–1946 | 11.6 (6.4 to 16.8) | 1948–1956 |
+| US men | 1926–1934\* | 5.6 (2.1 to 9.1) | 1941–1949 | 11.6 (7.7 to 15.5) | 1953–1961 |
+| US women | 1926–1934\* | 7.9 (5.7 to 10.1) | 1944–1952 | 10.3 (7.6 to 12.9) | 1957–1965 |
+| Dutch women | 1926–1934\* | 6.2 (3.6 to 8.8) | 1936–1944 | 10.1 (7.6 to 12.6) | 1952–1960 |
+| Australian men | 1926–1934\* | 9.9 (7.6 to 12.3) | 1943–1951 | 9.9 (7.3 to 12.5) | 1965–1973\* |
+| Belgian women | – | – | 1933–1941 | 9.8 (7.5 to 12.1) | 1951–1959 |
+| UK men | 1926–1934\* | 3.5 (−4.3 to 11.2)† | 1943–1951 | 9.4 (1.8 to 17.1) | 1965–1973\* |
+| French women | – | – | 1937–1945 | 9.2 (6.4 to 12.0) | 1956–1964 |
+| Japanese women | 1929–1937 | 6.7 (2.1 to 11.3) | 1939–1947 | 7.6 (2.9 to 12.3) | 1949–1957 |
+| Italian men | 1926–1934\* | 8.8 (6.2 to 11.5) | 1936–1944 | 7.2 (4.6 to 9.7) | 1959–1967 |
+| Canadian men | 1926–1934\* | 6.0 (3.5 to 8.5) | 1940–1948 | 6.7 (4.1 to 9.2) | 1953–1961 |
+| Australian women | 1926–1934\* | 7.3 (5.2 to 9.5) | 1946–1954 | 5.8 (3.2 to 8.3) | 1961–1969 |
+| Canadian women | 1926–1934\* | 4.1 (1.9 to 6.2) | 1944–1952 | 5.6 (3.0 to 8.2) | 1955–1963 |
+| Italian women | 1926–1934\* | 4.5 (1.9 to 7.2) | 1935–1943 | 5.5 (2.9 to 8.2) | 1958–1966 |
+| Dutch men | 1926–1934\* | 5.4 (2.9 to 7.9) | 1937–1945 | 5.4 (2.9 to 7.9) | 1951–1959 |
+| Colombian women | 1931–1939\* | 17.0 (9.2 to 24.8) | 1943–1951 | – | – |
+| Colombian men | 1931–1939\* | 10.0 (2.1 to 17.9) | 1942–1950 | – | – |
+| UK women | 1926–1934\* | 7.1 (1.4 to 12.7) | 1939–1947 | – | – |
 
-Sizes in log points × 100, from the largest rise. Brackets: 95% interval at the selected cohorts; it does not allow for their choice. – None. \* At the limit of the data. US men also have a second fall, of 13.3 (10.5 to 16.2), from cohorts 1953–1961 to 1965–1973, where the data end.
+Sizes in log points × 100, from the largest rise. Brackets: 95% interval at the selected cohorts; it includes the error in the population, but does not allow for their choice. – None. \* At the limit of the data. † The interval includes zero. US men also have a second fall, of 13.3 (8.9 to 17.8), from cohorts 1953–1961 to 1965–1973, where the data end.
 
 ![Bars with the contribution of each group of causes to every fall and every rise, for men and women; heart disease, stroke and diabetes are large in most falls, and tobacco, HIV, drugs and external causes add more to the rises](../figures/turns_swing.png)
 
-**Figure 7. Every fall and every rise, by group of causes.** Bars: contributions to the change in H. Points: the total, with its 95% interval. Years: central cohorts of the two groups. The causes are grouped by their main origin, as in the refinement report. Colombia is left out, because its causes cannot be grouped.
+**Figure 7. Every fall and every rise, by group of causes.** Bars: contributions to the change in H. Points: the total, with its 95% interval, thick with the noise of deaths only and thin with the error in the population too. Years: central cohorts of the two groups. The causes are grouped by their main origin, as in the refinement report. Colombia is left out, because its causes cannot be grouped.
 
 The advantaged groups:
 
 | Population | Cohorts | H (95% band) | Strict H | All-cause model | Three largest causes |
 | --- | --- | --- | --- | --- | --- |
-| Spanish women | 1940–1948 | −5.7 (−6.8 to −4.5) | −6.4 | −7.7 | Ischaemic heart disease −0.7, lung cancer −0.7, other circulatory diseases −0.7 |
-| Japanese men | 1938–1946 | −5.6 (−7.3 to −3.9) | −6.7 | −5.8 | Stroke −0.9, lung cancer −0.7, ischaemic heart disease −0.7 |
-| French men | 1937–1945 | −5.6 (−6.5 to −4.6) | −6.6 | −6.0 | Ischaemic heart disease −0.8, other circulatory diseases −0.7, lung cancer −0.5 |
-| Colombian women | 1943–1951 | −5.4 (−7.2 to −3.6) | −4.8 | −6.5 | Circulatory diseases −1.7, other cancers −1.5, respiratory diseases −0.8 |
-| Australian men | 1943–1951 | −5.1 (−6.3 to −3.9) | −4.4 | −7.6 | Ischaemic heart disease −1.3, liver and other digestive cancers −0.4, other circulatory diseases −0.4 |
-| Belgian men | 1933–1941 | −4.7 (−5.9 to −3.6) | −5.9 | −6.3 | Ischaemic heart disease −0.9, other circulatory diseases −0.6, pneumonia and other respiratory diseases −0.4 |
-| US men\* | 1965–1973 | −4.5 (−7.4 to −1.6) | −4.9 | −7.4 | Accidental overdose −1.3, ischaemic heart disease −0.5, liver cirrhosis −0.5 |
-| Colombian men | 1962–1970 | −4.4 (−6.5 to −2.3) | −3.2 | −0.2 | Homicide −3.1, circulatory diseases −0.6, other cancers −0.3 |
-| US women | 1944–1952 | −4.4 (−5.3 to −3.4) | −4.4 | −6.4 | Ischaemic heart disease −0.8, lung cancer −0.7, COPD and asthma −0.7 |
-| Colombian men | 1942–1950 | −4.2 (−5.8 to −2.7) | −3.4 | −4.2 | Circulatory diseases −1.4, other cancers −0.8, respiratory diseases −0.6 |
-| Belgian women | 1933–1941 | −4.1 (−5.2 to −3.0) | −5.1 | −6.2 | Other circulatory diseases −0.8, ischaemic heart disease −0.7, lung cancer −0.5 |
-| Japanese women | 1939–1947 | −4.1 (−5.3 to −2.8) | −4.4 | −5.7 | Stroke −0.7, other circulatory diseases −0.6, liver and other digestive cancers −0.4 |
-| US men | 1941–1949 | −4.0 (−5.4 to −2.6) | −4.2 | −6.8 | Ischaemic heart disease −0.8, other circulatory diseases −0.7, COPD and asthma −0.3 |
-| Hungarian women | 1939–1947 | −3.7 (−5.2 to −2.2) | −7.4 | −5.6 | Ischaemic heart disease −1.2, stroke −0.6, other circulatory diseases −0.5 |
-| Spanish men | 1939–1947 | −3.5 (−4.9 to −2.2) | −6.1 | −3.7 | Ischaemic heart disease −0.7, other circulatory diseases −0.5, lung cancer −0.3 |
-| Australian women | 1946–1954 | −3.2 (−4.3 to −2.1) | −3.1 | −4.8 | Ischaemic heart disease −0.9, other circulatory diseases −0.5, stroke −0.4 |
-| French women | 1937–1945 | −3.1 (−4.1 to −2.2) | −3.8 | −4.2 | Lung cancer −0.6, other circulatory diseases −0.6, ischaemic heart disease −0.5 |
-| Colombian women\* | 1965–1973 | −3.0 (−5.8 to −0.1) | −2.5 | −2.7 | Other cancers −1.0, circulatory diseases −0.8, homicide −0.7 |
-| Dutch women | 1936–1944 | −2.9 (−4.0 to −1.8) | −4.7 | −4.8 | Other circulatory diseases −0.6, COPD and asthma −0.5, ischaemic heart disease −0.5 |
-| Italian men | 1936–1944 | −2.7 (−3.7 to −1.7) | −3.2 | −3.2 | Ischaemic heart disease −0.8, other circulatory diseases −0.8, stroke −0.4 |
-| Hungarian men | 1939–1947 | −2.6 (−4.1 to −1.0) | −7.3 | −2.4 | Ischaemic heart disease −0.8, other circulatory diseases −0.5, stroke −0.4 |
-| Canadian men | 1940–1948 | −2.6 (−3.5 to −1.6) | −2.7 | −4.3 | Ischaemic heart disease −0.7, other circulatory diseases −0.3, COPD and asthma −0.3 |
-| Dutch men | 1937–1945 | −2.4 (−3.3 to −1.5) | −2.5 | −3.6 | Ischaemic heart disease −0.7, COPD and asthma −0.6, lung cancer −0.6 |
-| UK men | 1943–1951 | −2.1 (−3.4 to −0.9) | −1.6 | −4.5 | Ischaemic heart disease −1.3, other circulatory diseases −0.5, stroke −0.5 |
-| UK women | 1939–1947 | −2.1 (−3.3 to −0.8) | −2.0 | −2.9 | Ischaemic heart disease −1.1, stroke −0.6, other circulatory diseases −0.4 |
-| Italian women | 1935–1943 | −2.0 (−3.4 to −0.7) | −2.8 | −3.4 | Ischaemic heart disease −0.6, stroke −0.5, lung cancer −0.5 |
-| Canadian women | 1944–1952 | −1.3 (−2.3 to −0.4) | −2.1 | −2.2 | Ischaemic heart disease −0.4, other circulatory diseases −0.3, diabetes −0.2 |
+| Spanish women | 1940–1948 | −5.7 (−8.4 to −2.9) | −6.4 | −7.7 | Ischaemic heart disease −0.7, lung cancer −0.7, other circulatory diseases −0.7 |
+| Japanese men | 1938–1946 | −5.6 (−10.1 to −1.1) | −6.7 | −5.8 | Stroke −0.9, lung cancer −0.7, ischaemic heart disease −0.7 |
+| French men | 1937–1945 | −5.6 (−9.5 to −1.6) | −6.6 | −6.0 | Ischaemic heart disease −0.8, other circulatory diseases −0.7, lung cancer −0.5 |
+| Colombian women† | 1943–1951 | −5.4 (−12.4 to 1.6) | −4.8 | −6.5 | Circulatory diseases −1.7, other cancers −1.5, respiratory diseases −0.8 |
+| Australian men | 1943–1951 | −5.1 (−7.5 to −2.7) | −4.4 | −7.6 | Ischaemic heart disease −1.3, liver and other digestive cancers −0.4, other circulatory diseases −0.4 |
+| Belgian men | 1933–1941 | −4.7 (−7.0 to −2.4) | −5.9 | −6.3 | Ischaemic heart disease −0.9, other circulatory diseases −0.6, pneumonia and other respiratory diseases −0.4 |
+| US men\* | 1965–1973 | −4.5 (−8.8 to −0.2) | −4.9 | −7.4 | Accidental overdose −1.3, ischaemic heart disease −0.5, liver cirrhosis −0.5 |
+| Colombian men† | 1962–1970 | −4.4 (−11.5 to 2.6) | −3.2 | −0.2 | Homicide −3.1, circulatory diseases −0.6, other cancers −0.3 |
+| US women | 1944–1952 | −4.4 (−6.7 to −2.0) | −4.4 | −6.4 | Ischaemic heart disease −0.8, lung cancer −0.7, COPD and asthma −0.7 |
+| Colombian men† | 1942–1950 | −4.2 (−11.1 to 2.7) | −3.4 | −4.2 | Circulatory diseases −1.4, other cancers −0.8, respiratory diseases −0.6 |
+| Belgian women | 1933–1941 | −4.1 (−6.4 to −1.8) | −5.1 | −6.2 | Other circulatory diseases −0.8, ischaemic heart disease −0.7, lung cancer −0.5 |
+| Japanese women† | 1939–1947 | −4.1 (−8.3 to 0.2) | −4.4 | −5.7 | Stroke −0.7, other circulatory diseases −0.6, liver and other digestive cancers −0.4 |
+| US men | 1941–1949 | −4.0 (−7.3 to −0.6) | −4.2 | −6.8 | Ischaemic heart disease −0.8, other circulatory diseases −0.7, COPD and asthma −0.3 |
+| Hungarian women | 1939–1947 | −3.7 (−6.2 to −1.2) | −7.4 | −5.6 | Ischaemic heart disease −1.2, stroke −0.6, other circulatory diseases −0.5 |
+| Spanish men | 1939–1947 | −3.5 (−6.0 to −1.1) | −6.1 | −3.7 | Ischaemic heart disease −0.7, other circulatory diseases −0.5, lung cancer −0.3 |
+| Australian women | 1946–1954 | −3.2 (−5.5 to −0.9) | −3.1 | −4.8 | Ischaemic heart disease −0.9, other circulatory diseases −0.5, stroke −0.4 |
+| French women | 1937–1945 | −3.1 (−6.0 to −0.3) | −3.8 | −4.2 | Lung cancer −0.6, other circulatory diseases −0.6, ischaemic heart disease −0.5 |
+| Colombian women\*† | 1965–1973 | −3.0 (−10.3 to 4.4) | −2.5 | −2.7 | Other cancers −1.0, circulatory diseases −0.8, homicide −0.7 |
+| Dutch women | 1936–1944 | −2.9 (−5.2 to −0.6) | −4.7 | −4.8 | Other circulatory diseases −0.6, COPD and asthma −0.5, ischaemic heart disease −0.5 |
+| Italian men | 1936–1944 | −2.7 (−5.1 to −0.3) | −3.2 | −3.2 | Ischaemic heart disease −0.8, other circulatory diseases −0.8, stroke −0.4 |
+| Hungarian men | 1939–1947 | −2.6 (−5.1 to 0.0) | −7.3 | −2.4 | Ischaemic heart disease −0.8, other circulatory diseases −0.5, stroke −0.4 |
+| Canadian men | 1940–1948 | −2.6 (−4.8 to −0.3) | −2.7 | −4.3 | Ischaemic heart disease −0.7, other circulatory diseases −0.3, COPD and asthma −0.3 |
+| Dutch men | 1937–1945 | −2.4 (−4.6 to −0.2) | −2.5 | −3.6 | Ischaemic heart disease −0.7, COPD and asthma −0.6, lung cancer −0.6 |
+| UK men† | 1943–1951 | −2.1 (−10.3 to 6.1) | −1.6 | −4.5 | Ischaemic heart disease −1.3, other circulatory diseases −0.5, stroke −0.5 |
+| UK women† | 1939–1947 | −2.1 (−7.3 to 3.1) | −2.0 | −2.9 | Ischaemic heart disease −1.1, stroke −0.6, other circulatory diseases −0.4 |
+| Italian women† | 1935–1943 | −2.0 (−4.5 to 0.4) | −2.8 | −3.4 | Ischaemic heart disease −0.6, stroke −0.5, lung cancer −0.5 |
+| Canadian women† | 1944–1952 | −1.3 (−3.6 to 0.9) | −2.1 | −2.2 | Ischaemic heart disease −0.4, other circulatory diseases −0.3, diabetes −0.2 |
 
-\* The low is at the limit of the data. The band and the all-cause model are as in the next table.
+\* The low is at the limit of the data. † The band includes zero. The band and the all-cause model are as in the next table.
 
 The penalised post-war groups:
 
 | Population | Cohorts | H (95% band) | Strict H | All-cause model | Three largest causes |
 | --- | --- | --- | --- | --- | --- |
-| Hungarian men | 1955–1963 | +18.0 (15.4 to 20.6) | +13.5 | +18.6 | Liver cirrhosis +3.2, ischaemic heart disease +2.6, lung cancer +2.4 |
-| Spanish men | 1960–1968 | +16.5 (13.8 to 19.2) | +13.6 | +13.7 | HIV/AIDS +5.6, accidental overdose +1.6, liver cirrhosis +1.3 |
-| Hungarian women | 1955–1963 | +15.4 (13.0 to 17.9) | +11.6 | +16.6 | Lung cancer +3.7, liver cirrhosis +2.4, ischaemic heart disease +2.1 |
-| Spanish women | 1959–1967 | +10.4 (8.8 to 12.1) | +9.0 | +9.3 | HIV/AIDS +3.2, lung cancer +2.2, liver cirrhosis +0.6 |
-| UK men\* | 1965–1973 | +9.1 (6.0 to 12.1) | +10.2 | +8.3 | Suicide +1.8, other external causes +1.3, accidental overdose +1.1 |
-| French men | 1953–1961 | +8.8 (7.4 to 10.2) | +7.6 | +6.4 | Lung cancer +1.9, mouth and throat cancer +1.2, suicide +0.7 |
-| US men | 1953–1961 | +8.3 (6.5 to 10.1) | +7.7 | +6.1 | Accidental overdose +1.1, HIV/AIDS +1.0, lung cancer +0.8 |
-| Dutch women | 1952–1960 | +7.7 (6.0 to 9.3) | +5.6 | +7.8 | Lung cancer +3.1, COPD and asthma +0.7, stroke +0.6 |
-| Italian men | 1959–1967 | +7.3 (5.2 to 9.4) | +6.5 | +3.6 | HIV/AIDS +3.6, drug use and other mental disorders +1.3, liver cirrhosis +0.8 |
-| Belgian men | 1951–1959 | +7.2 (5.7 to 8.8) | +6.1 | +5.0 | Lung cancer +1.5, mouth and throat cancer +1.2, liver cirrhosis +0.9 |
-| French women | 1956–1964 | +6.8 (5.2 to 8.3) | +5.7 | +6.8 | Lung cancer +2.2, ill-defined causes +0.7, HIV/AIDS +0.6 |
-| US women | 1957–1965 | +6.3 (5.0 to 7.7) | +6.4 | +4.7 | Lung cancer +1.3, accidental overdose +1.0, HIV/AIDS +0.5 |
-| Belgian women | 1951–1959 | +6.1 (4.6 to 7.6) | +4.8 | +6.6 | Lung cancer +2.0, COPD and asthma +0.7, liver cirrhosis +0.5 |
-| Australian men\* | 1965–1973 | +6.0 (3.8 to 8.3) | +6.5 | +5.9 | Suicide +2.0, transport accidents +0.9, other external causes +0.8 |
-| Japanese men | 1948–1956 | +5.9 (3.4 to 8.4) | +5.0 | +5.1 | Lung cancer +1.0, stomach cancer +0.9, liver and other digestive cancers +0.7 |
-| Italian women | 1958–1966 | +4.9 (2.7 to 7.1) | +3.9 | +3.6 | HIV/AIDS +2.3, lung cancer +0.9, liver cirrhosis +0.3 |
-| Canadian men | 1953–1961 | +4.1 (2.9 to 5.3) | +3.9 | +1.5 | Lung cancer +0.9, suicide +0.7, accidental overdose +0.5 |
-| Canadian women | 1955–1963 | +4.0 (2.8 to 5.3) | +3.5 | +1.8 | Lung cancer +3.4, suicide +0.2, accidental overdose +0.2 |
-| Japanese women | 1949–1957 | +3.8 (2.2 to 5.5) | +3.4 | +3.4 | Breast cancer +1.2, stomach cancer +1.0, lung cancer +0.7 |
-| Dutch men | 1951–1959 | +3.5 (2.3 to 4.7) | +3.1 | +2.1 | Lung cancer +0.7, suicide +0.6, mouth and throat cancer +0.5 |
-| Australian women | 1961–1969 | +2.8 (1.2 to 4.3) | +3.0 | +1.6 | Lung cancer +0.4, suicide +0.4, drug use and other mental disorders +0.4 |
+| Hungarian men | 1955–1963 | +18.0 (14.7 to 21.3) | +13.5 | +18.6 | Liver cirrhosis +3.2, ischaemic heart disease +2.6, lung cancer +2.4 |
+| Spanish men | 1960–1968 | +16.5 (13.0 to 20.0) | +13.6 | +13.7 | HIV/AIDS +5.6, accidental overdose +1.6, liver cirrhosis +1.3 |
+| Hungarian women | 1955–1963 | +15.4 (12.2 to 18.6) | +11.6 | +16.6 | Lung cancer +3.7, liver cirrhosis +2.4, ischaemic heart disease +2.1 |
+| Spanish women | 1959–1967 | +10.4 (7.4 to 13.4) | +9.0 | +9.3 | HIV/AIDS +3.2, lung cancer +2.2, liver cirrhosis +0.6 |
+| UK men\* | 1965–1973 | +9.1 (0.4 to 17.8) | +10.2 | +8.3 | Suicide +1.8, other external causes +1.3, accidental overdose +1.1 |
+| French men | 1953–1961 | +8.8 (4.7 to 12.8) | +7.6 | +6.4 | Lung cancer +1.9, mouth and throat cancer +1.2, suicide +0.7 |
+| US men | 1953–1961 | +8.3 (4.7 to 11.9) | +7.7 | +6.1 | Accidental overdose +1.1, HIV/AIDS +1.0, lung cancer +0.8 |
+| Dutch women | 1952–1960 | +7.7 (5.0 to 10.3) | +5.6 | +7.8 | Lung cancer +3.1, COPD and asthma +0.7, stroke +0.6 |
+| Italian men | 1959–1967 | +7.3 (4.2 to 10.3) | +6.5 | +3.6 | HIV/AIDS +3.6, drug use and other mental disorders +1.3, liver cirrhosis +0.8 |
+| Belgian men | 1951–1959 | +7.2 (4.6 to 9.8) | +6.1 | +5.0 | Lung cancer +1.5, mouth and throat cancer +1.2, liver cirrhosis +0.9 |
+| French women | 1956–1964 | +6.8 (3.7 to 9.9) | +5.7 | +6.8 | Lung cancer +2.2, ill-defined causes +0.7, HIV/AIDS +0.6 |
+| US women | 1957–1965 | +6.3 (3.8 to 8.9) | +6.4 | +4.7 | Lung cancer +1.3, accidental overdose +1.0, HIV/AIDS +0.5 |
+| Belgian women | 1951–1959 | +6.1 (3.6 to 8.6) | +4.8 | +6.6 | Lung cancer +2.0, COPD and asthma +0.7, liver cirrhosis +0.5 |
+| Australian men\* | 1965–1973 | +6.0 (2.9 to 9.2) | +6.5 | +5.9 | Suicide +2.0, transport accidents +0.9, other external causes +0.8 |
+| Japanese men | 1948–1956 | +5.9 (1.0 to 10.8) | +5.0 | +5.1 | Lung cancer +1.0, stomach cancer +0.9, liver and other digestive cancers +0.7 |
+| Italian women | 1958–1966 | +4.9 (1.9 to 8.0) | +3.9 | +3.6 | HIV/AIDS +2.3, lung cancer +0.9, liver cirrhosis +0.3 |
+| Canadian men | 1953–1961 | +4.1 (1.7 to 6.5) | +3.9 | +1.5 | Lung cancer +0.9, suicide +0.7, accidental overdose +0.5 |
+| Canadian women | 1955–1963 | +4.0 (1.6 to 6.4) | +3.5 | +1.8 | Lung cancer +3.4, suicide +0.2, accidental overdose +0.2 |
+| Japanese women† | 1949–1957 | +3.8 (−0.5 to 8.2) | +3.4 | +3.4 | Breast cancer +1.2, stomach cancer +1.0, lung cancer +0.7 |
+| Dutch men | 1951–1959 | +3.5 (1.2 to 5.9) | +3.1 | +2.1 | Lung cancer +0.7, suicide +0.6, mouth and throat cancer +0.5 |
+| Australian women | 1961–1969 | +2.8 (0.2 to 5.4) | +3.0 | +1.6 | Lung cancer +0.4, suicide +0.4, drug use and other mental disorders +0.4 |
 
-\* The peak is at the limit of the data. The all-cause model is one model for all deaths, on the same cohorts. The table lists post-war penalties only. Most populations also show one around cohorts 1926–1934, nearly always at the limit of the data.
+\* The peak is at the limit of the data. † The band includes zero. The band allows for the search and for the error in the population. The all-cause model is one model for all deaths, on the same cohorts. The table lists post-war penalties only. Most populations also show one around cohorts 1926–1934, nearly always at the limit of the data.
 
 How to read these results:
 
@@ -345,6 +346,17 @@ How to read these results:
 - **Lung cancer in US women may depend on age.** It is their first cause here, but Zang et al. find no rise for cancer as one group. One reason may be that their data stop at age 54, while ours reach 79.
 - **HIV/AIDS in Spain has outside support.** New AIDS cases among people who inject drugs peak in men born in 1962 and women born in 1961–1964, in data that end before combination therapy (Castilla et al. 1997). AIDS deaths peak in cohorts of the early 1960s (Valdes 2013). That study suspects, without direct evidence, that some AIDS deaths were recorded under other causes. If so, part of our overdose or ill-defined deaths in Spain may belong to HIV/AIDS.
 - **HIV/AIDS in Italy still has to be checked.** Castilla et al. cite an Italian study of AIDS cases that found no clear cohort effect (Verdecchia et al. 1994). We have not read it yet.
+
+### Could these results be errors in the population?
+
+The bands above include the error in the population. Counting it changes what can be said about some levels, but little about the turns.
+
+- **The turns hold.** All 21 rises and 19 of 20 falls stay above zero. The exception is the fall in UK men, 3.5 (−4.3 to 11.2).
+- **Most post-war penalties hold too,** 20 of 21. The exception is Japanese women, +3.8 (−0.5 to 8.2).
+- **The advantages are weaker: 18 of 27 hold.** Outside Colombia, those of UK men, −2.1 (−10.3 to 6.1), UK women, −2.1 (−7.3 to 3.1), Italian women, −2.0 (−4.5 to 0.4), Canadian women, −1.3 (−3.6 to 0.9), and Japanese women, −4.1 (−8.3 to 0.2), could be errors in the population. A group can fail while the change that starts or ends there holds, because the change is larger than either end.
+- **The error is largest in the UK and Japan.** Its typical size is 2.7 points in UK men, 1.7 in UK women, 1.4 in Japanese men and 1.3 in Japanese women, against 0.7 at the median of the 11 countries.
+- **In Colombia none of the four advantages holds.** We use the typical error of seven Latin American countries there, 2.3 points. Three other sources (the statistics office, the census counts and GBD 2019) give an advantage in the same three complete groups. That supports them, but these sources share censuses.
+- **The split into causes is less exposed.** This error moves all causes by the same proportion, so it changes how much each adds more than which one leads. The intervals of single causes do not include it.
 
 ### Does the search find effects that are not there?
 
@@ -654,6 +666,7 @@ Strict H is above zero in 11 of the 12 populations where every version of H is. 
 - **Most falls begin at the limit of the data.** Their size, and the causes at that end, may change with more years or ages.
 - **Sudden waves in causes other than HIV/AIDS were not tested.** A rise in overdose at certain ages and years could also be read as a cohort effect, which matters most in the United States, the UK and Australia.
 - **Migration can enter H.** The people who die in a country are not a closed cohort: some were born elsewhere, and some born there died abroad (Murphy 2009). If migration differs between cohorts and migrants have lower or higher mortality, H includes the difference. We have not measured it.
+- **The error in the population is known only in part.** It is measured from the difference between two sources, so an error that both share is counted only through the minimum we set. It is included for the selected cohorts, but not for cohorts 1946–1964, for single causes or in the simulated tests, which take the population as exact.
 
 ### Questions for discussion
 
@@ -686,7 +699,7 @@ Strict H is above zero in 11 of the 12 populations where every version of H is. 
 
 **Selection in the code:** `code/49_dynamic_cohorts.R` fits the models with the HIV/AIDS term, selects the cohorts and splits their H into causes. The script `code/50_dynamic_false_alarms.R` tests the selection on simulated deaths, and `code/51_dynamic_split_test.R` tests the split into causes. Their results are the tables `output/tables/dynamic_*.csv`.
 
-**Falls and rises in the code:** `code/53_cohort_turns.R` selects the advantaged and the penalised groups with one rule, computes the falls and rises, and runs their tests. Its results are the tables `output/tables/turns_*.csv` and figures 6 and 7.
+**Falls and rises in the code:** `code/53_cohort_turns.R` selects the advantaged and the penalised groups with one rule, computes the falls and rises, and runs their tests. Its results are the tables `output/tables/turns_*.csv` and figures 6 and 7. `code/59_population_error.R` adds the error in the population to the bands (tables `output/tables/poperr_*.csv`), and `code/60_population_sources.R` compares the sources for Latin America.
 
 **PCi in the code:** `code/52_pci_comparison.R` runs PCi on the real deaths and on the simulated deaths of the two scripts above. Its results are the tables `output/tables/pci_*.csv`.
 
