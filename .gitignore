@@ -32,3 +32,9 @@ data_inter/pci_sim.rds
 
 # simulated deaths with known effects for both signs (53)
 data_inter/turns_split/
+
+# models with period curves and age-specific fits (70, 71): made again in about 11 minutes by its fit and ages modes
+data_inter/period_models.rds
+data_inter/period_ages.rds
+data_inter/trend_models.rds
+data_inter/period_model_ukf.rds
