@@ -162,6 +162,10 @@ dsc <- rt("dynamic_scan"); DS <- function(ct, sx, y) n1(100 * dsc[country == ct 
 DL <- function(ct, sx, year = FALSE) { q <- dsc[country == ct & sex == sx & centre %in% 1940:1955][which.min(H)]; if (year) q$centre else n1(100 * q$H) }
 # DT: cohort with the lowest H between centres 1935 and 1955, for the comparison with Muszynska-Spielauer (2026)
 DT <- function(ct, sx) dsc[country == ct & sex == sx & centre %in% 1935:1955][which.min(H), centre]
+# MG: the two stylised models of Murphy (2009, appendix C) for one series of cohorts: fastest improvement, and first centre after 1920 where our comparison of nine cohorts is below zero
+mgf <- list(function(x) -.01 * (x - 1900) + log(1 + ifelse(x >= 1900 & x <= 1940, .14 * (1 - cos((x - 1900) * pi / 20)) / 2, 0)),
+            function(x) -.01 * (x - 1900) + log(1 - ifelse(x < 1910, 0, ifelse(x > 1950, .23, .23 / 2 * (1 - cos((x - 1910) * pi / 40))))))
+MG <- function(i, what = "zero") { f <- mgf[[i]]; x <- 1921:1955; if (what == "fastest") x[which.min(f(x + .5) - f(x - .5))] else x[which(sapply(x, function(z) { g <- z + -4:4; mean(f(g)) - mean(f(c(g - 9, g + 9))) }) < 0)[1]] }
 dtop <- dcu[order(-H), .(cause = cause[1]), by = .(country, sex)]; dlab <- gm[, setNames(label, cause)]
 t_dyn <- { w <- dcu[order(-H), .(t = paste(amp(dlab[cause[1:3]]), n1(100 * H[1:3]), collapse = "; ")), by = .(country, sex)][dyn, on = .(country, sex)]; tab(w[, .(Population = paste0(pn(country, sex), ifelse(complete, "", "*")), Cohorts = paste0(first, "-", last), H = band(H, crit * H_se), `Strict H` = band(strict, 1.96 * strict_se), `All-cause model` = band(allcause, 1.96 * allcause_se), `Three largest causes` = t)], 3:5) }
 # ---- advantaged and penalised cohorts with one rule, falls and rises between them (53) ---------

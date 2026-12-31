@@ -34,18 +34,24 @@ Priority 1: read in full. Priority 2: read the relevant parts. Priority 3: reser
 - **Thin topics:** early-life conditions, drug deaths in Europe outside the United Kingdom, and national studies of Belgium and the Netherlands. Work in French, Spanish, Italian and Dutch is probably under-represented.
 - **Years** are the earliest on record, often of the online version. Check them before citing.
 
-## Also to read, not in the list
+## Also read, not in the list
 
-Neither turned up in the databases used here:
+Neither of these two turned up in the databases used here:
 
 - Villegas, Bajekal and Haberman (2023), On the decomposition of mortality models into causes of death, Living to 100 Symposium. Read for the refinement report.
 - Cairns (2023), [The common cohort effect model for cause of death data](https://www.macs.hw.ac.uk/~andrewc/papers/), working paper. Main text read.
 
-## Reading so far (30 December 2026)
+Read as background, with a row in the reading table:
 
-- **Main text read:** 21 of the 31 papers, and Cairns (2023). Figures and supplements were not seen, except the supplement of Muszyńska-Spielauer (2026). For Reynolds (2025) we read the 2019 job market version.
+- Murphy (2009), [The 'golden generations' in historical context](https://doi.org/10.1017/s1357321700005559).
+- Murphy and Richards (2010), Detecting year-of-birth mortality patterns with limited data, letter and reply, JRSS A 173(4):915-924.
+- MacMinn and Weber (2009), Select birth cohorts, discussion paper 2009-03, University of Munich.
+
+## Reading so far (31 December 2026)
+
+- **Main text read:** 22 of the 31 papers, and Cairns (2023). Figures and supplements were not seen, except the supplement of Muszyńska-Spielauer (2026). For Reynolds (2025) we read the 2019 job market version.
 - **Read in an earlier session:** Graziani and Nigri (2026), and Villegas et al. (2023, symposium paper).
-- **Not read, no copy yet:** 9. Several are free, but the publishers block automatic downloads, so they have to be opened by hand.
+- **Not read, no copy yet:** 8. Several are free, but the publishers block automatic downloads, so they have to be opened by hand.
 
 ## Google Scholar searches to run by hand
 
