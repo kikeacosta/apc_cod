@@ -46,12 +46,18 @@ Read as background, with a row in the reading table:
 - Murphy (2009), [The 'golden generations' in historical context](https://doi.org/10.1017/s1357321700005559).
 - Murphy and Richards (2010), Detecting year-of-birth mortality patterns with limited data, letter and reply, JRSS A 173(4):915-924.
 - MacMinn and Weber (2009), Select birth cohorts, discussion paper 2009-03, University of Munich.
+- Drugs: Miech et al. (2011), [accidental poisoning in the United States](https://doi.org/10.1111/j.1360-0443.2010.03332.x); Huang et al. (2018), [prescription opioids and heroin](https://doi.org/10.2105/AJPH.2017.304142), with the [letter by Sauer et al.](https://doi.org/10.2105/AJPH.2018.304671); Parkinson et al. (2018), [Scotland](https://doi.org/10.1186/s12889-018-5267-2).
+- Chauvel et al. (2016), [suicide in 25 countries](https://doi.org/10.1371/journal.pone.0158538).
+- Kraus et al. (2015), [alcohol in six European countries](https://doi.org/10.1111/add.12989).
+- Deaths of despair: Case and Deaton ([2015](https://doi.org/10.1073/pnas.1518393112), [2017](https://doi.org/10.1353/eca.2017.0005)); the critics Gelman and Auerbach (2016), [age adjustment](https://doi.org/10.1073/pnas.1523465113), Masters et al. (2017), [trends of the three causes](https://doi.org/10.1080/19485565.2016.1248892), and Tilstra et al. (2021), [White and Black Americans](https://doi.org/10.1093/aje/kwab088); Dowd et al. (2023), [United States, Canada and the UK](https://doi.org/10.1136/bmjopen-2022-069905).
+- Latin America, read in part: Palloni and Souza (2013), [early life and later mortality](https://doi.org/10.4054/DemRes.2013.29.21); Alvarez et al. (2020), [20 countries by cause](https://doi.org/10.1080/00324728.2019.1614651); Calazans and Queiroz (2020), [adult mortality in 10 countries](https://doi.org/10.26633/RPSP.2020.1).
+- Vallin and Meslé (2004), [the cardiovascular revolution](https://doi.org/10.4054/DemRes.2004.S2.2), read in part.
 
 ## Reading so far (31 December 2026)
 
-- **Main text read:** 22 of the 31 papers, and Cairns (2023). Figures and supplements were not seen, except the supplement of Muszyńska-Spielauer (2026). For Reynolds (2025) we read the 2019 job market version.
+- **Main text read:** 23 of the 31 papers, and Cairns (2023). Figures and supplements were not seen, except the supplement of Muszyńska-Spielauer (2026). For Reynolds (2025) we read the 2019 job market version.
 - **Read in an earlier session:** Graziani and Nigri (2026), and Villegas et al. (2023, symposium paper).
-- **Not read, no copy yet:** 8. Several are free, but the publishers block automatic downloads, so they have to be opened by hand.
+- **Not read, no copy yet:** 7. Several are free, but the publishers block automatic downloads, so they have to be opened by hand.
 
 ## Google Scholar searches to run by hand
 
