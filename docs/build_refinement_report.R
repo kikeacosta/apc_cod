@@ -1,6 +1,6 @@
 # Builds docs/refinement_report.html (self-contained): methods compared on
 # real and simulated data. Numbers come from output/tables, written by
-# code/18, 24-33, 35, 35b, 35d-35h, 36-45, 43b, 47 and 49-53. The main results are the
+# code/18, 24-33, 35, 35b, 35d-35h, 36-45, 43b, 47, 49-53, 70, 71 and 72. The main results are the
 # advantaged and penalised cohorts selected in each population, and the falls and rises
 # between them (53: turns_*; 59: poperr_*, their bands with the error of the population; 49: dynamic_* for the penalised ones); the tests and the other
 # versions of H use cohorts 1946-1964. H has symmetric weights since
@@ -8,7 +8,7 @@
 # weights, of cohorts 1946-1964 alone, are one more version. Causes: the main results of H
 # use 42 (tables "_mech", 43_mechanism_prepare; Colombia 16), the simulations of H
 # 38 ("_fine"), the comparison and the tests of all methods 16, 43b five artificial
-# ones. The diagram of the strategy comes from 48, Figures 9, 10 and 12 from 53, Figure 11 from 50, Figures 14 to 16 from 44, strict H from 45 (42 causes) and 35h (16).
+# ones. The diagram of the strategy comes from 48, Figures 9, 10 and 12 from 53, Figure 11 from 50, Figures S1 to S4 of the supplement from 70, S5 from 71, S6 from 72, Figures 14 to 16 from 44, strict H from 45 (42 causes) and 35h (16).
 # Text: docs/refinement_report_body.html, where {{expr}} is R code evaluated here.
 # run from the project root: Rscript docs/build_refinement_report.R
 Sys.setenv(H_WEIGHTS = "symmetric"); source("code/00_setup.R"); source("code/refine_functions.R"); source("code/method_functions.R")
@@ -307,6 +307,21 @@ for (m in c("cur", "flex")) { nu <- position_nudge(y = if (m == "cur") .19 else 
 p8 <- p8 + facet_wrap(~pl, ncol = 1, scales = "free_y", space = "free_y") + scale_colour_manual(values = c(cur = "#777777", flex = blue), labels = mo, breaks = names(mo), name = NULL) + scale_shape_manual(values = c(cur = 21, flex = 16), labels = mo, breaks = names(mo), name = NULL) +
   labs(x = "Strict H: cohorts 1946-1964 against 1925-1943 and 1967-1985 (log points x 100)", y = NULL) + ref_theme + theme(axis.text.y = element_text(colour = "#191919"), strip.text = element_text(face = "bold", hjust = 0, size = 9, colour = "#191919"), panel.spacing.y = unit(12, "pt"))
 ggsave("figures/report_age_speed.png", p8, width = 10, height = 9, dpi = 160, bg = "white")
+# supplement: period effects beside the cohort effects (70), log points x 100
+pag <- rt("period_ages")[order(cause != "hiv", -H_53)]; pck <- rt("period_ages_check"); psz <- rt("period_size"); pfi <- rt("period_ages_fit"); cl <- c(hiv = "HIV/AIDS", overdose = "Overdose"); paw <- dcast(pag, country + sex + cause + H_53 ~ model, value.var = c("est", "se"))[unique(pag[, .(country, sex, cause)]), on = .(country, sex, cause)]
+PA <- function(ct, sx, k, m) n1(100 * pag[country == ct & sex == sx & cause == k & model == m, est]); PF <- function(ct, sx, k, m) n1(100 * pck[country == ct & sex == sx & cause == k & truth == "band" & model == m, mean]); pci <- function(e, s) sprintf("%s (%s to %s)", n1(100 * e), n1(100 * (e - 1.96 * s)), n1(100 * (e + 1.96 * s)))
+pfband <- dcast(pck[truth == "band"], country + sex + cause ~ model, value.var = "mean"); psh <- pag[model == "same_C"][pfband, on = .(country, sex, cause)][, same_C / est]; ptt <- psz[cause == "total"]; pcs <- function(k) psz[cause == k, sum(rms_cohort > rms_period)]
+t_period <- tab(paw[pfband, on = .(country, sex, cause), `:=`(f0 = i.same_C, f1 = i.band_C)][, .(Cause = cl[cause], Population = pn(country, sex), `Main results` = n1(100 * H_53), `One period curve for all ages` = pci(est_same_C, se_same_C), `Own period curve in 4 age bands` = pci(est_band_C, se_band_C), `Own period curve in 6 age bands` = pci(est_band10_C, se_band10_C), `False part, one curve` = n1(100 * f0), `False part, 4 bands` = n1(100 * f1))])
+stopifnot(nrow(paw) == 13, pag[, all(est - 1.96 * se > 0)], pfband[, max(abs(band_C))] < .0005, pfi[, all(converged)], dcast(pfi, country + sex + cause ~ model, value.var = "phi")[, all(same_C < band) && identical(paste(country, sex, cause)[same_C >= band10], "spain m overdose")], ptt[rms_cohort <= rms_period, paste(country, sex)] == c("netherlands m", "netherlands f"), pcs("lung_cancer") == 20, pcs("transport") == 1, pcs("ill_defined") == 1, psz[centres_period != 15, unique(country)] == "spain")
+# supplement: the cohort effects against the linear trend (71)
+tg <- rt("trend_groups"); tp <- rt("trend_progress"); tk <- rt("trend_causes")[main == TRUE, .(e = sum(expected), b = sum(bend)), by = cause]; tm <- tp[main == TRUE]; mn <- function(v) sub("^-", "&minus;", v); pcs1 <- function(v) mn(pc(v)); fl <- tp[type == "fall"][, .SD[1], by = .(country, sex)]
+tgm <- tg[sign < 0 | centre > 1940][, .SD[which.max(abs(H))], by = .(country, sex, sign)]; TY <- function(ct, sx, s) { q <- tgm[country == ct & sex == sx & sign == s]; v <- sort(abs(c(q$years_lo, q$years_hi))); sprintf("%s (%s to %s)", n1(abs(q$years)), n1(v[1]), n1(v[2])) }
+TDR <- function(ct, sx) sprintf("%.1f%%", -100 * tm[country == ct & sex == sx, trend]); TP <- function(ct, sx) { q <- tm[country == ct & sex == sx]; sprintf("%s (%s to %s)", pcs1(q$share), pcs1(q$share_lo), pcs1(q$share_hi)) }; TR <- function(ct, sx) tm[country == ct & sex == sx, paste(from, "to", to)]
+t_trend <- tab(tm[order(share), .(Population = pn(country, sex), `Change per year` = mn(sprintf("%.1f%%", 100 * trend)), `Advantage: years gained` = mapply(TY, country, sex, -1), `Penalty: years lost` = mapply(TY, country, sex, 1), `Main rise, cohorts` = paste(from, "to", to), `Expected change` = n1(100 * expected), `Realised change` = n1(100 * realised), `Progress realised` = mapply(TP, country, sex))])
+stopifnot(nrow(tm) == 21, tg[, all(trend < 0)], tm[, all(share_hi < 1)], tm[share < 0, paste(country, sex)] == "usa f", nrow(fl) == 17, setequal(fl[share < 1, paste(country, sex)], c("netherlands f", "hungary f")), tk[order(-b), cause[1:2]] == c("lung_cancer", "ihd"), tk[cause == "ihd", b < -e / 2], tk[cause == "lung_cancer", b > -e / 2])
+# supplement: the period map on the same scale (72)
+pms <- rt("period_scan"); pmaxd <- pms[, .(m = max(abs(years))), by = dim][, setNames(m, dim)]; pm0 <- pms[dim == "period", .(n = sum(clear)), by = .(country, sex)][n == 0, pn(country, sex)]; PM <- function(ct, sx, what = "years") { q <- pms[dim == "period" & country == ct & sex == sx & clear][which.max(years)]; if (what == "years") n1(q$years) else q$centre }
+stopifnot(uniqueN(pms[, .(country, sex)]) == 22, pms[dim == "period" & clear == TRUE, .(y = max(years)), by = .(country, sex)][order(-y)][1:3, paste(country, sex)] == c("hungary m", "netherlands f", "usa f"), pmaxd["cohort"] > pmaxd["period"], pms[dim == "cohort", uniqueN(centre)] == 40)
 # Figures 13 and 14 are the ones written above (42 causes), not the older 38-cause pictures
 body <- paste(readLines("docs/refinement_report_body.html", encoding = "UTF-8"), collapse = "\n")
 stopifnot(!grepl("report_H_(main|causes)(_fine)?[.]png", body))

@@ -40,3 +40,9 @@ data_inter/latam_null/
 # LAMBdA census files (registered access, not to be redistributed)
 /data/
 data_inter/gbd_pop_latam.rds
+
+# models with period curves and age-specific fits (70, 71): made again in about 11 minutes by its fit and ages modes
+data_inter/period_models.rds
+data_inter/period_ages.rds
+data_inter/trend_models.rds
+data_inter/period_model_ukf.rds
