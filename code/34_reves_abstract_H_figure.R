@@ -1,5 +1,5 @@
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# 34. Figures of the REVES 2027 abstract, versions 3 to 6 (main measure H)
+# 34. Figures of the REVES 2027 abstract, versions 3 to 7 (main measure H)
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # bars   contribution of each cause group to H, cohorts 1946-1964 against
 #        1925-1943 and 1967-1985; causes that offset the penalty go left
@@ -11,9 +11,11 @@
 #        the checks for colour-blind readers (v3 has pink next to green)
 # v5     as v4, with the symmetric weights of H (33 with H_WEIGHTS=symmetric)
 # v6     cohorts selected in each population (49), 42 causes
+# v7     falls and rises between the advantaged and the penalised cohorts (53), 42 causes
 # run    Rscript code/34_reves_abstract_H_figure.R   (after 33 real)
 # output figures/reves_abstract_H_fig.png (v3), reves_abstract_H_fine_fig.png (v4),
-#        reves_abstract_H_fine_sym_fig.png (v5), reves_abstract_dynamic_fig.png (v6)
+#        reves_abstract_H_fine_sym_fig.png (v5), reves_abstract_dynamic_fig.png (v6),
+#        reves_abstract_turns_fig.png (v7)
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 rm(list = ls()); source("code/00_setup.R")
 nm <- c(spain = "Spain", netherlands = "Netherlands", belgium = "Belgium", france = "France", italy = "Italy", usa = "United States", canada = "Canada", uk = "United Kingdom")
@@ -72,3 +74,35 @@ ggsave("figures/reves_abstract_dynamic_fig.png", p, width = 17, height = 8.6, un
 z6 <- c6[s6[, .(country, sex, peak, tot = H)], on = .(country, sex, peak)][order(-H)]; q6 <- function(k) z6[cause == k, .(country, sex, pct = round(100 * H / tot))]
 print(z6[, .(first = cause[1], sh1 = round(100 * H[1] / tot[1]), second = cause[2], sh2 = round(100 * H[2] / tot[1]), third = cause[3]), by = .(country, sex)]); print(q6("upper_aerodig")[order(-pct)][1:4])
 print(s6[, .(n = .N, strict_low = min(strict - 1.96 * strict_se), kept = sum(strict) / sum(H), complete = sum(complete))]); print(s6[, .(country, sex, pct = round(100 * (exp(H) - 1)), strict = round(100 * (exp(strict) - 1)))])
+
+# ---- v7: falls and rises between advantaged and penalised cohorts (after 53 tables) ----------------
+# falls to the left, rises to the right, on one scale. *: the end at the limit of the data. The second fall of US men (1957 to 1969) goes in the caption
+all7 <- fread("output/tables/turns_stretches.csv")[country %in% names(nm)]; s7 <- all7[!(type == "fall" & to > 1950)]
+stopifnot(nrow(all7) - nrow(s7) == 1, s7[, .N, by = type][order(type), N] == c(12, 15), s7[type == "fall", all(from <= 1931 & !complete)], s7[type == "rise" & complete == FALSE, paste(country, sex)] == "uk m")
+c7 <- fread("output/tables/turns_causes.csv")[s7[, .(country, sex, what = type, from, to)], on = .(country, sex, what, from, to)]; c7[, group := factor(to6(cause), ord4)]; stopifnot(!anyNA(c7$group))
+sg <- c(fall = -1, rise = 1); sxl <- c(m = "Men", f = "Women"); pnl <- c(fall = "Falls: penalised to advantaged", rise = "Rises: advantaged to penalised")
+g7 <- c7[, .(est = 100 * sg[[what[1]]] * sum(H)), by = .(country, sex, type = what, group)]
+m7 <- s7[, .(country, sex, type, H = 100 * sg[type] * swing, se = 100 * swing_se, lab = paste0(sprintf("%+.0f%%", 100 * (exp(sg[type] * swing) - 1)), "  ", from, ifelse(type == "fall", "*", ""), "\u2192", to, ifelse(type == "rise" & !complete, "*", "")))]
+m7[, lab := sub("-", "\u2212", lab, fixed = TRUE)]; stopifnot(max(abs(merge(g7[, .(s = sum(est)), by = .(country, sex, type)], m7, by = c("country", "sex", "type"))[, s - H])) < 1e-6)
+m7 <- merge(m7, g7[, .(top = sum(pmax(sg[type] * est, 0))), by = .(country, sex, type)], by = c("country", "sex", "type")); m7[, x := sg[type] * (pmax(top, abs(H) + 1.96 * se) + .4)]
+miss <- fsetdiff(CJ(country = names(nm), sex = c("m", "f"), type = c("fall", "rise")), m7[, .(country, sex, type)]); miss[, `:=`(x = sg[type] * .4, lab = paste("no clear", type))]
+key <- merge(CJ(country = names(nm), sex = c("m", "f")), m7[type == "rise", .(country, sex, H)], all.x = TRUE, by = c("country", "sex"))[order(-sex, !is.na(H), H)]; kl <- paste(key$sex, key$country)
+prep <- function(d) d[, `:=`(key = factor(paste(sex, country), kl), sx = factor(sxl[sex], sxl), pn = factor(pnl[type], pnl))]; for (d in list(g7, m7, miss)) prep(d)
+blank <- prep(CJ(country = names(nm), sex = c("m", "f"), type = c("fall", "rise"))[, est := c(fall = -16.5, rise = 25.6)[type]])   # every country in each panel, in order; room for the labels
+p <- ggplot(g7, aes(est, key)) + geom_blank(data = blank) + geom_col(aes(fill = group), width = .72, colour = "white", linewidth = .2, orientation = "y", position = position_stack(reverse = TRUE)) + geom_vline(xintercept = 0, linewidth = .3, colour = ink2) +
+  geom_linerange(data = m7, aes(y = key, xmin = H - 1.96 * se, xmax = H + 1.96 * se), inherit.aes = FALSE, linewidth = .4, colour = ink) + geom_point(data = m7, aes(H, key), size = 1.2, colour = ink) +
+  geom_text(data = m7, aes(x, key, label = lab, hjust = ifelse(type == "fall", 1, 0)), size = 2.05, colour = ink) + geom_text(data = miss, aes(x, key, label = lab, hjust = ifelse(type == "fall", 1, 0)), size = 2, colour = ink2) +
+  facet_grid(sx ~ pn, scales = "free", space = "free", switch = "y") + scale_y_discrete(labels = function(k) nm[sub("^. ", "", k)]) + scale_x_continuous(breaks = seq(-10, 20, 5), expand = c(0, 0)) + scale_fill_manual(values = c(pal, setNames("#9c2f86", ua))[ord4]) +
+  labs(x = "Change in relative mortality between the two groups of cohorts (log points x 100)", y = NULL, fill = NULL) + theme_minimal(base_size = 7) +
+  theme(panel.grid.minor = element_blank(), panel.grid.major.y = element_blank(), panel.grid.major.x = element_line(linewidth = .25, colour = "#e6e6e6"), panel.spacing.x = unit(4, "pt"), panel.spacing.y = unit(5, "pt"), plot.margin = margin(2, 3, 1, 2), strip.placement = "outside",
+        strip.text.x = element_text(face = "bold", size = 7.2, colour = ink), strip.text.y.left = element_text(face = "bold", size = 7.2, colour = ink, angle = 90), axis.text.x = element_text(colour = ink2, size = 6), axis.text.y = element_text(colour = ink, size = 6.3), axis.title.x = element_text(size = 6.5, colour = ink2),
+        legend.position = "bottom", legend.text = element_text(size = 6.3, colour = ink), legend.key.size = unit(7, "pt"), legend.margin = margin(0, 0, 0, 0), legend.box.margin = margin(-4, 0, 0, 0)) + guides(fill = guide_legend(nrow = 2, byrow = TRUE))
+ggsave("figures/reves_abstract_turns_fig.png", p, width = 17, height = 9.6, units = "cm", dpi = 400, bg = "white"); say("figures/reves_abstract_turns_fig.png written")
+# numbers quoted in the abstract, checked here
+h7 <- c("ihd", "stroke", "circ_rest"); G7 <- fread("output/tables/turns_groups.csv")[country %in% names(nm)]; A7 <- fread("output/tables/turns_causes.csv")[country %in% names(nm) & what == "advantaged" & from < 1955][order(H), .(first = cause[1]), by = .(country, sex)]
+pc <- function(v) round(100 * (exp(v) - 1)); r7 <- c7[what == "rise"][order(-H), .(first = cause[1], z = (H[1] - H[2]) / sqrt(H_se[1]^2 + H_se[2]^2)), by = .(country, sex)]
+w7 <- fread("output/tables/turns_same_weights.csv")[country %in% names(nm)]; w7[, mech := gr6$mechanism[match(cause, gr6$cause)]]; f7 <- fread("output/tables/turns_test_false.csv")[country %in% names(nm)]
+print(w7[, .(fall = sum(fall), rise = sum(rise)), by = mech][, .(mech, fall = round(100 * fall / sum(fall)), rise = round(100 * rise / sum(rise)))]); print(r7)
+stopifnot(G7[sign < 0 & centre < 1955, .N == 16 && all(range(centre) == c(1937, 1948))], G7[sign > 0 & centre > 1950, .N == 15 && all(range(centre) == c(1955, 1969))], s7[type == "fall", all(range(pc(-swing)) == c(-8, -3))], s7[type == "rise", all(range(pc(swing)) == c(6, 19))],
+  A7[, sum(first %in% h7)] == 15, w7[, uniqueN(paste(country, sex))] == 11, w7[cause %in% h7, round(100 * sum(fall))] / w7[, sum(fall)] > 39.5, w7[, round(100 * c(sum(fall[cause %in% h7]) / sum(fall), sum(rise[cause %in% h7]) / sum(rise)))] == c(40, 26),
+  r7[, sum(first == "lung_cancer")] == 12, r7[first == "lung_cancer", sum(z < 1.96)] == 5, r7[first == "hiv", paste(country, sex)] %in% c("spain m", "italy m"), r7[country == "uk", first == "suicide" & z < 1.96], f7[, all(firm)], G7[, all(sign * strict - 1.96 * strict_se > 0)], s7[country == "france" & sex == "m", pc(sg[type] * swing)] == c(-8, 15))

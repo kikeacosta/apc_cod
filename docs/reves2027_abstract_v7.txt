@@ -1,0 +1,11 @@
+Which causes of death make birth cohorts advantaged or penalised? Decomposing cohort effects in mortality in eight Western countries
+
+Objectives: Studies of cohort effects in mortality usually look either at advantaged ("golden") or at penalised cohorts, and rarely measure the causes behind them. But both are relative to other cohorts. We develop a cohort index that cancels linear trends, which age-period-cohort (APC) models cannot identify, and splits exactly into cause contributions. We use it to locate both and find the causes behind the change between them.
+
+Methods: We fit smooth APC models to 42 causes, allowing for ICD-10 coding jumps and a time-limited HIV/AIDS epidemic. The index averages their cohort effects with fixed weights (cause shares of deaths) and compares every nine consecutive cohorts with the nine on each side. One rule selects peaks clearly above zero (penalised) and troughs clearly below (advantaged), allowing for the search. We split by cause each fall (penalised to advantaged) and rise (advantaged to penalised), by sex, in eight Western countries (WHO Mortality Database, WPP 2024; 1979-2019, ages 20-79).
+
+Preliminary results: All 16 populations have an advantaged group, centred on cohorts 1937-1948, and all but UK women a penalised post-war group, centred on 1955-1969. Relative mortality falls by 3-8% towards the advantaged cohorts in 12 populations, and rises by 6-19% after them in 15 (Figure). These falls start at the earliest cohorts we can assess and may be larger. In the 11 populations with both, circulatory diseases account for 40% of the falls and 26% of the rises, and lung cancer and COPD for a quarter of each. External causes, drugs and HIV/AIDS matter mainly in the rises. Lung cancer is the largest single cause in 12 rises (nearly tied in five), HIV/AIDS in Spanish and Italian men. All groups remain without quadratic trends.
+
+Conclusions: Advantaged and penalised cohorts are two sides of one pattern, but not mirror images: circulatory diseases weigh more in the improvement, and a mix that differs by country and sex in the worsening. We will test whether both persist over the life course and why causes differ.
+
+Keywords: cohort effects; causes of death; age-period-cohort models; decomposition; golden cohorts; baby boomers
