@@ -53,7 +53,7 @@
 #          Rscript code/53_cohort_turns.R tests                   (1 min)
 # output   output/tables/turns_{groups,stretches,causes,mechanisms,targets,same_weights}.csv
 #          output/tables/turns_test_{false,rates,split,heart,empty,empty_causes}.csv
-#          figures/turns_scan.png, turns_groups.png, turns_swing.png
+#          figures/turns_scan.png, turns_scan_west.png, turns_groups.png, turns_swing.png
 #          data_inter/turns_split/ (not in git)
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 rm(list = ls()); Sys.setenv(H_WEIGHTS = "symmetric"); source("code/00_setup.R"); fs <- c("apc", "decomp", "refine", "joint", "index", "method", "dynamic"); for (f in fs) source(paste0("code/", f, "_functions.R")); options(width = 220)
@@ -152,7 +152,9 @@ if (mode == "figures") {
     geom_point(data = b, aes(colour = side, shape = complete), size = 1.7, stroke = .7, fill = "white") + geom_text(data = b, aes(label = paste0(centre, mark), vjust = ifelse(side == "Penalised", -1.1, 2)), size = 2, colour = ink) +
     scale_colour_manual(values = c(Advantaged = blue, Penalised = red), name = NULL) + scale_shape_manual(values = c(`TRUE` = 19, `FALSE` = 21), labels = c(`TRUE` = "Inside the data", `FALSE` = "At the limit of the data"), breaks = c(TRUE, FALSE), name = NULL) + scale_linetype_manual(values = c(rise = "solid", fall = "22"), labels = c(rise = "Rise", fall = "Fall"), breaks = c("rise", "fall"), name = NULL) +
     facet_wrap(~pop, ncol = 6) + scale_x_continuous(breaks = c(1930, 1945, 1960), expand = expansion(mult = .09)) + scale_y_continuous(expand = expansion(mult = c(.12, .14))) + coord_cartesian(clip = "off") + labs(x = "Birth cohort at the centre of each group of 9", y = "H (log points x 100), against the 9 cohorts on each side") + th + theme(panel.grid.major.x = element_blank(), legend.position = "top", legend.justification = "left", legend.box.spacing = unit(2, "pt"))
-  ggsave("figures/turns_scan.png", p, width = 19, height = 14, units = "cm", dpi = 300, bg = "white")
+  ggsave("figures/turns_scan.png", p, width = 19, height = 14, units = "cm", dpi = 300, bg = "white")      # 12 countries, for the H document
+  no_co <- function(d) droplevels(d[!grepl("^Colombia", pop)]); p$data <- no_co(q); for (i in seq_along(p$layers)) if ("pop" %in% names(p$layers[[i]]$data)) p$layers[[i]]$data <- no_co(as.data.table(p$layers[[i]]$data))
+  ggsave("figures/turns_scan_west.png", p, width = 19, height = 14, units = "cm", dpi = 300, bg = "white")      # report: without Colombia, which is in the Latin American cluster (62)
   pk <- c("Tobacco" = "#f47230", "Tobacco & alcohol" = "#9c2f86", "Alcohol" = "#6a4ce2", "Drugs" = "#ec4647", "Suicide, violence & accidents" = "#26b5e8", "HIV & viral hepatitis" = "#ee7fac", "Heart, stroke & diabetes" = "#257de0", "Breast & reproductive cancers" = "#00b894", "Other cancers" = "#7d7d7d", "Other causes" = "#bdbdbd")   # colours of 44
   sxf <- function(s) factor(s, c("m", "f"), c("Men", "Women")); k <- mainp[country != "colombia"]; tot <- S[main == TRUE & country != "colombia", .(country, sex, swing)]; sd <- c(advantaged = "Advantaged cohorts", penalised = "Penalised cohorts")
   lv <- k[what == "advantaged", .(H = sum(H)), by = .(country, sex)][order(-H)][, paste(country, sex)]

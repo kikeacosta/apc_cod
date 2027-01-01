@@ -20,7 +20,7 @@
 # rule     total H only where it holds. elsewhere, each cause against all causes (57), where this
 #          error cancels
 # not in it an error of the deaths by cohort, or a wrong source shared by both populations beyond the floor
-# output   output/tables/poperr_{sigma,scan,groups,stretches}.csv, figures/poperr_groups.png
+# output   output/tables/poperr_{sigma,rho,scan,groups,stretches}.csv, figures/poperr_groups.png
 # run      Rscript code/59_population_error.R     (after 55, 56 and 57; 1 min). tables of 49-53 do not change. the report,
 #          the H document and 53 figures read poperr_*: run them after this
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -34,7 +34,7 @@ pops <- rbind(CJ(set = "latam", country = names(latam_iso3), sex = c("m", "f")),
 sg <- sg[pops, on = .(set, country, sex)][, floor := median(own, na.rm = TRUE), by = set][, sigma := pmax(own, floor, na.rm = TRUE)]; fwrite(sg, "output/tables/poperr_sigma.csv")
 say("sigma, log points x 100"); print(dcast(sg, set + country ~ sex, value.var = c("own", "sigma"), fun.aggregate = r1))
 J <- sg[, .(set, country, sex, own)][I, on = .(set, country, sex)][!is.na(own)][, u := implied / own]
-rho <- J[J, on = .(set, country, sex), allow.cartesian = TRUE][, .(r = sum(u * i.u) / sqrt(sum(u^2) * sum(i.u^2)), n = .N), by = .(lag = abs(centre - i.centre))][order(lag)]; rho[n < 40 | lag > 26, r := 0]; say("correlation by distance:", rho[lag %in% c(0, 3, 6, 9, 12, 15, 18), paste0(lag, ": ", round(r, 2), collapse = ", ")])
+rho <- J[J, on = .(set, country, sex), allow.cartesian = TRUE][, .(r = sum(u * i.u) / sqrt(sum(u^2) * sum(i.u^2)), n = .N), by = .(lag = abs(centre - i.centre))][order(lag)]; rho[n < 40 | lag > 26, r := 0]; fwrite(rho, "output/tables/poperr_rho.csv"); say("correlation by distance:", rho[lag %in% c(0, 3, 6, 9, 12, 15, 18), paste0(lag, ": ", round(r, 2), collapse = ", ")])
 corr <- function(cc) { K <- matrix(rho$r[match(abs(outer(cc, cc, "-")), rho$lag)], length(cc)); K[is.na(K)] <- 0; e <- eigen((K + t(K)) / 2, symmetric = TRUE); K <- e$vectors %*% (pmax(e$values, 0) * t(e$vectors)); d <- sqrt(diag(K)); K / outer(d, d) }
 # ---- bands ------------------------------------------------------------------------------------
 L <- readRDS("data_inter/latam_models.rds"); L <- L[grepl("^main", names(L))]; W <- readRDS("data_inter/H_models_min4.rds"); M <- c(L, W); rs <- function(ct) fifelse(ct == "colombia", "report", "others"); set_of <- c(rep("latam", length(L)), rs(sub(" .*", "", names(W))))

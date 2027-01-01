@@ -31,12 +31,13 @@
 #            quantity: contribution to the main rise. a rise is the difference of two contrasts with the same
 #            spacing, so quadratics of cohort cancel in it as lines do: strict and plain version are equal
 #            (checked), and a period trend that gets steadily steeper with age cannot make it
+#   se_pop   se with the error in the population too: that of the rise (59) times the weight of the cause (figures mode)
 #   check    deaths simulated from `band` (truth: no cohort effect) and from `same_C` (truth: its
 #            own), noise with the dispersion of band_C: what same_C and band_C report on them. it covers
 #            differences between bands; those between the ages of one band are not covered
 # run      H_WEIGHTS=symmetric Rscript code/70_period_beside_cohort.R fit [workers, 6]    (8 min)
 #          H_WEIGHTS=symmetric Rscript code/70_period_beside_cohort.R ages [workers, 6] [sims, 50]    (8 min; sims 0: refits only, keeps the simulations, 1 min)
-#          H_WEIGHTS=symmetric Rscript code/70_period_beside_cohort.R figures      (after 43, 49, 53)
+#          H_WEIGHTS=symmetric Rscript code/70_period_beside_cohort.R figures      (after 43, 49, 53, 59; again after ages)
 # output   data_inter/period_models.rds, period_ages.rds (not in git)
 #          output/tables/period_{curves,size,ages,ages_fit,ages_check}.csv
 #          figures/period_cohort_causes.png, period_size.png, period_ages_hiv.png, period_ages_overdose.png
@@ -100,7 +101,10 @@ if (mode == "ages") {
 }
 
 # ---- tables ------------------------------------------------------------------------------------
-mods <- readRDS(mod_file); stopifnot(vapply(mods, `[[`, 1L, "bad") == 0, names(mods) == rise[, paste(country, sex)]); gr <- fread("output/tables/grouping_map_sym.csv"); lb <- gr[, setNames(label, cause)]; r1 <- function(x) round(100 * x, 1)
+mods <- readRDS(mod_file); stopifnot(vapply(mods, `[[`, 1L, "bad") == 0, names(mods) == rise[, paste(country, sex)]); gr <- fread("output/tables/grouping_map_sym.csv");
+pa <- fread("output/tables/period_ages.csv")[, setdiff(names(fread("output/tables/period_ages.csv", nrows = 0)), c("w", "se_pop")), with = FALSE]; ps <- fread("output/tables/poperr_stretches.csv")[set == "others" & type == "rise"][rise, on = .(country, sex, from, to), .(country, sex, from, to, v = se_same^2 - i.swing_se^2)]
+pa[, w := w_rise(mods[[paste(country, sex)]]$D, low, high)[[cause]], by = .(country, sex, cause)]; pa <- ps[pa, on = .(country, sex, from = low, to = high)]; stopifnot(!anyNA(pa$v), pa$v > 0); setnames(pa, c("from", "to"), c("low", "high")); pa[, se_pop := sqrt(se^2 + w^2 * v)][, v := NULL]; fwrite(pa, "output/tables/period_ages.csv"); say("interval of the contributions, wider by at most", pa[, round(100 * (max(se_pop / se) - 1), 1)], "%")
+ lb <- gr[, setNames(label, cause)]; r1 <- function(x) round(100 * x, 1)
 # contrasts of 9 years or cohorts at every centre. missing years: straight line between their neighbours
 all_con <- function(xs) { full <- min(xs):max(xs); I <- sapply(xs, function(x) approx(xs, as.numeric(xs == x), full)$y); cc <- (min(xs) + n_grp + h):(max(xs) - n_grp - h); list(cc = cc, A = t(sapply(cc, function(c0) con_at(full, c0))) %*% I) }
 # mean sd inside windows of n consecutive values, each without its own line
