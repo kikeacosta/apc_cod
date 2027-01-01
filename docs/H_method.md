@@ -1,10 +1,10 @@
 # The H method: cohort effects split by cause of death
 
-Kike Acosta · 24 December 2026, updated 31 December 2026
+Kike Acosta · 24 December 2026, updated 1 January 2027
 
 **H measures how far the mortality of a group of birth cohorts lies above or below what their neighbours suggest, averaged over causes of death with the same weights for every cohort.** Because the weights are fixed, H splits exactly into causes. It also does not depend on whether each cause’s linear trend is called a period trend or a cohort trend, which no data can tell. A stricter version, **strict H**, goes beside it: it also leaves out the quadratic trend over cohorts, which can come from mortality changing faster at some ages than at others.
 
-**Advantaged and penalised cohorts are selected in each population with one rule, and both count equally.** H is computed for every group of nine consecutive cohorts. The groups where it is clearly lowest are advantaged, and those where it is clearly highest are penalised. The main result is the change between them: a **fall** when relative mortality improves from one group to the next, and a **rise** when it worsens. In US men H falls by 5.6 points (95% interval 2.1 to 9.1) to the cohorts of 1941–1949, and then rises by 11.6 (7.7 to 15.5) to those of 1953–1961. The 24 populations have 20 falls and 21 rises.
+**Advantaged and penalised cohorts are selected in each population with one rule, and both count equally.** H is computed for every group of nine consecutive cohorts. The groups where it is clearly lowest are advantaged, and those where it is clearly highest are penalised. The main result is the change between them: a **fall** when relative mortality improves from one group to the next, and a **rise** when it worsens. In US men H falls by 5.6 points (95% interval 2.1 to 9.1) to the cohorts of 1941–1949, and then rises by 11.6 (7.7 to 15.5) to those of 1953–1961. The 22 populations of 11 high-income countries have 18 falls and 21 rises. Seven Latin American countries are analysed apart, as a second cluster.
 
 The worked example of this document uses fixed cohorts, 1946–1964, because the tests of the method were run on them. For US men, H of these cohorts is +6.8 (95% interval 5.0 to 8.5). Averaged over causes of death, their mortality is about 7.0% above the line between the cohorts born before and after them. Drug overdose adds 2.4 of those points and HIV/AIDS 2.1, and circulatory diseases take 2.8 away. Strict H is +8.3 (6.7 to 10.0). The most cautious test, strict H with different speeds by age, still gives +6.6 (5.5 to 7.7); it uses 16 causes, where H is +6.7 and strict H +8.3.
 
@@ -200,14 +200,14 @@ For US men the quadratic trend lowers H, so strict H is larger. For Spanish men 
 
 **Both sides get the same treatment.** Some studies look at penalised cohorts, others at “golden” ones. Both are relative: a group is only advantaged or penalised against its neighbours, so one side alone hides the other. If the curve of H is turned upside down, the rule below selects the same groups with the opposite sign.
 
-**Countries have different cohort effects, so the cohorts to study are chosen case by case.** Cohorts 1946–1964 are the baby boom of the United States. Elsewhere the penalty can fall on other cohorts, and a fixed group would dilute or miss it. The selection uses 42 causes (16 in Colombia) and this rule:
+**Countries have different cohort effects, so the cohorts to study are chosen case by case.** Cohorts 1946–1964 are the baby boom of the United States. Elsewhere the penalty can fall on other cohorts, and a fixed group would dilute or miss it. The selection uses 42 causes (15 in Latin America) and this rule:
 
 1. **Keep cohorts seen in at least four age groups.** This drops the corners of the data window, where a cohort has very few observations. Cohorts 1917–1982 remain in most countries.
 2. **Compute H for every group of nine consecutive cohorts,** against the nine on each side and with the weights of step 3. Groups can be centred on cohorts 1930 to 1969.
 3. **Allow for the search.** The 95% band around H holds for all the groups of a population at once, so it is wider than an interval for a single group. Standard errors here are multiplied by 1.25, because simulations showed that they were too small (see below).
 4. **Select the lows and the highs.** Where the band stays below zero over consecutive groups, the group with the lowest H is advantaged. Where it stays above zero, the group with the highest H is penalised. A population can have more than one of each, or none.
 5. **Mark incomplete groups.** If the low or the high is the first or last group that can be computed, the true one may lie outside the data.
-6. **Add the error in the population.** The band of rule 3 has only the noise of deaths. If the population of a cohort is estimated too small, its mortality looks too high in every cause, and H reads that as a cohort effect. We compare WPP with the population that each country reported to WHO (Colombia: its statistics office) and compute the H that the difference would produce alone. Two sources can agree and both be wrong, so the error is at least the median of the 11 countries, or of seven Latin American ones for Colombia. The bands and intervals reported below include it. It does not change which cohorts are selected.
+6. **Add the error in the population.** The band of rule 3 has only the noise of deaths. If the population of a cohort is estimated too small, its mortality looks too high in every cause, and H reads that as a cohort effect. We compare WPP with the population that each country reported to WHO (Colombia: its statistics office) and compute the H that the difference would produce alone. Two sources can agree and both be wrong, so the error is at least the median of the cluster of countries. The bands and intervals reported below include it. It does not change which cohorts are selected.
 
 **HIV/AIDS gets one more term here.** The epidemic hit some ages in some years, and then ended. The model of HIV/AIDS therefore has an age-by-year interaction that is zero from 2002 on, next to a cohort effect that lasts. Without it, the model gives part of the epidemic to the cohorts that were young at the time. The term changes H by at most 0.9 points, in Italian men (+8.1 to +7.3).
 
@@ -221,15 +221,17 @@ For US men the quadratic trend lowers H, so strict H is larger. For Spanish men 
 
 A fall from P to A is the same expression, so both sizes are positive. The weights are the same at both ends: the mean of those of the two groups. Linear trends therefore cancel and causes add up, as in H. The size is close to the difference between the two values of H, but not equal to it, because each of those uses its own weights.
 
-**The change avoids choosing which side is the unusual one.** H is relative, so one unusual group leaves a shadow. If a single group of nine cohorts had 10 points more mortality, its H would be +10, and the groups beside it would show −5, a false advantage. The data cannot say which of two groups is the unusual one. Of the 27 advantaged groups, 21 are small enough to be the shadow of the penalties around them, against 4 of the 40 penalised groups. The size of a fall or a rise still includes any shadow.
+**The change avoids choosing which side is the unusual one.** H is relative, so one unusual group leaves a shadow. If a single group of nine cohorts had 10 points more mortality, its H would be +10, and the groups beside it would show −5, a false advantage. The data cannot say which of two groups is the unusual one. In the high-income countries, 20 of the 23 advantaged groups are small enough to be the shadow of the penalties around them, against 4 of the 38 penalised groups. The size of a fall or a rise still includes any shadow.
 
-### The selected cohorts
+### The selected cohorts in the high-income countries
 
-**Relative mortality turns at similar cohorts almost everywhere.** All 24 populations have an advantaged group. Outside Colombia its centre lies between cohorts 1937 and 1950. In 21 populations a penalised post-war group follows, centred on cohorts 1952 to 1969.
+**The countries are analysed in two clusters.** This part covers 11 high-income countries, 22 populations: nine Western countries, Hungary and Japan. Seven Latin American countries come after the tests, because their epidemiological history is different and the size of their cohorts is less certain.
 
-**Post-war penalties appear in 21 of 24 populations.** Colombia has none, and in UK women the band includes zero even with the noise of deaths only: +2.3 (−0.2 to 4.7) for cohorts 1962–1970. The complete peaks run from cohorts 1948–1956 to 1961–1969, and in UK and Australian men they reach the limit of the data.
+**Relative mortality turns at similar cohorts almost everywhere.** All 22 populations have an advantaged group. Its centre lies between cohorts 1937 and 1950. In 21 populations a penalised post-war group follows, centred on cohorts 1952 to 1969.
 
-![Curves of H by birth cohort in 24 populations; blue points mark the advantaged groups, mostly born around 1940-1950, and red points the penalised ones, mostly born around 1930 and in the 1950s and 1960s](../figures/turns_scan.png)
+**Post-war penalties appear in 21 of 22 populations.** In UK women the band includes zero even with the noise of deaths only: +2.3 (−0.2 to 4.7) for cohorts 1962–1970. The complete peaks run from cohorts 1948–1956 to 1961–1969, and in UK and Australian men they reach the limit of the data.
+
+![Curves of H by birth cohort in the 22 populations of the high-income countries; blue points mark the advantaged groups, mostly born around 1940-1950, and red points the penalised ones, mostly born around 1930 and in the 1950s and 1960s](../figures/turns_scan_west.png)
 
 **Figure 6. H of every group of nine cohorts, by population.** Dark grey: 95% band for the whole curve, with the noise of deaths only; it selects the groups. Light grey: with the error in the population too. † The light band includes zero. Blue: advantaged groups. Red: penalised groups. Hollow: at the limit of the data. Dashed line: falls. Thick line: rises.
 
@@ -256,15 +258,13 @@ A fall from P to A is the same expression, so both sizes are positive. The weigh
 | Canadian women | 1926–1934\* | 4.1 (1.9 to 6.2) | 1944–1952 | 5.6 (3.0 to 8.2) | 1955–1963 |
 | Italian women | 1926–1934\* | 4.5 (1.9 to 7.2) | 1935–1943 | 5.5 (2.9 to 8.2) | 1958–1966 |
 | Dutch men | 1926–1934\* | 5.4 (2.9 to 7.9) | 1937–1945 | 5.4 (2.9 to 7.9) | 1951–1959 |
-| Colombian women | 1931–1939\* | 17.0 (9.2 to 24.8) | 1943–1951 | – | – |
-| Colombian men | 1931–1939\* | 10.0 (2.1 to 17.9) | 1942–1950 | – | – |
 | UK women | 1926–1934\* | 7.1 (1.4 to 12.7) | 1939–1947 | – | – |
 
 Sizes in log points × 100, from the largest rise. Brackets: 95% interval at the selected cohorts; it includes the error in the population, but does not allow for their choice. – None. \* At the limit of the data. † The interval includes zero. US men also have a second fall, of 13.3 (8.9 to 17.8), from cohorts 1953–1961 to 1965–1973, where the data end.
 
 ![Bars with the contribution of each group of causes to every fall and every rise, for men and women; heart disease, stroke and diabetes are large in most falls, and tobacco, HIV, drugs and external causes add more to the rises](../figures/turns_swing.png)
 
-**Figure 7. Every fall and every rise, by group of causes.** Bars: contributions to the change in H. Points: the total, with its 95% interval, thick with the noise of deaths only and thin with the error in the population too. Years: central cohorts of the two groups. The causes are grouped by their main origin, as in the refinement report. Colombia is left out, because its causes cannot be grouped.
+**Figure 7. Every fall and every rise, by group of causes.** Bars: contributions to the change in H. Points: the total, with its 95% interval, thick with the noise of deaths only and thin with the error in the population too. Years: central cohorts of the two groups. The causes are grouped by their main origin, as in the refinement report.
 
 The advantaged groups:
 
@@ -273,13 +273,10 @@ The advantaged groups:
 | Spanish women | 1940–1948 | −5.7 (−8.4 to −2.9) | −6.4 | −7.7 | Ischaemic heart disease −0.7, lung cancer −0.7, other circulatory diseases −0.7 |
 | Japanese men | 1938–1946 | −5.6 (−10.1 to −1.1) | −6.7 | −5.8 | Stroke −0.9, lung cancer −0.7, ischaemic heart disease −0.7 |
 | French men | 1937–1945 | −5.6 (−9.5 to −1.6) | −6.6 | −6.0 | Ischaemic heart disease −0.8, other circulatory diseases −0.7, lung cancer −0.5 |
-| Colombian women† | 1943–1951 | −5.4 (−12.4 to 1.6) | −4.8 | −6.5 | Circulatory diseases −1.7, other cancers −1.5, respiratory diseases −0.8 |
 | Australian men | 1943–1951 | −5.1 (−7.5 to −2.7) | −4.4 | −7.6 | Ischaemic heart disease −1.3, liver and other digestive cancers −0.4, other circulatory diseases −0.4 |
 | Belgian men | 1933–1941 | −4.7 (−7.0 to −2.4) | −5.9 | −6.3 | Ischaemic heart disease −0.9, other circulatory diseases −0.6, pneumonia and other respiratory diseases −0.4 |
 | US men\* | 1965–1973 | −4.5 (−8.8 to −0.2) | −4.9 | −7.4 | Accidental overdose −1.3, ischaemic heart disease −0.5, liver cirrhosis −0.5 |
-| Colombian men† | 1962–1970 | −4.4 (−11.5 to 2.6) | −3.2 | −0.2 | Homicide −3.1, circulatory diseases −0.6, other cancers −0.3 |
 | US women | 1944–1952 | −4.4 (−6.7 to −2.0) | −4.4 | −6.4 | Ischaemic heart disease −0.8, lung cancer −0.7, COPD and asthma −0.7 |
-| Colombian men† | 1942–1950 | −4.2 (−11.1 to 2.7) | −3.4 | −4.2 | Circulatory diseases −1.4, other cancers −0.8, respiratory diseases −0.6 |
 | Belgian women | 1933–1941 | −4.1 (−6.4 to −1.8) | −5.1 | −6.2 | Other circulatory diseases −0.8, ischaemic heart disease −0.7, lung cancer −0.5 |
 | Japanese women† | 1939–1947 | −4.1 (−8.3 to 0.2) | −4.4 | −5.7 | Stroke −0.7, other circulatory diseases −0.6, liver and other digestive cancers −0.4 |
 | US men | 1941–1949 | −4.0 (−7.3 to −0.6) | −4.2 | −6.8 | Ischaemic heart disease −0.8, other circulatory diseases −0.7, COPD and asthma −0.3 |
@@ -287,7 +284,6 @@ The advantaged groups:
 | Spanish men | 1939–1947 | −3.5 (−6.0 to −1.1) | −6.1 | −3.7 | Ischaemic heart disease −0.7, other circulatory diseases −0.5, lung cancer −0.3 |
 | Australian women | 1946–1954 | −3.2 (−5.5 to −0.9) | −3.1 | −4.8 | Ischaemic heart disease −0.9, other circulatory diseases −0.5, stroke −0.4 |
 | French women | 1937–1945 | −3.1 (−6.0 to −0.3) | −3.8 | −4.2 | Lung cancer −0.6, other circulatory diseases −0.6, ischaemic heart disease −0.5 |
-| Colombian women\*† | 1965–1973 | −3.0 (−10.3 to 4.4) | −2.5 | −2.7 | Other cancers −1.0, circulatory diseases −0.8, homicide −0.7 |
 | Dutch women | 1936–1944 | −2.9 (−5.2 to −0.6) | −4.7 | −4.8 | Other circulatory diseases −0.6, COPD and asthma −0.5, ischaemic heart disease −0.5 |
 | Italian men | 1936–1944 | −2.7 (−5.1 to −0.3) | −3.2 | −3.2 | Ischaemic heart disease −0.8, other circulatory diseases −0.8, stroke −0.4 |
 | Hungarian men | 1939–1947 | −2.6 (−5.1 to 0.0) | −7.3 | −2.4 | Ischaemic heart disease −0.8, other circulatory diseases −0.5, stroke −0.4 |
@@ -330,11 +326,11 @@ The penalised post-war groups:
 
 How to read these results:
 
-- **Circulatory diseases lead the advantage.** Outside Colombia one of them comes first in 21 of 23 advantaged groups, most often ischaemic heart disease (17), and in none of the 21 post-war penalties. The order of single causes is less certain: in 17 of the 23 groups the two largest are too close to rank, but in 11 of those both are circulatory.
-- **Falls and rises differ less than their two ends.** In 16 populations outside Colombia a fall is followed by a rise. With one set of weights, circulatory diseases add 39% of these falls and 29% of these rises, and the falls add up to 68% of the rises. Ages matter too: we see the advantaged cohorts mostly after age 40 and the post-war ones from younger ages.
-- **Most falls are not seen in full.** In 18 of 20 one end is at the limit of the data, mostly the start. Only those of Japanese men and women are complete. Among the rises this happens in 2 of 21.
-- **Strict H stays above zero in all 21 post-war penalties,** with its own 95% interval, and keeps 86% of H overall. The all-cause model is also clearly above zero in all of them. In the 27 advantaged groups strict H is clearly below zero. So is the all-cause model, except in Colombian men born in 1962–1970.
-- **The all-cause model shows larger advantages and smaller penalties than H,** in 23 of 27 advantaged groups and 17 of 21 post-war penalties.
+- **Circulatory diseases lead the advantage.** One of them comes first in 21 of 23 advantaged groups, most often ischaemic heart disease (17), and in none of the 21 post-war penalties. The order of single causes is less certain: in 17 of the 23 groups the two largest are too close to rank, but in 11 of those both are circulatory.
+- **Falls and rises differ less than their two ends.** In 16 populations a fall is followed by a rise. With one set of weights, circulatory diseases add 39% of these falls and 29% of these rises, and the falls add up to 68% of the rises. Ages matter too: we see the advantaged cohorts mostly after age 40 and the post-war ones from younger ages.
+- **Most falls are not seen in full.** In 16 of 18 one end is at the limit of the data, mostly the start. Only those of Japanese men and women are complete. Among the rises this happens in 2 of 21.
+- **Strict H stays above zero in all 21 post-war penalties,** with its own 95% interval, and keeps 86% of H overall. The all-cause model is also clearly above zero in all of them. In the 23 advantaged groups both strict H and the all-cause model are clearly below zero.
+- **The all-cause model shows larger advantages and smaller penalties than H,** in 22 of 23 advantaged groups and 17 of 21 post-war penalties.
 - **Do not compare these values with those for 1946–1964.** They use nine cohorts instead of 19, closer neighbours and other causes. In Spanish men, lung cancer leads in the worked example and HIV/AIDS leads here.
 - **Closer neighbours reduce one known problem.** For groups of nine, the comparison of c² is −81 instead of −441. The example with mortality falling at different speeds by age would then give a false +2.0, not +11.0.
 - **The smallest advantages and penalties are the least certain.** The tests in the next sections use the fixed cohorts 1946–1964. For selected cohorts we tested false results and the split into causes, as follows.
@@ -353,25 +349,20 @@ How to read these results:
 - **HIV/AIDS in Spain has outside support.** New AIDS cases among people who inject drugs peak in men born in 1962 and women born in 1961–1964, in data that end before combination therapy (Castilla et al. 1997). AIDS deaths peak in cohorts of the early 1960s (Valdes 2013). That study suspects, without direct evidence, that some AIDS deaths were recorded under other causes. If so, part of our overdose or ill-defined deaths in Spain may belong to HIV/AIDS.
 - **HIV/AIDS in Italy still has to be checked.** Castilla et al. cite an Italian study of AIDS cases that found no clear cohort effect (Verdecchia et al. 1994). We have not read it yet.
 - **The fall in circulatory mortality is only the background to the advantage.** Vallin and Meslé (2004) describe a “cardiovascular revolution” that has driven the gains in life expectancy since the 1970s. A fall shared by all ages is a period effect and does not enter H, so it does not explain by itself why some cohorts gained more than their neighbours.
-- **Colombia does not test the cohort explanation proposed for Latin America.** Palloni and Souza (2013) expect slower progress at old ages in cohorts born after about 1930–1940, because medicine let more children with poor early health survive. Such a change would last over many cohorts, which H does not show well, and none of the Colombian advantages holds once the error in the population is counted. Homicide leads in Colombian men born in 1962–1970. This fits the weight of violence in the region found by Alvarez et al. (2020). Calazans and Queiroz (2020) find the lowest adult survival, and the fastest gain, in Colombian men. These two studies compare years, not cohorts.
-- **Later studies leave that explanation open.** Verhulst et al. (2019) find in 18 countries that adult mortality falls less, for the same fall in child mortality, in cohorts born after 1935 than in earlier ones. They call their evidence fragile and name other possible explanations. For Colombia, Díaz et al. (2018) fit models with cohorts to all-cause mortality. For men most do not converge, and the others fit worse than models with age and period only. The authors add that this does not show that cohorts do not matter.
-- **Studies of single causes in Latin America agree with us only in part.** Here we use first results for seven countries with 15 causes, which compare each cause with all causes together. Lung cancer in Brazilian men is highest in cohorts 1928–1933 for Souza et al. (2012), and does worst against all causes in our cohorts 1928–1936 (+5.8). We also find a second high, 1951–1959 (+8.7), where they report lower risk. Homicide does not agree. Andrade et al. (2022) find the highest risk in men born in 1956–1960 in the city of São Paulo, in 1996–2015. In Brazil as a whole we find homicide better than all causes in men of cohorts 1954–1962 (−6.1). We have not tested why.
-- **Two published bends are of the kind H can show.** Breast cancer in Mexico rises fastest in women born between about 1935 and 1955, and more slowly afterwards (Franco-Marina et al. 2009). Stomach cancer in Argentina and Chile stops falling in women born since 1950 (Díaz et al. 2020). We cannot check them yet, because our Latin American list does not have these cancers apart. Heart attack in Brazil mostly falls over the cohorts born from the 1940s on, except in the Northeast (Santos et al. 2018), and H leaves out a steady fall.
 
 ### Could these results be errors in the population?
 
 The bands above include the error in the population. Counting it changes what can be said about some levels, but little about the turns.
 
-- **The turns hold.** All 21 rises and 19 of 20 falls stay above zero. The exception is the fall in UK men, 3.5 (−4.3 to 11.2).
+- **The turns hold.** All 21 rises and 17 of 18 falls stay above zero. The exception is the fall in UK men, 3.5 (−4.3 to 11.2).
 - **Most post-war penalties hold too,** 20 of 21. The exception is Japanese women, +3.8 (−0.5 to 8.2).
-- **The advantages are weaker: 18 of 27 hold.** Outside Colombia, those of UK men, −2.1 (−10.3 to 6.1), UK women, −2.1 (−7.3 to 3.1), Italian women, −2.0 (−4.5 to 0.4), Canadian women, −1.3 (−3.6 to 0.9), and Japanese women, −4.1 (−8.3 to 0.2), could be errors in the population. A group can fail while the change that starts or ends there holds, because the change is larger than either end.
+- **The advantages are weaker: 18 of 23 hold.** Those of UK men, −2.1 (−10.3 to 6.1), UK women, −2.1 (−7.3 to 3.1), Italian women, −2.0 (−4.5 to 0.4), Canadian women, −1.3 (−3.6 to 0.9), and Japanese women, −4.1 (−8.3 to 0.2), could be errors in the population. A group can fail while the change that starts or ends there holds, because the change is larger than either end.
 - **The error is largest in the UK and Japan.** Its typical size is 2.7 points in UK men, 1.7 in UK women, 1.4 in Japanese men and 1.3 in Japanese women, against 0.7 at the median of the 11 countries.
-- **In Colombia none of the four advantages holds.** We use the typical error of seven Latin American countries there, 2.3 points. Three other sources (the statistics office, the census counts and GBD 2019) give an advantage in the same three complete groups. That supports them, but these sources share censuses.
 - **The split into causes is less exposed.** This error moves all causes by the same proportion, so it changes how much each adds more than which one leads. The intervals of single causes do not include it.
 
 ### Does the search find effects that are not there?
 
-We simulated deaths without any cohort effect in the 24 populations and ran the whole selection on them: 1,195 data sets, from our own models without cohorts and from four rival models.
+We simulated deaths without any cohort effect in 24 populations (these 22 and Colombia) and ran the whole selection on them: 1,195 data sets, from our own models without cohorts and from four rival models.
 
 - **All 21 real penalties are larger than every false one in the same population.** The closest are Dutch men (+3.5 against +2.8 at most) and Australian women (+2.8 against +1.9).
 - **False penalties are common but small.** With the rival models, 32–52% of data sets have one, of 1.5 to 3.4 on average. So a band above zero is not enough: look at the size too.
@@ -382,9 +373,9 @@ We simulated deaths without any cohort effect in the 24 populations and ran the 
 We read the same data sets again for advantages, falls and rises, with rules written before that reading:
 
 - **False advantages are rarer than false penalties.** With the rival models, 4–9% of data sets have one, against 32–68% with a false penalty in any cohorts.
-- **Of the 25 complete advantages, 24 are firm:** larger than 95% of the largest false ones of their population, under every model. The exception is Hungarian men, −2.6 against a limit of −2.7.
-- **All 21 rises and 19 of 20 falls are firm** in a harder test, against the largest change found anywhere on the false curves. The exception is Hungarian women, where the limit for a fall is 8.8.
-- **The role of circulatory diseases is not an artefact of the models we tried.** In deaths from the four rival models without any cohort effect, they add clearly less to the same cohorts than in real deaths, in 24 of 27 advantaged groups and 19 of 20 falls.
+- **Of the 22 complete advantages, 21 are firm:** larger than 95% of the largest false ones of their population, under every model. The exception is Hungarian men, −2.6 against a limit of −2.7.
+- **All 21 rises and 17 of 18 falls are firm** in a harder test, against the largest change found anywhere on the false curves. The exception is Hungarian women, where the limit for a fall is 8.8.
+- **The role of circulatory diseases is not an artefact of the models we tried.** In deaths from the four rival models without any cohort effect, they add clearly less to the same cohorts than in real deaths, in 21 of 23 advantaged groups and 17 of 18 falls.
 
 ### Is the split into causes right for the selected cohorts?
 
@@ -409,7 +400,7 @@ We wrote the rules before the first run. The split is reliable in a situation if
 - **In 9 of the 21 populations the two largest causes are too close to rank:** men in Hungary, the UK, Belgium, Japan, the United States, Canada and the Netherlands, and women in Japan and Australia. There, name both causes together.
 - **Australian women need the most care.** Even with deaths from our own models, 35% of their H goes to the wrong cause. There are only five data sets per population in each situation, so results for one population are rough.
 
-**The split holds best for the falls.** The same test covers advantages, falls and rises, in all 24 populations and nine situations, with the same rules. It uses 1,065 data sets, one of which did not finish. Each cell gives the share given to the wrong cause, how often the leading cause is right, and how many intervals hold the true value. Bold: meets the rules, before rounding.
+**The split holds best for the falls.** The same test covers advantages, falls and rises, in the same 24 populations, Colombia included, and nine situations, with the same rules. It uses 1,065 data sets, one of which did not finish. Each cell gives the share given to the wrong cause, how often the leading cause is right, and how many intervals hold the true value. Bold: meets the rules, before rounding.
 
 | Simulated deaths | Advantages | Falls | Rises |
 | --- | --- | --- | --- |
@@ -427,6 +418,22 @@ We wrote the rules before the first run. The split is reliable in a situation if
 - **The advantage is harder to split with some rival models.** With Lee-Carter deaths, 35% of it goes to the wrong cause.
 - **A small effect shared by every cause fails on every side.** Its size is understated and the intervals are too narrow.
 - **The leading role of circulatory diseases survives.** When another cause truly leads the advantage, the split puts a circulatory one first in 7% of cases. When a circulatory one leads, the split misses it in 8%. We added this check after seeing the other results.
+
+### Latin America: a separate cluster
+
+Earlier versions analysed Colombia together with the high-income countries. Its epidemiological history is too different for that, so it now belongs to a cluster of seven countries: Uruguay, Costa Rica, Chile, Argentina, Mexico, Colombia and Brazil. The models, the weights of H and the rule that selects cohorts are the same. Two things change. The list has 15 causes, because the older lists do not name the finer ones: HIV/AIDS, for example, is joined with endocrine and immunity disorders. And the size of the cohorts is less certain: the typical error in the population is 2.3 points of H, against 0.7.
+
+- **For total mortality, no advantaged or penalised cohorts can be claimed.** With the noise of deaths alone, the rule selects 26 complete groups in 14 populations. None holds when the error in the population is counted.
+- **Four changes between cohorts have support, in their direction but not in their size.** They are the fall in Uruguayan men, 10.4 (2.9 to 17.8), the rise in Uruguayan women, 9.6 (2.7 to 16.6), and the falls in Colombian men, 10.2 (2.4 to 18.1), and women, 17.0 (9.2 to 24.9). The Colombian falls begin at the limit of the data. With other populations most of these changes are smaller. A fifth, the rise in Uruguayan men, 8.7 (0.8 to 16.6), almost disappears: it is 2.7 with the census counts and 1.3 with GBD 2019.
+- **In Chile the population makes the turns.** With WPP, H of Chilean men is −7.9 for cohorts 1949–1957 and +5.7 for 1960–1968. With the Human Mortality Database it is −1.4 and −1.6.
+- **The causes are firmer than the total.** An error in the population moves all causes by the same proportion, so it mostly cancels when each cause is compared with all causes together, as Δ minus H. Lung cancer does worse around cohorts 1950–1960 in Uruguay, Chile, Argentina and Brazil, and HIV/AIDS around 1964–1969 in five countries. Homicide does better in men born around 1955 to 1962 in Mexico, Brazil and Colombia. This says how a cause compares with the rest, not that the cohort is penalised overall.
+- **The contrast is not evidence that Latin America lacks the turn.** In the high-income countries 20 of 21 post-war penalties hold, and here none of 10. But with these populations we could not see a turn of the usual size. Lung cancer is worst in similar cohorts in both clusters. HIV/AIDS seems to peak later in Latin America, though the cause is defined differently.
+- **We cannot test the cohort explanation proposed for the region.** Palloni and Souza (2013) expect slower progress at old ages in cohorts born after about 1930–1940, because medicine let more children with poor early health survive. Such a change would last over many cohorts, which H does not show well. The weight of homicide in Colombian men fits the violence that Alvarez et al. (2020) describe. Calazans and Queiroz (2020) find the lowest adult survival, and the fastest gain, in Colombian men. These two studies compare years, not cohorts.
+- **Later studies leave that explanation open.** Verhulst et al. (2019) find in 18 countries that adult mortality falls less, for the same fall in child mortality, in cohorts born after 1935 than in earlier ones. They call their evidence fragile and name other possible explanations. For Colombia, Díaz et al. (2018) fit models with cohorts to all-cause mortality. For men most do not converge, and the others fit worse than models with age and period only. The authors add that this does not show that cohorts do not matter.
+- **Studies of single causes in Latin America agree with us only in part.** Here too each cause is compared with all causes together. Lung cancer in Brazilian men is highest in cohorts 1928–1933 for Souza et al. (2012), and does worst against all causes in our cohorts 1928–1936 (+5.8). We also find a second high, 1951–1959 (+8.7), where they report lower risk. Homicide does not agree. Andrade et al. (2022) find the highest risk in men born in 1956–1960 in the city of São Paulo, in 1996–2015. In Brazil as a whole we find homicide better than all causes in men of cohorts 1954–1962 (−6.1). We have not tested why.
+- **Two published bends are of the kind H can show.** Breast cancer in Mexico rises fastest in women born between about 1935 and 1955, and more slowly afterwards (Franco-Marina et al. 2009). Stomach cancer in Argentina and Chile stops falling in women born since 1950 (Díaz et al. 2020). We cannot check them yet, because our Latin American list does not have these cancers apart. Heart attack in Brazil mostly falls over the cohorts born from the 1940s on, except in the Northeast (Santos et al. 2018), and H leaves out a steady fall.
+
+Section 6 of the refinement report has the full results, with figures.
 
 ## What can be proved about H
 
@@ -501,7 +508,7 @@ These data were simulated from the same family of models that H uses, which favo
 
 ### Tests on deaths that do not come from our model
 
-**No method passes every test, H included.** These tests use 16 causes and the fixed cohorts 1946–1964. A score of 100 is an exact answer, and 0 is an error as large as a typical true effect. “Always zero” is a rule that reports no effect whatever the deaths. To pass, a method had to beat it in the first two tests, by a rule written before the first run. The weights of H were changed after that run; the rules and the data are the same. With the former weights the three results of H were 91, 2 and +3.6 to +8.2.
+**No method passes every test, H included.** These tests use 16 causes and the fixed cohorts 1946–1964. Colombia is included, only to test the methods. A score of 100 is an exact answer, and 0 is an error as large as a typical true effect. “Always zero” is a rule that reports no effect whatever the deaths. To pass, a method had to beat it in the first two tests, by a rule written before the first run. The weights of H were changed after that run; the rules and the data are the same. With the former weights the three results of H were 91, 2 and +3.6 to +8.2.
 
 | Test | H | Comparison |
 | --- | --- | --- |
@@ -597,7 +604,7 @@ In the G rows the deaths fit equally well. For Spanish men the assumption matter
 - **Where it is modest, the method decides.** US men go from +6.7 (H) to −4.8 (all-cause model). HIV/AIDS and overdose raise the total and circulatory diseases lower it in all the cause-based splits except improvement rates.
 - **Circulatory diseases, lung cancer and overdose change most.** Lung cancer and overdose are smaller under G than under H in most populations (19 and 21 of 24).
 
-Over all 24 populations (12 countries, men and women):
+Over 24 populations (the 11 high-income countries and Colombia, which serves here only to test the methods):
 
 | Method | Total minus H, mean | Opposite sign to H | Points moved between causes | Same cause stands out most |
 | --- | --- | --- | --- | --- |
@@ -656,9 +663,9 @@ A method is better when the 95% interval of the mean difference in error, over p
 | Cause list | 38 causes | 16 causes | +6.7 | +21.5 |
 | Quadratic trend over cohorts | Kept | Taken out: strict H | +8.3 | +10.2 |
 
-![H and strict H with 95 percent intervals in 24 populations, and six alternative versions of H as grey marks](../figures/Hdoc_populations.png)
+![H and strict H with 95 percent intervals in the 22 populations of the high-income countries, and six alternative versions of H as grey marks](../figures/Hdoc_populations.png)
 
-**Figure 9. H and strict H of the fixed cohorts 1946–1964 in 24 populations.** Blue: H, main version. Orange: strict H. Bars are 95% intervals. Grey marks: H with one choice changed, as in the table. Colombia uses the list of 16 causes.
+**Figure 9. H and strict H of the fixed cohorts 1946–1964 in the 22 populations of the high-income countries.** Blue: H, main version. Orange: strict H. Bars are 95% intervals. Grey marks: H with one choice changed, as in the table.
 
 For US men the weights matter most, and for Spanish men the quadratic trend. Weights from all deaths are dominated by older cohorts and circulatory diseases, which lower H almost everywhere.
 
@@ -710,7 +717,7 @@ Strict H is above zero in 11 of the 12 populations where every version of H is. 
 
 **Selection in the code:** `code/49_dynamic_cohorts.R` fits the models with the HIV/AIDS term, selects the cohorts and splits their H into causes. The script `code/50_dynamic_false_alarms.R` tests the selection on simulated deaths, and `code/51_dynamic_split_test.R` tests the split into causes. Their results are the tables `output/tables/dynamic_*.csv`.
 
-**Falls and rises in the code:** `code/53_cohort_turns.R` selects the advantaged and the penalised groups with one rule, computes the falls and rises, and runs their tests. Its results are the tables `output/tables/turns_*.csv` and figures 6 and 7. `code/59_population_error.R` adds the error in the population to the bands (tables `output/tables/poperr_*.csv`), and `code/60_population_sources.R` compares the sources for Latin America.
+**Falls and rises in the code:** `code/53_cohort_turns.R` selects the advantaged and the penalised groups with one rule, computes the falls and rises, and runs their tests. Its results are the tables `output/tables/turns_*.csv` and figures 6 and 7. `code/59_population_error.R` adds the error in the population to the bands (tables `output/tables/poperr_*.csv`), and `code/60_population_sources.R` compares the sources for Latin America. Scripts 54 to 58 cover the Latin American cluster, and script 62 compares the two clusters.
 
 **Deaths of despair in the code:** `code/80_despair_causes.R` adds up overdose, suicide and cirrhosis in the selected post-war penalties. Its results are the tables `output/tables/despair_*.csv`.
 
