@@ -214,6 +214,8 @@ LZ <- function(ct, sx, c0) { q <- LST[country == ct & sex == sx & from == c0]; s
 RR <- function(ct, sx, k, s = 1) { q <- LR[set == "latam" & country == ct & sex == sx & cause == k & state == s][which.max(abs(R))]; stopifnot(nrow(q) == 1); sprintf("%s (%s to %s)", n1(100 * q$R), n1(100 * (q$R - q$crit * q$se)), n1(100 * (q$R + q$crit * q$se))) }
 # a peak of a cause against all causes with its cohorts, by the central cohort; stops if the peak is not in the table
 LCP <- function(ct, sx, k, s, c0) { q <- LR[set == "latam" & country == ct & sex == sx & cause == k & state == s & centre == c0]; stopifnot(nrow(q) == 1); paste0(coh(c0), " (", if (s > 0) "+", n1(100 * q$R), ")") }
+# the same for the high-income countries
+LCO <- function(ct, sx, k, s, c0) { q <- LR[set == "others" & country == ct & sex == sx & cause == k & state == s & centre == c0]; stopifnot(nrow(q) == 1); paste0(coh(c0), " (", if (s > 0) "+", n1(100 * q$R), ")") }
 cc1 <- function(s, k, sx = c("m", "f")) CC[set == s & cause == k & sex %in% sx]; CN <- function(s, k, sx = c("m", "f")) paste(cc1(s, k, sx)[, sum(clear)], "of", nrow(cc1(s, k, sx))); CM2 <- function(s, k, sx = c("m", "f")) n1(100 * cc1(s, k, sx)[clear == TRUE, median(R)]); CY <- function(s, k, sx = c("m", "f"), f = range) paste(cc1(s, k, sx)[clear == TRUE, f(centre)], collapse = "-")
 # LX: the changes that hold, with every population source: difference of H between their two ends, own weights
 LX <- LST[dag == ""]; LXs <- function(s) { q <- function(y) LQ[LX[, .(country, sex, centre = get(y))], on = .(country, sex, centre)][[s]]; (q("to") - q("from")) * ifelse(LX$type == "fall", -1, 1) }; LX[, `:=`(s_wpp = LXs("wpp"), s_who = LXs("who"), s_census = LXs("census"), s_gbd = LXs("gbd"))]
